@@ -462,7 +462,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-08](../requirements/authorization.md#req-08) | ready for review | — | — |
 | [REQ-10](../requirements/consent.md#req-10) | ready for review | test | 4 |
 | [REQ-11](../requirements/authorization.md#req-11) | ready for review | — | — |
-| [REQ-12](../requirements/consent.md#req-12) | draft | test | 5 |
+| [REQ-12](../requirements/consent.md#req-12) | draft | test | 6 |
 | [REQ-14](../requirements/consent.md#req-14) | ready for review | test | 2 |
 | [REQ-17](../requirements/authorization.md#req-17) | ready for review | test | 8 |
 | [REQ-18](../requirements/authorization.md#req-18) | ready for review | test | 2 |
