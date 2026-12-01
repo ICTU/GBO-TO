@@ -86,8 +86,9 @@ The demo has five rules, as the following table shows:
 - The service catalog (dienstencatalogus) with a legal anchor from
   [ADR-0008](0008-dienstencatalogus-ceiling.md) stays an open governance
   question. [Risks and technical debt](../risks.md) tracks it.
-- gbo-demo v0.9.0 has no test that makes sure that every rule checks the
-  actor itself ([#604](https://github.com/ICTU/GBO-demo/issues/604)).
+- A test requires every rule to check the actor itself
+  ([REQ-48](../requirements/authorization.md#req-48),
+  [PR #754](https://github.com/ICTU/GBO-demo/pull/754)).
 
 ## Traceability
 
