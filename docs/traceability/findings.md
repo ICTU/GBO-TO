@@ -353,8 +353,9 @@ Evidence, impact, proposal and links: [issue #108](https://github.com/ICTU/GBO-T
 
 - **Status**: open
 
-Before an ASI authorization server admits a QTSP, it looks up the right
-of the QTSP in the national register of relying parties. That register
+ETSI recommends that an ASI authorization server checks the right of a
+QTSP in the national register of relying parties. That clause is not binding, and GBO chose to require the check
+([REQ-88](../requirements/asi.md#req-88)). That register
 and its API do not exist. No text says which identifier links the QTSP
 certificate to its register entry, and ETSI does not say what happens
 when the register is unreachable. The demo uses a stub register and test
