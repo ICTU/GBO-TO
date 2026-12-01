@@ -414,13 +414,17 @@ Each risk belongs to one group:
 
 ### R31: The backend revokes a revoked consent again {#r31}
 
-- **Risk**: A direct revoke of an expired or already revoked consent
-  returns HTTP 200, sets `REVOKED` again, and writes a new LDV record
+- **Risk**: In demo v0.9.0, a direct revoke of an expired or revoked
+  consent returns HTTP 200. It sets `REVOKED` again and writes a new LDV
+  record
   ([`main.go#L282-L299`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282-L299)).
 - **Impact**: The status history and the logbook get false entries.
-- **Follow-up**: Refuse the revoke with `CONSENT_NOT_REVOCABLE`
+- **Follow-up**: Done in
+  [PR #752](https://github.com/ICTU/GBO-demo/pull/752). The consent
+  portal backend and the consent register refuse the revoke with
+  `CONSENT_NOT_REVOCABLE`, and write no LDV record
   ([REQ-109](requirements/consent.md#req-109),
-  [#600](https://github.com/ICTU/GBO-demo/issues/600)).
+  [`revoke_test.go#L32`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-register/revoke_test.go#L32)).
 - **Related**: [F-97](traceability/findings.md#f-97).
 
 ### R33: A suspended consumer keeps access {#r33}

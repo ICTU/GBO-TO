@@ -47,7 +47,7 @@ The following scenarios test the integrity of consent:
 | QS-13 | The status service of the register does not answer | Deny (fail closed). Rule code `CONSENT_STATUS_UNAVAILABLE`, and the consumer sees `ACCESS_DENIED`. | [`consent_test.rego#L303`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L303) |
 | QS-14 | A consumer puts a literal BSN in the query under a valid consent | Deny. Rule code `CONSTRAINT_MISMATCH` ([REQ-79](requirements/pseudonymization.md#req-79)). | [`dvt0001_test.rego#L131`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L131) |
 | QS-15 | A request carries two consent proofs | Deny. The PDP picks neither proof. Rule code `CONSENT_CONTEXT_INVALID`. | [`consent_test.rego#L438`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L438) |
-| QS-16 | A citizen revokes an expired or already revoked consent | The backend refuses the revocation with `CONSENT_NOT_REVOCABLE` ([REQ-109](requirements/consent.md#req-109)). Fails in demo v0.9.0: the backend answers 200 ([#600](https://github.com/ICTU/GBO-demo/issues/600), [R31](risks.md#r31)). | Not pinned |
+| QS-16 | A citizen revokes an expired or already revoked consent | The backend refuses the revocation with `CONSENT_NOT_REVOCABLE` ([REQ-109](requirements/consent.md#req-109)). The status does not change ([R31](risks.md#r31)). | [`revoke_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/portalhttp/revoke_test.go#L75) |
 
 ## Admission and integrators
 
