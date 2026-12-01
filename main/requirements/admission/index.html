@@ -4807,38 +4807,46 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Party actively admitted to this bronhouder</td>
 <td>contract co-signed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Party not in the register</td>
 <td>refused: <code>PARTY_NOT_IN_REGISTRY</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Party suspended</td>
 <td>refused: <code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Party admitted, but not to this bronhouder</td>
 <td>refused: <code>SOURCE_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Register gives no data</td>
 <td>refused: <code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Proposal with another kind of grant, with both kinds at the same time, or without a grant</td>
 <td>refused: <code>GRANT_TYPE_NOT_ALLOWED</code>. The proposal stays pending (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4950,22 +4958,26 @@ submission MUST get a new assessment.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Policy refuses the proposal</td>
 <td>the proposal stays pending, no co-signature</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Admission corrected, proposal submitted again</td>
 <td>new assessment, co-signed if allowed</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5003,34 +5015,41 @@ existing consents MUST be usable again.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Active consumer, valid consent</td>
 <td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Consumer suspended</td>
 <td>denied within the period, consent unchanged</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Suspension ended</td>
 <td>allowed again, without a new consent</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Consumer terminated</td>
 <td>denied</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Consent expires during the suspension</td>
 <td>expires as always</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5091,30 +5110,36 @@ same way as the audit records of <a href="../logging-audit/#req-32">REQ-32</a>.<
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Administrator suspends a party</td>
 <td>record: administrator, moment, active → suspended</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Change without an authenticated, authorized administrator</td>
 <td>refused, nothing changed</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Client deactivated after a re-check (<a href="../asi/#req-89">REQ-89</a>)</td>
 <td>record with the re-check as actor</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Source activated or rolled back (<a href="../sources-identity/#req-65">REQ-65</a>, <a href="../sources-identity/#req-66">REQ-66</a>)</td>
 <td>record with the version before and after</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

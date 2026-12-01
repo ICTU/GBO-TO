@@ -5167,26 +5167,31 @@ the designated intermediary.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>verify, 200</td>
 <td>sealed (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>retrieve, 200</td>
 <td>sealed (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>error response (400, 401, 404, 500, 501, 503)</td>
 <td>not sealed (code, design choice)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5253,42 +5258,51 @@ source that does not answer MUST NOT get <code>Unknown</code> either (<a href="#
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The source has an equal value</td>
 <td><code>Match</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The source has a different value</td>
 <td><code>NoMatch</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The source does not know the <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td><code>Unknown</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The source has no value for this citizen, for example no residential address because he is not a resident</td>
 <td><code>Unknown</code> (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The source has an incomplete value: an address without street, house number, postal code, or town</td>
 <td><code>Unknown</code> (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>An attribute that this data service does not deliver</td>
 <td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>The source is unreachable, or the chain refuses</td>
 <td>503 or 500, see <a href="#req-93">REQ-93</a> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5421,30 +5435,36 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Logged in with DigiD (mock)</td>
 <td>the <abbr title="Burgerservicenummer">BSN</abbr>, with <code>acr</code> and <code>amr</code> set to <code>digid-mock</code>, and no <abbr title="Person Identification Data">PID</abbr> attributes (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> without <abbr title="Burgerservicenummer">BSN</abbr> authority reads the token</td>
 <td>no readable <abbr title="Burgerservicenummer">BSN</abbr>. <em>This is a proposal. In the demo, the <abbr title="Burgerservicenummer">BSN</abbr> in the token is readable.</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Logged in with the NL Wallet</td>
 <td>the <abbr title="Burgerservicenummer">BSN</abbr>, <code>family_name</code>, <code>given_name</code>, <code>birthdate</code>, and <code>nationalities</code>, with <code>acr</code> and <code>amr</code> set to <code>nl-wallet</code>. No place of birth (<a href="../../traceability/findings/#f-94">F-94</a>) (code).</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The means delivers no <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td>no authorization code. The citizen sees the request page again, and the transaction stays (code).</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5537,46 +5557,56 @@ give 503.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>No token</td>
 <td>401, challenge without an error code (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Signature, issuer, audience, expiry, or <code>typ</code> is wrong, or the token has no <code>cnf</code> or no <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td>401 <code>invalid_token</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>No proof</td>
 <td>401 <code>invalid_request</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Proof invalid, reused, or with another key than <code>cnf.jkt</code></td>
 <td>401 <code>invalid_dpop_proof</code> (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The scope does not cover the operation</td>
 <td>401 <code>insufficient_scope</code>, with the scope in the challenge (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The token names attributes and the request asks another attribute</td>
 <td>401 <code>insufficient_scope</code> (<a href="#req-103">REQ-103</a>) (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>An invalid token and an invalid request</td>
 <td>401: the token comes first (code)</td>
 </tr>
 <tr>
+<td>8</td>
 <td>Keys of the authorization server not available</td>
 <td>503 (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5643,50 +5673,61 @@ know clients outside this registration.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Valid statement, and an entry with <code>QEAA_Provider</code> and the organization of the certificate</td>
 <td>client registered, <code>private_key_jwt</code> with the certificate key (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No statement, <code>alg none</code>, signed with another key, or no <code>x5c</code></td>
 <td><code>invalid_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The chain reaches no trusted anchor, or the certificate is expired, has no <code>organizationIdentifier</code>, or has no digitalSignature</td>
 <td><code>invalid_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The statement is expired, has <code>iat</code> in the future, or has no <code>iss</code>, <code>iat</code>, <code>exp</code> or <code>registryURI</code></td>
 <td><code>invalid_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td><code>registryURI</code> unknown in the register</td>
 <td><code>unapproved_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>Entry without <code>QEAA_Provider</code></td>
 <td><code>unapproved_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>The organization of the certificate is not in the entry</td>
 <td><code>unapproved_software_statement</code> (code)</td>
 </tr>
 <tr>
+<td>8</td>
 <td>The registration names <code>jwks</code> or <code>jwks_uri</code></td>
 <td><code>invalid_client_metadata</code> (code)</td>
 </tr>
 <tr>
+<td>9</td>
 <td>The register cannot be consulted</td>
 <td>503 <code>temporarily_unavailable</code> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5751,26 +5792,31 @@ authorizations and no more tokens.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Entitlement unchanged</td>
 <td>the client stays active, and the authorization server takes over the name from the entry (<a href="#req-91">REQ-91</a>) (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Entitlement withdrawn</td>
 <td>client deactivated. A token request gets <code>invalid_client</code>. An authorization request gets an error page without redirect (code).</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The register cannot be consulted</td>
 <td>the client stays active until the next check (code, demo choice, <a href="../../traceability/open-questions/#q-34">Q-34</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5827,42 +5873,51 @@ stay open for a new attempt or another means.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The citizen refuses, before or instead of a login</td>
 <td><code>access_denied</code> to the <abbr title="Qualified Trust Service Provider">QTSP</abbr>, without a login (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen logs in and the means identifies him</td>
 <td>authorization code to the <abbr title="Qualified Trust Service Provider">QTSP</abbr> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The means does not identify him: DigiD (mock) gets no <abbr title="Burgerservicenummer">BSN</abbr> of nine digits, or the wallet gives no usable <abbr title="Person Identification Data">PID</abbr></td>
 <td>the page again, with the reason. The transaction stays (code).</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Refused in the wallet, or the session expired</td>
 <td>the request page again, with the reason. The transaction stays (code).</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The means is unreachable. This includes the case where the shared attributes cannot be fetched after a completed session.</td>
 <td>error page (503). The transaction stays for another means (code).</td>
 </tr>
 <tr>
+<td>6</td>
 <td>A decision without a transaction cookie, with the cookie of another transaction, or for an unknown, used, or expired transaction</td>
 <td>error page (400), no redirect (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>A wallet session of another transaction, or a session token from the browser</td>
 <td>no identification (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5941,34 +5996,41 @@ name any.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Registered <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
 <td>the legal name from the entry. A changed name shows after the next re-check (code).</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Client from the configuration without a name</td>
 <td>the <code>client_id</code> (code, demo glue)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Data service without a source name in the configuration</td>
 <td>the authorization server does not start (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request with <code>authorization_details</code></td>
 <td>the attributes, and what the <abbr title="Qualified Trust Service Provider">QTSP</abbr> gets to see (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Request without <code>authorization_details</code></td>
 <td>no attributes and no promise about them (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6044,26 +6106,31 @@ not deliver, before it asks the source anything.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Verify with three attributes and a fragment</td>
 <td>one query to the source, with the fields of each attribute once (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>An attribute outside the catalogue next to a valid attribute</td>
 <td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>An attribute for which the <abbr title="Authentic Source Interface Provider">ASIP</abbr> knows no fields</td>
 <td>error, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6138,30 +6205,36 @@ excludes <code>Unknown</code>.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Outway not reachable</td>
 <td>503 (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Outway answers with a 5xx (for example 502, source unreachable)</td>
 <td>503 (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> of the source refuses (the Inway gives 401)</td>
 <td>500 (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The source answers with GraphQL errors, or with something other than JSON</td>
 <td>500 (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6222,26 +6295,31 @@ any source anything.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Data service with an authentic source behind the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td><code>provider</code> and <code>authenticSource</code> in every response (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Data service of which the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is itself the source</td>
 <td><code>provider</code>, no <code>authenticSource</code>. This is historical code, in unit tests only. In v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> always takes <code>authenticSource</code> from the source description.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Attribute of another data service</td>
 <td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> asks no source (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6313,30 +6391,36 @@ unknown one. The authorization server MUST then refuse it with
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>One known <code>resource</code></td>
 <td>token with its base URL as <code>aud</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No <code>resource</code>, two, or an unknown one</td>
 <td><code>invalid_target</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Token request with another <code>resource</code> than the one of the code</td>
 <td><code>invalid_target</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Token for data service A at data service B</td>
 <td>401 <code>invalid_token</code> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6392,26 +6476,31 @@ addresses of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.<
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Data service <code>brp</code> with three attributes</td>
 <td>three records, each with endpoint, contract, provider, and country. The records conform to the ETSI schema (code).</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Record → contract</td>
 <td><code>servers</code> is the endpoint of the record. The contract names the metadata of the authorization server (code).</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Unknown data service</td>
 <td>no records, 404 (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6487,22 +6576,26 @@ issuer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Issuer <code>https://host</code></td>
 <td><code>https://host/.well-known/oauth-authorization-server</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Issuer with path <code>https://host/issuer1</code></td>
 <td><code>https://host/.well-known/oauth-authorization-server/issuer1</code> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6552,30 +6645,36 @@ requested attribute. Verify still gives <code>Unknown</code> (<a href="#req-84">
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The source has a value for every requested attribute</td>
 <td>200 with every attribute, sealed (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The source has no value for one attribute, also next to an attribute with a value</td>
 <td>404 without a seal. The reason names the attribute (code).</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Attribute not in the catalogue of the data service</td>
 <td>404 (<a href="#req-94">REQ-94</a>) (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Verify, the source has no value</td>
 <td><code>Unknown</code> (<a href="#req-84">REQ-84</a>) (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6618,30 +6717,36 @@ NOT lead to an identification.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td><abbr title="Person Identification Data">PID</abbr> <code>urn:eudi:pid:nl:1</code> with <abbr title="Burgerservicenummer">BSN</abbr>, from a trusted issuer</td>
 <td>identified. The <abbr title="Burgerservicenummer">BSN</abbr> and the <abbr title="Person Identification Data">PID</abbr> attributes go into the token (<a href="#req-86">REQ-86</a>) (code).</td>
 </tr>
 <tr>
+<td>2</td>
 <td><abbr title="Person Identification Data">PID</abbr> without <abbr title="Burgerservicenummer">BSN</abbr>, another type, another query ID, or no presentation</td>
 <td>not identified (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Return on the same device with the session of another browser, or without a valid nonce</td>
 <td>not identified (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Verifier not reachable</td>
 <td>means not available. The transaction stays (<a href="#req-90">REQ-90</a>) (code).</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6732,34 +6837,41 @@ of the data service is then the limit.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>No list</td>
 <td>authorization per operation, a page without attributes, and a token without a list. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> allows every attribute from the catalogue (code).</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No list, list made mandatory</td>
 <td><code>invalid_request</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The list is empty, of an unknown type, or for another data service. Or the list has other operations than the scope, no attributes, or invalid or duplicate attributes.</td>
 <td><code>invalid_request</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Valid list</td>
 <td>attributes on the page and unchanged in the token (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Token with a list, and the request names another attribute</td>
 <td>401 <code>insufficient_scope</code>. The reason names the attribute (code).</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6879,22 +6991,26 @@ to dates, codes, and numbers. It MUST publish the rules that it applies. A
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>A name that differs only in case, diacritics, hyphens, or white space</td>
 <td><code>MatchWithVariation</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>A date or code that differs only in this way, for example <code>1990-01-01</code> and <code>1990 01 01</code></td>
 <td><code>NoMatch</code>. For dates, the demo does this since v0.9.0 (code). For codes, see the notes.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6952,26 +7068,31 @@ answer them with 501, without asking the source anything.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Verify with <code>mandate</code></td>
 <td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Retrieve with <code>mandate</code></td>
 <td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Malformed request with <code>mandate</code></td>
 <td>400 comes first (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -7015,26 +7136,31 @@ fragment.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Fragment with an expression from the supported subset</td>
 <td><code>Match</code>, <code>MatchWithVariation</code>, or <code>NoMatch</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Expression that selects nothing in the source value</td>
 <td><code>Unknown</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Expression outside the subset</td>
 <td>400 (code). There is no decision whether this must be 400 or 501.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

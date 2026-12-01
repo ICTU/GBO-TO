@@ -4650,58 +4650,71 @@ mechanism.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Valid description, <abbr title="Organisatie-identificatienummer">OIN</abbr> equal to the certificate set, contracts present</td>
 <td>candidate activated</td>
 </tr>
 <tr>
+<td>2</td>
 <td><abbr title="Organisatie-identificatienummer">OIN</abbr> in the description differs from the certificate set</td>
 <td>not activated: <code>METADATA_INVALID</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>No contract for the data service the description names</td>
 <td>not activated: <code>DATA_CONTRACT_NOT_FOUND</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Query is not exactly one read operation, or unknown mapping profile</td>
 <td>not activated: <code>METADATA_INVALID</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Valid for less than one hour, or <code>expires_at</code> not after <code>issued_at</code></td>
 <td>not activated: <code>METADATA_INVALID</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Issuance request with parameters outside the published offer</td>
 <td>refused (HTTP 400)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Answer does not fit the mapping (path missing, other datatype, result not a list)</td>
 <td>no attestation (HTTP 502): <code>GBO_SIMPLE_PATH_MISSING</code>, <code>GBO_SIMPLE_TYPE_MISMATCH</code>, <code>GBO_SIMPLE_RESULT_TYPE</code> (code)</td>
 </tr>
 <tr>
+<td>8</td>
 <td>Answer with more than one result</td>
 <td>no attestation (HTTP 502): <code>GBO_SIMPLE_RESULT_AMBIGUOUS</code> (code)</td>
 </tr>
 <tr>
+<td>9</td>
 <td>Answer without a result</td>
 <td>no attestation (HTTP 404) (code)</td>
 </tr>
 <tr>
+<td>10</td>
 <td>Source without its own endpoint, where the operator maintains the document</td>
 <td>admitted as an exception, visible as unauthenticated transport, lapses after <code>expires_at</code></td>
 </tr>
 <tr>
+<td>11</td>
 <td>Read API of the logbook in the description</td>
 <td><em>proposal and not built</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4857,30 +4870,36 @@ by itself.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Valid metadata contract, no source configuration</td>
 <td>nothing activated</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Source configuration, no metadata contract</td>
 <td>source blocked: <code>METADATA_CONTRACT_NOT_FOUND</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Source configuration, no contract for the data service</td>
 <td>source blocked: <code>DATA_CONTRACT_NOT_FOUND</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Validated candidate without promotion</td>
 <td>not active</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4931,54 +4950,66 @@ by itself.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Refresh fails, previous version within grace</td>
 <td>source <code>stale</code>, and issuance on the previous version</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Refresh fails, no previous version or grace over</td>
 <td>source <code>blocked</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Active version of a source past grace</td>
 <td>issuance for that source refused (HTTP 503)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Certificate set of one source missing</td>
 <td>that source blocked, the others activated</td>
 </tr>
 <tr>
+<td>5</td>
 <td>One configured source without a valid version</td>
 <td>no new release for any source, and the active release stays (<em>deviates from the requirement, see notes</em>)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>One source past grace</td>
 <td>offer list for all sources HTTP 503 (<em>deviates from the requirement</em>)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Roll back to a stored release</td>
 <td>active. Automatic promotion does not undo that.</td>
 </tr>
 <tr>
+<td>8</td>
 <td>Roll back to a release the adapter cannot load</td>
 <td>refused</td>
 </tr>
 <tr>
+<td>9</td>
 <td>Source publishes the same version with other content</td>
 <td>not activated (code, no test)</td>
 </tr>
 <tr>
+<td>10</td>
 <td>Source publishes a lower version than the last validated one</td>
 <td>not activated (code, no test)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5087,26 +5118,31 @@ NOT be disabled.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Certificate of the calling party expired</td>
 <td>connection refused</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Certificate of the calling party revoked</td>
 <td>connection refused, after the revocation propagates. Time limit: <a href="../../traceability/open-questions/#q-53">Q-53</a></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Revocation check disabled in an Inway, Outway or Manager</td>
 <td>not allowed <em>(proposal: not checked)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5171,26 +5207,31 @@ operator can fill in freely MUST NOT be the source for it.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Certificate with the <abbr title="Organisatie-identificatienummer">OIN</abbr> in <code>serialNumber</code> and exactly one organization name</td>
 <td><abbr title="Organisatie-identificatienummer">OIN</abbr> and name come from the certificate</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Configured <abbr title="Organisatie-identificatienummer">OIN</abbr> or name differs from the certificate</td>
 <td>refused: the certificate set is not loaded</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Certificate without a 20-digit <abbr title="Organisatie-identificatienummer">OIN</abbr>, or without exactly one organization name</td>
 <td>refused</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

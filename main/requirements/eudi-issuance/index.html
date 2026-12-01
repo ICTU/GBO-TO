@@ -4620,34 +4620,41 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Verified <abbr title="Person Identification Data">PID</abbr> disclosure, provably for this request</td>
 <td>source queried with the <abbr title="Burgerservicenummer">BSN</abbr> from the <abbr title="Person Identification Data">PID</abbr> (<em>proposal, binding not built</em>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Disclosure without a <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td>refused before the source with HTTP 400 (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Shared attestation is not a <abbr title="Person Identification Data">PID</abbr></td>
 <td>refused (<em>proposal, reason open</em>)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request not provably from the verifying runtime</td>
 <td>refused (<em>proposal and not built: the adapter route has no caller authentication</em>)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Signature invalid or provider not on the list</td>
 <td>no request to the adapter (<em>the issuance server verifies, without an independent test</em>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -4741,42 +4748,51 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Requester with a marriage that ended by the death of the partner</td>
 <td>certificate with the data of that partner (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Partner died on another date than the dissolution</td>
 <td>no certificate. The source returns nothing, and the adapter answers HTTP 404 (<em>from the code</em>).</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Date incomplete (only year and month)</td>
 <td>certificate (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Entry point without the <abbr title="Burgerservicenummer">BSN</abbr> of a citizen</td>
 <td>denied: <code>PID_NOT_PRESENT</code> (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Field outside the view</td>
 <td>denied: <code>FIELD_NOT_PERMITTED</code> (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>Entry point with the <abbr title="Burgerservicenummer">BSN</abbr> of someone other than the <abbr title="Person Identification Data">PID</abbr> holder</td>
 <td>the <abbr title="Policy Decision Point">PDP</abbr> cannot tell the difference, so this case depends on REQ-45 (<em>proposal</em>)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Relation not marked in the service description</td>
 <td><em>proposal, outcome open</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -4849,34 +4865,41 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Source with a complete set of its own</td>
 <td>issuance under its own issuer and access certificate</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Set missing</td>
 <td>source blocked: <code>CERTIFICATE_SET_NOT_FOUND</code>. Other sources continue.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Set without <abbr title="Organisatie-identificatienummer">OIN</abbr> or organization name</td>
 <td>source blocked: <code>CERTIFICATE_SET_INVALID</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Mounted material differs from the active release</td>
 <td>no issuance configuration generated</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Two sources behind one <abbr title="Federated Service Connectivity">FSC</abbr> peer</td>
 <td>each its own set</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4953,30 +4976,36 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Validity recorded by the bronhouder</td>
 <td>issued with that validity (<em>proposal, demo v0.9.0 uses 365 days for every source</em>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Validity longer than 24 hours</td>
 <td>status reference in the attestation (<em>from the code: status list per type</em>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Source data changed while the attestation is still valid for at least 24 hours</td>
 <td>revoked (<em>proposal, who signals the change is open</em>)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Bronhouder revokes</td>
 <td>status set to revoked (<em>proposal</em>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5058,22 +5087,26 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Schema with only single-valued claims</td>
 <td>issued, with <code>sd</code> per claim (<em>from the code</em>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Schema with an object or a list (for example the parents per person)</td>
 <td>issued, with disclosure per element (<em>proposal, demo v0.9.0 refuses it at validation</em>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5124,42 +5157,51 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Answer fits the mapping</td>
 <td>attestation with exactly the mapped claims. Fields outside the mapping stay out (code).</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Amount with cents, datatype <code>number</code></td>
 <td>value unchanged in the claim and without rounding (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Mandatory claim missing</td>
 <td>no attestation: HTTP 502, <code>GBO_SIMPLE_PATH_MISSING</code> in the log (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Mandatory claim is <code>null</code>, or has another type</td>
 <td>no attestation: HTTP 502, <code>GBO_SIMPLE_TYPE_MISMATCH</code> in the log (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>More than one result</td>
 <td>no attestation: HTTP 502, <code>GBO_SIMPLE_RESULT_AMBIGUOUS</code> in the log (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>No result</td>
 <td>not found: HTTP 404. The processing is still logged (code).</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Optional claim missing or <code>null</code></td>
 <td>claim left out, the rest issued (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5228,26 +5270,31 @@ The runtime view is in <a href="../../runtime/eudi-issuance/">EUDI issuance</a>.
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Mapping recorded and activated</td>
 <td>converted. The mapping version, the source version, and the target version are traceable at issuance.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No mapping recorded</td>
 <td>nothing converted, and no attestation</td>
 </tr>
 <tr>
+<td>3</td>
 <td>New mapping version activated</td>
 <td>later issuances name the new version, and earlier ones name the old version</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

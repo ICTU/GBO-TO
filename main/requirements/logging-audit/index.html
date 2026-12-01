@@ -4783,30 +4783,36 @@ NOT be the only safeguard.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Operational log or span</td>
 <td>no <abbr title="Burgerservicenummer">BSN</abbr>. A data subject (Betrokkene) only as pseudonym or opaque reference</td>
 </tr>
 <tr>
+<td>2</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> input, <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>no identity: a placeholder, which the source replaces only after the consent</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Decryption or replacement fails</td>
 <td>the request does not reach the source</td>
 </tr>
 <tr>
+<td>4</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> input, EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr></td>
 <td>no <abbr title="Burgerservicenummer">BSN</abbr> (not met in demo v0.9.0, see the notes)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4876,30 +4882,36 @@ source.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Allowed or denied</td>
 <td>one record, with outcome and reason code</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Evaluation fails</td>
 <td>also one record</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Decision depends on the consent status</td>
 <td>the status answer is in or with the record</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request through <abbr title="Federated Service Connectivity">FSC</abbr></td>
 <td><code>adl.fsc.transaction_id</code> next to <code>trace_id</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5089,30 +5101,36 @@ transaction ID next to the trace ID.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Request with <code>traceparent</code></td>
 <td>trace ID taken over, and the span of the caller is parent. An <code>Fsc-Transaction-Id</code> that comes with it does not change the trace ID</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Request without <code>traceparent</code>, with <code>Fsc-Transaction-Id</code></td>
 <td>the transaction ID MAY be the trace ID</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Entry component without <code>traceparent</code> that starts a transaction itself</td>
 <td>MAY choose its trace ID equal to that transaction ID</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Processing with more than one <abbr title="Federated Service Connectivity">FSC</abbr> hop</td>
 <td>one trace ID, several transaction IDs. The link runs through the records that carry both, and does not depend on equality</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">

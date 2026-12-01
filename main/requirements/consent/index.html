@@ -4999,30 +4999,36 @@ deny it.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent for the set, and the request asks fields of that set</td>
 <td>allowed (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The request also asks a field that is not part of the set</td>
 <td>that field denied: <code>NO_APPLICABLE_RULE</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consent only for another set</td>
 <td>denied: <code>SCOPE_NOT_ALLOWED</code>, or <code>YEAR_NOT_COVERED</code> for another tax year (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The citizen switches a set off</td>
 <td>no consent for that set. The citizen cannot switch off a part of a set (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5086,34 +5092,41 @@ UI then offers no button.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consumer, purpose, and at least one known set</td>
 <td>recorded (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No consumer</td>
 <td>not recorded. The register refuses (code: HTTP 400 <code>dienstverlener_oin is required</code>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>No set chosen</td>
 <td>button disabled. The backend refuses: <code>CONSENT_SCOPE_MISSING</code> (not built in the backend in demo v0.9.0)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>No purpose</td>
 <td>refused: <code>CONSENT_SCOPE_MISSING</code> (the demo fills in <code>hypotheek</code> (mortgage), which deviates)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>A set that the portal does not know</td>
 <td>no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek") (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5178,22 +5191,26 @@ by the consumer and without a message to the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent revoked, and a request with the proof</td>
 <td>denied: <code>CONSENT_WITHDRAWN</code> (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The same proof before and after the revocation</td>
 <td>first allowed, then denied. The proof itself does not change (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5269,42 +5286,51 @@ established proof.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Valid proof, consent active, consumer matches</td>
 <td>allowed (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Signature does not verify, unknown key, or another algorithm</td>
 <td>denied: <code>CONSENT_SIGNATURE_INVALID</code> (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> cannot get the verification keys</td>
 <td>denied: <code>CONSENT_KEYS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Another issuer, another audience, another type, or a mandatory claim is missing</td>
 <td>denied: <code>CONSENT_CONTEXT_INVALID</code> (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Consent given to another consumer</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code> (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The register does not know the consent</td>
 <td>denied: <code>CONSENT_NOT_FOUND</code> (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> cannot establish the status (time-out, error, unexpected answer)</td>
 <td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5477,30 +5503,36 @@ path, only the status of the register MUST be reachable.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> peer with a contract asks the status</td>
 <td>status delivered. The peer is the processor in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Query without an <abbr title="Federated Service Connectivity">FSC</abbr> peer</td>
 <td>denied: HTTP 401 (code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Another path than the status through the status service (detail, list, revoke)</td>
 <td>denied (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Peer with a contract, but not the <abbr title="Policy Decision Point">PDP</abbr> of a source of that service</td>
 <td>denied. Not built in demo v0.9.0: the demo delivers the status (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5578,54 +5610,66 @@ into force only if that representation is registered.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent for service provider X, and integrator registered for X and this rule</td>
 <td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Consent given to another service provider</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Integrator registered only for another rule</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Integrator suspended</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Mandate not in force at that time, or expired</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code> <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>The admission register delivers no data</td>
 <td>denied: <code>INTEGRATOR_REGISTER_UNAVAILABLE</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>Consent given to the integrator itself instead of the service provider</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>8</td>
 <td>No registration of the representation</td>
 <td>contract stays proposed: <code>DELEGATION_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>9</td>
 <td>Service provider suspended, for a delegated contract</td>
 <td>contract stays proposed: <code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
+<td>10</td>
 <td>The service provider calls itself, with or without an integrator in the chain</td>
 <td>allowed, unchanged</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5717,34 +5761,41 @@ backend MUST refuse it, before any processing.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Not confirmed</td>
 <td>button disabled</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Confirmed, and at least one scope chosen</td>
 <td>button active, consent recorded</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Confirmation undone again</td>
 <td>button disabled again</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request to the backend without confirmation, for example directly on the API</td>
 <td>refused: <code>CONFIRMATION_MISSING</code>. No record, and no activation or transformation at BSNk</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Keyboard or screen reader only</td>
 <td>confirming and giving work</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5815,42 +5866,51 @@ request of the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Request for known sets</td>
 <td>consumer, purpose, valid until, and per set the title and description in B1 (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Data elements per set</td>
 <td>per set the elements, without values <em>(proposal: the demo shows only title and description)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>A set with elements of more than one bronhouder</td>
 <td>per element the bronhouder <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Admitted, active consumer</td>
 <td>the screen states that the consumer is admitted <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Mandatory and optional sets</td>
 <td>the screen shows a mandatory set as mandatory, and the citizen cannot switch it off <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Voluntariness and alternative</td>
 <td>stated on the screen <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>7</td>
 <td>The citizen refuses</td>
 <td>back to the consumer with <code>status=denied</code>, and no consent (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -5945,38 +6005,46 @@ description does not state whether the service excludes delegation.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Service excludes delegation, and login on behalf of another person</td>
 <td>no consent screen, and a message to the representative. The backend refuses: <code>DELEGATION_NOT_ALLOWED</code>. No consent, and no activation or transformation at BSNk</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Service excludes delegation, and the citizen logs in for themselves</td>
 <td>consent screen</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Service allows delegation, and login with a valid authorization</td>
 <td>consent screen. <a href="../../traceability/open-questions/#q-73">Q-73</a> asks whose consent it then is</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The consent facility cannot establish whether the login is on behalf of another person</td>
 <td>refused: <code>DELEGATION_NOT_ALLOWED</code>, and no consent screen</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The service does not state whether it excludes delegation, and login on behalf of another person</td>
 <td>refused: <code>DELEGATION_NOT_ALLOWED</code>, and no consent screen</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The service does not state whether it excludes delegation, and the citizen logs in for themselves</td>
 <td>consent screen</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6029,26 +6097,31 @@ in the portal UI or the consent portal backend.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>An administrator adds a set to a service</td>
 <td>set usable in initiation and screen, without a new release of UI or backend <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>The reference policy allows under a set a field that the description does not name, or misses one</td>
 <td>a test of the policy set fails <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>The screen shows for a set an element that the description does not name</td>
 <td>a test fails <em>(proposal)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6105,30 +6178,36 @@ fails, the citizen MUST be told so and see no confirmation.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent given and recorded</td>
 <td>confirmation with consumer, service, purpose, sets, and valid until. Then the return (<a href="./#req-119">REQ-119</a>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen refuses</td>
 <td>confirmation that no consent was given. Return with the outcome refusal</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consent revoked</td>
 <td>confirmation of the revocation (FR-23, step C-10a)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Recording or revoking fails</td>
 <td>error message. No confirmation, and no return as successful</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6198,34 +6277,41 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Within the validity</td>
 <td>allowed (code)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Second request within the validity</td>
 <td>allowed (design FR-11 criterion 2, code: no reuse check)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>After the valid-until moment, within 30 s clock skew</td>
 <td>denied: <code>CONSENT_EXPIRED</code> (code)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>More than 30 s after the valid-until moment</td>
 <td>denied: <code>CONSENT_TOKEN_EXPIRED</code> (code)</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Valid-until missing, or different from the expiry time of the proof</td>
 <td>denied: <code>CONSENT_CONTEXT_INVALID</code> (code)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6320,34 +6406,41 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Complete request, known data sets</td>
 <td>after the login, the consent screen with this context at once <em>(from code)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>One of the mandatory items is missing</td>
 <td>refused: <code>INITIATION_INCOMPLETE</code>, no consent screen (demo: only the UI, the message no session, shown as "Geen sessie")</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Unknown data set</td>
 <td>refused: <code>UNKNOWN_SCOPE</code>, no consent screen (demo: only the UI, the message unknown request, <a href="https://github.com/ICTU/GBO-demo/pull/435">PR #435</a>)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Known data set that does not belong to the requested service, or is not recorded for this consumer</td>
 <td>refused: <code>SCOPE_NOT_REGISTERED</code>, no consent screen <em>(not built)</em></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Request on behalf of a consumer through an integrator</td>
 <td>the request also names the integrator <em>(proposal from FR-12 criterion 2: not built)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6423,34 +6516,41 @@ differs from the registration.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Active consumer, registered return address</td>
 <td>consent screen, with name and purpose from the registration</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Name or purpose in the request differs from the registration</td>
 <td>refused: <code>INITIATION_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consumer suspended or not admitted</td>
 <td>refused: <code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Consumer active, but not admitted for this service</td>
 <td>refused (no decision on the reason), no consent screen <em>(not built)</em></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Return address not registered for that consumer</td>
 <td>refused: <code>RETURN_URL_NOT_REGISTERED</code>, no return to that address</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6516,38 +6616,46 @@ MUST NOT return the citizen.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The citizen gives consent</td>
 <td>back with the outcome success. The proof reaches the consumer as <a href="../../traceability/open-questions/#q-44">Q-44</a> decides</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen refuses</td>
 <td>back with the outcome refusal (demo: <code>status=denied</code>, code)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The consent cannot be recorded (for example no value for a source, <a href="../pseudonymization/#req-82">REQ-82</a>, or the register does not answer)</td>
 <td>back with the outcome error, no consent</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Refused by <a href="./#req-118">REQ-118</a> (delegation)</td>
 <td>back with an outcome. Refusal or error: <a href="../../traceability/open-questions/#q-44">Q-44</a></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Consumer or return address cannot be established (<a href="#req-111">REQ-111</a>)</td>
 <td>no return. What the citizen sees: no decision</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The citizen closes the window or the session expires</td>
 <td>no return (<a href="../../traceability/open-questions/#q-43">Q-43</a>, <a href="../../traceability/open-questions/#q-44">Q-44</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6675,22 +6783,26 @@ data and no consent options. It MUST also record or revoke nothing.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Assertion at the minimum level or higher</td>
 <td>identity accepted</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Assertion at a level lower than the minimum, or without a level</td>
 <td>refused (no decision on the reason). Nothing shown, recorded, or revoked <em>(proposal: not built)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -6789,38 +6901,46 @@ denies.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Logged in, overview</td>
 <td>the own consents, each with the status active, expired, or revoked <em>(from code)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Validity passed</td>
 <td>expired <em>(from code)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Revoked, also if the validity passed later</td>
 <td>revoked <em>(from code)</em></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Logged in, revoke an own active consent</td>
 <td>revoked <em>(from code)</em></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Detail of a consent</td>
 <td>for each set, the same data elements as on the consent screen, without values <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Not logged in, or invalid assertion</td>
 <td>refused, nothing shown or changed <em>(from code: HTTP 401)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6900,26 +7020,31 @@ directly.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The consent portal backend creates, queries, or revokes</td>
 <td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The portal UI or the browser calls the register directly</td>
 <td>not reachable <em>(proposal, reachable in the demo)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> of a source asks for the status</td>
 <td>only through the entry for the status (<a href="./#req-76">REQ-76</a>), no other actions <em>(from code)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -6984,30 +7109,36 @@ whether a consent exists.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Overview</td>
 <td>only the consents of this citizen <em>(from code)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Revoke an own consent</td>
 <td>revoked <em>(from code)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Revoke the consent of another citizen</td>
 <td>refused: <code>CONSENT_NOT_FOUND</code> (HTTP 404), consent unchanged (demo: 403 <code>consent_not_owned_by_caller</code>)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Revoke an unknown consent</td>
 <td>refused: <code>CONSENT_NOT_FOUND</code> (HTTP 404)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -7071,30 +7202,36 @@ overview, and MUST NOT contain the <abbr title="Burgerservicenummer">BSN</abbr> 
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>A logged-in citizen exports</td>
 <td>a file with all consents of the overview (active, and recently expired or revoked): consumer, service, sets, valid until, and status</td>
 </tr>
 <tr>
+<td>2</td>
 <td>A citizen without consents</td>
 <td>empty export, no error</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Not logged in</td>
 <td>no export</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Content</td>
 <td>only consents of this citizen, no <abbr title="Burgerservicenummer">BSN</abbr>, and no name</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -7133,34 +7270,41 @@ the status or make a new registration then.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Active</td>
 <td>button visible, revoked after the citizen approves</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Retrieved (still valid)</td>
 <td>button visible, revoked after the citizen approves (to build after <a href="../../traceability/open-questions/#q-42">Q-42</a>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Expired</td>
 <td>no button. The backend refuses a direct request: <code>CONSENT_NOT_REVOCABLE</code>. The status stays expired</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Already revoked</td>
 <td>no button. The backend refuses a direct request: <code>CONSENT_NOT_REVOCABLE</code>. No new registration</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The consent of another citizen</td>
 <td>refused, as in demo v0.9.0 (<a href="#req-40">REQ-40</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -7205,30 +7349,36 @@ request of the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The citizen opens the detail view of a consent</td>
 <td>text about GDPR rights, with the contact details from the registration <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen revokes a consent</td>
 <td>the message after the revocation states that data already given stays with the consumer, with the contact details <em>(proposal: not built)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>No data fetched yet under the consent</td>
 <td>the notice still shows. The requirement does not depend on <a href="../../traceability/open-questions/#q-42">Q-42</a></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Consumer without registered contact details</td>
 <td>does not occur for an admitted consumer: no admission without these details (<a href="../admission/#av-14">AV-14</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

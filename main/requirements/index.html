@@ -3846,6 +3846,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cases and verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4725,17 +4736,19 @@ serves. Related choices go into one ADR. The ADRs are in
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>&gt; The [component] MUST [testable demand].
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>| Case | Outcome |        (optional: what must hold, with the deny reason)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>|---|---|
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>- **Source**: design — PSA S04, FR-34 criterion 1
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>             or: derived — serves PSA S01: why, in one sentence
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>- **Addressee**: GBO-delivered component | interface agreement | guideline for bronhouders
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>- **Evidence**: demo issue or PR, with a permalink to the test or the code;
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>               or: not built — issue
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>- **Related**: links only (REQ, F, Q, ADR)
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>- **Notes**: only what a builder needs; an open point as a link to the Q
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>- **Status**: draft | ready for review | approved | covered | withdrawn
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>| # | Case | Outcome |    (optional: what must hold, with the deny reason)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>|---|---|---|
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>| 1 | ... | ... |
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>- **Source**: design — PSA S04, FR-34 criterion 1
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>             or: derived — serves PSA S01: why, in one sentence
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>- **Addressee**: GBO-delivered component | interface agreement | guideline for bronhouders
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>- **Evidence**: demo issue or PR, with a permalink to the test or the code;
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>               or: not built — issue
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>- **Related**: links only (REQ, F, Q, ADR)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>- **Notes**: only what a builder needs; an open point as a link to the Q
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>- **Verification**: test | inspection | demonstration | analysis
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>- **Status**: draft | ready for review | approved | covered | withdrawn
 </code></pre></div>
 <p>The fields have these rules:</p>
 <ul>
@@ -4752,6 +4765,50 @@ serves. Related choices go into one ADR. The ADRs are in
 <li><strong>Notes</strong>: limits, design choices, and open points. No history: the
   page describes the design as it is.</li>
 </ul>
+<h3 id="cases">Cases and verification<a class="headerlink" href="#cases" title="Permanent link">&para;</a></h3>
+<p>A case is one situation that must hold, with its outcome. The <code>#</code> column
+gives each case a number. Together with the ID, the number is the case
+ID, for example <code>REQ-48.1</code>. A test in the build refers to the case ID
+that it shows. These rules keep a case ID stable:</p>
+<ul>
+<li>A new case gets the next free number, also if it goes between other
+  rows. The number is no row position.</li>
+<li>A removed case keeps its number. Nobody uses that number again in the
+  same requirement.</li>
+<li>A changed case keeps its number only if the same test still shows it.
+  Otherwise the case gets a new number.</li>
+</ul>
+<p>The verification field states how the build shows the requirement:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>test</td>
+<td>an automated test shows every case. The requirement has a case table.</td>
+</tr>
+<tr>
+<td>inspection</td>
+<td>a reviewer checks the code, the configuration, or a document.</td>
+</tr>
+<tr>
+<td>demonstration</td>
+<td>a person shows the behavior in a running system.</td>
+</tr>
+<tr>
+<td>analysis</td>
+<td>an argument, a calculation, or a model shows the requirement.</td>
+</tr>
+</tbody>
+</table>
+<p>A method other than <code>test</code> names its reason in one sentence, after a
+colon. An example is <code>inspection: a reviewer checks the configuration</code>. The script <code>scripts/gen_traceability.py</code> checks the case numbers
+and the field. The <a href="../traceability/coverage/#verification">coverage page</a>
+lists the method and the number of cases of each requirement.</p>
 <h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
 <p>An entry has one of these statuses:</p>
 <table>

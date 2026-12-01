@@ -4900,22 +4900,26 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The consumer reads the consent proof</td>
 <td>only the consent ID and the scopes. The citizen is in the proof only as values that the sources can read.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Under consent, the consumer asks for the <abbr title="Burgerservicenummer">BSN</abbr> field of the source</td>
 <td>denied with <code>NO_APPLICABLE_RULE</code>. The consumer sees <code>FIELD_NOT_PERMITTED</code>.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
@@ -4986,38 +4990,46 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Allowed request with <code>consent:identity</code></td>
 <td>one decryption. The source gets the <abbr title="Burgerservicenummer">BSN</abbr> in the place of the placeholder.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Allowed request with <code>consent:pseudonym</code></td>
 <td>the source gets its own pseudonym. The identity is not read.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Request without a subject</td>
 <td>passes unchanged, and nothing is decrypted</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request outside the transport subset of the profile</td>
 <td>refused, and nothing is decrypted</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Decryption fails</td>
 <td>not forwarded, and recorded as a failed processing</td>
 </tr>
 <tr>
+<td>6</td>
 <td>Decryption cannot be recorded</td>
 <td>not forwarded</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5172,50 +5184,61 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Verified proof, placeholder that the rule accepts</td>
 <td>the subject is the citizen of the proof, and the other checks decide</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Literal <abbr title="Burgerservicenummer">BSN</abbr> under a proof</td>
 <td>denied with <code>CONSTRAINT_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Placeholder literally in the query text</td>
 <td>denied (in the demo: allowed, and the source finds nobody)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Placeholder that the rule does not accept (<code>consent:pseudonym</code> for DVT0001 and LVG0001)</td>
 <td>denied with <code>CONSTRAINT_MISMATCH</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Unknown placeholder (<code>consent:subject</code>)</td>
 <td>denied with <code>CONSTRAINT_MISMATCH</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Placeholder under a proof that does not verify</td>
 <td>denied with the reason of the proof, and with <code>CONSTRAINT_MISMATCH</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>Subject only from a schema default</td>
 <td>denied with <code>CONSTRAINT_MISMATCH</code></td>
 </tr>
 <tr>
+<td>8</td>
 <td>Placeholder without a proof</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, denied with <code>PID_NOT_PRESENT</code></td>
 </tr>
 <tr>
+<td>9</td>
 <td>A literal value under a proof still reaches the source gateway</td>
 <td>refused, and nothing is decrypted</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5300,34 +5323,41 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Proof without values, or with a party without a pseudonym</td>
 <td>the register gives no consent. The <abbr title="Policy Decision Point">PDP</abbr> denies with <code>CONSENT_CONTEXT_INVALID</code>.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Proof without a value for this source</td>
 <td>refused at the source, and nothing is decrypted</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Value under the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source, but made for another party</td>
 <td>refused at the source</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Identity asked, the source has only a pseudonym</td>
 <td>refused at the source. The source does not read the pseudonym instead.</td>
 </tr>
 <tr>
+<td>5</td>
 <td>A source that points to a key directory without keys</td>
 <td>the gateway does not start</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5419,26 +5449,31 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Request through the Inway of the source</td>
 <td>reaches the gateway, after the decision of the <abbr title="Policy Decision Point">PDP</abbr></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Request from the network of a consumer, directly to the gateway</td>
 <td>not reachable</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Request from the host</td>
 <td>not reachable, because the gateway publishes no port</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5504,34 +5539,41 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Source on the <abbr title="Burgerservicenummer">BSN</abbr> Authorization List</td>
 <td>a pseudonym and an identity</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Source not on the list</td>
 <td>only a pseudonym</td>
 </tr>
 <tr>
+<td>3</td>
 <td>No source configured</td>
 <td>no consent, and BSNk is not called</td>
 </tr>
 <tr>
+<td>4</td>
 <td>BSNk makes no value for a source</td>
 <td>no consent, and nothing is kept</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Copy of the list expired and cannot be renewed</td>
 <td>no consent</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">

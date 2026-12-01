@@ -4914,26 +4914,31 @@ the request MUST be denied.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Field is outside the rule</td>
 <td>consumer: <code>FIELD_NOT_PERMITTED</code>. Operator: per field the rule and the reason, for example <code>YEAR_NOT_COVERED</code>.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Query cannot be verified</td>
 <td>consumer: <code>COVERAGE_UNVERIFIABLE</code> with a subcode. For <code>INVALID_QUERY</code>, the consumer gets <code>FIELD_NOT_PERMITTED</code>.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Register unreachable, rule cannot be evaluated</td>
 <td>consumer: <code>ACCESS_DENIED</code>. Operator: <code>PIP_UNAVAILABLE</code> or <code>CONFIG_ERROR</code> with trace.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -4989,22 +4994,26 @@ the request MUST be denied.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent record sent in the question, no token</td>
 <td>ignored. The <abbr title="Person Identification Data">PID</abbr> regime applies, and the placeholder names nobody: <code>PID_NOT_PRESENT</code>.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Register gives no status</td>
 <td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5135,42 +5144,51 @@ has its own actor check.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent given to another party</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Year outside the consent, or no year filter</td>
 <td>denied: <code>YEAR_NOT_COVERED</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, caller is not a designated issuer</td>
 <td>denied: <code>ACTOR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, year outside the rule</td>
 <td>denied: <code>YEAR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> rule, caller is not the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td>denied: <code>ACTOR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Integrator without a mandate for this rule</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>One field denied, the rest allowed</td>
 <td>the whole request denied</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5247,26 +5265,31 @@ enforce this for every environment in which the policy runs.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent token present, valid or not</td>
 <td>consent regime. Only DVT0001 and LVG0001 judge.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No consent token</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime. Only EUD0001, EUD0002, and ASI0001 judge.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Two consent tokens</td>
 <td>denied: <code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
@@ -5402,46 +5425,56 @@ if a rule covers its fields.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Query cannot be parsed or is not valid against the schema</td>
 <td>denied: <code>COVERAGE_UNVERIFIABLE</code> / <code>INVALID_QUERY</code>. The consumer sees <code>FIELD_NOT_PERMITTED</code></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Schema differs from the pinned schema of the service</td>
 <td>denied: <code>CONFIG_ERROR</code> / <code>SCHEMA_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>A field without a rule (also introspection)</td>
 <td>denied: <code>NO_APPLICABLE_RULE</code>. The whole request is denied</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Source runs a schema that differs from the schema of the <abbr title="Policy Decision Point">PDP</abbr> (other type, extra argument or default, other member or enum value)</td>
 <td>not taken into use: the check fails and names the element</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Request reaches the source gateway in another form than the <abbr title="Policy Decision Point">PDP</abbr> judges (other path, a method other than POST, query string, other media type, <code>Content-Encoding</code> or <code>Upgrade</code>)</td>
 <td>refused by the gateway, nothing decrypted (code)</td>
 </tr>
 <tr>
+<td>6</td>
 <td>Mutation or subscription</td>
 <td>denied: <code>OPERATION_NOT_SUPPORTED</code>. The consumer sees that code (code)</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Request without a data field (only <code>__typename</code>)</td>
 <td>denied: <code>NO_DATA_FIELDS</code>. The consumer sees that code (code)</td>
 </tr>
 <tr>
+<td>8</td>
 <td>Every field allowed by a rule</td>
 <td>allowed</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
