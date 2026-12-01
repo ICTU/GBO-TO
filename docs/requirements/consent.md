@@ -1651,22 +1651,47 @@ next request on a revoked consent with `CONSENT_WITHDRAWN`
       the backend enforce the rule.
     - **Addressee**: GBO-delivered component: the portal UI inside MijnOverheid
       and the consent portal backend.
-    - **Evidence**: partly. The backend check is in
-      [ICTU/GBO-demo#600](https://github.com/ICTU/GBO-demo/issues/600). The UI
-      shows the button only for the status `active`
-      ([`MijnToestemmingenDetail.tsx#L127`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/MijnToestemmingenDetail.tsx#L127)).
-      The backend checks only ownership. It sets an expired or revoked consent
-      to `REVOKED` again, with a new LDV record
-      ([`portal.go#L269`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L269),
-      [`main.go#L282`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282)).
+    - **Evidence**: [PR #752](https://github.com/ICTU/GBO-demo/pull/752)
+      builds the backend check
+      ([ICTU/GBO-demo#600](https://github.com/ICTU/GBO-demo/issues/600)).
+      Case 2 is not built. These parts show the other cases:
+        - The UI shows the button only for the status `active`
+          ([`MijnToestemmingenDetail.tsx#L150`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/toestemmingsportaal-frontend/src/pages/MijnToestemmingenDetail.tsx#L150)).
+          On `CONSENT_NOT_REVOCABLE`, it shows a message and loads the
+          consent again
+          ([`#L51-L56`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/toestemmingsportaal-frontend/src/pages/MijnToestemmingenDetail.tsx#L51-L56)).
+        - After the ownership check, the consent portal backend refuses a
+          consent that is not active
+          ([`portal.go#L301-L303`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/consent/portal.go#L301-L303)),
+          with HTTP 409
+          ([`portalhttp.go#L176-L177`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/portalhttp/portalhttp.go#L176-L177)).
+          The tests are
+          [`portal_test.go#L295`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/consent/portal_test.go#L295),
+          [`#L321`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/consent/portal_test.go#L321),
+          [`#L344`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/consent/portal_test.go#L344),
+          and
+          [`portalhttp/revoke_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-portal-backend/portalhttp/revoke_test.go#L75).
+        - The consent register refuses too, without a new LDV record
+          ([`main.go#L675-L682`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-register/main.go#L675-L682),
+          [`postgres_store.go#L316`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-register/postgres_store.go#L316)).
+          The tests are
+          [`revoke_test.go#L32`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-register/revoke_test.go#L32)
+          and
+          [`postgres_store_test.go#L248`](https://github.com/ICTU/GBO-demo/blob/42827f771941f6741bd5e0b4b6b99eda5929e46e/services/consent-register/postgres_store_test.go#L248).
     - **Related**: [REQ-14](consent.md#req-14), [REQ-40](#req-40),
       [F-97](../traceability/findings.md#f-97),
       [Q-42](../traceability/open-questions.md#q-42).
-    - **Notes**: the statuses active, retrieved, expired, and revoked have
-      the screen names that [F-97](../traceability/findings.md#f-97) chose:
-      "Actief", "Opgehaald", "Verlopen", and "Ingetrokken". Their form on
-      screen follows the text guideline. The backend refuses a second revocation and does not
-      accept it silently. So a double click gets a message.
+    - **Notes**:
+        - The statuses active, retrieved, expired, and revoked have the
+          screen names that [F-97](../traceability/findings.md#f-97) chose:
+          "Actief", "Opgehaald", "Verlopen", and "Ingetrokken". Their form
+          on screen follows the text guideline.
+        - The backend refuses a second revocation and does not accept it
+          silently. So a double click gets a message.
+        - Design choice: the consent register applies the same rule, in the
+          same transaction as the update. So a revocation in between cannot
+          write a second record. The portal gives a refusal of the register
+          the same reason, `CONSENT_NOT_REVOCABLE`.
 
 ### REQ-120: For every consent and after every revocation, the portal points the citizen to their rights at the consumer {#req-120}
 
