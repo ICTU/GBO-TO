@@ -5304,8 +5304,9 @@ each authorization server. The proposal is one fixed profile for Dutch
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>Before an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server admits a <abbr title="Qualified Trust Service Provider">QTSP</abbr>, it looks up the right
-of the <abbr title="Qualified Trust Service Provider">QTSP</abbr> in the national register of relying parties. That register
+<p>ETSI recommends that an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server checks the right of a
+<abbr title="Qualified Trust Service Provider">QTSP</abbr> in the national register of relying parties. That clause is not binding, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> chose to require the check
+(<a href="../../requirements/asi/#req-88">REQ-88</a>). That register
 and its API do not exist. No text says which identifier links the <abbr title="Qualified Trust Service Provider">QTSP</abbr>
 certificate to its register entry, and ETSI does not say what happens
 when the register is unreachable. The demo uses a stub register and test
