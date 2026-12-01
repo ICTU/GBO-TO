@@ -609,11 +609,29 @@ change between the review commit `819f3eb` and `v0.9.0`.
           requirement also lets the backend enforce it.
     - **Addressee**: GBO-delivered component: the portal UI inside MijnOverheid
       and the consent portal backend.
-    - **Evidence**: not built:
-      [ICTU/GBO-demo#598](https://github.com/ICTU/GBO-demo/issues/598). The
-      demo has no confirmation. When the citizen chooses one scope, the button
-      becomes active
-      ([`PortaalConsent.tsx#L164-L171`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L164-L171)).
+    - **Evidence**: [PR #755](https://github.com/ICTU/GBO-demo/pull/755)
+      builds the confirmation
+      ([ICTU/GBO-demo#598](https://github.com/ICTU/GBO-demo/issues/598)).
+      These parts show the cases:
+        - The consent screen has a checkbox
+          ([`ToestemmingConsent.tsx#L86-L98`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/toestemmingsportaal-frontend/src/pages/ToestemmingConsent.tsx#L86-L98)).
+          The button stays disabled until the citizen ticks it and keeps a
+          data set
+          ([`#L101-L106`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/toestemmingsportaal-frontend/src/pages/ToestemmingConsent.tsx#L101-L106),
+          [`startFlow.ts#L129-L131`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/toestemmingsportaal-frontend/src/consentStart/startFlow.ts#L129-L131)).
+          The test for cases 1 to 3 is
+          [`consentStart.test.mjs#L305`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/toestemmingsportaal-frontend/tests/consentStart.test.mjs#L305).
+        - The consent portal backend refuses a grant without the
+          confirmation before any processing, on both ways to give consent
+          ([`portal.go#L141-L143`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/services/consent-portal-backend/consent/portal.go#L141-L143),
+          [`authorize.go#L147-L149`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/services/consent-portal-backend/consent/authorize.go#L147-L149)).
+          The tests for case 4 are
+          [`confirmation_test.go#L11`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/services/consent-portal-backend/consent/confirmation_test.go#L11),
+          [`#L35`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/services/consent-portal-backend/consent/confirmation_test.go#L35),
+          and
+          [`portalhttp/confirmation_test.go#L39`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/services/consent-portal-backend/portalhttp/confirmation_test.go#L39).
+        - Case 5 has no automated test. PR #755 reports a manual check with
+          the keyboard. Nobody checked a screen reader.
     - **Related**: [REQ-12](#req-12), [REQ-24](consent.md#req-24),
       [Q-49](../traceability/open-questions.md#q-49),
       [Q-51](../traceability/open-questions.md#q-51).
