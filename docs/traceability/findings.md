@@ -309,9 +309,14 @@ Evidence, impact, proposal and links: [issue #105](https://github.com/ICTU/GBO-T
 
 - **Status**: open
 
-The ARF requires that a provider revokes an attestation when an
-attribute value in the source changes. The rule applies to revocable
-attestations that are valid for 24 hours or more. GBO supports only
+ETSI TS 119 471 requires that a provider revokes an attestation when the
+provider knows of a change that affects its validity. Implementing
+Regulation (EU) 2025/1569 makes that standard binding for PuB-EAA
+providers. The ARF adds that the provider must make sure that the source
+notifies it. An attestation that is valid for less than 24 hours can go
+without revocation information.
+
+GBO supports only
 queries, and in the demo the source sends no change notifications. A
 provider of long-lived attestations therefore needs a notification
 stream from the source. The proposal is a choice per attestation type:
