@@ -20,6 +20,17 @@ Two kinds of items do not go to ETSI, so they are not on this list:
   ([Q-36](open-questions.md#q-36)).
 - Gaps in the NL PID ([F-94](findings.md#f-94)).
 
+From January 1, 2027, Annex IV of Implementing Regulation (EU) 2026/1735
+makes clause 6.1.1 and clause 6.2.3 binding for the verification
+mechanism. The items fall into two groups:
+
+- E2, E3, and E4 concern clause 6.1.1. An ASIP that offers that clause
+  must follow it, so only a change of the standard solves these items.
+- E1 and E5 to E10 concern clause 5.3.3 and clause 6.1.3. These clauses
+  are not binding. The Netherlands can also settle these items in its own
+  ASI profile, which article 9(1) of Implementing Regulation (EU)
+  2025/1569 asks member states to publish.
+
 ## Overview
 
 The feedback has ten items:
