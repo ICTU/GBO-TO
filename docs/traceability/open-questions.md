@@ -940,3 +940,21 @@ PID regimes, so it denies an OOTS request without its own evidence.
 There is no working assumption, because the demo has no OOTS route.
 
 Forum, options, working assumption and links: [issue #81](https://github.com/ICTU/GBO-TO/issues/81).
+
+### Q-91: May the consent facility transform again for a running consent while the citizen is not logged in? {#q-91}
+
+- **Status**: open
+
+The consent proof is valid for as long as its consent, so a shorter
+proof needs a refresh while the consent runs, without the citizen. The
+register keeps the polymorphic identity and pseudonym, but no encrypted
+value for each party ([REQ-69](../requirements/pseudonymization.md#req-69)).
+So a refresh needs a new transformation at BSNk. The specification says
+that the requester must authenticate the user before it requests a
+transformation, and [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
+reads this as "only while the citizen is logged in". The question is
+whether BSNk allows a transformation that refreshes a consent that the
+citizen gave while logged in. The working assumption is yes, until BSNk
+answers.
+
+Forum, options, working assumption and links: [issue #158](https://github.com/ICTU/GBO-TO/issues/158).

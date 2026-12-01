@@ -175,6 +175,9 @@ These points are open:
   ([Q-46](../traceability/open-questions.md#q-46))?
 - Who sets the validity period
   ([Q-13](../traceability/open-questions.md#q-13))?
+- Does BSNk allow a new transformation to refresh a running consent,
+  while the citizen is not logged in
+  ([Q-91](../traceability/open-questions.md#q-91))?
 
 The design came in three steps:
 
@@ -189,5 +192,5 @@ The design came in three steps:
 
 - Requirements: [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-14](../requirements/consent.md#req-14), [REQ-18](../requirements/authorization.md#req-18), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [AV-05](../requirements/admission.md#av-05), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
 - Findings: [F-44](../traceability/findings-closed.md#f-44) (resolved in demo), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open)
+- Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open)
 - Demo increments: [SL-08](../traceability/increments.md#sl-08) (done), [SL-23](../traceability/increments.md#sl-23) (done), [SL-47](../traceability/increments.md#sl-47) (done), [SL-51](../traceability/increments.md#sl-51) (done)

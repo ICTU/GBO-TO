@@ -846,7 +846,8 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
     - **Related**: [REQ-21](pseudonymization.md#req-21),
       [REQ-24](consent.md#req-24),
       [REQ-82](pseudonymization.md#req-82),
-      [F-78](../traceability/findings.md#f-78).
+      [F-78](../traceability/findings.md#f-78),
+      [Q-91](../traceability/open-questions.md#q-91).
     - **Kind**: technical.
 
 ### BSNK-05: At most four recipients per request {#bsnk-05}
