@@ -34,10 +34,10 @@ historical rows of the [reference architecture](#historical).
 | [PAT: interaction patterns](#interaction-patterns) | 1 | 1 | 0 | 2 | 1 | 3 |
 | [EUDI: EUDI wallet and regulation](#eudi) | 0 | 8 | 3 | 11 | 0 | 11 |
 | [B: open decisions](#open-decisions) | 0 | 12 | 2 | 14 | 5 | 19 |
-| [FR: FR-DvTP v0.9](#fr-dvtp) | 8 | 22 | 7 | 37 | 2 | 39 |
-| **Total** | **19** | **74** | **18** | **111** | **10** | **121** |
+| [FR: FR-DvTP v0.9](#fr-dvtp) | 9 | 22 | 6 | 37 | 2 | 39 |
+| **Total** | **20** | **74** | **17** | **111** | **10** | **121** |
 
-Of the 111 in-scope rows, 17% are covered, 67% are partial, and 16% are
+Of the 111 in-scope rows, 18% are covered, 67% are partial, and 15% are
 not covered.
 
 Most partial rows can become covered only after a governance decision or
@@ -248,7 +248,7 @@ document hierarchy of the GO. If they differ, the GO and the PSA lead.
 | FR-05 | Consent details shown to the citizen (scope) | DvTP | ◐ | [`PortaalConsent.tsx`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx) | The portal shows who, purpose, source, valid until, and a choice per data set. Criterion 5 (the citizen adjusts the validity within bounds) is not built ([#380](https://github.com/ICTU/GBO-demo/issues/380)). [REQ-117](../requirements/consent.md#req-117) covers plain language. |
 | FR-06 | Transparency about the integrator (lapsed) | DvTP | — | — | Lapsed in v0.9. The integrator role is in FR-18 and FR-37. |
 | FR-07 | Understandable information (language level) | DvTP | ✓ | [`scopeGroups.ts`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/data/scopeGroups.ts) | All texts are at language level B1. The citizen sees no technical terms. |
-| FR-08 | Acknowledgment of understanding (force to read) | DvTP | ○ | — | The demo asks for no acknowledgment. When the citizen chooses one data set, the button becomes active. [REQ-107](../requirements/consent.md#req-107) is the requirement, and [#598](https://github.com/ICTU/GBO-demo/issues/598) tracks the build. [Q-51](open-questions.md#q-51) asks what must be provable. |
+| FR-08 | Acknowledgment of understanding (force to read) | DvTP | ✓ | [`ToestemmingConsent.tsx`](https://github.com/ICTU/GBO-demo/blob/13813e95b4af760f3904e281db5cf81ac4ebeff5/toestemmingsportaal-frontend/src/pages/ToestemmingConsent.tsx) | The citizen ticks a checkbox before the button becomes active, and the backend refuses a grant without it ([REQ-107](../requirements/consent.md#req-107), [PR #755](https://github.com/ICTU/GBO-demo/pull/755)). [Q-51](open-questions.md#q-51) asks what must be provable. |
 | FR-09 | Specific consent only | DvTP | ✓ | [REQ-12](../requirements/consent.md#req-12) | Each consent is bound to a consumer, a service, and a data scope. |
 | FR-10 | Atomicity per indivisible data set | DvTP | ◐ | [REQ-10](../requirements/consent.md#req-10) | The citizen gives consent per data set, as v0.9 asks ([Q-03](answered-questions.md#q-03)). Missing: a fixed minimal mandatory set with a legal check ([Q-45](open-questions.md#q-45), [#382](https://github.com/ICTU/GBO-demo/issues/382)). |
 | FR-11 | Validity period (configurable) | DvTP | ◐ | [`consent.rego#L138`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L138) (`valid_until` must equal `exp`) | The validity is enforced and signed in the proof ([REQ-19](../requirements/consent.md#req-19), [REQ-68](../requirements/consent.md#req-68)). Reuse within the validity conforms to v0.9 ([Q-04](answered-questions.md#q-04)). Missing: a default per service, adjustment by the citizen ([Q-13](open-questions.md#q-13), [#380](https://github.com/ICTU/GBO-demo/issues/380)), and the status "retrieved" ([Q-42](open-questions.md#q-42)). |
