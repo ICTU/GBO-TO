@@ -109,7 +109,8 @@ These points are open:
   ([Q-68](../traceability/open-questions.md#q-68))?
 - On which trust list do PuB-EAA providers appear: a List of Trusted
   Entities (ETSI TS 119 602) or the trusted lists (ETSI TS 119 612)? The
-  specifications contradict each other
+  working assumption is a List of Trusted Entities, as in the ARF and TS2.
+  One sentence in TS11 names the trusted lists
   ([Q-30](../traceability/open-questions.md#q-30)).
 - Who holds the keys of the seal and status-list certificates: the
   bronhouder, or the central issuance facility
