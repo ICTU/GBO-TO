@@ -198,10 +198,11 @@ Forum, options, working assumption and links: [issue #31](https://github.com/ICT
 
 Wallets and relying parties check the seal of a GBO attestation against
 a trust list, and that list also goes into the attestation schema. The
-EUDI specifications disagree on which list holds PuB-EAA issuers: a List
-of Trusted Entities or the trusted lists. It is also open who manages
-that list for the Netherlands. No decision exists, so a TO page that
-names one list describes an assumption.
+Commission keeps and publishes the list of PuB-EAA providers. The ARF
+and TS2 put PuB-EAA providers on a List of Trusted Entities. One
+sentence in TS11 names the trusted lists. The working assumption is a
+List of Trusted Entities, and the question stays open for the conflict
+in TS11.
 
 Forum, options, working assumption and links: [issue #32](https://github.com/ICTU/GBO-TO/issues/32).
 

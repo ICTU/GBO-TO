@@ -191,11 +191,10 @@ responsibilities around these certificates:
   ([Q-28](../traceability/open-questions.md#q-28)).
 - The issuer registers as relying party with the entitlement
   `PUB_EAA_Provider`.
-- It is open on which trust list PuB-EAA providers appear. The options are
-  a List of Trusted Entities (ETSI TS 119 602) or the trusted lists
-  (ETSI TS 119 612). The specifications contradict each other
-  ([Q-30](../traceability/open-questions.md#q-30)). No decision exists for
-  either list.
+- PuB-EAA providers appear on a List of Trusted Entities (ETSI TS 119 602)
+  that the Commission publishes. This is the working assumption
+  ([Q-30](../traceability/open-questions.md#q-30)). The ARF and TS2 say so,
+  but one sentence in TS11 names the trusted lists (ETSI TS 119 612).
 - It is open who holds the seal and status-list keys. The options are the
   central facility, a remote signing service, or an HSM at the bronhouder
   ([Q-17](../traceability/open-questions.md#q-17)). In the demo, the
