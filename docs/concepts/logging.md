@@ -454,11 +454,14 @@ points to must stay available as long as the record exists.
   [F-67](../traceability/findings-closed.md#f-67) (resolved in demo),
   [F-68](../traceability/findings.md#f-68) (open),
   [F-69](../traceability/findings-closed.md#f-69) (resolved in demo),
-  [F-72](../traceability/findings.md#f-72) (open)
+  [F-72](../traceability/findings.md#f-72) (open),
+  [F-103](../traceability/findings.md#f-103) (open)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open),
   [Q-25](../traceability/open-questions.md#q-25) (open),
   [Q-27](../traceability/open-questions.md#q-27) (open),
-  [Q-72](../traceability/open-questions.md#q-72) (open)
+  [Q-72](../traceability/open-questions.md#q-72) (open),
+  [Q-86](../traceability/open-questions.md#q-86) (open),
+  [Q-88](../traceability/open-questions.md#q-88) (open)
 - Demo increments: [SL-38](../traceability/increments.md#sl-38) (done),
   [SL-50](../traceability/increments.md#sl-50) (exploration done, build
   delivered), [SL-51](../traceability/increments.md#sl-51) (done)
