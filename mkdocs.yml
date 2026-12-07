@@ -137,6 +137,7 @@ nav:
           - DvTP consent: runtime/dvtp-consent.md
           - DvTP query: runtime/dvtp-query.md
           - DvTP citizen access: runtime/dvtp-citizen-access.md
+          - Data usage: runtime/data-usage.md
           - EUDI issuance: runtime/eudi-issuance.md
           - ASI verification: runtime/asi-verification.md
           - Admission and activation: runtime/admission.md
