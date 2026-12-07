@@ -180,8 +180,3 @@ open:
   [F-86](traceability/findings.md#f-86) (open),
   [F-90](traceability/findings-closed.md#f-90) (resolved in demo)
 - Open questions: [Q-47](traceability/open-questions.md#q-47) (open)
-- Demo increments: [SL-28](traceability/increments.md#sl-28) (done),
-  [SL-45](traceability/increments.md#sl-45) (done),
-  [SL-47](traceability/increments.md#sl-47) (done),
-  [SL-50](traceability/increments.md#sl-50) (done),
-  [SL-51](traceability/increments.md#sl-51) (done)

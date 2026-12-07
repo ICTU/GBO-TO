@@ -516,9 +516,6 @@ Seven points are open:
   [Q-19](../traceability/answered-questions.md#q-19) (answered),
   [Q-31](../traceability/open-questions.md#q-31) (open),
   [Q-38](../traceability/open-questions.md#q-38) (partly answered)
-- Demo increments: [SL-32](../traceability/increments.md#sl-32) (done),
-  [SL-46](../traceability/increments.md#sl-46) (done),
-  [SL-49](../traceability/increments.md#sl-49) (done)
 - Decisions: [ADR-0016](../decisions/0016-source-owned-metadata.md),
   [ADR-0017](../decisions/0017-gbo-simple-v1.md),
   [ADR-0039](../decisions/0039-asi-source-described-attributes.md)

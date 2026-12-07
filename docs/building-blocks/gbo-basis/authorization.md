@@ -322,6 +322,3 @@ The main open points in authorization are these:
   [F-77](../../traceability/findings.md#f-77) (open),
   [F-90](../../traceability/findings-closed.md#f-90) (resolved in demo)
 - Open questions: [Q-14](../../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-03a](../../traceability/increments.md#sl-03a) (done),
-  [SL-45](../../traceability/increments.md#sl-45) (done),
-  [SL-48](../../traceability/increments.md#sl-48) (done)

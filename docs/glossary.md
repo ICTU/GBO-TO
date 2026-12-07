@@ -139,7 +139,6 @@ These terms follow the [building block view](building-blocks/index.md):
 |---|---|
 | BSNk precondition (BSNK-NN) | A fact about BSNk PP that the design must respect. It is not a requirement on GBO ([BSNk preconditions](requirements/pseudonymization.md#bsnk-preconditions)). |
 | Connection condition (AV-NN) | A demand on a party that connects to GBO, not on GBO. The TO holds candidates for the management organization ([connection conditions](requirements/admission.md#connection-conditions)). |
-| Demo increment (SL-NN) | A bounded piece of demo work with its result ([increments](traceability/increments.md)). The ID keeps the old prefix SL. |
 | Finding (F-NN) | An observation from building the demo: a design gap, an exposed design choice, an implicit requirement, or an erratum ([findings](traceability/findings.md)). |
 | Guideline (RL-NN) | A recommendation to bronhouders, for example on policy management. Not a demand on GBO ([policy management](requirements/authorization.md#policy-management)). |
 | Open question (Q-NN) | A question that the demo cannot answer, with the forum that must answer it and the working assumption until then ([open questions](traceability/open-questions.md)). |
@@ -153,4 +152,3 @@ These terms follow the [building block view](building-blocks/index.md):
   [REQ-79](requirements/pseudonymization.md#req-79)
 - Findings: [F-75](traceability/findings.md#f-75) (open)
 - Open questions: none
-- Demo increments: [SL-51](traceability/increments.md#sl-51) (done)

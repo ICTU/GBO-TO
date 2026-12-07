@@ -308,6 +308,3 @@ The main open points in policy management are these:
   [F-70](../../traceability/findings.md#f-70) (open)
 - Open questions: [Q-21](../../traceability/answered-questions.md#q-21) (answered),
   [Q-78](../../traceability/open-questions.md#q-78) (open)
-- Demo increments: [SL-13](../../traceability/increments.md#sl-13) (done),
-  [SL-44](../../traceability/increments.md#sl-44) (done),
-  [SL-45](../../traceability/increments.md#sl-45) (done)

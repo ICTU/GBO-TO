@@ -86,8 +86,7 @@ Each risk belongs to one group:
 - **Related**: [F-80](traceability/findings.md#f-80),
   [F-84](traceability/findings.md#f-84),
   [F-87](traceability/findings.md#f-87),
-  [REQ-112](requirements/asi.md#req-112),
-  [SL-28](traceability/increments.md#sl-28).
+  [REQ-112](requirements/asi.md#req-112).
 
 ### R2: The SDG-OOTS bridge is design-level only {#r2}
 
@@ -156,7 +155,6 @@ Each risk belongs to one group:
 - **Related**: [F-70](traceability/findings.md#f-70),
   [Q-18](traceability/open-questions.md#q-18),
   [ADR-0018](decisions/0018-eudi-disclosure-issuance.md),
-  [SL-25](traceability/increments.md#sl-25) (dropped),
   [the callback gap](runtime/eudi-issuance.md#the-callback-gap).
 
 ### R6: No rate limiting or quota {#r6}
@@ -285,8 +283,6 @@ Each risk belongs to one group:
   The decision is made in
   [#368](https://github.com/ICTU/GBO-demo/issues/368).
 - **Related**: [F-54](traceability/findings.md#f-54),
-  [SL-29](traceability/increments.md#sl-29) (reversed by
-  [PR #370](https://github.com/ICTU/GBO-demo/pull/370)),
   [the BSN exception](concepts/pseudonymization.md#exception-the-bsn-in-the-eudi-and-asi-routes).
 
 ### R23: The ADL record is incomplete behind the FSC Inway {#r23}
@@ -492,8 +488,8 @@ Each risk belongs to one group:
 - **Impact**: None of these services carries production trust or
   availability. The demo does not demonstrate unlinkability per source.
 - **Follow-up**: [ADR-0023](decisions/0023-identity-convergence.md),
-  [ADR-0005](decisions/0005-bsnk-pp.md), a replicated register store
-  ([SL-12](traceability/increments.md#sl-12)), and a DigiD connection.
+  [ADR-0005](decisions/0005-bsnk-pp.md), a replicated register store,
+  and a DigiD connection.
 - **Related**: [Q-54](traceability/open-questions.md#q-54),
   [demo mock and production BSNk](concepts/pseudonymization.md#demo-mock-and-production-bsnk).
 
@@ -632,8 +628,7 @@ Each risk belongs to one group:
   [ADR-0026](decisions/0026-ldv-integration.md), and the consumer
   obligation ([AV-02](requirements/admission.md#av-02)).
 - **Related**: [REQ-72](requirements/logging-audit.md#req-72),
-  [F-64](traceability/findings-closed.md#f-64),
-  [SL-50](traceability/increments.md#sl-50).
+  [F-64](traceability/findings-closed.md#f-64).
 
 ### R20: Onboarding cost for small bronhouders {#r20}
 
@@ -698,9 +693,3 @@ The design accepts the following technical debt on purpose:
   [Q-49](traceability/open-questions.md#q-49),
   [Q-58](traceability/open-questions.md#q-58),
   [Q-75](traceability/open-questions.md#q-75) (all open unless marked)
-- Demo increments: [SL-12](traceability/increments.md#sl-12) (planned),
-  [SL-25](traceability/increments.md#sl-25) (dropped),
-  [SL-28](traceability/increments.md#sl-28) (done),
-  [SL-29](traceability/increments.md#sl-29) (done, reversed by PR #370),
-  [SL-50](traceability/increments.md#sl-50) (done),
-  [SL-51](traceability/increments.md#sl-51) (done)

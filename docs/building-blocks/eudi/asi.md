@@ -451,4 +451,3 @@ The main open points in the ASI provider are these:
   [Q-34](../../traceability/open-questions.md#q-34) (open),
   [Q-38](../../traceability/open-questions.md#q-38) (partly answered),
   [Q-40](../../traceability/open-questions.md#q-40) (open)
-- Demo increments: [SL-28](../../traceability/increments.md#sl-28) (done)

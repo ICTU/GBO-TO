@@ -204,7 +204,7 @@ The data on each hop of this gap is as follows:
 | 2 to 4 | **BSN** | The request has no consent token, so it enters the PID regime. The only gate of this regime is the list of designated issuers ([F-70](../traceability/findings.md#f-70), [`eudi_helper.rego#L13-L30`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L13-L30)). |
 | 5 to 6 | **Income data** | The caller gets the projected claims. |
 
-[SL-25](../traceability/increments.md#sl-25) removed the PID check from the
+The PID check left the
 adapter, because the issuance server checks the PID. The issuance server
 checks the signature, so the gap is in the callback. REQ-45 names two
 fixes:
@@ -258,8 +258,7 @@ have these triggers and outcomes:
 The death certificate holds data about the deceased partner of the
 citizen who shares the PID. The subject of the claims differs from the
 person who discloses the PID ([F-47](../traceability/findings.md#f-47),
-[REQ-57](../requirements/eudi-issuance.md#req-57),
-[SL-43](../traceability/increments.md#sl-43)). The run is the same as the
+[REQ-57](../requirements/eudi-issuance.md#req-57)). The run is the same as the
 run in the preceding sections, with these differences per hop:
 
 | # | Difference |
@@ -420,14 +419,3 @@ Demo v0.9.0 does not have these items:
   [Q-18](../traceability/open-questions.md#q-18),
   [Q-28](../traceability/open-questions.md#q-28),
   [Q-30](../traceability/open-questions.md#q-30)
-- Demo increments: [SL-19](../traceability/increments.md#sl-19),
-  [SL-25](../traceability/increments.md#sl-25),
-  [SL-26](../traceability/increments.md#sl-26),
-  [SL-31](../traceability/increments.md#sl-31),
-  [SL-33](../traceability/increments.md#sl-33),
-  [SL-39](../traceability/increments.md#sl-39),
-  [SL-40](../traceability/increments.md#sl-40),
-  [SL-43](../traceability/increments.md#sl-43),
-  [SL-46](../traceability/increments.md#sl-46),
-  [SL-48](../traceability/increments.md#sl-48),
-  [SL-49](../traceability/increments.md#sl-49)

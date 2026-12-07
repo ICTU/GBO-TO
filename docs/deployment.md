@@ -362,14 +362,3 @@ own availability: BSNk, DigiD, and the register of relying parties.
   [Q-35](traceability/open-questions.md#q-35),
   [Q-55](traceability/open-questions.md#q-55),
   [Q-58](traceability/open-questions.md#q-58)
-- Demo increments: [SL-10](traceability/increments.md#sl-10),
-  [SL-26](traceability/increments.md#sl-26),
-  [SL-28](traceability/increments.md#sl-28),
-  [SL-34](traceability/increments.md#sl-34),
-  [SL-34a](traceability/increments.md#sl-34a),
-  [SL-34b](traceability/increments.md#sl-34b),
-  [SL-34c](traceability/increments.md#sl-34c),
-  [SL-35](traceability/increments.md#sl-35),
-  [SL-36](traceability/increments.md#sl-36),
-  [SL-37](traceability/increments.md#sl-37),
-  [SL-49](traceability/increments.md#sl-49)

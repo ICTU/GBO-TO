@@ -380,6 +380,3 @@ The main open points in source configuration are these:
   [Q-19](../../traceability/answered-questions.md#q-19) (answered),
   [Q-31](../../traceability/open-questions.md#q-31) (open),
   [Q-38](../../traceability/open-questions.md#q-38) (partly answered)
-- Demo increments: [SL-32](../../traceability/increments.md#sl-32) (done),
-  [SL-46](../../traceability/increments.md#sl-46) (done),
-  [SL-49](../../traceability/increments.md#sl-49) (done)

@@ -596,13 +596,3 @@ through the admission register and the contract decision. The decision in
 - Open questions: [Q-34](../traceability/open-questions.md#q-34),
   [Q-38](../traceability/open-questions.md#q-38),
   [Q-68](../traceability/open-questions.md#q-68)
-- Demo increments: [SL-11](../traceability/increments.md#sl-11),
-  [SL-16](../traceability/increments.md#sl-16),
-  [SL-22](../traceability/increments.md#sl-22),
-  [SL-28](../traceability/increments.md#sl-28),
-  [SL-44](../traceability/increments.md#sl-44),
-  [SL-45](../traceability/increments.md#sl-45),
-  [SL-46](../traceability/increments.md#sl-46),
-  [SL-47](../traceability/increments.md#sl-47),
-  [SL-50](../traceability/increments.md#sl-50),
-  [SL-51](../traceability/increments.md#sl-51)

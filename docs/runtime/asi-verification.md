@@ -521,4 +521,3 @@ Demo v0.9.0 does not build these parts of the ASI route:
   [E7](../traceability/standards-feedback.md#e7),
   [E9](../traceability/standards-feedback.md#e9),
   [E10](../traceability/standards-feedback.md#e10)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28)
