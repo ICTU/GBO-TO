@@ -80,7 +80,7 @@ sequenceDiagram
     box rgb(221,235,247) Source
       participant SRC as Source API
     end
-    box rgb(254,220,216) DvTP, peer of the consent register
+    box rgb(254,220,216) DvTP
       participant IDX as Data usage index
     end
     box rgb(237,233,254) Records
