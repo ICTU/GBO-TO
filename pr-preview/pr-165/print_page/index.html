@@ -22334,7 +22334,7 @@ management stays with each bronhouder. The policy belongs to the source
   broken module stops every decision
   (<a href="#traceability-findings-f-52">F-52</a>). Validation before
   activation and a visible fallback to the last valid set are a guideline
-  for bronhouders (RL-05).</li>
+  for bronhouders (<a href="#requirements-authorization-rl-05">RL-05</a>).</li>
 <li>The <abbr title="Authorization Decision Log">ADL</abbr> does not record the policy version that made the decision
   (<a href="#requirements-logging-audit-req-59">REQ-59</a>).</li>
 <li>The PSA mentions ODRL. This mention stays a deviation
@@ -22936,8 +22936,10 @@ Inway and the source API. The gateway works as follows:</p>
 <li>The gateway is a processing. It writes <abbr title="Logboek Dataverwerkingen">LDV</abbr> records for the decryption
   and the forward (<a href="#decisions-0026-ldv-integration">ADR-0026</a>).</li>
 <li>Every source has its own decryption component.</li>
-<li>Two parts are open: a source API that answers on a pseudonym, and a
-  pseudonym for the consumer itself (<a href="#traceability-open-questions-q-01">Q-01</a>).</li>
+<li>Two parts are open: a source API that answers on a pseudonym, and
+  whether the consumer gets a pseudonym of its own
+  (<a href="#traceability-open-questions-q-01">Q-01</a>). Until a decision, the
+  consumer gets none.</li>
 <li>The gateway is separate from the HTTP handler. For this reason, the
   gateway can move into an Inway plugin later.</li>
 </ul>
@@ -23010,8 +23012,8 @@ registered it (<a href="#requirements-consent-req-106">REQ-106</a>).</p>
 <ul>
 <li>The integrator gets a separate admission and acts as processor
   (<a href="#requirements-admission-av-06">AV-06</a>).</li>
-<li>Whether a mandate has a validity period is open
-  (<a href="#requirements-consent-req-106">REQ-106</a>).</li>
+<li>A mandate has a validity period. Outside it, the engine denies as if
+  there is no mandate (<a href="#requirements-consent-req-106">REQ-106</a>).</li>
 <li>The admission register is also a request-time input, in addition to a
   contract-time input. A suspended consumer with a valid contract can
   still query directly. <a href="#requirements-admission-req-110">REQ-110</a>
@@ -23108,8 +23110,8 @@ the Inway to the <abbr title="Policy Decision Point">PDP</abbr> drops it (<a hre
   (<a href="#decisions-0036-adl-decision-record">ADR-0036</a>).</li>
 <li>A private consumer must send trace context and record the transaction
   ID (<a href="#requirements-admission-av-01">AV-01</a>).</li>
-<li>The operational logs of the source gateway, the EUDI adapter, and the
-  <abbr title="Authentic Source Interface Provider">ASIP</abbr> carry the trace ID.</li>
+<li>Processing log records, operational log records, and spans all carry
+  the trace ID (<a href="#requirements-logging-audit-req-55">REQ-55</a>).</li>
 </ul>
 <h2 id="decisions-0035-w3c-trace-context-traceability">Traceability<a class="headerlink" href="#decisions-0035-w3c-trace-context-traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -23540,7 +23542,8 @@ service.</p>
   Directory. It is open who registers them
   (<a href="#traceability-open-questions-q-67">Q-67</a>).</li>
 <li>The authorization server takes its list of data services from the
-  source descriptions (<a href="#decisions-0039-asi-source-described-attributes">ADR-0039</a>).</li>
+  source descriptions (<a href="#requirements-sources-identity-req-64">REQ-64</a>,
+  <a href="#decisions-0039-asi-source-described-attributes">ADR-0039</a>).</li>
 <li>It is open whether an <abbr title="Authentic Source Interface Provider">ASIP</abbr> for several sources makes <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> an
   intermediary in the sense of article 9(4)
   (<a href="#traceability-open-questions-q-37">Q-37</a>).</li>
@@ -23585,7 +23588,8 @@ service.</p>
 </ul>
 <p>An <abbr title="Authentic Source Interface Provider">ASIP</abbr> with this knowledge in code breaks
 <a href="#requirements-sources-identity-req-64">REQ-64</a>. A <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component
-works only with the description that the source publishes itself. With the adapter, a new source needs a code change in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
+works only with the description that the source publishes itself. Then
+a new source needs a code change in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
 <p><a href="#traceability-open-questions-q-38">Q-38</a> named three options: code,
 <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> configuration, or a description that the source publishes. On
 October 27, the direction became the third option, with a "copy only"
@@ -23651,9 +23655,11 @@ is a house number made of three BRP fields.</p>
 </ol>
 <h2 id="decisions-0039-asi-source-described-attributes-consequences">Consequences<a class="headerlink" href="#decisions-0039-asi-source-described-attributes-consequences" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A new source for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> needs a description and a configured data
-  service. It needs no code. The discovery records and the legal name of
-  the source follow the description without a restart.</li>
+<li>A new source for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> needs a description. It needs no code and
+  no data service configuration in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
+  (<a href="#requirements-sources-identity-req-64">REQ-64</a>). The discovery
+  records and the legal name of the source follow the description
+  without a restart.</li>
 <li>If no current description exists (absent, without <code>asi</code>, or stale),
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr> answers 503 for verify, retrieve, and discovery
   (<a href="#requirements-asi-req-93">REQ-93</a>).</li>
@@ -23674,8 +23680,6 @@ is a house number made of three BRP fields.</p>
 <h2 id="decisions-0039-asi-source-described-attributes-open-points">Open points<a class="headerlink" href="#decisions-0039-asi-source-described-attributes-open-points" title="Permanent link">&para;</a></h2>
 <p>These points are open:</p>
 <ul>
-<li>The authorization server takes its data services from the
-  descriptions of the sources.</li>
 <li>The identifiers and value schemas move to the EU catalogue of
   attributes when it exists
   (<a href="#traceability-open-questions-q-31">Q-31</a>).</li>
@@ -23992,8 +23996,6 @@ passes the <abbr title="Burgerservicenummer">BSN</abbr>:</p>
   BSNk transform values.</li>
 <li>To show and revoke consents, the service needs no BSNk call.</li>
 </ul>
-<p>If the portal backend derives the reference and activates, and the
-register stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr>, both must be one BSNk participant (Q-49).</p>
 <h2 id="decisions-0040-route-d-citizen-recognition-considered-options">Considered options<a class="headerlink" href="#decisions-0040-route-d-citizen-recognition-considered-options" title="Permanent link">&para;</a></h2>
 <p><a href="#requirements-pseudonymization-routes-abc">BSNk preconditions</a>
 describes the routes in full. The design weighed four options:</p>
@@ -24240,9 +24242,10 @@ is open.</p>
   with a continuous test on the real log output.</li>
 </ul>
 <h2 id="decisions-0043-identifiers-out-of-pdp-input-why-proposed-not-accepted">Why proposed, not accepted<a class="headerlink" href="#decisions-0043-identifiers-out-of-pdp-input-why-proposed-not-accepted" title="Permanent link">&para;</a></h2>
-<p>The input side gives no guarantee. If the team picks
-masking, <a href="#requirements-logging-audit-req-60">REQ-60</a> must
-change, because it says "never rely only on masking".</p>
+<p>The team has not chosen between keeping identifiers out of the input
+and masking the decision logs. If the team picks masking,
+<a href="#requirements-logging-audit-req-60">REQ-60</a> must change, because
+it says "never rely only on masking".</p>
 <h2 id="decisions-0043-identifiers-out-of-pdp-input-considered-options">Considered options<a class="headerlink" href="#decisions-0043-identifiers-out-of-pdp-input-considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Keep identifiers out of the input (proposed). The <abbr title="Policy Decision Point">PDP</abbr> never receives
@@ -24265,8 +24268,8 @@ change, because it says "never rely only on masking".</p>
   run of nine digits that passes the <abbr title="Burgerservicenummer">BSN</abbr> checksum (elfproef)
   (<a href="#decisions-0026-ldv-integration">ADR-0026</a>). This ADR covers the decision
   logs only.</li>
-<li>Until a decision on this ADR, the <abbr title="Burgerservicenummer">BSN</abbr> in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> decision logs is
-  a known risk (<a href="#risks">Risks and technical debt</a>).</li>
+<li>Until a decision on this ADR, the <abbr title="Burgerservicenummer">BSN</abbr> in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> decision
+  logs is a known risk (<a href="#risks">Risks and technical debt</a>).</li>
 </ul>
 <h2 id="decisions-0043-identifiers-out-of-pdp-input-traceability">Traceability<a class="headerlink" href="#decisions-0043-identifiers-out-of-pdp-input-traceability" title="Permanent link">&para;</a></h2>
 <ul>

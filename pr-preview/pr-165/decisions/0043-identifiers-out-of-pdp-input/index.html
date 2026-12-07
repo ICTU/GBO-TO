@@ -4622,9 +4622,10 @@ is open.</p>
   with a continuous test on the real log output.</li>
 </ul>
 <h2 id="why-proposed-not-accepted">Why proposed, not accepted<a class="headerlink" href="#why-proposed-not-accepted" title="Permanent link">&para;</a></h2>
-<p>The input side gives no guarantee. If the team picks
-masking, <a href="../../requirements/logging-audit/#req-60">REQ-60</a> must
-change, because it says "never rely only on masking".</p>
+<p>The team has not chosen between keeping identifiers out of the input
+and masking the decision logs. If the team picks masking,
+<a href="../../requirements/logging-audit/#req-60">REQ-60</a> must change, because
+it says "never rely only on masking".</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Keep identifiers out of the input (proposed). The <abbr title="Policy Decision Point">PDP</abbr> never receives
@@ -4647,8 +4648,8 @@ change, because it says "never rely only on masking".</p>
   run of nine digits that passes the <abbr title="Burgerservicenummer">BSN</abbr> checksum (elfproef)
   (<a href="../0026-ldv-integration/">ADR-0026</a>). This ADR covers the decision
   logs only.</li>
-<li>Until a decision on this ADR, the <abbr title="Burgerservicenummer">BSN</abbr> in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> decision logs is
-  a known risk (<a href="../../risks/">Risks and technical debt</a>).</li>
+<li>Until a decision on this ADR, the <abbr title="Burgerservicenummer">BSN</abbr> in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> decision
+  logs is a known risk (<a href="../../risks/">Risks and technical debt</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>

@@ -4592,7 +4592,8 @@
 </ul>
 <p>An <abbr title="Authentic Source Interface Provider">ASIP</abbr> with this knowledge in code breaks
 <a href="../../requirements/sources-identity/#req-64">REQ-64</a>. A <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component
-works only with the description that the source publishes itself. With the adapter, a new source needs a code change in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
+works only with the description that the source publishes itself. Then
+a new source needs a code change in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
 <p><a href="../../traceability/open-questions/#q-38">Q-38</a> named three options: code,
 <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> configuration, or a description that the source publishes. On
 October 27, the direction became the third option, with a "copy only"
@@ -4658,9 +4659,11 @@ is a house number made of three BRP fields.</p>
 </ol>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A new source for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> needs a description and a configured data
-  service. It needs no code. The discovery records and the legal name of
-  the source follow the description without a restart.</li>
+<li>A new source for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> needs a description. It needs no code and
+  no data service configuration in the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
+  (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>). The discovery
+  records and the legal name of the source follow the description
+  without a restart.</li>
 <li>If no current description exists (absent, without <code>asi</code>, or stale),
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr> answers 503 for verify, retrieve, and discovery
   (<a href="../../requirements/asi/#req-93">REQ-93</a>).</li>
@@ -4681,8 +4684,6 @@ is a house number made of three BRP fields.</p>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
 <p>These points are open:</p>
 <ul>
-<li>The authorization server takes its data services from the
-  descriptions of the sources.</li>
 <li>The identifiers and value schemas move to the EU catalogue of
   attributes when it exists
   (<a href="../../traceability/open-questions/#q-31">Q-31</a>).</li>

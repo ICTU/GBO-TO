@@ -4672,8 +4672,10 @@ Inway and the source API. The gateway works as follows:</p>
 <li>The gateway is a processing. It writes <abbr title="Logboek Dataverwerkingen">LDV</abbr> records for the decryption
   and the forward (<a href="../0026-ldv-integration/">ADR-0026</a>).</li>
 <li>Every source has its own decryption component.</li>
-<li>Two parts are open: a source API that answers on a pseudonym, and a
-  pseudonym for the consumer itself (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
+<li>Two parts are open: a source API that answers on a pseudonym, and
+  whether the consumer gets a pseudonym of its own
+  (<a href="../../traceability/open-questions/#q-01">Q-01</a>). Until a decision, the
+  consumer gets none.</li>
 <li>The gateway is separate from the HTTP handler. For this reason, the
   gateway can move into an Inway plugin later.</li>
 </ul>
