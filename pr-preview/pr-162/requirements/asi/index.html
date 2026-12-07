@@ -5378,9 +5378,9 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Logged in with DigiD (mock)</td>
-<td>the <abbr title="Burgerservicenummer">BSN</abbr>, with <code>acr</code> and <code>amr</code> set to <code>digid-mock</code>, and no <abbr title="Person Identification Data">PID</abbr> attributes</td>
+<td>5</td>
+<td>Logged in with DigiD</td>
+<td>the <abbr title="Burgerservicenummer">BSN</abbr>, with <code>acr</code> and <code>amr</code> naming DigiD, and no <abbr title="Person Identification Data">PID</abbr> attributes</td>
 </tr>
 <tr>
 <td>2</td>
@@ -5388,9 +5388,9 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 <td>no readable <abbr title="Burgerservicenummer">BSN</abbr> <em>(proposal)</em></td>
 </tr>
 <tr>
-<td>3</td>
+<td>6</td>
 <td>Logged in with the NL Wallet</td>
-<td>the <abbr title="Burgerservicenummer">BSN</abbr>, <code>family_name</code>, <code>given_name</code>, <code>birthdate</code>, and <code>nationalities</code>, with <code>acr</code> and <code>amr</code> set to <code>nl-wallet</code>. No place of birth (<a href="../../traceability/findings/#f-94">F-94</a>).</td>
+<td>the <abbr title="Burgerservicenummer">BSN</abbr>, <code>family_name</code>, <code>given_name</code>, <code>birthdate</code>, and <code>nationalities</code>, with <code>acr</code> and <code>amr</code> naming the NL Wallet. No place of birth (<a href="../../traceability/findings/#f-94">F-94</a>).</td>
 </tr>
 <tr>
 <td>4</td>
@@ -5655,8 +5655,6 @@ know clients outside this registration.</p>
 <li>What the <abbr title="Qualified Trust Service Provider">QTSP</abbr> must deliver (REQ-TSP-6.1.3.2-01 to -03) is a
   requirement on the <abbr title="Qualified Trust Service Provider">QTSP</abbr>. It belongs in a candidate connection
   condition.</li>
-<li>No client enters outside this admission, for example from a
-  configuration file.</li>
 </ul>
 </li>
 </ul>
@@ -5759,7 +5757,7 @@ stay open for a new attempt or another means.</p>
 </tr>
 <tr>
 <td>3</td>
-<td>The means does not identify him: DigiD (mock) gets no <abbr title="Burgerservicenummer">BSN</abbr> of nine digits, or the wallet gives no usable <abbr title="Person Identification Data">PID</abbr></td>
+<td>The means does not identify him: DigiD delivers no valid <abbr title="Burgerservicenummer">BSN</abbr>, or the wallet gives no usable <abbr title="Person Identification Data">PID</abbr></td>
 <td>the page again, with the reason. The transaction stays.</td>
 </tr>
 <tr>
@@ -5850,11 +5848,6 @@ name any.</p>
 <td>1</td>
 <td>Registered <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
 <td>the legal name from the entry. A changed name shows after the next re-check.</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Client from the configuration without a name</td>
-<td>the <code>client_id</code> (code, demo glue)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -6646,11 +6639,12 @@ to dates, codes, and numbers. It MUST publish the rules that it applies. A
   <a href="../../traceability/open-questions/#q-70">Q-70</a> (normalization for each kind of value),
   <a href="../../decisions/0039-asi-source-described-attributes/">ADR 0039</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The value schema of an attribute marks what free text is. The
-  source metadata define this through <code>value_schema</code>. The marker is
-  the JSON Schema <code>format</code>.</li>
-<li>A code without a <code>format</code> is not normalized: nationality <code>nl</code>
-  against <code>NL</code> is no variation.</li>
+<li>The source metadata give each attribute a value schema
+  (<code>value_schema</code>). The JSON Schema <code>format</code> in it marks a value that
+  is not free text, such as a date.</li>
+<li>A code has no <code>format</code>. How the <abbr title="Authentic Source Interface Provider">ASIP</abbr> tells a code apart from free
+  text is open
+  (<a href="../../traceability/open-questions/#q-70">Q-70</a>).</li>
 <li>Normalization rules (ICAO Doc 9303, diacritics, hyphens, white
   space, case) are not a requirement.</li>
 </ul>

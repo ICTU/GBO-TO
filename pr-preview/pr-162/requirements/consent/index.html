@@ -6484,12 +6484,14 @@ MUST NOT return the citizen.</p>
 (the consent portal: the portal UI inside MijnOverheid and the consent portal
 backend). The requirements for this split keep the <abbr title="Burgerservicenummer">BSN</abbr> out of the
 register, and fix where the citizen identity comes from.</p>
-<p>The consent portal backend receives the <abbr title="Burgerservicenummer">BSN</abbr> from the
-validated portal token. It derives a reference to the citizen (an HMAC of
-the <abbr title="Burgerservicenummer">BSN</abbr>). On the first consent, it asks BSNk for values. It sends only the
-reference and the encrypted values to the register. The register stores
-the polymorphic values under the reference. It is open whether register
-and backend stay two systems, and which of them is the BSNk participant
+<p>The consent portal backend receives the <abbr title="Burgerservicenummer">BSN</abbr> from the validated portal
+token. The register knows the citizen under a reference (an HMAC of the
+<abbr title="Burgerservicenummer">BSN</abbr>) and stores the polymorphic values under it. It is open who derives
+that reference and who asks BSNk for values: the backend or the register.
+In one option, the backend does both and sends only the reference and the
+encrypted values to the register. The working assumption
+(<a href="../pseudonymization/#route-d">route D</a>) puts both in the register. It is
+also open whether register and backend stay two systems
 (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
 <a href="../../decisions/0040-route-d-citizen-recognition/">ADR 0040</a>, proposed).</p>
 <h3 id="req-23">REQ-23: The consent register gets no <abbr title="Burgerservicenummer">BSN</abbr>, not even temporarily<a class="headerlink" href="#req-23" title="Permanent link">&para;</a></h3>
@@ -6629,9 +6631,9 @@ requirements for this function cover these topics:</p>
 <li>revocation</li>
 <li>the notice about the rights of the citizen at the consumer</li>
 </ul>
-<p>The consent portal backend derives the reference to the
-citizen (an HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>) from the validated portal token. The backend
-asks the register for the consents under that reference. It shows them as
+<p>The backend asks the register for the consents under the reference to
+the citizen (an HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>). Who derives that reference is open
+(<a href="../../traceability/open-questions/#q-49">Q-49</a>). It shows them as
 active, expired, or revoked. On a
 revocation, the backend checks ownership and asks the register to set the
 status to revoked. The record stays.</p>
@@ -7112,9 +7114,6 @@ model, the table marks an open place.</p>
 which product. It is open whether the register and the consent portal
 backend (S01 and S02) are one system or two:
 <a href="../../traceability/open-questions/#q-49">Q-49</a>.</p>
-<p>The register needs a persistent store and a fixed signing key, so that
-proofs stay valid after a restart
-(<a href="../../traceability/open-questions/#q-55">Q-55</a>).</p>
 <h3 id="citizen">Citizen<a class="headerlink" href="#citizen" title="Permanent link">&para;</a></h3>
 <p>The register keeps two data items about the citizen:</p>
 <table>
