@@ -27,11 +27,11 @@ three parts, all under `docs/`:
 |---|---|---|
 | arc42 | `docs/*.md`, `docs/runtime/`, `docs/concepts/`, `docs/decisions/` | The 12 [arc42](https://arc42.org/overview) sections, with an ADR log in MADR format. |
 | Requirements | `docs/requirements/` | Requirements (REQ), guidelines for bronhouders (RL), candidate connection conditions (AV), and BSNk preconditions (BSNK). |
-| Traceability | `docs/traceability/` | The design-to-demo matrix, demo increments (SL), findings (F), open questions (Q), and feedback to standards bodies (E1 to E10). |
+| Traceability | `docs/traceability/` | Findings (F), open questions (Q), and feedback to standards bodies (E1 to E10). |
 
 The TO absorbs the archived reference architecture v0.6.2. The ADR log
 holds its decisions, including the superseded ones. The TO also absorbs
-the traceability work that ran next to the demo. The IDs did not change.
+the traceability work that ran next to a prototype. The IDs did not change.
 
 ## Rules of this document
 
