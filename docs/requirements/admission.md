@@ -43,12 +43,12 @@ The design decision is
 | 3 | Party suspended | refused: `PARTY_NOT_ACTIVE` |
 | 4 | Party admitted, but not to this bronhouder | refused: `SOURCE_NOT_ALLOWED` |
 | 5 | Register gives no data | refused: `ADMISSION_REGISTER_UNAVAILABLE` |
-| 6 | Proposal with another kind of grant, with both kinds at the same time, or without a grant | refused: `GRANT_TYPE_NOT_ALLOWED`. The proposal stays pending (code) |
+| 6 | Proposal with another kind of grant, with both kinds at the same time, or without a grant | refused: `GRANT_TYPE_NOT_ALLOWED`. The proposal stays pending |
 
 - **Verification**: test
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
@@ -60,21 +60,6 @@ The design decision is
         - [P-16](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/).
     - **Addressee**: GBO-delivered component: the admission register, its
       link to the PDP, and the reference policy for co-signing.
-    - **Evidence**: [PR #239](https://github.com/ICTU/GBO-demo/pull/239),
-      [PR #228](https://github.com/ICTU/GBO-demo/pull/228). Code and tests:
-        - The
-          [register](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/dvtp-onboarding-register)
-          and the
-          [PIP link](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml#L1-L31).
-        - The refusals are in
-          [`autosign.rego#L166-L175`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L166-L175),
-          tested in
-          [`autosign_test.rego#L126-L141`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L126-L141).
-        - [PR #579](https://github.com/ICTU/GBO-demo/pull/579): the policy
-          tells a missing register apart from an empty register in
-          [`autosign.rego#L50-L52`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L50-L52),
-          tested in
-          [`autosign_test.rego#L86-L99`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L86-L99).
     - **Related**: [REQ-62](#req-62), [REQ-106](consent.md#req-106),
       [REQ-110](#req-110), [F-55](../traceability/findings-closed.md#f-55),
       [Q-22](../traceability/answered-questions.md#q-22),
@@ -101,19 +86,13 @@ The design decision is
 
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design.
       [PSA S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
       (the setup handles technical identity and admission status apart from
       the role and authority in one interaction: "de inrichting behandelt technische identiteit en toelatingsstatus apart van de rol en bevoegdheid in een concrete interactie").
     - **Addressee**: GBO-delivered component: the reference policy.
-    - **Evidence**: [PR #228](https://github.com/ICTU/GBO-demo/pull/228). The
-      rule set is its own package without an import, in
-      [`autosign.rego#L1-L10`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L1-L10).
-      The request policy reads the same register for the mandate in
-      [`engine.rego#L253-L267`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L267)
-      ([PR #464](https://github.com/ICTU/GBO-demo/pull/464)).
     - **Related**: [REQ-61](#req-61), [REQ-106](consent.md#req-106),
       [F-52](../traceability/findings.md#f-52),
       [F-55](../traceability/findings-closed.md#f-55),
@@ -121,9 +100,7 @@ The design decision is
       [ADR 0015](../decisions/0015-contract-acceptance-by-policy.md).
     - **Notes**:
         - Design choice: the contract decision runs as an AuthZEN evaluation
-          through the same PDP as the requests
-          ([`fsc-infra/docker-compose.yml#L701`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L701),
-          [`#L773`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L773)).
+          through the same PDP as the requests.
           So both decisions are in the same decision log.
         - The FSC Manager selects the policy on
           `doelbinding = "auto_sign_contract"`. A renamed package switches the
@@ -149,7 +126,7 @@ The design decision is
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: derived. The requirement serves
       [P-16](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) and
@@ -158,10 +135,6 @@ The design decision is
       into an exclusion.
     - **Addressee**: interface agreement: the observable behavior of the
       admission process.
-    - **Evidence**: [PR #228](https://github.com/ICTU/GBO-demo/pull/228),
-      tested by hand. The co-signature follows only on allow, in
-      [`autosign.rego#L3-L5`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L3-L5).
-      No automated test.
     - **Related**: [REQ-61](#req-61), [F-55](../traceability/findings-closed.md#f-55),
       [Q-22](../traceability/answered-questions.md#q-22),
       [ADR 0015](../decisions/0015-contract-acceptance-by-policy.md).
@@ -190,7 +163,7 @@ The design decision is
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design.
       [PSA S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
@@ -201,14 +174,6 @@ The design decision is
     - **Addressee**: interface agreement between source and management
       organization: who closes the access, and how fast. The consent function
       does not need to do anything.
-    - **Evidence**: not built. The demo issue follows after
-      [Q-53](../traceability/open-questions.md#q-53). Partly built: a
-      suspended party gets no new contract
-      ([`autosign.rego#L172`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L172)).
-      At a request, the policy checks only the status of an integrator
-      ([`engine.rego#L263`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L263)).
-      So a suspended consumer with an existing contract can still call the
-      source.
     - **Related**: [REQ-61](#req-61), [REQ-106](consent.md#req-106),
       [REQ-123](#req-123), [Q-53](../traceability/open-questions.md#q-53).
     - **Notes**:
@@ -218,16 +183,12 @@ The design decision is
           stays valid until it expires. A new contract is then necessary after
           the suspension ends. The deny reason depends on the mechanism
           ([Q-53](../traceability/open-questions.md#q-53)).
-        - In the demo, a status change in the register reaches the PDP within
-          the pull interval of 5 s
-          ([`dvtp-onboarding.yaml#L9`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml#L9)).
         - A suspension or departure does not revoke the consents. The citizen
           sees them as active (shown as "Actief") while the party cannot use them.
         - A consumer with a new OIN is a new party. Old consents become
           unusable and do not move to the new party.
         - New consent requests of a suspended consumer belong to the check of
-          the initiator
-          ([ICTU/GBO-demo#427](https://github.com/ICTU/GBO-demo/issues/427)).
+          the initiator.
 
 ### REQ-123: Every change to an admission, mandate, or activation is traceable {#req-123}
 
@@ -251,7 +212,7 @@ The design decision is
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
@@ -269,8 +230,6 @@ The design decision is
         - [P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/).
     - **Addressee**: GBO-delivered component: the admission register, the
       activation in the EUDI adapter, and the authorization server of the ASI.
-    - **Evidence**: not built. The register has no accounts (notes of
-      [REQ-61](#req-61)).
     - **Related**: [REQ-61](#req-61), [REQ-110](#req-110),
       [REQ-65](sources-identity.md#req-65), [REQ-66](sources-identity.md#req-66),
       [REQ-88](asi.md#req-88), [REQ-89](asi.md#req-89),
@@ -290,8 +249,8 @@ The design decision is
 
 ## Connection conditions (candidates) {#connection-conditions}
 
-The demo asks participants for certain behavior to make the chain work.
-The TO records these demands as candidate connection conditions (AV-NN).
+The chain works only if participants show certain behavior. The TO
+records these demands as candidate connection conditions (AV-NN).
 They cover every channel: GBO Basis, DvTP, and EUDI. None of them is an
 approved condition.
 
@@ -307,7 +266,7 @@ decision [B-09](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregiste
 A connection condition puts an obligation on a party that is not GBO. The
 management organization sets the condition. GBO does not. For that reason,
 each item is a candidate, written as SHOULD. Each candidate has its basis
-in the demo, the PSA, or the FR, as input for the decision. A candidate can
+in the design, the PSA, or the FR, as input for the decision. A candidate can
 refer to a requirement (REQ) that enforces the same behavior on the GBO
 side.
 
@@ -330,7 +289,7 @@ on one of these groups:
 
 - **Status**: candidate, normative minimum according to S09
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
@@ -347,15 +306,14 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
     - **Source**: the LDV read extension (the chain starts at the application
       that started the processing),
       [F-68](../traceability/findings.md#f-68), and
-      [Q-24](../traceability/answered-questions.md#q-24) option 3. The demo does
-      this ([PR #366](https://github.com/ICTU/GBO-demo/pull/366)).
+      [Q-24](../traceability/answered-questions.md#q-24) option 3.
     - **Related**: [REQ-72](logging-audit.md#req-72),
       [REQ-75](consent.md#req-75)
     - **Notes**: LDV does not bind private parties itself. The chain-wide
@@ -369,7 +327,7 @@ on one of these groups:
 
 - **Status**: candidate, already in the GO
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
@@ -386,7 +344,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
@@ -406,20 +364,16 @@ on one of these groups:
 
 - **Status**: candidate, depends on the outcome of #377
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
     - **Source**: [REQ-68](consent.md#req-68) (the policy binds the query
       subject to the proof). With a real BSNk, a PI is randomized. So only the
-      exact value binds
-      ([ICTU/GBO-demo#377](https://github.com/ICTU/GBO-demo/issues/377),
-      consequence 1).
+      exact value binds.
     - **Related**: [REQ-68](consent.md#req-68),
       [REQ-80](pseudonymization.md#req-80)
-    - **Notes**: from demo increment
-      [SL-51](../traceability/increments.md#sl-51) on, the proof carries an
-      encrypted value for each source
+    - **Notes**: the proof carries an encrypted value for each source
       ([REQ-80](pseudonymization.md#req-80)). The query names the subject only
       with a placeholder.
 
@@ -432,7 +386,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: integrator
     - **Channel**: DvTP
@@ -442,7 +396,6 @@ on one of these groups:
           and [PSA S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie),
           [B-19](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister).
         - [F-73](../traceability/findings-closed.md#f-73).
-        - [ICTU/GBO-demo#379](https://github.com/ICTU/GBO-demo/issues/379).
     - **Related**: [REQ-106](consent.md#req-106) (the technical side: binding
       and mandate), [REQ-61](admission.md#req-61),
       [ADR 0034](../decisions/0034-integrator-delegation.md)
@@ -462,7 +415,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: all channels
@@ -492,7 +445,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
@@ -508,7 +461,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: DvTP
@@ -527,7 +480,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
@@ -544,7 +497,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
@@ -559,7 +512,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
@@ -577,7 +530,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
@@ -597,7 +550,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
@@ -620,7 +573,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP

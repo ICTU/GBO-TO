@@ -33,7 +33,7 @@ trace ID.
 
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid):
@@ -48,18 +48,6 @@ trace ID.
     - **Addressee**: GBO-delivered component: the logbook and the components
       that write to it. Interface and audit agreement: the decision record at
       the source.
-    - **Evidence**:
-        - The ADL is in Postgres, apart from the console log in Loki
-          ([`docker-compose.yml#L117-L125`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L125),
-          [PR #337](https://github.com/ICTU/GBO-demo/pull/337)).
-        - Readers get only SELECT
-          ([`adl-reader.sql#L17`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql#L17),
-          [PR #373](https://github.com/ICTU/GBO-demo/pull/373)).
-        - The logbook in the demo has write and read, and no change or delete
-          ([`handler.go#L49-L53`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/httpapi/handler.go#L49-L53)).
-          That logbook is a stand-in for the logbook of the controller
-          (Verantwoordelijke). It is no GBO component.
-        - Retention period and tamper resistance at storage level: not built.
     - **Related**: [REQ-71](#req-71), [REQ-72](logging-audit.md#req-72),
       [REQ-123](admission.md#req-123), [Q-08](../traceability/open-questions.md#q-08),
       [ADR 0036](../decisions/0036-adl-decision-record.md).
@@ -77,7 +65,7 @@ trace ID.
 
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid):
@@ -89,12 +77,6 @@ trace ID.
           (start date and change history).
     - **Addressee**: interface and audit agreement: every PDP that decides on
       a data request.
-    - **Evidence**: not built, and there is no demo issue for it. The bundle
-      carries a version
-      ([`gbo-pdp.yaml#L17`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L17)),
-      but that version does not reach the ADL record
-      ([PR #373](https://github.com/ICTU/GBO-demo/pull/373)). Records carry
-      `policies: 0`.
     - **Related**: [REQ-71](#req-71), [F-53](../traceability/findings-closed.md#f-53),
       [Q-08](../traceability/open-questions.md#q-08),
       [Q-21](../traceability/answered-questions.md#q-21),
@@ -119,12 +101,12 @@ trace ID.
 | 1 | Operational log or span | no BSN. A data subject (Betrokkene) only as pseudonym or opaque reference |
 | 2 | PDP input, DvTP | no identity: a placeholder, which the source replaces only after the consent |
 | 3 | Decryption or replacement fails | the request does not reach the source |
-| 4 | PDP input, EUDI and ASI | no BSN (not met in demo v0.9.0, see the notes) |
+| 4 | PDP input, EUDI and ASI | no BSN |
 
 - **Verification**: test
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design.
       [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
@@ -134,19 +116,6 @@ trace ID.
     - **Addressee**: GBO-delivered component: the GBO components and the
       chain that builds the PDP input. It is no requirement on the policy
       engine of the source.
-    - **Evidence**:
-        - DvTP: [PR #469](https://github.com/ICTU/GBO-demo/pull/469), tested
-          in
-          [`substitution_test.go#L76`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L76),
-          [`#L247`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L247),
-          and
-          [`ldv_test.go#L385`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L385).
-        - Logs and spans in the ASI chain:
-          [`e2e_test.go#L425`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/qtsp-reference/e2e_test.go#L425)
-          ([PR #535](https://github.com/ICTU/GBO-demo/pull/535)) and
-          [`trace_test.go#L110`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/trace_test.go#L110)
-          ([PR #530](https://github.com/ICTU/GBO-demo/pull/530)).
-        - For the other components, there is no automatic check.
     - **Related**: [REQ-20](pseudonymization.md#req-20),
       [REQ-21](pseudonymization.md#req-21), [REQ-71](#req-71),
       [REQ-72](logging-audit.md#req-72),
@@ -159,13 +128,11 @@ trace ID.
           of masking it inside the engine. From the outside, a masking rule
           that does not work looks the same as one that works
           ([F-54](../traceability/findings.md#f-54)).
-        - In the EUDI channel and the ASI route, the BSN is in the PDP input,
-          and so in the decision record
-          ([`eudi-adapter/source_metadata.go#L272-L273`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L272-L273),
-          [`asi-provider/internal/graphqlsource/source.go#L94`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94)).
-        - Demo issue [#368](https://github.com/ICTU/GBO-demo/issues/368)
-          decides how the BSN goes out. If the team chooses masking there,
-          this requirement must change.
+        - How the BSN stays out of the PDP input in the EUDI channel and the
+          ASI route is open
+          ([ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md),
+          proposed). If that decision chooses masking, this requirement must
+          change.
 
 ### REQ-71: Every authorization decision is in an ADL-conformant decision record, and that record is the audit source {#req-71}
 
@@ -193,7 +160,7 @@ trace ID.
 - **Verification**: test
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
@@ -207,15 +174,6 @@ trace ID.
     - **Addressee**: interface and audit agreement: the PDP of every source,
       whatever the product. GBO-delivered component: what GBO delivers to the
       PDP (request mapping, policy).
-    - **Evidence**: the ADL in Postgres is mandatory
-      ([`docker-compose.yml#L125`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L125),
-      [PR #337](https://github.com/ICTU/GBO-demo/pull/337)). The demo reads it
-      as the audit source ([PR #373](https://github.com/ICTU/GBO-demo/pull/373)).
-      The demo does not meet these parts:
-        - transaction ID and trace behind the Inway
-          ([#369](https://github.com/ICTU/GBO-demo/issues/369))
-        - policy version ([REQ-59](#req-59))
-        - status answer in the record ([F-72](../traceability/findings.md#f-72))
     - **Related**: [REQ-32](#req-32), [REQ-55](logging-audit.md#req-55),
       [REQ-59](#req-59), [REQ-60](#req-60), [REQ-06](authorization.md#req-06),
       [F-41](../traceability/findings-closed.md#f-41),
@@ -274,7 +232,7 @@ such as the decryption by the source gateway, is a processing
 
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [LDV](https://logius-standaarden.github.io/logboek-dataverwerkingen/#gedrag-van-applicatie)
@@ -290,20 +248,6 @@ such as the decryption by the source gateway, is a processing
       consent register (toestemmingsregister), consent portal (toestemmingsportaal), EUDI adapter, and ASIP.
       The logbook and the source application of a bronhouder belong to that
       bronhouder ([P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)).
-    - **Evidence**: [ICTU/GBO-demo#302](https://github.com/ICTU/GBO-demo/issues/302),
-      [PR #366](https://github.com/ICTU/GBO-demo/pull/366),
-      [PR #469](https://github.com/ICTU/GBO-demo/pull/469). Code and tests:
-        - The source gateway logs decryption and forwarding
-          ([`bron-sidecar/ldv_test.go#L309`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L309)).
-        - The EUDI adapter names the holder without a BSN
-          ([`eudi-adapter/ldv_test.go#L159`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L159))
-          and points to the logbook of the source
-          ([`#L471`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L471)).
-        - Child records:
-          [`brp-graphql-server/ldv_query.go#L219`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/ldv_query.go#L219).
-        - Write side: [PR #303](https://github.com/ICTU/GBO-demo/pull/303). A
-          processing that cannot be logged delivers nothing
-          ([`bron-sidecar/ldv_test.go#L475-L492`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L475-L492)).
     - **Related**: [REQ-32](logging-audit.md#req-32),
       [REQ-55](logging-audit.md#req-55), [REQ-60](logging-audit.md#req-60),
       [REQ-76](consent.md#req-76), [AV-02](admission.md#av-02),
@@ -316,28 +260,16 @@ such as the decryption by the source gateway, is a processing
       [Q-72](../traceability/open-questions.md#q-72),
       [ADR 0026](../decisions/0026-ldv-integration.md).
     - **Notes**:
-        - The `ldv-logboek` in the demo is a stand-in for the logbook of the
-          controller, and is no GBO component. It refuses a record with a BSN
-          ([`validate.go#L148`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L148),
-          tested in [`validate_test.go#L94`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate_test.go#L94))
-          or with an activity that does not resolve
-          ([`validate.go#L119`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L119)).
-          That is therefore no evidence for this requirement.
         - LDV allows `BSN` as a type. "Never the BSN" is a stricter rule from
           S09 and P-04.
-        - The register of processing activities is a stand-in for each logbook
-          ([`register.go#L28`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/register.go#L28)).
-          A real register is missing. For GBO components it belongs with the
-          management organization ([Q-08](../traceability/open-questions.md#q-08)).
+        - Each logbook needs a register of processing activities. For GBO
+          components it belongs with the management organization ([Q-08](../traceability/open-questions.md#q-08)).
         - `dpl.core.foreign_operation.processor` is a URL made from the FSC
           peer ID or the grant hash. It identifies the caller, but nothing
           resolves behind it.
-        - In demo v0.9.0, the ASIP writes no log records.
         - Design choice: a processing delivers data only after its log record
           is durable locally (outbox). An outage of the logbook does not stop
-          the chain
-          ([`graphql-server/main.go#L394-L398`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/main.go#L394-L398),
-          [`bron-sidecar/main.go#L541-L549`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main.go#L541-L549)).
+          the chain.
         - It is open whether GBO components write attributes outside the LDV
           core: [Q-72](../traceability/open-questions.md#q-72).
 
@@ -376,7 +308,7 @@ record.
 - **Verification**: test
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
@@ -388,29 +320,6 @@ record.
         - FR-31 criterion 1 (traceable correlation references across
           components).
     - **Addressee**: GBO-delivered component.
-    - **Evidence**: [PR #366](https://github.com/ICTU/GBO-demo/pull/366),
-      [PR #530](https://github.com/ICTU/GBO-demo/pull/530). Code and tests:
-        - Order of sources for the trace ID:
-          [`tracecontext.go#L78`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L78),
-          tested in [`tracecontext_test.go#L100`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L100)
-          and [`#L86`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L86).
-        - Take-over: source gateway
-          [`bron-sidecar/ldv_test.go#L415`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L415),
-          EUDI adapter [`eudi-adapter/ldv_test.go#L308`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L308),
-          and ASIP [`graphqlsource/trace_test.go#L96`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/trace_test.go#L96).
-        - Pass-on:
-          [`outway.go#L45-L50`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/outway/outway.go#L45-L50).
-        - Transaction ID on the span behind the Inway:
-          [`graphql-server/main.go#L385-L387`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/main.go#L385-L387).
-        - Trace ID in operational logs:
-          [`slogctx.go#L15-L24`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/slogctx.go#L15-L24).
-        - Parent only within the same trace
-          ([PR #329](https://github.com/ICTU/GBO-demo/pull/329),
-          [`tracecontext.go#L166-L192`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L166-L192),
-          tested in [`tracecontext_test.go#L146-L170`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L146-L170)).
-        - The PDP passes trace and transaction ID on to the register
-          ([PR #305](https://github.com/ICTU/GBO-demo/pull/305),
-          [`consent.rego#L190-L200`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L200)).
     - **Related**: [REQ-71](logging-audit.md#req-71),
       [REQ-72](logging-audit.md#req-72),
       [AV-01](admission.md#av-01),
@@ -424,11 +333,8 @@ record.
           requirement. The Inway gives the PDP no `traceparent`, and gives the
           transaction ID only as `X-Request-Id`. So the ADL record gets its own
           trace and no `adl.fsc.transaction_id`
-          ([F-41](../traceability/findings-closed.md#f-41),
-          [#369](https://github.com/ICTU/GBO-demo/issues/369)). That is
+          ([F-41](../traceability/findings-closed.md#f-41)). That is
           behavior of FSC and the policy engine. The fix lies upstream.
-        - In demo v0.9.0, the operational logs of the source gateway, the EUDI
-          adapter, and the ASIP do not carry a trace ID.
         - Design choice: logs and traces are joined on identifier equality.
           The join does not use timestamps.
         - Consent issuance and the later query are separate units of work, with
