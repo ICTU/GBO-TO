@@ -1,11 +1,11 @@
 # Open questions
 
-An open question is a question that the demo cannot answer. It needs a
-decision by the PSA, by a system forum (G5, Logius, the standards bodies),
-a legal assessment, or a choice by the team. The demo and this TO use the
-working assumption until the forum decides the question. An architecture
-decision that waits for a question has the status *proposed* in the
-[decision log](../decisions/index.md).
+An open question is a question that the design cannot settle on its own.
+It needs a decision by the PSA, by a system forum (G5, Logius, the
+standards bodies), a legal assessment, or a choice by the team. This TO
+uses the working assumption until the forum decides the question. An
+architecture decision that waits for a question has the status
+*proposed* in the [decision log](../decisions/index.md).
 
 Each open question is a
 [GitHub issue](https://github.com/ICTU/GBO-TO/issues?q=is%3Aissue+label%3Aquestion)
@@ -41,15 +41,15 @@ Forum, options, working assumption and links: [issue #21](https://github.com/ICT
 
 - **Status**: open
 
-GBO builds and runs three components: the consent register (toestemmingsregister), the EUDI
-adapter, and the issuance server. Each component records its own
-processings in an LDV logbook, and the PDP records every decision in the
-ADL. Nobody decided how
-long these records stay, or who can read them. That is a legal and
-supervision decision, and retention is harder because an ADL record
-needs its sources to stay available. In the working assumption, the demo
-keeps separate stores and a read-only role for the ADL, without a
-retention policy or tamper evidence.
+GBO builds and runs three components: the consent register
+(toestemmingsregister), the EUDI adapter, and the issuance server. Each
+component records its own processings in an LDV logbook, and the PDP
+records every decision in the ADL. Nobody decided how long these records
+stay, or who can read them. That is a legal and supervision decision,
+and retention is harder because an ADL record needs its sources to stay
+available. The working assumption keeps separate stores and a read-only
+role for the ADL. Retention and tamper evidence have no working
+assumption.
 
 Forum, options, working assumption and links: [issue #22](https://github.com/ICTU/GBO-TO/issues/22).
 
@@ -61,10 +61,7 @@ The functional requirements give each service a default validity period
 from the service catalog and let the citizen adjust it within bounds. It
 is open whether the citizen really must be able to change the period,
 and within which bounds. The choice is a policy and UX question under
-the GDPR, which the demo can show but cannot decide. The demo deviates
-from the requirements: the consumer sends the end date, and the citizen
-cannot change the period. Without an end date, the consent register
-uses one year.
+the GDPR, which a prototype can show but cannot decide.
 
 Forum, options, working assumption and links: [issue #23](https://github.com/ICTU/GBO-TO/issues/23).
 
@@ -89,14 +86,14 @@ Forum, options, working assumption and links: [issue #24](https://github.com/ICT
 - **Status**: open
 
 GBO offers a central, optional facility that issues attestations for the
-EUDI Wallet, and each bronhouder stays responsible for its
-attestations. Can the facility hold the seal key of a bronhouder, or
-must it call a signing facility under control of the bronhouder? It
-is also open who holds the qualified seal certificate, which names the
-authentic source, and the status-list certificate. Key custody and
-certificate holding are legal and governance decisions. As a working
-assumption, the demo uses one issuance server, a certificate set per
-source, and keys in files, which decides nothing for production.
+EUDI Wallet, and each bronhouder stays responsible for its attestations.
+Can the facility hold the seal key of a bronhouder, or must it call a
+signing facility under control of the bronhouder? It is also open who
+holds the qualified seal certificate, which names the authentic source,
+and the status-list certificate. Key custody and certificate holding are
+legal and governance decisions. The working assumption is one issuance
+server with a certificate set per source. Key custody has no working
+assumption.
 
 Forum, options, working assumption and links: [issue #25](https://github.com/ICTU/GBO-TO/issues/25).
 
@@ -171,8 +168,8 @@ intermediary. The question is whether the Netherlands designates GBO or
 the management organization for one or both roles, and who supervises
 PuB-EAA issuance. In the working assumption, the bronhouder is the
 PuB-EAA provider and GBO runs the technical issuance facility. For
-verification, the demo acts as the designated intermediary, but nobody
-designated it.
+verification, the working assumption is the intermediary model, but
+nobody designated GBO.
 
 Forum, options, working assumption and links: [issue #30](https://github.com/ICTU/GBO-TO/issues/30).
 
@@ -187,8 +184,8 @@ variation, which is more than a yes or no. An ETSI requirement makes
 that value mandatory for fuzzy matching, which contradicts the optional
 rule. It is open which Dutch legal basis applies, and whether the GBO
 ASI does fuzzy matching and returns the value. In the working
-assumption, the demo reports a match with variation but never returns
-the stored value.
+assumption, the ASI reports a match with variation but does not return
+the stored value ([REQ-85](../requirements/asi.md#req-85)).
 
 Forum, options, working assumption and links: [issue #31](https://github.com/ICTU/GBO-TO/issues/31).
 
@@ -215,9 +212,8 @@ catalogue of attributes, which tells a QTSP how to use them. Each record
 can carry a national code that tells Dutch sources apart if more than
 one source delivers the same attribute. The question is who registers
 the Dutch attributes and verification points, and who sets that national
-coding scheme. Both are assignments that BZK makes. In the working
-assumption, the demo has a local discovery stub and registers nothing in
-the EU catalogue.
+coding scheme. Both are assignments that BZK makes. There is no working
+assumption, and nothing is registered in the EU catalogue yet.
 
 Forum, options, working assumption and links: [issue #33](https://github.com/ICTU/GBO-TO/issues/33).
 
@@ -230,9 +226,9 @@ no rule fixes its format. A QTSP that verifies in several member states
 must then implement the format of each ASIP separately. The question is
 whether ETSI or an implementing act will fix a seal profile, or else
 whether the Netherlands fixes one format for its ASIPs. In the working
-assumption, the demo seals the response body with a detached JWS in a
-header. That format is a demo choice, and the reference QTSP had to
-implement it.
+assumption, the ASIP seals the response body with a detached JWS in a
+header ([ADR-0041](../decisions/0041-asi-seal-format.md), proposed). A
+QTSP must then implement that format.
 
 Forum, options, working assumption and links: [issue #34](https://github.com/ICTU/GBO-TO/issues/34).
 
@@ -247,7 +243,8 @@ token to the attributes that the citizen came for. Such a binding limits
 what a QTSP can request, but a QTSP that implements only ETSI fails on
 it. The question is whether the Netherlands imposes this authorization
 per attribute. In the working assumption, the binding is optional on
-request of the QTSP, and a setting in the demo makes it mandatory.
+request of the QTSP ([REQ-103](../requirements/asi.md#req-103),
+[ADR-0042](../decisions/0042-asi-attribute-token-binding.md), proposed).
 
 Forum, options, working assumption and links: [issue #35](https://github.com/ICTU/GBO-TO/issues/35).
 
@@ -290,11 +287,12 @@ The ASI authorization server must identify the citizen, with the EUDI
 Wallet or another procedure under the ETSI identity proofing standard.
 It is open whether a Dutch server accepts the wallet, DigiD, or both.
 DigiD gives only a BSN, so it is also open whether the server can fetch
-the missing data from the BRP. In the working assumption, the demo
+the missing data from the BRP. In the working assumption, the server
 accepts both, and the token carries more data after a wallet login than
-after DigiD. The demo refuses an identification without a BSN, which
-excludes foreign PIDs, but it accepts a PID with unknown or revoked
-status.
+after DigiD. An identification without a BSN gives no token
+([REQ-86](../requirements/asi.md#req-86)), which excludes foreign PIDs.
+It is also open whether a PID with an unknown or revoked status can
+identify the citizen.
 
 Forum, options, working assumption and links: [issue #38](https://github.com/ICTU/GBO-TO/issues/38).
 
@@ -308,9 +306,7 @@ is whether GBO becomes that designated intermediary, stays a technical
 supplier to each bronhouder, or becomes an authentic source itself.
 The role decides who seals the result and who answers for the
 correctness of the data. The working assumption is the intermediary
-model, which the GBO team saw as likely on October 14, 2026. The demo
-names an authentic source for every data service and uses one seal for
-all of them.
+model, which the GBO team saw as likely on October 14, 2026.
 
 Forum, options, working assumption and links: [issue #39](https://github.com/ICTU/GBO-TO/issues/39).
 
@@ -321,11 +317,11 @@ Forum, options, working assumption and links: [issue #39](https://github.com/ICT
 The ASIP must turn a verification request into a query on the source.
 One part is answered: the bronhouder manages the link between an
 attribute and its own schema, in the metadata that it publishes. The
-demo builds this: the ASIP derives one query per request from that
-description, and the code adapter for the BRP is removed. Still open is
+ASIP derives one query per request from that description. Still open is
 how many sources must connect and how fast, which is a management
 choice. The GBO team estimates that code fits fewer than about ten
-sources, and configuration or a published description fits tens of sources.
+sources, and configuration or a published description fits tens of
+sources.
 
 Forum, options, working assumption and links: [issue #40](https://github.com/ICTU/GBO-TO/issues/40).
 
@@ -338,9 +334,10 @@ record points to an OpenAPI contract. The ETSI standard requires that
 this contract names the OAuth authorization server, but OpenAPI has no
 field for it. The question is whether ETSI will fix a way, or whether
 the Netherlands sets one for its ASIPs. Without one shared way, a QTSP
-cannot find every ASIP the same way. In the working assumption, the demo
-uses its own extension in the security scheme, which no QTSP outside the
-demo knows.
+cannot find every ASIP the same way. In the working assumption, the ASIP
+uses its own extension `x-oauth-authorization-server` in the security
+scheme ([REQ-100](../requirements/asi.md#req-100)), which a QTSP from
+elsewhere does not know.
 
 Forum, options, working assumption and links: [issue #41](https://github.com/ICTU/GBO-TO/issues/41).
 
@@ -384,8 +381,9 @@ whether and when a source first retrieved data under a consent. The
 register cannot see a delivery, so the question is how it learns of one.
 It is also open whether retrieved means a delivery or a use of the
 consent. Each option changes what a source must build, from nothing to
-an extra interface (koppelvlak) to the register. In the working assumption, the demo
-shows no retrieved status, only Active, Expired, and Revoked.
+an extra interface (koppelvlak) to the register. Until a decision, the
+overview shows only Active, Expired, and Revoked
+([REQ-38](../requirements/consent.md#req-38)).
 
 Forum, options, working assumption and links: [issue #44](https://github.com/ICTU/GBO-TO/issues/44).
 
@@ -398,8 +396,9 @@ where, what, or for whom. The purpose decides the form: a refusal in the
 citizen overview, a count per consumer as an abuse signal, or only a log
 line. A record under the citizen is personal data and needs a retention
 period. One point is answered: closing the window is no refusal, and
-nothing happens then. In the working assumption, the demo returns the
-citizen to the consumer with a denied status and records nothing.
+nothing happens then. The return names the outcome refusal
+([REQ-122](../requirements/consent.md#req-122)). Whether and where the
+refusal is recorded has no working assumption.
 
 Forum, options, working assumption and links: [issue #45](https://github.com/ICTU/GBO-TO/issues/45).
 
@@ -407,15 +406,14 @@ Forum, options, working assumption and links: [issue #45](https://github.com/ICT
 
 - **Status**: partly answered
 
-After every outcome, the consent portal (toestemmingsportaal) sends the citizen back to a
-registered address of the consumer. On success, the signed consent proof
-tells the consumer what is allowed, and on refusal or error a separate
-outcome is necessary. It is open which outcomes the consumer must tell
-apart, and whether the proof travels through the browser or as an
-exchange code. One point is answered: an abort is no outcome, because a
-citizen who closes the window does not return. In the working
-assumption, the demo puts the proof in the URL fragment of the return
-redirect.
+After every outcome, the consent portal (toestemmingsportaal) sends the
+citizen back to a registered address of the consumer. On success, the
+signed consent proof tells the consumer what is allowed, and on refusal
+or error a separate outcome is necessary. It is open which outcomes the
+consumer must tell apart, and whether the proof travels through the
+browser or as an exchange code. One point is answered: an abort is no
+outcome, because a citizen who closes the window does not return. There
+is no working assumption.
 
 Forum, options, working assumption and links: [issue #46](https://github.com/ICTU/GBO-TO/issues/46).
 
@@ -428,8 +426,8 @@ but no source says whether the consent facility enforces it. It is also
 open who decides which sets are mandatory, and what happens when a
 consent lacks the mandatory set. The choice affects the service catalog
 and the initiation request of the consumer. If the consent facility
-enforces the set, both the UI and the backend enforce it. The demo has
-no mandatory set and enforces none.
+enforces the set, both the UI and the backend enforce it. There is no
+working assumption.
 
 Forum, options, working assumption and links: [issue #47](https://github.com/ICTU/GBO-TO/issues/47).
 
@@ -458,7 +456,7 @@ are citizens with a consent, new consents per day, and status queries
 per second at average and peak. They matter because every request does
 an online status query at the register without a cache, and every
 consent costs a BSNk transformation per source. Who supplies the
-estimate is open, and no figures exist. One demo measurement of the
+estimate is open, and no figures exist. One prototype measurement of the
 status query gave 14.5 ms at the median and 82 ms at most.
 
 Forum, options, working assumption and links: [issue #49](https://github.com/ICTU/GBO-TO/issues/49).
@@ -504,8 +502,7 @@ that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
 MijnOverheid can pass a signed token, pass the BSN over an authenticated
-channel, or pass the BSN encrypted for BSNk. Until someone decides, the
-demo backend makes its own portal token after a mock login.
+channel, or pass the BSN encrypted for BSNk. There is no working assumption.
 
 Forum, options, working assumption and links: [issue #52](https://github.com/ICTU/GBO-TO/issues/52).
 
@@ -519,9 +516,8 @@ whether it must also be provable afterwards what that information was,
 and where that evidence is kept. This matters because consent must be
 informed and provable, and the GDPR requires that the controller can
 show the consent. The existence of a consent proves the acknowledgment,
-but it does not show the text. The demo records nothing extra, so in
-effect only a versioned catalog can show what the citizen saw, and
-nobody has decided this.
+but it does not show the text. Without extra evidence, only a versioned
+catalog can show what the citizen saw, and nobody has decided this.
 
 Forum, options, working assumption and links: [issue #53](https://github.com/ICTU/GBO-TO/issues/53).
 
@@ -533,8 +529,8 @@ The citizen can export the overview of consents. The question is which
 format the export uses, and whether GBO follows what MijnOverheid uses
 for export elsewhere. The requirement says "csv or pdf", which can mean
 both formats or only one of them. The content is fixed: what the
-overview shows, without the BSN or the name of the citizen. The demo has
-no export, so there is no working assumption for the format.
+overview shows, without the BSN or the name of the citizen. There is no
+working assumption for the format.
 
 Forum, options, working assumption and links: [issue #54](https://github.com/ICTU/GBO-TO/issues/54).
 
@@ -548,8 +544,9 @@ revokes its FSC contract: the source or the management organization. An
 expired or revoked consumer certificate must block access immediately,
 but FSC checks revocation through a cache. It is also open whether the
 citizen overview must show a consent at a suspended consumer as
-something other than Active. In the demo, a suspended party gets no new
-FSC contract, but it can still send requests with an existing contract.
+something other than Active. If a suspension only blocks new FSC
+contracts, a suspended party can still send requests with an existing
+contract.
 
 Forum, options, working assumption and links: [issue #55](https://github.com/ICTU/GBO-TO/issues/55).
 
@@ -562,8 +559,7 @@ the polymorphic values of a citizen. The question is which storage RINIS
 offers, and which requirements apply for durability, acceptable loss,
 recovery time and consistency after recovery. This matters because the
 source denies when a consent is lost, while the consumer still holds a
-valid consent proof. The demo register runs on Postgres when a database
-is set, and in memory otherwise. If RINIS offers Postgres as a platform
+valid consent proof. If RINIS offers Postgres as a platform
 service, Postgres is the obvious choice.
 
 Forum, options, working assumption and links: [issue #56](https://github.com/ICTU/GBO-TO/issues/56).
@@ -576,8 +572,7 @@ The consent register signs every consent proof, and the PDPs of the
 sources verify it with a public key. The question is where the signing
 key is stored, how it rotates, and how it is revoked after a leak. It is
 also open how the PDPs get the public keys. This matters because whoever
-has the key can make proofs for every citizen and every consumer. With a
-persistent store, the demo requires a fixed key from a file.
+has the key can make proofs for every citizen and every consumer.
 
 Forum, options, working assumption and links: [issue #57](https://github.com/ICTU/GBO-TO/issues/57).
 
@@ -585,14 +580,14 @@ Forum, options, working assumption and links: [issue #57](https://github.com/ICT
 
 - **Status**: open
 
-The consent portal recognizes a citizen by an HMAC of the BSN under
-a secret key, and the register stores consents under that reference.
-With a new key, the same BSN gives a different reference, so the portal
-no longer finds the existing consents. The register cannot move them
+The consent portal recognizes a citizen by an HMAC of the BSN under a
+secret key, and the register stores consents under that reference. With
+a new key, the same BSN gives a different reference, so the portal no
+longer finds the existing consents. The register cannot move them
 itself, because it sees no BSN. The question is how often the key
 rotates and how existing consents stay findable after a rotation. The
-design uses one key and the demo has no migration, so a new key hides
-older consents.
+design uses one key and has no migration, so a new key hides older
+consents.
 
 Forum, options, working assumption and links: [issue #58](https://github.com/ICTU/GBO-TO/issues/58).
 
@@ -606,8 +601,7 @@ makes an encrypted identity or an encrypted pseudonym for every party.
 As a result, a party that has the values and can call the portal can
 have values made for every source. The question is which protection the
 values get: encryption with a key outside the database, access control
-only, or both. The demo stores them unencrypted, in a table of their
-own.
+only, or both.
 
 Forum, options, working assumption and links: [issue #59](https://github.com/ICTU/GBO-TO/issues/59).
 
@@ -615,15 +609,14 @@ Forum, options, working assumption and links: [issue #59](https://github.com/ICT
 
 - **Status**: open
 
-The consent portal backend is the only caller that creates, reads
-and revokes consents in the consent register. The question is
-whether the register must authenticate that backend, for example with
-mTLS or over FSC, or whether network isolation is enough. This matters
-because a party that reaches the register directly can create or revoke
-consents for every citizen. Network isolation alone requires that the
-register and the backend run at one participant, in one environment. The
-demo uses network isolation only, and the status query of the PDP has
-its own listener over FSC.
+The consent portal backend is the only caller that creates, reads and
+revokes consents in the consent register. The question is whether the
+register must authenticate that backend, for example with mTLS or over
+FSC, or whether network isolation is enough. This matters because a
+party that reaches the register directly can create or revoke consents
+for every citizen. Network isolation alone requires that the register
+and the backend run at one participant, in one environment. The status
+query of the PDP has its own listener over FSC.
 
 Forum, options, working assumption and links: [issue #60](https://github.com/ICTU/GBO-TO/issues/60).
 
@@ -636,8 +629,7 @@ question is which security requirements apply to that UI, and which of
 them MijnOverheid already imposes. Examples are a content security
 policy, session management and protection against open redirects. The
 return to the consumer is a redirect, so the portal must check the
-return address. In the demo, only the frontend checks that address,
-against a fixed list of origins.
+return address.
 
 Forum, options, working assumption and links: [issue #61](https://github.com/ICTU/GBO-TO/issues/61).
 
@@ -651,9 +643,7 @@ takes name, purpose and return address from the registration, so a
 forged request only gives a consent for the real consumer. A third party
 can still start a request for a consumer that asked for nothing. The
 question is whether that risk is acceptable, or whether the consumer
-must sign the request or send it in advance over FSC. The demo passes
-the context as query parameters, and its backend does not do these
-checks.
+must sign the request or send it in advance over FSC.
 
 Forum, options, working assumption and links: [issue #62](https://github.com/ICTU/GBO-TO/issues/62).
 
@@ -668,8 +658,7 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption apart from the imitated shell
-in which the demo runs the portal.
+delegation. There is no working assumption.
 
 Forum, options, working assumption and links: [issue #63](https://github.com/ICTU/GBO-TO/issues/63).
 
@@ -683,8 +672,6 @@ one place. They are the validity limits per service, the privacy officer
 per consumer, the voluntariness text, the owner of the texts, and the
 support contact. The incident processes for a failure of BSNk,
 MijnOverheid or the register, and for a compromised key, are also open.
-Until the management organization provides these, the demo uses fixed
-configuration values.
 
 Forum, options, working assumption and links: [issue #64](https://github.com/ICTU/GBO-TO/issues/64).
 
@@ -698,8 +685,7 @@ expired or revoked consents, the values of a citizen without a running
 consent, and empty references. It is also open how long the citizen sees
 old consents, and whether the citizen can ask to delete them. Retention
 and deletion must follow legal and audit requirements, so this is a
-legal decision. The demo keeps expired and revoked consents without a
-time limit.
+legal decision.
 
 Forum, options, working assumption and links: [issue #65](https://github.com/ICTU/GBO-TO/issues/65).
 
@@ -741,9 +727,11 @@ authentication (mTLS, private_key_jwt or both) and its token binding
 (mTLS or DPoP). It also leaves open whether the server fully follows
 FAPI 2.0 with PAR. The question is which profile the Dutch ASIP picks. A
 profile stricter than ETSI excludes QTSPs that implement only ETSI, and
-a QTSP that serves several member states must support every variant. The
-demo uses private_key_jwt and DPoP without PAR, as a demo choice without
-a decision.
+a QTSP that serves several member states must support every variant.
+The working assumption is `private_key_jwt`
+([REQ-88](../requirements/asi.md#req-88)) and DPoP
+([REQ-86](../requirements/asi.md#req-86)). Whether the server requires
+PAR has no working assumption.
 
 Forum, options, working assumption and links: [issue #68](https://github.com/ICTU/GBO-TO/issues/68).
 
@@ -757,8 +745,9 @@ common services of the European Commission, such as the Data Service
 Directory. No document describes how a Dutch ASIP registers its data
 services there, or whether this goes through the Basisinrichting OOTS.
 The question is where QTSPs find the Dutch data services, and who
-registers them. The demo has a stub for the Discover Interface, and the
-ASIP publishes the records itself.
+registers them. In the working assumption, the ASIP publishes the
+records itself ([REQ-99](../requirements/asi.md#req-99)), until a route
+to the EU directory exists.
 
 Forum, options, working assumption and links: [issue #69](https://github.com/ICTU/GBO-TO/issues/69).
 
@@ -785,9 +774,8 @@ A consent binds one consumer, one service with its purpose, and at least
 one data set. The purpose is in the register record, but the consent
 proof does not carry it, so the PDP does not check it. The question is
 whether the proof must bind the purpose or service, and whether the PDP
-must check the admission of the consumer for it. The demo has one
-service per data set, so the difference is not visible there. The
-working assumption is that the service follows from the data set only.
+must check the admission of the consumer for it. The working assumption
+is that the service follows from the data set only.
 
 Forum, options, working assumption and links: [issue #71](https://github.com/ICTU/GBO-TO/issues/71).
 
@@ -796,13 +784,13 @@ Forum, options, working assumption and links: [issue #71](https://github.com/ICT
 - **Status**: open
 
 The ASI allows fuzzy matching only for free text, to accept spelling
-variations, and excludes dates, codes and numbers. The demo normalizes
-white space, case, hyphens and diacritics, but not every kind of value
-tolerates all of these rules. The question is whether the rules differ
-per kind of value, and who sets that kind: the ASIP, the source or the
-EU catalogue. In the demo, every string without a format gets the full
-normalization. Postal code and country code have no format, so they get
-it too, and that conflicts with the requirement.
+variations, and excludes dates, codes and numbers. Normalization of
+white space, case, hyphens and diacritics does not fit every kind of
+value. The question is whether the rules differ per kind of value, and
+who sets that kind: the ASIP, the source or the EU catalogue. If every
+string without a format gets the full normalization, a postal code and a
+country code get it too, because they have no format. That conflicts
+with the requirement.
 
 Forum, options, working assumption and links: [issue #72](https://github.com/ICTU/GBO-TO/issues/72).
 
@@ -828,11 +816,10 @@ Forum, options, working assumption and links: [issue #73](https://github.com/ICT
 LDV allows attributes outside its core only within an approved
 extension. Several GBO components write local GBO attributes, such as
 the consent ID and attestation claims, and that extension has no
-approval. As a result, the demo does not log according to LDV. The
+approval. As a result, those components do not log according to LDV. The
 question is whether the core is enough, or whether GBO must submit an
 extension to Logius for the consent ID that citizen access needs. The
-starting point is core only, but the demo still writes the local
-attributes.
+starting point is core only.
 
 Forum, options, working assumption and links: [issue #74](https://github.com/ICTU/GBO-TO/issues/74).
 
@@ -847,7 +834,7 @@ logged in. The question is in whose name the consent is, whether the
 register records the representative, and who can see and revoke the
 consent. It is also open whether BSNk can make a value for the
 represented person during the login of the representative. There is no
-working assumption, because the demo has no mandates.
+working assumption.
 
 Forum, options, working assumption and links: [issue #75](https://github.com/ICTU/GBO-TO/issues/75).
 
@@ -862,8 +849,7 @@ register knows only FSC Peer IDs and has no accounts or certificates. In
 this design, the registration and review process is with the management
 organization. The question is whether that organization builds or buys
 the facility, or GBO builds a self-service flow on top of the register.
-There is no working assumption, because the demo loads its participants
-into the register in advance.
+There is no working assumption.
 
 Forum, options, working assumption and links: [issue #76](https://github.com/ICTU/GBO-TO/issues/76).
 
@@ -871,14 +857,14 @@ Forum, options, working assumption and links: [issue #76](https://github.com/ICT
 
 - **Status**: open
 
-The functional requirements ask the bronhouder to seal all outgoing
-data sets with a qualified electronic seal, without naming the standard.
-In the ASI, the ASIP already seals every result, and in issuance the
+The functional requirements ask the bronhouder to seal all outgoing data
+sets with a qualified electronic seal, without naming the standard. In
+the ASI, the ASIP already seals every result, and in issuance the
 attestation carries the seal of the issuer. A DvTP source response has
 no seal, and FSC mTLS protects only the transport. The question is
 whether every response gets one seal, which level and format apply, who
 holds the key, and what happens when sealing fails. The starting point
-is one seal for every channel, and in the demo only the ASI seals.
+is one seal for every channel.
 
 Forum, options, working assumption and links: [issue #77](https://github.com/ICTU/GBO-TO/issues/77).
 
@@ -890,8 +876,7 @@ The functional requirements give each consent rule its own validity
 period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
 per source changes the screen, gives the proof a valid-until per source,
-and lets a consent expire for one source only. The demo calls one source
-per consent, so the difference is not visible. The working assumption is
+and lets a consent expire for one source only. The working assumption is
 one validity per consent, equal to the expiry time of the proof.
 
 Forum, options, working assumption and links: [issue #78](https://github.com/ICTU/GBO-TO/issues/78).
@@ -921,8 +906,7 @@ policy language or engine. The reference policy of GBO uses one language
 for one engine. A source with another PDP cannot take it over or show
 equal decisions. The question is how GBO shows independence: rules as
 data, a shared decision test set, or one open language with an exit
-path. There is no decision, and the demo has one engine and one policy
-language.
+path. There is no decision.
 
 Forum, options, working assumption and links: [issue #80](https://github.com/ICTU/GBO-TO/issues/80).
 
@@ -937,6 +921,6 @@ OOTS-V operator extends its facility with the GBO interface. The choice
 decides the route to the source, the regime and evidence for OOTS, and
 the versioned mapping to OOTS-EDM. The PDP knows only the consent and
 PID regimes, so it denies an OOTS request without its own evidence.
-There is no working assumption, because the demo has no OOTS route.
+There is no working assumption.
 
 Forum, options, working assumption and links: [issue #81](https://github.com/ICTU/GBO-TO/issues/81).

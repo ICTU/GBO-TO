@@ -217,8 +217,6 @@ nav:
       - Traceability:
           - How to trace: traceability/index.md
           - Coverage: traceability/coverage.md
-          - Design to demo matrix: traceability/matrix.md
-          - Demo increments: traceability/increments.md
           - Findings (open): traceability/findings.md
           - Findings (closed): traceability/findings-closed.md
           - Open questions: traceability/open-questions.md
