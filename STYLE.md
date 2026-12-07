@@ -79,7 +79,7 @@ unless that is the purpose of the change.
 7. **No Latin abbreviations**: "for example", "that is", name the items
    instead of "etc.".
 8. **No first person** (we, our, us). Name the actor: "the GBO team",
-   "the demo", "this design", "the TO".
+   "this design", "the TO".
 9. **No "not just / not only / not merely"**, no "It is not X, it is Y".
 10. **No and/or, no exclamation marks, no "please", no curly quotes.**
 11. **Dates**: "November 2, 2026" (month spelled out). Never "2 Nov 2026".
@@ -95,9 +95,10 @@ unless that is the purpose of the change.
 - **Present tense** for behavior. Simple past for history ("PR #363
   removed the property").
 - **Timeless wording**: no "currently, now, recently, soon, latest, at
-  present, not yet, new" to describe behavior. Anchor to the demo
-  release: "In demo v0.9.0, …", "not built in demo v0.9.0", or give the
-  date. "Not yet" → "not built", "open", or "no decision".
+  present, not yet, new" to describe behavior. State what the design
+  demands, not what an implementation does. If the design has no
+  decision, write "open" and link the open question. Give a date for
+  history. "Not yet" → "open" or "no decision".
 - **No directional words**: "the following", "the preceding", not
   above/below. For limits write "more than / less than".
 - **One new fact per sentence. Paragraphs: six sentences at most.**
@@ -157,7 +158,6 @@ unless that is the purpose of the change.
 | toestemming | consent | permission |
 | toestemmingsbewijs | consent proof (verified); consent token (the JWT before verification) | — |
 | increment (SL-NN) | demo increment | slice |
-| demo baseline | gbo-demo v0.9.0, "the demo" | "the current demo", "now" |
 
 The TO is written in English. Use the English term from the
 [glossary](docs/glossary.md) for every domain concept. On the first use

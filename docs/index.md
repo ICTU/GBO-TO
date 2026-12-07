@@ -13,15 +13,14 @@ must do, see the [PSA introduction](https://ictu.github.io/GBO-PSA/main/)
 and the
 [GO solution direction](https://ictu.github.io/GBO-GO/main/#2-voorgestelde-oplossingsrichting).
 
-## Baseline: the demo at v0.9.0
+## Design and verification
 
-The reference implementation
-[gbo-demo](https://github.com/ICTU/GBO-demo) is the ground truth for the
-behavior of GBO. This version of the TO is pinned to demo tag
-[v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0) (November 2, 2026).
-Every statement about behavior links to code or a test at that tag.
-Each divergence between the design and the implementation has a record
-in one of these places:
+The TO is the reference for what GBO builds. It states behavior as the
+design demands it. It does not describe or link to an implementation.
+Each requirement names how it is verified: by test, inspection,
+demonstration, or analysis. The build proves a requirement with a test
+that carries the ID of the requirement. Each divergence from the PSA or
+the GO has a record in one of these places:
 
 - an [architecture decision](decisions/index.md),
 - a [finding](traceability/findings.md),
@@ -136,7 +135,7 @@ The TO has three primary audiences:
 
 ## Document chain
 
-The TO is level 3 in a chain of five documents:
+The TO is level 3 in a chain of four documents:
 
 | Level | Document | Role |
 |---|---|---|
@@ -144,7 +143,8 @@ The TO is level 3 in a chain of five documents:
 | 1 | [Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/) | System-level solution shape and interaction patterns |
 | 2 | [Projectstartarchitectuur](https://ictu.github.io/GBO-PSA/main/) | Normative principles, frameworks, capabilities, and open decisions |
 | 3 | Technisch Ontwerp (this document) | Technical design of components and interfaces, with requirements and traceability |
-| 4 | [gbo-demo](https://github.com/ICTU/GBO-demo) at [v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0) | Reference implementation, ground truth for the behavior of GBO |
+
+The TO is the input for the build.
 
 ## Traceability
 
