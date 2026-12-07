@@ -40,7 +40,7 @@ The following scenarios test the integrity of consent:
 | QS-13 | The status service of the register does not answer | Deny (fail closed). Rule code `CONSENT_STATUS_UNAVAILABLE`, and the consumer sees `ACCESS_DENIED`. |
 | QS-14 | A consumer puts a literal BSN in the query under a valid consent | Deny. Rule code `CONSTRAINT_MISMATCH` ([REQ-79](requirements/pseudonymization.md#req-79)). |
 | QS-15 | A request carries two consent proofs | Deny. The PDP picks neither proof. Rule code `CONSENT_CONTEXT_INVALID`. |
-| QS-16 | A citizen revokes an expired or already revoked consent | The backend refuses the revocation with `CONSENT_NOT_REVOCABLE` ([REQ-109](requirements/consent.md#req-109)). Fails in demo v0.9.0: the backend answers 200 ([R31](risks.md#r31)). |
+| QS-16 | A citizen revokes an expired or already revoked consent | The backend refuses the revocation with `CONSENT_NOT_REVOCABLE` ([REQ-109](requirements/consent.md#req-109)). |
 
 ## Admission and integrators
 
@@ -53,7 +53,7 @@ The following scenarios test admission and integrators:
 | QS-19 | The admission register is missing from the PDP data | The contract stays proposed. Reason `ADMISSION_REGISTER_UNAVAILABLE`. The reason is not "party unknown". |
 | QS-20 | An integrator proposes a delegated contract for a provider for which it has no registered integration | The contract stays proposed. Reason `DELEGATION_NOT_REGISTERED`. |
 | QS-21 | An integrator calls for a provider without a mandate, or the register is unavailable | Deny. Rule code `INTEGRATOR_NOT_REGISTERED`, or `INTEGRATOR_REGISTER_UNAVAILABLE` ([REQ-106](requirements/consent.md#req-106)). |
-| QS-22 | A suspended consumer with an existing contract sends a query under a valid consent | Deny ([REQ-110](requirements/admission.md#req-110)). Fails in demo v0.9.0: the request passes until the contract is revoked. |
+| QS-22 | A suspended consumer with an existing contract sends a query under a valid consent | Deny ([REQ-110](requirements/admission.md#req-110)). See [R33](risks.md#r33). |
 
 ## Privacy
 
@@ -63,10 +63,10 @@ The following scenarios test privacy:
 |---|---|---|
 | QS-23 | A DvTP consumer asks for income data under a consent | The consumer request names the subject with the placeholder `consent:identity`. The request, the PDP input, and the ADL hold no citizen identifier ([REQ-20](requirements/pseudonymization.md#req-20)). |
 | QS-24 | The proof carries a value made for another OIN | The source gateway refuses the value and does not forward the request ([REQ-80](requirements/pseudonymization.md#req-80)). |
-| QS-25 | A consumer tries to reach a source gateway or a source API directly | Unreachable ([REQ-81](requirements/pseudonymization.md#req-81)). Partly met in demo v0.9.0: Docker Compose isolates the gateways, but the source APIs share networks with consumers ([R25](risks.md#r25)). |
+| QS-25 | A consumer tries to reach a source gateway or a source API directly | Unreachable ([REQ-81](requirements/pseudonymization.md#req-81)). See [R25](risks.md#r25). |
 | QS-26 | A consent record is read from the register | The record holds no BSN and no per-party value. The register keeps PI and PP under the `subject_ref` of the portal, and no consent answer carries them ([REQ-69](requirements/pseudonymization.md#req-69)). |
-| QS-27 | Two sources get values for the same citizen | The values differ per recipient and cannot be linked. Not demonstrated in demo v0.9.0: the BSNk mock does not encrypt, and the demo sources share one OIN. |
-| QS-28 | An EUDI or ASI request reaches the PDP | The PDP input and both decision logs hold no BSN ([REQ-60](requirements/logging-audit.md#req-60)). Fails in demo v0.9.0 ([R22](risks.md#r22)). |
+| QS-27 | Two sources get values for the same citizen | The values differ per recipient and cannot be linked. Each source has its own decryption component and its own OIN. |
+| QS-28 | An EUDI or ASI request reaches the PDP | The PDP input and both decision logs hold no BSN ([REQ-60](requirements/logging-audit.md#req-60)). See [R22](risks.md#r22). |
 | QS-29 | A component writes an LDV record that contains a valid BSN anywhere | The logbook refuses the record. |
 
 ## Traceability and audit
@@ -78,9 +78,9 @@ The following scenarios test traceability and audit:
 | QS-30 | A caller sends both `traceparent` and `Fsc-Transaction-Id` | The component takes the trace ID from `traceparent`. The transaction ID is recorded next to it ([REQ-55](requirements/logging-audit.md#req-55)). |
 | QS-31 | An auditor reads all processing records of one request | Each logbook returns the records of that trace ([REQ-72](requirements/logging-audit.md#req-72)). |
 | QS-32 | The logbook is unavailable while a request runs | The request is served. Later, the outbox delivers the record once ([REQ-72](requirements/logging-audit.md#req-72)). |
-| QS-33 | An auditor holds a transaction ID and looks for the ADL record | The ADL record carries the trace ID and the transaction ID ([REQ-71](requirements/logging-audit.md#req-71)). Partly met in demo v0.9.0: behind the FSC Inway, the record has neither. The reader finds the record through the stored request header ([R23](risks.md#r23)). |
-| QS-34 | An auditor asks which policy version made the decision | The ADL record names the policy version ([REQ-59](requirements/logging-audit.md#req-59)). Fails in demo v0.9.0. |
-| QS-35 | A citizen asks which parties processed data under one consent | The answer is available per consent. Partly met in demo v0.9.0: each controller can answer from its logbook, but the citizen view per consent is not built ([R19](risks.md#r19)). |
+| QS-33 | An auditor holds a transaction ID and looks for the ADL record | The ADL record carries the trace ID and the transaction ID ([REQ-71](requirements/logging-audit.md#req-71)). See [R23](risks.md#r23). |
+| QS-34 | An auditor asks which policy version made the decision | The ADL record names the policy version ([REQ-59](requirements/logging-audit.md#req-59)). See [R23](risks.md#r23). |
+| QS-35 | A citizen asks which parties processed data under one consent | The answer is available per consent. Each controller can answer from its logbook. A view per consent is open ([R19](risks.md#r19)). |
 
 ## EUDI issuance
 
@@ -89,7 +89,7 @@ The following scenarios test EUDI issuance:
 | # | Scenario | Expected outcome |
 |---|---|---|
 | QS-36 | A caller outside the designated issuers asks for an attestation | Deny. Rule code `ACTOR_NOT_ALLOWED`. |
-| QS-37 | A caller posts a BSN to the adapter callback without the issuance server | Refused ([REQ-45](requirements/eudi-issuance.md#req-45)). Fails in demo v0.9.0: the callback is unauthenticated ([R5](risks.md#r5)). |
+| QS-37 | A caller posts a BSN to the adapter callback without the issuance server | Refused ([REQ-45](requirements/eudi-issuance.md#req-45)). See [R5](risks.md#r5). |
 | QS-38 | A source has no certificate set | Only that source is blocked. Other sources keep working ([REQ-58](requirements/eudi-issuance.md#req-58)). |
 | QS-39 | The source metadata endpoint is unavailable | The last candidate stays in use within the stale grace ([REQ-66](requirements/sources-identity.md#req-66)). |
 | QS-40 | A published Type Metadata version is fetched twice | The responses are byte-identical, and `vct#integrity` matches. |
@@ -108,28 +108,15 @@ The following scenarios test the Authentic Source Interface:
 | QS-46 | The source holds no value, or the chain fails | No value gives `Unknown`. A failed chain gives an error, never `Unknown` ([REQ-84](requirements/asi.md#req-84), [REQ-93](requirements/asi.md#req-93)). |
 | QS-47 | A retrieve asks for an attribute for which the source has no value | 404. No partial result ([REQ-101](requirements/asi.md#req-101)). |
 | QS-48 | A QTSP reads the discovery records of the ASIP | Each record leads to the data service endpoint, its contract, and the authorization server metadata ([REQ-99](requirements/asi.md#req-99), [REQ-100](requirements/asi.md#req-100)). |
-| QS-49 | A QTSP without `QEAA_Provider` in the register registers, or loses the entitlement later | Registration refused (`unapproved_software_statement`). After a withdrawal, the next re-check deactivates the client ([REQ-88](requirements/asi.md#req-88), [REQ-89](requirements/asi.md#req-89)). If the register is unreachable, the client stays active ([R27](risks.md#r27)). |
+| QS-49 | A QTSP without `QEAA_Provider` in the register registers, or loses the entitlement later | Registration refused (`unapproved_software_statement`). After a withdrawal, the next re-check deactivates the client ([REQ-88](requirements/asi.md#req-88), [REQ-89](requirements/asi.md#req-89)). The behavior when the register is unreachable is open ([Q-34](traceability/open-questions.md#q-34), [R27](risks.md#r27)). |
 | QS-50 | The wallet returns on the same device but in another browser | Refused before the verifier is asked. |
 | QS-51 | An FSC peer other than the ASIP asks for BRP personal data under the PID regime | Deny. Rule code `ACTOR_NOT_ALLOWED`. ASI0001 judges service `brp` only. |
-| QS-52 | The QTSP holds the access token | The QTSP cannot read the BSN ([F-86](traceability/findings.md#f-86)). Fails in demo v0.9.0 ([R26](risks.md#r26)). |
-
-The ETSI conformance matrix
-`etsi-ts-119478.yaml`
-gives each ETSI TS 119 478 requirement a status and the tests that hold
-it. The CI check fails in each of these cases:
-
-- A requirement ID has no entry.
-- A status lacks what it requires.
-- A named test does not exist.
-
-One entry has the status `failing`: fuzzy matching against a response
-without a value ([R30](risks.md#r30)).
+| QS-52 | The QTSP holds the access token | The QTSP cannot read the BSN ([F-86](traceability/findings.md#f-86)). See [R26](risks.md#r26). |
 
 ## Open quality targets
 
 Availability, capacity, and performance targets have no scenarios in
-this version of the TO. By design, the demo runs one instance of each
-component. For more information, see the
+this version of the TO. For more information, see the
 [availability model](deployment.md#availability-model). Two targets are
 open:
 

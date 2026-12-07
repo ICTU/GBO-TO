@@ -144,7 +144,7 @@ transports:
 |---|---|---|---|
 | `fsc` | Fixed path `/.well-known/gbo`, through a separate FSC metadata service | The data service in the document, under its contract | The intended form |
 | `file` | A document in the metadata directory of the operator | Not possible: a file cannot answer a query | A source without its own endpoint, as a temporary exception that needs the agreement of the bronhouder ([AV-08](../../requirements/admission.md#av-08)) |
-| `unsecured` | An absolute HTTP or HTTPS URL, without FSC headers or redirects | An absolute URL | Local demonstrations only |
+| `unsecured` | An absolute HTTP or HTTPS URL, without FSC headers or redirects | An absolute URL | Not admissible in a deployment |
 
 The reconciler refuses `fsc` metadata with `unsecured` data. The registry
 reports one authentication flag per leg. With one flag for both legs, an

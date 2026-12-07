@@ -14,8 +14,8 @@ GBO has the same shape as in the
 [Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/#overzicht-voorgestelde-oplossing):
 external parties use one of the channels, and every channel reaches the
 source through GBO Basis. The following figure shows who is on the other
-side of each interface in gbo-demo v0.9.0. Dashed blocks are designed but
-not built. Click a block to zoom in.
+side of each interface. Dashed: no accepted decision. Click a block to
+zoom in.
 
 ```mermaid
 flowchart TB
@@ -89,7 +89,7 @@ flowchart TB
 ```
 
 *Figure 1: The system context. Thick lines: the path of a data request.
-Dashed: designed, not built.*
+Dashed: no accepted decision.*
 {: .caption }
 
 Inside the boundary, the PDP is the hub. It reads two registers, writes
@@ -162,8 +162,8 @@ Four points in these diagrams are easy to misread:
   the source gateway calls BSNk. The source reads its own value with
   its own decryption component
   ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)).
-- The PDP gets the consent status over FSC: from its own Outway (peer
-  `…0800`) to the register's Inway (peer `…0700`). Only the public keys
+- The PDP gets the consent status over FSC: from its own Outway to the
+  register's Inway. Only the public keys
   come directly from the register
   ([ADR-0032](decisions/0032-consent-proof.md)).
 - The QTSP is not an FSC participant. It is an OAuth client of the ASI
@@ -172,15 +172,15 @@ Four points in these diagrams are easy to misread:
   ([F-87](traceability/findings.md#f-87),
   [ADR-0037](decisions/0037-asi-oauth-front-door.md)).
 - The ASI has four roles. GBO provides the ASIP and the authorization
-  server. The Discover Interface and the QTSP are external. For these two
-  roles, the demo has a stub and a reference client. It is open who
+  server. The Discover Interface and the QTSP are external. It is open who
   operates the ASIP and the authorization server
   ([Q-37](traceability/open-questions.md#q-37)).
 
 ## Interface inventory {#koppelvlak-inventory}
 
 Every interface has a row in one of the tables in the following sections.
-A row gives the standard that the interface follows. Rows marked *designed* are not built in demo v0.9.0.
+A row gives the standard that the interface follows. The last table lists
+the interfaces of the outline routes.
 
 ### DvTP consent
 
@@ -189,12 +189,12 @@ The DvTP consent chain uses these interfaces:
 | Interface | Between | Protocol and standard |
 |---|---|---|
 | Consent initiation | Consumer → consent portal (toestemmingsportaal), and back | HTTPS redirect with consumer, scopes, purpose, and return URL. The return carries the consent proof in the URL fragment, or `status=denied` ([REQ-37](requirements/consent.md#req-37), [REQ-119](requirements/consent.md#req-119)). |
-| Citizen login | Citizen ↔ consent portal | DigiD (mock): the citizen types a test BSN, and the backend signs a portal token with the BSN in `sub`. Real DigiD gives the identity in an assertion ([REQ-24](requirements/consent.md#req-24)). |
+| Citizen login | Citizen ↔ consent portal | DigiD through MijnOverheid. The portal backend gets the identity from the login ([REQ-24](requirements/consent.md#req-24)). How the login delivers it is open ([Q-50](traceability/open-questions.md#q-50)). |
 | Consent registration | Portal backend ↔ consent register (toestemmingsregister) | REST: `POST /consents`, `GET /consents?subject_ref=…`, `GET` and `DELETE /consents/{id}`, `GET` and `PUT /subjects/{ref}/polymorphic`. No BSN crosses this interface ([REQ-23](requirements/consent.md#req-23), [REQ-39](requirements/consent.md#req-39)). |
-| BSNk PP | Portal backend → BSNk | `/v2/activate`, `/v2/transform`, and `/v2/bsn-authorisation-list`. The mock follows the BSNk interface as JSON and does not encrypt. Production BSNk uses SOAP with PKIoverheid ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). |
+| BSNk PP | Portal backend → BSNk | Activate, Transform, and BSN authorization list. SOAP over mutual TLS with PKIoverheid ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). |
 | Consent proof | Consumer → Inway → PDP and source gateway | Signed JWT `gbo-consent+jwt` (ES256) in the `X-GBO-Consent-Token` header, with `encrypted_subject` per source. The query names the subject with the placeholder `consent:identity` or `consent:pseudonym` ([REQ-79](requirements/pseudonymization.md#req-79), [AV-05](requirements/admission.md#av-05)). |
 | Consent keys | PDP → consent register | `GET /.well-known/jwks.json`, cached for 300 s |
-| Consent status | PDP Outway (`…0800`) → register Inway (`…0700`) | FSC service `consent-status`: `GET /consents/{id}/status` on a status-only listener, with no cache and a 2 s timeout. The register refuses a call without an FSC peer ([REQ-76](requirements/consent.md#req-76)). |
+| Consent status | PDP Outway → register Inway | FSC service `consent-status`: `GET /consents/{id}/status` on a status-only listener, with no cache and a short timeout. The register refuses a call without an FSC peer ([REQ-76](requirements/consent.md#req-76)). |
 
 ### Authorization and FSC
 
@@ -225,11 +225,10 @@ EUDI issuance uses these interfaces:
 | Interface | Between | Protocol and standard |
 |---|---|---|
 | Wallet issuance | EUDI wallet ↔ issuance server | OpenID4VCI with OpenID4VP disclosure, SD-JWT VC (`dc+sd-jwt`) |
-| Attestation data | Issuance server → EUDI adapter | `POST /attestations/{source_id}/{type_id}` over public HTTPS. In demo v0.9.0, this route has no caller authentication ([REQ-45](requirements/eudi-issuance.md#req-45)). |
-| Offer catalog | Frontends ← EUDI adapter | `GET /eudi-offers.json`. If a source is stale, the adapter returns 503. |
+| Attestation data | Issuance server → EUDI adapter | `POST /attestations/{source_id}/{type_id}` over public HTTPS. The callback must be authenticated ([REQ-45](requirements/eudi-issuance.md#req-45)). |
+| Offer catalog | Frontends ← EUDI adapter | `GET /eudi-offers.json`. A source past its grace period has no offers ([REQ-66](requirements/sources-identity.md#req-66)). |
 | Type metadata | Wallet ecosystem ← EUDI adapter | `GET /types/{source-id}/{type-id}/v{n}`, immutable, `vct#integrity` |
 | Source registry | EUDI adapter, issuance init step, ASIP ← source registry | PostgreSQL, read-only role on releases and the active pointer |
-| QTSP test statement | Issuance server → reference QTSP | Callback on a secret path over CA-pinned HTTPS (use case `qtsp-attestation`). Demo scaffolding. |
 
 ### Authentic Source Interface
 
@@ -241,12 +240,12 @@ The Authentic Source Interface uses these interfaces:
 | ASI contract | QTSP ← ASIP | ETSI Annex B OpenAPI with completions. `x-oauth-authorization-server` names the authorization server ([REQ-100](requirements/asi.md#req-100)). |
 | ASI server metadata | QTSP, ASIP ← authorization server | RFC 8414 metadata and JWKS |
 | QTSP registration | QTSP → authorization server | RFC 7591 `POST /register` with a software statement sealed by the QTSP certificate (`x5c`, `registryURI`) ([REQ-88](requirements/asi.md#req-88)) |
-| Entitlement lookup | Authorization server → register of relying parties | Lookup on `registryURI` for the entitlement `QEAA_Provider` (CIR 2025/848). The demo reads a stub file ([F-85](traceability/findings.md#f-85)). |
+| Entitlement lookup | Authorization server → register of relying parties | Lookup on `registryURI` for the entitlement `QEAA_Provider` (CIR 2025/848). The register and its API do not exist ([F-85](traceability/findings.md#f-85)). |
 | ASI authorization | Citizen browser ↔ authorization server ↔ QTSP | OAuth 2.0 code flow, PKCE S256, RFC 8707 `resource` (exactly one data service), optional RFC 9396 `authorization_details` ([REQ-90](requirements/asi.md#req-90), [REQ-95](requirements/asi.md#req-95)) |
-| Citizen identification | Wallet ↔ wallet verifier ↔ authorization server | OpenID4VP, PID `urn:eudi:pid:nl:1`. A DigiD mock is the second means ([REQ-102](requirements/asi.md#req-102)). |
+| Citizen identification | Wallet ↔ wallet verifier ↔ authorization server | OpenID4VP, PID `urn:eudi:pid:nl:1`. DigiD is the second means ([REQ-102](requirements/asi.md#req-102)). |
 | ASI token | Authorization server → QTSP → ASIP | RFC 9068 JWT (ES256), DPoP (RFC 9449), `private_key_jwt` ([REQ-86](requirements/asi.md#req-86), [REQ-87](requirements/asi.md#req-87)) |
 | ASI verify and retrieve | QTSP ↔ ASIP | ETSI TS 119 478 clauses 6.1.1 and 6.1.2 at `/<ds>/authsrc-api/verify` and `/retrieve`. Errors follow RFC 9457. The seal is in `X-JWS-Signature` (detached JWS) ([REQ-83](requirements/asi.md#req-83), [REQ-112](requirements/asi.md#req-112)). |
-| ASIP source query | ASIP Outway (`…1200`) ↔ provider Inway | FSC and AuthZEN (rule ASI0001). One GraphQL query per request. |
+| ASIP source query | ASIP Outway ↔ provider Inway | FSC and AuthZEN (rule ASI0001). One GraphQL query per request. |
 | ASI source description | Reconciler ← source, and ASIP ← source registry | `gbo-source-metadata` 1.1, capability `asi`. The ASIP reads a release snapshot. |
 
 ### Logging and audit
@@ -255,32 +254,32 @@ Logging and audit use these interfaces:
 
 | Interface | Between | Protocol and standard |
 |---|---|---|
-| Decision records | PDP → ADL, and reader → ADL | Logius ADL in Postgres `ftv_adl`. Readers use a SELECT-only role ([REQ-71](requirements/logging-audit.md#req-71)). |
+| Decision records | PDP → ADL, and reader → ADL | Logius ADL. Readers use a read-only role ([REQ-71](requirements/logging-audit.md#req-71)). |
 | Processing records | Component → logbook of its controller | LDV v1.0.0 write, `POST /logboek/records`, over HTTPS with JSON and a bearer write token ([REQ-72](requirements/logging-audit.md#req-72)) |
 | Processing-record read | Auditor, portal → logbook | LDV read extension, `POST /data-processing-operations` on trace ID, processing activity, or data subject. A read is possible with a read token only. |
-| Transaction logs | Auditors ← txlog of each peer | FSC txlog API, `GET /v1/logs` over mTLS. The demo reads the txlog API inside each organization. Access in production is an open question ([F-42](traceability/findings-closed.md#f-42), [Q-08](traceability/open-questions.md#q-08)). |
+| Transaction logs | Auditors ← txlog of each peer | FSC txlog API, `GET /v1/logs` over mTLS. Access for auditors is open ([F-42](traceability/findings-closed.md#f-42), [Q-08](traceability/open-questions.md#q-08)). |
 | Trace context | Every component → next hop | W3C `traceparent`. `Fsc-Transaction-Id` is recorded next to it ([REQ-55](requirements/logging-audit.md#req-55)). |
 | Telemetry | All services → collector | OpenTelemetry OTLP |
 
-### Designed
+### Outline routes
 
-Two interfaces are designed but not built in demo v0.9.0:
+The outline routes use two interfaces:
 
 | Interface | Between | Protocol and standard |
 |---|---|---|
-| OOTS evidence exchange | EU access points ↔ OOTS adapter | AS4/eDelivery and OOTS-EDM. This interface is *designed*. For more information, see [ADR-0020](decisions/0020-as4-bridge-for-oots.md) and [Q-79](traceability/open-questions.md#q-79). |
-| Government data request | Government consumer ↔ bronhouder Inway | FSC with its own positive evidence. This interface is *designed*. For more information, see [design-level scenarios](runtime/design-level.md). |
+| OOTS evidence exchange | EU access points ↔ OOTS adapter | AS4/eDelivery and OOTS-EDM. For more information, see [ADR-0020](decisions/0020-as4-bridge-for-oots.md) and [Q-79](traceability/open-questions.md#q-79). |
+| Government data request | Government consumer ↔ bronhouder Inway | FSC with its own positive evidence. For more information, see [outline scenarios](runtime/design-level.md). |
 
 ## Scope
 
-The demo implements three routes end to end, at demo grade:
+Three routes are detailed:
 
 1. The DvTP query under consent, with an integrator variant and the LVG
    pilot as a second consumer and source.
 2. EUDI issuance of PuB-EAA attestations.
 3. ASI verification and retrieval for QTSPs (ETSI TS 119 478 clause 6.1).
 
-Two routes are design-level: SDG-OOTS and Gov-to-Gov. The
+Two routes are outlines: SDG-OOTS and Gov-to-Gov. The
 [runtime view](runtime/index.md) has a scenario for each.
 
 This design covers the following parts of the system:
@@ -303,11 +302,6 @@ The following parts are out of scope:
 - the relying-party side of wallet presentations, which touches no GBO
   infrastructure
 - the EU OOTS common services
-
-The developer tooling of the demo is scaffolding: the developer portal,
-the consumer mocks, `keyper-mock`, and the reference QTSP. This tooling is
-outside the target architecture. The [deployment view](deployment.md) marks
-each unit as target architecture or scaffolding.
 
 ## Traceability
 
@@ -338,5 +332,6 @@ each unit as target architecture or scaffolding.
   [F-85](traceability/findings.md#f-85) (open),
   [F-87](traceability/findings.md#f-87) (open)
 - Open questions: [Q-08](traceability/open-questions.md#q-08),
+  [Q-50](traceability/open-questions.md#q-50),
   [Q-37](traceability/open-questions.md#q-37),
   [Q-79](traceability/open-questions.md#q-79)
