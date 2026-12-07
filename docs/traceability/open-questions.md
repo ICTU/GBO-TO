@@ -486,9 +486,10 @@ register and the portal backend become one system or two, and which
 party is the BSNk participant. The answer matters because a polymorphic
 value must not leave the party that requested it. With two systems at
 different parties, the register cannot store those values, and citizen
-recognition needs another route. In the working assumption, the portal
-backend requests the values at BSNk and the register stores them, under
-one participant.
+recognition needs another route. In the working assumption
+([route D](../requirements/pseudonymization.md#route-d)), the register
+derives the reference and asks BSNk for the values. Whether register and
+backend stay two systems is open.
 
 Forum, options, working assumption and links: [issue #51](https://github.com/ICTU/GBO-TO/issues/51).
 
