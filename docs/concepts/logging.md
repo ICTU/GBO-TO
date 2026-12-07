@@ -220,6 +220,12 @@ The client holds the parts that are the same everywhere: configuration,
 the acknowledged write, trace and span IDs, and the attribute map. It
 also decodes FSC claims and derives the data subject.
 
+GBO builds one logbook in production. For deliveries under a legal
+basis, GBO ships a delivery logbook as part of a reference component. The source runs that
+logbook as its own
+([ADR-0046](../decisions/0046-data-usage-index.md),
+[Data usage](../runtime/data-usage.md#the-reference-component)).
+
 Each record carries five elements:
 
 - Trace context, as defined in

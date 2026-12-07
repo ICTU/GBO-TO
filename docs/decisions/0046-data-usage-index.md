@@ -55,8 +55,12 @@ The decision has six parts:
    record. A registration without a record gives no use. If the register cannot reach the index or a logbook, it tells the
    citizen that the list is incomplete. It does not show an empty list.
 6. The obligation lies with the source
-   ([AV-17](../requirements/admission.md#av-17)). GBO offers the source
-   gateway (bron-sidecar) as a reference implementation. A source can also build the same behavior itself.
+   ([AV-17](../requirements/admission.md#av-17)). GBO offers a reference
+   component: the source gateway (bron-sidecar), a delivery logbook with
+   the LDV read extension, and a reference rule for its PDP. A
+   source can use the component, and it can also build the same behavior
+   itself. The source runs and owns the delivery logbook as its own
+   controller.
 
 This decision does not settle four points:
 
@@ -124,6 +128,12 @@ This decision does not settle four points:
   that deviation stays is [Q-86](../traceability/open-questions.md#q-86).
 - The name allows legal bases other than consent. Today the index
   accepts only `consent`.
+- With the reference component, the citizen sees only the deliveries
+  that pass through the source gateway. The other processings of the
+  source stay in its own logbook, and the index does not point to them.
+- GBO ships a logbook for the deliveries. This is an exception to the
+  rule in [ADR-0026](0026-ldv-integration.md) that GBO ships only the
+  client. Each controller still owns its logbooks.
 
 ## Traceability
 
