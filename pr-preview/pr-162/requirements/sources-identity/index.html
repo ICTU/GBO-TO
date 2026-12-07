@@ -4767,10 +4767,7 @@ mechanism.</p>
     <a href="../../decisions/0017-gbo-simple-v1/">ADR 0017</a>,
     <a href="../../decisions/0039-asi-source-described-attributes/">ADR 0039</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The requirement is built for EUDI issuance and, since #592, for the
-    <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The Source Registry is a shared module in
-    <code>services/source-registry</code>. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> reads the active release every 5
-    seconds.</li>
+<li>The requirement applies to EUDI issuance and to the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
 <li>The <code>eudi</code> capability describes each attestation with <code>type_id</code>,
     <code>type_version</code>, <code>offers</code>, <code>graphql</code>, <code>mapping_profile</code>, <code>display</code>,
     and <code>claims</code>. Each claim has one <code>gbo-simple-v1</code> rule in <code>source</code>, a
