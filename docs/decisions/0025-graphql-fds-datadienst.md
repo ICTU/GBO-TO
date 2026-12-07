@@ -4,7 +4,6 @@
 - Date: 2026-08-24
 - Satisfies: [D-08](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [D-13](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [PSA: REST versus GraphQL note](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Deliberation: reference architecture v0.6.2, gap 4 (archived and unpublished)
-- Implemented in: not applicable (standardization action)
 
 ## Context and problem statement
 
@@ -21,7 +20,7 @@ and Forum Standaardisatie processes. The proposal includes a
 Digikoppeling GraphQL profile. The proposal positions GraphQL as follows:
 
 - GraphQL runs over FSC, and the transport does not change.
-- The iWlz/nID production deployment and gbo-demo are the precedent.
+- The iWlz/nID production deployment is the precedent.
 - The AuthZEN mapping of the query structure to the authorization input
   is the enforcement story.
 

@@ -4,7 +4,6 @@
 - Date: 2026-08-24 (ported from reference architecture v0.6.2)
 - Satisfies: [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Deliberation: Reference architecture v0.6.2, component architecture "GraphQL schema registry and scope-driven field authorization", and its GraphQL + PBAC proposal (archived and unpublished)
-- Implemented in: superseded before implementation
 
 ## Context and problem statement
 
@@ -33,4 +32,3 @@ The intent stays the same: the query is the authorization object.
 - Requirements: [REQ-17](../requirements/authorization.md#req-17)
 - Findings: [F-25](../traceability/findings-closed.md#f-25) (closed)
 - Open questions: [Q-14](../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-03a](../traceability/increments.md#sl-03a) (done)

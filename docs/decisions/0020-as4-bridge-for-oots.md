@@ -1,10 +1,9 @@
 # ADR-0020: AS4 bridge for SDG-OOTS
 
-- Status: accepted (not implemented in gbo-demo v0.9.0)
+- Status: accepted
 - Date: 2026-08-24 (ported from the reference architecture)
 - Satisfies: [S08](https://ictu.github.io/GBO-PSA/main/capabilities/#s08-oots-adapter), [GO pattern B](https://ictu.github.io/GBO-GO/main/#patroon-b-grensoverschrijdend-verzoek-via-oots), SDG regulation (EU 2018/1724)
 - Deliberation: Reference architecture v0.6.2, decision 7 and OOTS bridge (archived and unpublished)
-- Implemented in: not implemented. gbo-demo v0.9.0 has no implementation.
 
 ## Context and problem statement
 

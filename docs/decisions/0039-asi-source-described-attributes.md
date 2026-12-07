@@ -1,18 +1,9 @@
 # ADR-0039: ASI attributes described by the source (`asi` capability in source metadata)
 
-- Status: accepted, partly implemented. In demo v0.9.0, the authorization server takes its resource list from configuration ([ICTU/GBO-demo#592](https://github.com/ICTU/GBO-demo/issues/592) is open).
+- Status: accepted
 - Date: 2026-11-02
 - Satisfies: [S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus), [S07](https://ictu.github.io/GBO-PSA/main/capabilities/#s07-gegevensontsluiting), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
-- Deliberation: [Q-38](../traceability/open-questions.md#q-38), and demo [ICTU/GBO-demo#592](https://github.com/ICTU/GBO-demo/issues/592) steps 1 to 5, up to [PR #624](https://github.com/ICTU/GBO-demo/pull/624)
-- Implemented in:
-    - `asiCapability` in [gbo-source-metadata-v1.schema.json#L95](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-source-metadata-v1.schema.json#L95).
-    - The attribute catalogue [schemas/asi-attributes.json](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json).
-    - The mapping module [services/asi-mapping](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-mapping).
-    - The validation by the reconciler in [source_registration.go#L396-L406](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registration.go#L396-L406).
-    - The release snapshot in [services/source-registry/asisnapshot](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/source-registry/asisnapshot).
-    - The query per request in [verification/service.go#L238-L268](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L238-L268) and [plan.go#L22-L35](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-mapping/plan.go#L22-L35).
-    - The BRP description in [gbo-source-metadata.json#L204](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/config/gbo-source-metadata.json#L204).
-    - The rules in [docs/source-onboarding.md#L391-L487](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/source-onboarding.md#L391-L487).
+- Deliberation: [Q-38](../traceability/open-questions.md#q-38)
 
 ## Context and problem statement
 
@@ -22,10 +13,9 @@ Per data service, the ASIP must know three things:
 - Which source fields make each attribute.
 - How to ask for these fields.
 
-The first demo ASIP had this knowledge in code, as a BRP adapter. That
-breaks [REQ-64](../requirements/sources-identity.md#req-64): a GBO
-component works only with the description that the source publishes
-itself. With the adapter, a new source needs a code change in the ASIP.
+An ASIP with this knowledge in code breaks
+[REQ-64](../requirements/sources-identity.md#req-64). A GBO component
+works only with the description that the source publishes itself. With the adapter, a new source needs a code change in the ASIP.
 
 [Q-38](../traceability/open-questions.md#q-38) named three options: code,
 GBO configuration, or a description that the source publishes. On
@@ -101,12 +91,11 @@ The decision has seven parts:
 - Onboarding validates the form only. It does not validate against the
   GraphQL schema of the source. It also does not check whether the
   policy of the source allows the selection. A difference shows at the
-  first request. A demo test holds the BRP description against rule
-  ASI0001.
-- The ASIP still normalizes a code without a `format`, such as a
-  nationality or a postal code. For codes, demo v0.9.0 does not meet
-  [REQ-113](../requirements/asi.md#req-113)
-  ([Q-70](../traceability/open-questions.md#q-70)).
+  first request.
+- How the ASIP tells a code without a `format`, such as a nationality
+  or a postal code, apart from free text is open
+  ([REQ-113](../requirements/asi.md#req-113),
+  [Q-70](../traceability/open-questions.md#q-70)).
 - The shape of name and address is provisional
   ([Q-71](../traceability/open-questions.md#q-71)).
 
@@ -114,11 +103,8 @@ The decision has seven parts:
 
 These points are open:
 
-- The authorization server takes its data services from
-  `AZSP_RESOURCES`
-  ([main.go#L105](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main.go#L105)),
-  and not from the descriptions. This is the open part of
-  [ICTU/GBO-demo#592](https://github.com/ICTU/GBO-demo/issues/592).
+- The authorization server takes its data services from the
+  descriptions of the sources.
 - The identifiers and value schemas move to the EU catalogue of
   attributes when it exists
   ([Q-31](../traceability/open-questions.md#q-31)).
@@ -142,5 +128,3 @@ These points are open:
   [Q-38](../traceability/open-questions.md#q-38),
   [Q-70](../traceability/open-questions.md#q-70),
   [Q-71](../traceability/open-questions.md#q-71)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28),
-  [SL-46](../traceability/increments.md#sl-46)

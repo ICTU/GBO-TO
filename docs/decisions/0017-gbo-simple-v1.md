@@ -1,10 +1,9 @@
 # ADR-0017: Gbo-simple-v1 as the attestation mapping profile
 
 - Status: accepted
-- Date: 2026-08-24 (updated 2026-11-02: scope `eudi` only, claims model, error contract, gbo-demo v0.9.0)
+- Date: 2026-08-24 (updated 2026-11-02: scope `eudi` only, claims model, error contract)
 - Satisfies: [S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
-- Deliberation: [docs/gbo-simple-v1.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/gbo-simple-v1.md), [REQ-116](../requirements/eudi-issuance.md#req-116)
-- Implemented in: [internal/gbosimplev1/profile.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/profile.go), [gbo-simple-v1 schema](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-simple-v1.schema.json), claims validation in [source_claims.go#L216-L242](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_claims.go#L216-L242), generated Type Metadata in [type_metadata.go#L64](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/type_metadata.go#L64), error codes in [profile.go#L33-L37](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/profile.go#L33-L37), runtime in [main.go#L302-L316](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L302-L316)
+- Deliberation: [REQ-116](../requirements/eudi-issuance.md#req-116)
 
 ## Context and problem statement
 
@@ -70,8 +69,7 @@ The consumer sees only the HTTP status. The code is in the adapter log.
 ## Consequences
 
 - Mappings are data. They can be validated against a JSON Schema. They
-  have an independent set of conformance fixtures
-  ([testdata/cases.json](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/testdata/cases.json)).
+  have an independent set of conformance fixtures.
 - More expressive needs (derivations, unit conversions) require a later
   version of the profile and not ad-hoc extensions. A source that needs
   another form delivers that form itself.
@@ -86,7 +84,7 @@ The consumer sees only the HTTP status. The code is in the adapter log.
 - The profile does not support nested claims (objects and lists) with
   selective disclosure for each element. Only scalar data types pass
   validation ([REQ-78](../requirements/eudi-issuance.md#req-78)).
-- In demo v0.9.0, nobody can trace which versions of the mapping, the
+- Nobody can trace which versions of the mapping, the
   source schema, and the attestation schema an attestation used
   ([REQ-124](../requirements/eudi-issuance.md#req-124)).
 
@@ -98,4 +96,3 @@ The consumer sees only the HTTP status. The code is in the adapter log.
   [REQ-124](../requirements/eudi-issuance.md#req-124)
 - Open questions: [Q-20](../traceability/answered-questions.md#q-20),
   [Q-38](../traceability/open-questions.md#q-38)
-- Demo increments: [SL-46](../traceability/increments.md#sl-46)

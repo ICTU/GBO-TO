@@ -3,8 +3,7 @@
 - Status: accepted
 - Date: 2026-08-24 (updated 2026-11-02: includes the decision "the FSC Inway is the PEP")
 - Satisfies: [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-09](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [GO: consent and legal basis as an enforceable authorization mechanism](https://ictu.github.io/GBO-GO/main/#toestemming-en-grondslag-als-afdwingbaar-autorisatiemechanisme)
-- Deliberation: Reference architecture v0.6.2, authorization models analysis (archived and unpublished), [F-35](../traceability/findings-closed.md#f-35), [Q-16](../traceability/answered-questions.md#q-16), demo [PR #60](https://github.com/ICTU/GBO-demo/pull/60), [PR #482](https://github.com/ICTU/GBO-demo/pull/482), [PR #337](https://github.com/ICTU/GBO-demo/pull/337)
-- Implemented in: [fsc-infra/docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L769-L775) (Inway AuthZEN plugin, with body), [services/openftv-pdp/Dockerfile](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/Dockerfile#L3-L9) (OpenFTV v0.1.0), [mapper/ftvgraphql.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L1-L13), [services/ftv-graphql-mapper](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper), [docs/ftv-graphql-profile.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ftv-graphql-profile.md), [policies/](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies)
+- Deliberation: Reference architecture v0.6.2, authorization models analysis (archived and unpublished), [F-35](../traceability/findings-closed.md#f-35), [Q-16](../traceability/answered-questions.md#q-16)
 
 ## Context and problem statement
 
@@ -57,11 +56,8 @@ The GBO team compared three places for the PEP:
   the decision. So the gateway must be reachable only through the Inway
   ([REQ-04](../requirements/authorization.md#req-04),
   [ADR-0033](0033-gateway-decrypts-after-allow.md)).
-- The demo patches the FTV GraphQL profile mapper into the OpenFTV v0.1.0
-  build. Each patch step checks that it changed something. When the
-  upstream project includes the profile mapper, the demo removes the patch
-  ([#331](https://github.com/ICTU/GBO-demo/issues/331)). CI keeps the PDP
-  ref and the Manager image tags on one release tag.
+- OpenFTV v0.1.0 does not include the FTV GraphQL profile mapper. Until
+  the upstream project includes it, a build adds it as a patch.
 - The PDP writes every decision to the ADL
   ([ADR-0036](0036-adl-decision-record.md)).
 - The PSA mentions ODRL in S06. This design does not use ODRL.
@@ -73,6 +69,5 @@ The GBO team compared three places for the PEP:
 ## Traceability
 
 - Requirements: [REQ-04](../requirements/authorization.md#req-04), [REQ-42](../requirements/authorization.md#req-42), [REQ-44](../requirements/authorization.md#req-44), [REQ-17](../requirements/authorization.md#req-17). This ADR replaces the removed REQ-52.
-- Findings: [F-02](../traceability/findings-closed.md#f-02) (closed), [F-27](../traceability/findings-closed.md#f-27) (closed), [F-31](../traceability/findings-closed.md#f-31) (closed), [F-35](../traceability/findings-closed.md#f-35) (resolved in demo)
+- Findings: [F-02](../traceability/findings-closed.md#f-02) (closed), [F-27](../traceability/findings-closed.md#f-27) (closed), [F-31](../traceability/findings-closed.md#f-31) (closed), [F-35](../traceability/findings-closed.md#f-35) (closed)
 - Open questions: [Q-16](../traceability/answered-questions.md#q-16) (answered)
-- Demo increments: [SL-17](../traceability/increments.md#sl-17) (done), [SL-18](../traceability/increments.md#sl-18) (done), [SL-31](../traceability/increments.md#sl-31) (done), [SL-40](../traceability/increments.md#sl-40) (done)

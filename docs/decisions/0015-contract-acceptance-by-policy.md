@@ -3,8 +3,7 @@
 - Status: accepted
 - Date: 2026-08-24 (updated 2026-11-02: ordered refusal codes, delegated grants)
 - Satisfies: [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [P-07](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
-- Deliberation: [autosign.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego) (design notes in comments), [REQ-61](../requirements/admission.md#req-61), [F-55](../traceability/findings-closed.md#f-55), [F-56](../traceability/findings-closed.md#f-56), demo [#491](https://github.com/ICTU/GBO-demo/issues/491), [PR #464](https://github.com/ICTU/GBO-demo/pull/464)
-- Implemented in: [policies/fsc/autosign.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L165-L175) (ordered checks), [services/dvtp-onboarding-register](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dvtp-onboarding-register), [pip-pull/dvtp-onboarding.yaml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml), [fsc-infra/docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L701-L702) (Manager autosign call)
+- Deliberation: [REQ-61](../requirements/admission.md#req-61), [F-55](../traceability/findings-closed.md#f-55), [F-56](../traceability/findings-closed.md#f-56)
 
 ## Context and problem statement
 
@@ -74,4 +73,3 @@ become rejected.
 - Requirements: [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-63](../requirements/admission.md#req-63), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-06](../requirements/admission.md#av-06)
 - Findings: [F-55](../traceability/findings-closed.md#f-55) (closed), [F-56](../traceability/findings-closed.md#f-56) (closed), [F-52](../traceability/findings.md#f-52) (open)
 - Open questions: [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open), [Q-74](../traceability/open-questions.md#q-74) (open)
-- Demo increments: [SL-09](../traceability/increments.md#sl-09) (mostly covered), [SL-45](../traceability/increments.md#sl-45) (done)

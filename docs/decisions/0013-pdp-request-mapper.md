@@ -4,8 +4,7 @@
 - Date: 2026-08-24 (updated 2026-11-02: the mapper only maps)
 - Satisfies: [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie)
 - Supersedes: [ADR-0012](0012-opa-graphql-parse.md)
-- Deliberation: [REQ-17](../requirements/authorization.md#req-17), [REQ-42](../requirements/authorization.md#req-42), demo [#364](https://github.com/ICTU/GBO-demo/issues/364), [#330](https://github.com/ICTU/GBO-demo/issues/330), [PR #370](https://github.com/ICTU/GBO-demo/pull/370), [PR #371](https://github.com/ICTU/GBO-demo/pull/371), [PR #482](https://github.com/ICTU/GBO-demo/pull/482), [FTV GraphQL profile](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ftv-graphql-profile.md)
-- Implemented in: [mapper/ftvgraphql.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L1-L13) (OpenFTV adapter), [services/ftv-graphql-mapper](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper) (profile mapper), [schemas/pdp-mirror](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/pdp-mirror) (schema per FSC service), [graphql_schemas.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/graphql_schemas.rego) (schema pins), [scripts/check-schema-drift.sh](https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/check-schema-drift.sh)
+- Deliberation: [REQ-17](../requirements/authorization.md#req-17), [REQ-42](../requirements/authorization.md#req-42)
 
 ## Context and problem statement
 
@@ -61,8 +60,7 @@ OpenFTV.
 - The source gateway accepts only the request shape that the PDP evaluated
   ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
 - The mapper is a patch on OpenFTV v0.1.0. The patch stays until the
-  upstream project includes the profile mapper
-  ([#331](https://github.com/ICTU/GBO-demo/issues/331)). For more
+  upstream project includes the profile mapper. For more
   information, see [Risks and technical debt](../risks.md).
 - The mapper does not pseudonymize any more. So the EUDI and ASI routes
   put the plain BSN into the PDP input
@@ -73,4 +71,3 @@ OpenFTV.
 - Requirements: [REQ-17](../requirements/authorization.md#req-17), [REQ-42](../requirements/authorization.md#req-42), [REQ-18](../requirements/authorization.md#req-18), [REQ-60](../requirements/logging-audit.md#req-60)
 - Findings: [F-25](../traceability/findings-closed.md#f-25) (closed), [F-54](../traceability/findings.md#f-54) (open)
 - Open questions: [Q-14](../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-03a](../traceability/increments.md#sl-03a) (done), [SL-18](../traceability/increments.md#sl-18) (done), [SL-31](../traceability/increments.md#sl-31) (done)

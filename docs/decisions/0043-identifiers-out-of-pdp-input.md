@@ -1,10 +1,9 @@
 # ADR-0043: Keep identifiers out of the PDP input instead of masking decision logs
 
-- Status: proposed (waits for demo [#368](https://github.com/ICTU/GBO-demo/issues/368))
+- Status: proposed
 - Date: 2026-11-02
 - Satisfies: [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
-- Deliberation: [REQ-60](../requirements/logging-audit.md#req-60), [F-54](../traceability/findings.md#f-54), and demo [#149](https://github.com/ICTU/GBO-demo/issues/149), [#364](https://github.com/ICTU/GBO-demo/issues/364), [#368](https://github.com/ICTU/GBO-demo/issues/368), [CHANGELOG](https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L588-L602)
-- Implemented in: not implemented. The plain BSN enters the PDP input at [eudi-adapter source_metadata.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L273) and [asi-provider graphqlsource/source.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94).
+- Deliberation: [REQ-60](../requirements/logging-audit.md#req-60), [F-54](../traceability/findings.md#f-54)
 
 ## Context and problem statement
 
@@ -20,14 +19,11 @@ record the PDP input: the ADL and the console decision log
   the PID or the token. As a result, both decision logs hold the BSN.
 
 Masking in the policy engine had no effect
-([F-54](../traceability/findings.md#f-54)). The demo then kept the BSN
-out through the construction of the input: the request mapper
-pseudonymized the BSN through BSNk. The demo removed that step when the
-mapper became a pure mapper
-([#364](https://github.com/ICTU/GBO-demo/issues/364)). The demo accepts
-the BSN in both logs until
-[#368](https://github.com/ICTU/GBO-demo/issues/368) decides between
-masking and "transform first".
+([F-54](../traceability/findings.md#f-54)). An earlier prototype kept
+the BSN out through the construction of the input: the request mapper
+pseudonymized the BSN through BSNk. That step left when the mapper
+became a pure mapper. The choice between masking and "transform first"
+is open.
 
 ## Proposed decision
 
@@ -41,8 +37,8 @@ The proposal has three parts:
 
 ## Why proposed, not accepted
 
-In demo v0.9.0, the input side gives no guarantee. If the team picks
-masking in #368, [REQ-60](../requirements/logging-audit.md#req-60) must
+The input side gives no guarantee. If the team picks
+masking, [REQ-60](../requirements/logging-audit.md#req-60) must
 change, because it says "never rely only on masking".
 
 ## Considered options
@@ -67,7 +63,7 @@ change, because it says "never rely only on masking".
   run of nine digits that passes the BSN checksum (elfproef)
   ([ADR-0026](0026-ldv-integration.md)). This ADR covers the decision
   logs only.
-- Until a decision on #368, the BSN in the EUDI and ASI decision logs is
+- Until a decision on this ADR, the BSN in the EUDI and ASI decision logs is
   a known risk ([Risks and technical debt](../risks.md)).
 
 ## Traceability
@@ -75,4 +71,3 @@ change, because it says "never rely only on masking".
 - Requirements: [REQ-60](../requirements/logging-audit.md#req-60), [REQ-71](../requirements/logging-audit.md#req-71), [REQ-20](../requirements/pseudonymization.md#req-20)
 - Findings: [F-54](../traceability/findings.md#f-54) (open)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open)
-- Demo increments: [SL-29](../traceability/increments.md#sl-29) (done)

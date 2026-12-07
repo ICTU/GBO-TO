@@ -1,10 +1,9 @@
 # ADR-0003: FSC for all domestic connectivity
 
 - Status: accepted
-- Date: 2026-08-24 (ported from the reference architecture, updated 2026-11-02 for REQ-46 and the ASIP peer, gbo-demo v0.9.0)
+- Date: 2026-08-24 (ported from the reference architecture, updated 2026-11-02 for REQ-46 and the ASIP peer)
 - Satisfies: [D-03](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [P-07](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) (trust through recognized admission and trust anchors)
 - Deliberation: Reference architecture v0.6.2, decision 6 (archived and unpublished), [REQ-46](../requirements/sources-identity.md#req-46)
-- Implemented in: [fsc-infra/docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml) (OpenFSC v2.4.0 group: a directory peer and nine organization peers, among them the ASIP peer `…1200` at [#L1664-L1669](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1664-L1669)). Each channel has its own Outway in [dienstverlener-backend/main.go#L82](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/main.go#L82), [eudi-adapter/main.go#L115](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L115), and [asi-provider/main.go#L83-L85](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L83-L85).
 
 ## Context and problem statement
 
@@ -50,7 +49,7 @@ External protocols end at the edge of GBO:
 - FSC refuses a connection with an expired or revoked certificate.
   open-fsc checks revocation with a CRL cache. The Inway, the Outway, and
   the Manager each have a switch that turns this check off. That switch
-  must stay on. The demo does not check the revocation behavior.
+  must stay on.
 - FSC does not propagate W3C trace context. The correlation model of
   [ADR-0035](0035-w3c-trace-context.md) compensates for this.
 
@@ -64,6 +63,3 @@ a suspension takes effect
 
 - Requirements: [REQ-46](../requirements/sources-identity.md#req-46)
 - Open questions: [Q-53](../traceability/open-questions.md#q-53)
-- Demo increments: [SL-34](../traceability/increments.md#sl-34),
-  [SL-39](../traceability/increments.md#sl-39),
-  [SL-42](../traceability/increments.md#sl-42)
