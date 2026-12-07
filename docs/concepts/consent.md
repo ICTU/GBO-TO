@@ -29,13 +29,13 @@ For the scenarios, see the runtime view:
 
 Five roles take part in consent:
 
-| Role | Component in the demo | Does |
-|---|---|---|
-| Consent portal (S02) | `toestemmingsportaal-frontend`, consent portal backend | Shows the request, logs the citizen in, makes the values per source at BSNk, and lets the citizen view and revoke consents |
-| Consent register (S01) | `consent-register` | Stores the consent record, signs the proof, and answers the status over FSC |
-| Consumer | `dienstverlener-backend` | Starts the request, receives the proof, and sends it unchanged with every query |
-| PDP of the source | OpenFTV PDP, `consent.rego` | Verifies the proof and gets the status at every request |
-| Source gateway | `bron-sidecar` | After the allow, decrypts its own value from the proof |
+| Role | Does |
+|---|---|
+| Consent portal (S02) | Shows the request, logs the citizen in, makes the values per source at BSNk, and lets the citizen view and revoke consents |
+| Consent register (S01) | Stores the consent record, signs the proof, and answers the status over FSC |
+| Consumer | Starts the request, receives the proof, and sends it unchanged with every query |
+| PDP of the source | Verifies the proof and gets the status at every request |
+| Source gateway | After the allow, decrypts its own value from the proof |
 
 It is an open question whether the register and the portal backend are
 one system ([Q-49](../traceability/open-questions.md#q-49)). For the
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 The register stores the status `ACTIVE` or `REVOKED`. The status Expired
 follows from `valid_until`. The citizen overview shows Active, Expired,
-and Revoked. Demo v0.9.0 does not build a "retrieved" status. Two points
+and Revoked. Two points
 are open: when a consent counts as retrieved, and how the register learns
 this ([Q-42](../traceability/open-questions.md#q-42)). The FR-DvTP texts
 name the statuses with different words
@@ -84,7 +84,7 @@ these parts:
 | Header | `alg=ES256`, `typ=gbo-consent+jwt`, `kid`. The public keys are in the JWKS of the register |
 | `consent_id`, `jti` | The consent and a unique token ID |
 | `scopes`, `scope_entries` | The data sets, per source |
-| `dienstverlener_oin` | The represented party. In the demo, this field holds the FSC Peer ID ([Q-68](../traceability/open-questions.md#q-68)) |
+| `dienstverlener_oin` | The represented party. Whether this field can hold the FSC Peer ID is open ([Q-68](../traceability/open-questions.md#q-68)) |
 | `valid_until`, `exp` | The end of the validity. The two values are equal |
 | `iss`, `aud`, `iat`, `nbf` | Issuer, audience (default `gbo:dvtp:pdp`), and times |
 | `encrypted_subject` | For each source OIN: a `pseudonym` (VP) and, only for a source on the BSN authorization list, an `identity` (VI). Each value has its `key_set_version` |
@@ -195,8 +195,8 @@ processing, with the calling peer as processor
 
 The FSC Manager of the register signs a contract only for the peer of the
 PDP. Still, any connected peer can get the status of a consent if it holds
-the consent ID. Demo v0.9.0 does not restrict lookups to the PDP of the
-source that the consent is for.
+the consent ID. Only the PDP of a source of that service gets the
+status ([ADR-0032](../decisions/0032-consent-proof.md)).
 
 Each failure has its own reason code. For the table of codes, see
 [Authorization](authorization.md#consent-verification-in-policy).
@@ -236,10 +236,6 @@ the validity:
 - The PDP checks both values. Within 30 seconds after `valid_until`, it
   denies with `CONSENT_EXPIRED`. After that, the token check denies first,
   with `CONSENT_TOKEN_EXPIRED`.
-- In the demo, the consumer chooses the period with `validity_seconds`.
-  The default is one year, with no upper bound.
-  The citizen cannot change the period
-  ([F-11](../traceability/findings-closed.md#f-11)).
 
 Since November 2, 2026, the question of who sets the validity period is
 open again ([Q-13](../traceability/open-questions.md#q-13)). Under FR-11,
@@ -281,8 +277,7 @@ Three points on revocation are open:
 Within its validity, a consumer can use a consent again
 ([REQ-19](../requirements/consent.md#req-19)). The design
 removed single use ([Q-04](../traceability/answered-questions.md#q-04),
-answered, after FR-11). The demo has no reuse check. The status machine
-waits for the
+answered, after FR-11). A reuse check waits for the
 "retrieved" status ([Q-42](../traceability/open-questions.md#q-42)).
 
 The LVG pilot uses repeated use. The Installatie Register keeps the proof.
@@ -334,8 +329,8 @@ the same tags. The tags are in order of sensitivity:
 | FSC token | Certificate-bound JWT of the FSC Manager of the provider. It carries no grant properties | medium (transport authentication) | Outway, Inway, PDP. The source gateway reads only the caller, for its logbook |
 | `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the status lookup and the citizen UI |
 | consent proof | Signed (ES256), audience-bound JWT with `consent_id`, `encrypted_subject`, `scopes`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values per source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
-| VI (encrypted identity) | Value that BSNk makes for one party and key version. That party decrypts it to the BSN. Only for a party on the BSN authorization list | high at the recipient, unreadable for others (readable in the demo: the mock does not encrypt) | Only inside the proof. The source gateway takes its own value after the allow |
-| VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others (readable in the demo) | Only inside the proof. Demo v0.9.0 does not build a VP for the consumer |
+| VI (encrypted identity) | Value that BSNk makes for one party and key version. That party decrypts it to the BSN. Only for a party on the BSN authorization list | high at the recipient, unreadable for others | Only inside the proof. The source gateway takes its own value after the allow |
+| VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others | Only inside the proof. A VP for the consumer is open ([Q-01](../traceability/open-questions.md#q-01)). Until a decision, the consumer gets none |
 | placeholder | `consent:identity` or `consent:pseudonym` in the place of the subject | none (identifies nobody) | Consumer → FSC → PDP → source gateway, which replaces it |
 | PI / PP | Polymorphic identity and pseudonym of BSNk. Only the requester can use them | medium (only BSNk can transform them) | Portal backend. Stored in the register under `subject_ref` (route D) |
 | `subject_ref` | HMAC of the BSN with the secret key of the portal | medium (computable from a BSN with the key) | Portal backend, register |

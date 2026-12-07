@@ -25,8 +25,8 @@ flowchart LR
   end
   subgraph ext["External services"]
     direction LR
-    digid["DigiD<br/><i>mock</i>"]
-    bsnk["BSNk PP<br/><i>mock</i>"]
+    digid["DigiD"]
+    bsnk["BSNk PP"]
   end
   subgraph basis["GBO Basis, at each source"]
     direction LR
@@ -187,10 +187,10 @@ across two consents, and it logs under the consent, not under the person
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows pattern C of the Globaal Ontwerp. It differs in the form
+The TO follows pattern C of the Globaal Ontwerp. It differs in the form
 of three steps:
 
-| Step | Globaal Ontwerp | Demo v0.9.0 |
+| Step | Globaal Ontwerp | TO design |
 |---|---|---|
 | What the service provider gets | A consent ID and an encrypted identity | A signed consent proof that holds the consent ID and an encrypted value per source |
 | What the register stores | The encrypted identity, scope, purpose, validity | The consent, plus the polymorphic values of the citizen under its own reference. No encrypted values per source |

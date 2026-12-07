@@ -43,11 +43,8 @@ An organization in the chain has three identifiers
 
 If the bronhouder runs its own peer, its Peer ID is its OIN. In other cases,
 the two values can differ. One peer can offer services of more than one
-bronhouder. Simulation Peer IDs are not OINs, for example
-`0000009950HYPBV00000`. Until
-[PR #242](https://github.com/ICTU/GBO-demo/pull/242), the demo used one
-field for both values. In demo v0.9.0, the source configuration keeps
-`provider_peer_id` as a separate field.
+bronhouder. The source configuration therefore keeps the Peer ID
+(`provider_peer_id`) apart from the OIN.
 
 It is open whether policy can read the Peer ID of a consumer as its OIN.
 The alternative is that policy takes that link from the admission register
@@ -80,13 +77,7 @@ This rule has these consequences:
 - The runtime gets leaf material and public CA certificates, but never CA
   private keys. Provisioning is a separate privileged command.
 - Consents are bound to the identity of the consumer. If that identity
-  changes, the consents become unusable. The migration in
-  [PR #244](https://github.com/ICTU/GBO-demo/pull/244) and
-  [PR #277](https://github.com/ICTU/GBO-demo/pull/277) showed this.
-- In the default demo onboarding, the Belastingdienst peer publishes RvIG
-  with the Belastingdienst OIN. This is a demo shortcut, and it does not
-  show one OIN per bronhouder. The certificate sets still differ per
-  source.
+  changes, the consents become unusable. A prototype showed this.
 
 ## Every channel goes through FSC
 
@@ -100,8 +91,7 @@ grant hash of the contract.
 
 FSC refuses a connection with an expired or revoked certificate. open-fsc
 checks revocation with a CRL cache. An operator can switch off this cache
-per Inway, Outway, and Manager. The requirement forbids this. The demo does
-not check this behavior. It is open within which time a revocation must
+per Inway, Outway, and Manager. The requirement forbids this. It is open within which time a revocation must
 take effect ([Q-53](../traceability/open-questions.md#q-53)).
 
 ## Private parties
@@ -192,19 +182,12 @@ responsibilities around these certificates:
   but one sentence in TS11 names the trusted lists (ETSI TS 119 612).
 - It is open who holds the seal and status-list keys. The options are the
   central facility, a remote signing service, or an HSM at the bronhouder
-  ([Q-17](../traceability/open-questions.md#q-17)). In the demo, the
-  central issuance server holds them.
+  ([Q-17](../traceability/open-questions.md#q-17)).
 
 To verify the PID that the wallet discloses, the issuance server also
-trusts PID issuers. Its list of PID trust anchors holds these CAs:
-
-- The BZK pre-production PID issuer CA.
-- The GBO development issuer CA.
-- The issuer CA of every source.
-
-That list is too broad. It must hold PID-provider anchors only. The
-callback from the issuance server to the adapter has no caller
-authentication ([REQ-45](../requirements/eudi-issuance.md#req-45),
+trusts PID issuers. Its list of PID trust anchors must hold PID providers
+only. The callback from the issuance server to the adapter must be
+authenticated ([REQ-45](../requirements/eudi-issuance.md#req-45),
 [ADR-0018](../decisions/0018-eudi-disclosure-issuance.md)).
 
 ## ASI trust roles
@@ -216,41 +199,35 @@ trust points apply:
 - Admission of a QTSP: only a QTSP with the `QEAA_Provider` right in the
   register becomes a client of the ASIP
   ([REQ-88](../requirements/asi.md#req-88)). That register and the
-  certificate profile do not exist in demo v0.9.0
+  certificate profile do not exist yet
   ([F-85](../traceability/findings.md#f-85)). It is open which identifier
   links the access certificate of a QTSP to its register entry
   ([Q-35](../traceability/open-questions.md#q-35)).
 - The seal on a result: the ASIP seals every verification result
   ([REQ-83](../requirements/asi.md#req-83)). The format is open
   ([Q-32](../traceability/open-questions.md#q-32),
-  [ADR-0041](../decisions/0041-asi-seal-format.md)). The demo seals with a
-  development certificate. This certificate is not a qualified seal
-  certificate.
+  [ADR-0041](../decisions/0041-asi-seal-format.md)).
 
 [ADR-0037](../decisions/0037-asi-oauth-front-door.md) describes the ASI
 front door.
 
-## Demo PKI and production
+## PKI per role
 
-The demo generates its own trust anchors. Git ignores the private keys, and
-the demo generates them again for each checkout.
+Each area uses these PKI parts:
 
-The demo and production use different PKI parts:
+| Area | PKI part |
+|---|---|
+| FSC group root | PKIoverheid |
+| FSC certificate requests | The PKIoverheid issuance process of each organization |
+| Organization certificates | PKIoverheid certificates of each organization |
+| PDP AuthZEN endpoint | An organization certificate |
+| EUDI issuer and reader CAs | A QTSP for the seal, an access CA, and a registration certificate provider |
+| Source leaf certificates | Issued per bronhouder, per role |
+| ASIP seal and QTSP client certificates | A qualified seal certificate, and access certificates of admitted QTSPs |
+| PID trust anchor | The notified PID providers |
 
-| Area | Demo | Production |
-|---|---|---|
-| FSC group root | A self-hosted CA: cfssl with a root and intermediate CA (`GBO-DEMO Root CA`) | PKIoverheid |
-| FSC certificate requests | The FSC `ca-certportal` in front of cfssl | The PKIoverheid issuance process of each organization |
-| Organization certificates | Per organization, a group certificate with `serialNumber` = OIN, and internal mTLS certificates | PKIoverheid certificates of each organization |
-| PDP AuthZEN endpoint | A self-signed certificate that the Inways pin as CA | An organization certificate |
-| EUDI issuer and reader CAs | Two pre-provisioned development CAs. The demo never generates them, and onboarding stops without them | A QTSP for the seal, an access CA, and a registration certificate provider |
-| Source leaf certificates | The development CA provider mints source-bound issuer, reader, and status-list leafs, under a separate privileged command | Issued per bronhouder, per role |
-| ASIP seal and QTSP client certificates | From the same development CAs | A qualified seal certificate, and access certificates of admitted QTSPs |
-| PID trust anchor | The BZK pre-production PID issuer CA | The notified PID providers |
-
-In the demo, the development CA fills all EUDI roles at the same time.
-Production separates the roles. The demo is not tested against these
-standards ([F-81](../traceability/findings.md#f-81)):
+Each EUDI role has its own CA. The issuance facility must conform to
+these standards ([F-81](../traceability/findings.md#f-81)):
 
 - ETSI TS 119 471.
 - The certificate profile.
@@ -273,7 +250,6 @@ These points about identity and trust are open:
 - The time limit for a revocation to take effect
   ([Q-53](../traceability/open-questions.md#q-53)).
 - The trust framework for private parties (PSA B-09).
-- Migration from the self-generated demo CAs.
 
 ## Traceability
 

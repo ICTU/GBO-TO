@@ -473,7 +473,7 @@ Each risk belongs to one group:
   [ADR-0005](decisions/0005-bsnk-pp.md), a replicated register store,
   and a DigiD connection.
 - **Related**: [Q-54](traceability/open-questions.md#q-54),
-  [demo mock and production BSNk](concepts/pseudonymization.md#demo-mock-and-production-bsnk).
+  [BSNk properties](concepts/pseudonymization.md#bsnk-properties).
 
 ### R10: The consent register is a dependency of every DvTP decision {#r10}
 

@@ -18,7 +18,7 @@ flowchart LR
   subgraph extp["External parties"]
     direction TB
     wallet["NL Wallet<br/>PID, attestations"]
-    qtsp["QTSP<br/><i>reference QTSP in the demo</i>"]
+    qtsp["QTSP"]
   end
   subgraph pub["PuB-EAA provider: flow A"]
     direction TB
@@ -81,7 +81,7 @@ The channel has these parts:
 | ASI provider | Lets a QTSP verify or retrieve attributes at the source (eIDAS article 45e). It has its own OAuth authorization server. The QTSP is an OAuth client there, and not an FSC participant ([F-87](../../traceability/findings.md#f-87)). | [ASI provider](asi.md) |
 | Source registry | Holds the active release of every source description. The source describes its attestations (`eudi`) and its attributes (`asi`) itself. | [Source onboarding](../../concepts/source-onboarding.md) |
 | GBO Basis | Decides every request of the channel under the PID regime, with the rules EUD0001, EUD0002 and ASI0001. | [GBO Basis](../gbo-basis/index.md) |
-| NL Wallet and QTSP | External parties. The wallet holds the PID of the citizen. The demo runs a reference QTSP, which is not a real QTSP. | [ASI verification](../../runtime/asi-verification.md) |
+| NL Wallet and QTSP | External parties. The wallet holds the PID of the citizen. | [ASI verification](../../runtime/asi-verification.md) |
 
 ## Flow A: the source issues a PuB-EAA {#flow-a-the-source-issues-a-pubeaa}
 
@@ -159,7 +159,7 @@ sequenceDiagram
   B->>Q: ask for a statement
   Q-->>B: redirect to the authorization server
   B->>AS: see who asks what at which source
-  W->>AS: log in with the PID (or the DigiD mock)
+  W->>AS: log in with the PID (or DigiD)
   AS-->>Q: code, then a token with the BSN
   Q->>ASIP: verify or retrieve, with the token
   Note over ASIP: check the token,<br/>BSN from the token
@@ -176,8 +176,7 @@ happen once, before the first request.*
 {: .caption }
 
 A token is valid for one data service, and each data service serves one
-source. The QTSP issues the QEAA itself. In the demo, the reference QTSP
-issues a test statement through the issuance server of flow A. For every
+source. The QTSP issues the QEAA itself. For every
 hop, see [ASI verification](../../runtime/asi-verification.md).
 
 ## Who sees which identifier
@@ -257,7 +256,7 @@ flowchart LR
   f{"Fields and limits<br/>of the rule?"}
   ok(["Allow"])
   no(["Deny"])
-  ev("Verified PID as<br/>positive evidence<br/><i>design only</i>")
+  ev("Verified PID as<br/>positive evidence<br/>(REQ-45)")
   q -- "one" --> c
   q -- "none" --> p
   p --> a
@@ -272,13 +271,12 @@ flowchart LR
   class q,a,s,f,ok basis
   class c,no dvtp
   class p eudi
-  class ev planned
+  class ev eudi
   class p zoom
   click p "../gbo-basis/authorization/#regime-from-evidence" "Regime from evidence"
 ```
 
-*Figure 5: The PID regime. Dashed: the positive evidence that the design
-asks for. Demo v0.9.0 does not build it.*
+*Figure 5: The PID regime.*
 {: .caption }
 
 Each PID rule admits only named callers: the FSC peer of the EUDI adapter,
@@ -289,8 +287,9 @@ lists of the PID rules must stay disjoint from the consent consumers. The
 fix in the design is a verified PID disclosure, bound to the subject of the
 query ([REQ-45](../../requirements/eudi-issuance.md#req-45)).
 
-In demo v0.9.0, the callback that carries the PID is not authenticated.
-[The callback gap](pubeaa.md#the-callback-gap) shows what that allows.
+The callback that carries the PID must be authenticated
+([REQ-45](../../requirements/eudi-issuance.md#req-45)).
+[The callback gap](pubeaa.md#the-callback-gap) shows why.
 
 ### Approval in the wallet is no legal basis
 
@@ -305,20 +304,20 @@ wallet approval cannot replace each other. For the detail, see
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows the two flows of pattern A. It differs in six steps:
+The TO follows the two flows of pattern A. It differs in six steps:
 
-| Step | Globaal Ontwerp | Demo v0.9.0 |
+| Step | Globaal Ontwerp | TO design |
 |---|---|---|
 | Start of flow A | The wallet sends a credential request to the PuB-EAA provider. | The citizen scans a QR code. The issuance server first asks for the PID (disclosure-based issuance, [ADR-0018](../../decisions/0018-eudi-disclosure-issuance.md)). |
-| Authorization in flow A | An authorization facility (autorisatievoorziening) asks the wallet for the PID and authorizes the PuB-EAA provider. | No separate service. The nl-wallet issuance server checks the PID and calls the adapter. The adapter does not authenticate that call. |
-| Authorization in flow B | The verify and retrieve service uses the same authorization facility of GBO. | The ASI provider has its own OAuth authorization server, with a wallet verifier and a DigiD mock ([ADR-0037](../../decisions/0037-asi-oauth-front-door.md)). |
+| Authorization in flow A | An authorization facility (autorisatievoorziening) asks the wallet for the PID and authorizes the PuB-EAA provider. | No separate service. The nl-wallet issuance server checks the PID and calls the adapter. The adapter must authenticate that call ([REQ-45](../../requirements/eudi-issuance.md#req-45)). |
+| Authorization in flow B | The verify and retrieve service uses the same authorization facility of GBO. | The ASI provider has its own OAuth authorization server, with a wallet verifier and DigiD ([ADR-0037](../../decisions/0037-asi-oauth-front-door.md)). |
 | Approval by the citizen | The wallet shows the request and asks for consent. | Flow A: the citizen shares the PID. Flow B: the citizen logs in. Neither is a stored consent. |
 | Format of the attestation | SD-JWT VC or mdoc | SD-JWT VC (`dc+sd-jwt`) only |
-| Result of flow B | The QTSP issues a QEAA. | The reference QTSP issues a test statement, marked as not qualified. |
+| Result of flow B | The QTSP issues a QEAA. | The QTSP issues the QEAA. GBO supplies the attributes. |
 
 The GO also says that a request over ISO 15000 needs no authorization. The
-demo offers clause 6.1 of ETSI TS 119 478 only
-([REQ-112](../../requirements/asi.md#req-112)). In both the GO and the demo,
+TO offers clause 6.1 of ETSI TS 119 478 only
+([REQ-112](../../requirements/asi.md#req-112)). In both the GO and the TO,
 GBO itself is not a PuB-EAA provider.
 
 ## Open points

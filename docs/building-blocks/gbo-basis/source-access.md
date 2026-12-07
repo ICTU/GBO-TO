@@ -82,8 +82,8 @@ request and does not store the answer
 ## The transport subset
 
 The PDP judges one form of request. The source gateway accepts only that
-form, so a request that the PDP never judged cannot run. In demo v0.9.0,
-the gateway refuses a request in these cases:
+form, so a request that the PDP never judged cannot run. The gateway
+refuses a request in these cases:
 
 | Request | Answer of the gateway |
 |---|---|
@@ -170,8 +170,8 @@ further:
 
 Substitution works only on query variables. If the query text holds a
 literal placeholder, the PDP allows it, the gateway leaves it, and the
-query finds nobody. In demo v0.9.0, no rule accepts `consent:pseudonym`,
-and no source API answers on a pseudonym.
+query finds nobody. A source API that answers on a pseudonym is open
+([Q-01](../../traceability/open-questions.md#q-01)).
 
 ## Pass-through without consent
 
@@ -212,49 +212,37 @@ flowchart LR
     api[("Source API")]
     log[("Source logbook")]
   end
-  subgraph other["Networks backend and fsc-infra"]
-    direction TB
-    meta("FSC metadata<br/>service")
-    any["Other<br/>containers"]
-  end
   out -- "mTLS" --> pep
   pep -- "after allow" --> gw
   gw --> dec
   gw --> api
   gw -.-> log
-  meta -. "direct, demo limit" .-> api
-  any -. "can reach the API,<br/>demo limit" .-> api
 --8<-- "mermaid/classes.mmd"
-  class out,any ext
-  class pep,gw,dec,meta basis
+  class out ext
+  class pep,gw,dec basis
   class api source
   class log store
   class gw zoom
   style sg fill:#F0FDF4,stroke:#16A34A
   style src fill:#F4F5F7,stroke:#6F94B8
-  style other fill:#FFF1F0,stroke:#E28F80,stroke-dasharray:4 3
   click gw "../../../deployment/#deployment-units-and-network-zones" "Network zones"
 ```
 
-*Figure 3: Network zones around the source gateway in demo v0.9.0. Red:
-the limits of the isolation.*
+*Figure 3: Network zones around the source gateway.*
 {: .caption }
 
-In the demo, the gateways publish no port. They are on two Docker
-networks only. The source Inways share `source-gateways` with them. The
-source APIs, the decryption component, and the source logbooks share
-`sources`. No consumer is on either network.
+The gateways publish no port. Only the source Inways share a zone with
+them. The source APIs, the decryption component, and the source logbooks
+share a second zone. No consumer is in either zone
+([ADR-0033](../../decisions/0033-gateway-decrypts-after-allow.md)).
 
 The isolation has three limits
 ([F-79](../../traceability/findings.md#f-79)):
 
-- The source APIs are also on `backend` and `fsc-infra`, because the FSC
-  metadata services point at them directly. A container on those networks
-  can reach a source API without the PDP.
-- The Helm chart has no NetworkPolicy. A Kubernetes deployment needs one,
-  or an equivalent control.
-- A nonce that binds a value to one consent, as a second line, is not
-  built.
+- The isolation holds only if nothing other than the Inway reaches the
+  gateway or a source API.
+- A Kubernetes deployment needs a NetworkPolicy or an equivalent.
+- A nonce that binds a value to one consent is open.
 
 ## The PDP copy of the schema
 
@@ -307,8 +295,7 @@ The three controls work as follows:
 | Drift check | A CI job compares each copy with the schema that the source runs. | |
 | Transport subset | The gateway runs only the request form that the PDP judged. | [The transport subset](#the-transport-subset) |
 
-The copy has no directives. In demo v0.9.0, the copies are `bd.graphql`
-for `bri`, `eudi/brp.graphql` for `brp`, and `lvg.graphql` for `lvg`. The
+The copy has no directives. The
 year selector is an argument in the schema. As a result, the PDP can check
 consent per year. A change to a source schema needs a new copy, new pins,
 and a new policy bundle.
@@ -318,7 +305,7 @@ and a new policy bundle.
 Some rules depend on data that only the source sees. The PDP cannot check
 them, so the source holds them and their tests.
 
-The death certificate (akte van overlijden) is the example in the demo. A surviving partner
+The death certificate (akte van overlijden) is the example. A surviving partner
 discloses her own PID and gets an attestation about her deceased partner.
 The BRP source offers the flat view `akteVanOverlijden(bsn)`. The source
 picks the marriage and the deceased partner. The PDP sees only the output
@@ -328,46 +315,39 @@ fields of the view
 [REQ-57](../../requirements/eudi-issuance.md#req-57) asks for more. The
 source records the relation in its service description, and the
 reference policy denies another entry point. A filter that the schema
-cannot express stays a tested invariant of the source. The test for the
-death certificate is not built.
+cannot express stays a tested invariant of the source.
 
-## Three demo sources
+## Example sources
 
-Demo v0.9.0 has three sources. Each source has its own API, its own
-gateway, and its own logbook:
+The examples in this TO use three sources. Each source has its own API,
+its own gateway, and its own logbook:
 
-| FSC service | Source | Offers | Rules | Logbook |
-|---|---|---|---|---|
-| `bri` | Belastingdienst profile (`graphql-server`, `bron-sidecar`) | Income declarations per year | DVT0001, EUD0001 | `logboek-bd` |
-| `brp` | BRP profile of RvIG (`brp-graphql-server`, `brp-sidecar`) | Personal record (persoonslijst) and the death certificate view | EUD0002, ASI0001 | `logboek-brp` |
-| `lvg` | LVG mock (`lvg-graphql-server`, `lvg-sidecar`) | The ownership check `vbo(bsn, vboId) { vboId }` | LVG0001 | `logboek-lvg` |
+| FSC service | Source | Offers | Rules |
+|---|---|---|---|
+| `bri` | Belastingdienst | Income declarations per year | DVT0001, EUD0001 |
+| `brp` | RvIG (BRP) | Personal record (persoonslijst) and the death certificate view | EUD0002, ASI0001 |
+| `lvg` | LVG | The ownership check `vbo(bsn, vboId) { vboId }` | LVG0001 |
 
-The demo takes two shortcuts in this part:
-
-- The three sources share one decryption component.
-- The three sources share one OIN.
-
-Production needs one decryption component per source, each with its own
-OIN. Because of the shortcuts, the demo cannot show that the values of
-two sources are not linkable.
+Each source has its own decryption component and its own OIN, so the
+values of two sources are not linkable
+([ADR-0033](../../decisions/0033-gateway-decrypts-after-allow.md)).
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows the Globaal Ontwerp in the use of GraphQL for selective
+The TO follows the Globaal Ontwerp in the use of GraphQL for selective
 queries. It differs in three places:
 
-| Topic | Globaal Ontwerp | Demo v0.9.0 |
+| Topic | Globaal Ontwerp | TO design |
 |---|---|---|
 | Allowed queries | A service catalog (dienstencatalogus) lists the allowed queries per application | The rules are the catalog: a field that no rule names is denied ([ADR-0009](../../decisions/0009-closed-world-rules.md)) |
-| Source without GraphQL | A GBO translation layer turns an existing API into a GraphQL source | Not built. All three sources run GraphQL ([ADR-0027](../../decisions/0027-onboarding-toolkit.md), proposed) |
+| Source without GraphQL | A GBO translation layer turns an existing API into a GraphQL source | Open ([ADR-0027](../../decisions/0027-onboarding-toolkit.md), proposed) |
 | From proof to BSN | BSNk PP keeps the BSN away from the private service provider (dienstverlener) | The same, and the source gateway converts its own value after the allow. BSNk is not in the query path |
 
 ## Open points
 
 The main open points in generic source access are these:
 
-- The isolation of the gateway outside Docker Compose, and a nonce as a
-  second line ([F-79](../../traceability/findings.md#f-79)).
+- The isolation of the gateway, and a nonce as a second line ([F-79](../../traceability/findings.md#f-79)).
 - The PDP checks that the subject comes from the proof. It does not check
   who the subject is ([F-77](../../traceability/findings.md#f-77)).
 - A relation to another person stays an invariant of the source that the

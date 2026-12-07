@@ -13,7 +13,7 @@ GBO delivers the components, and the bronhouder runs them
 
 The Globaal Ontwerp names four parts: a standard interface, generic source
 access, configurable authorization, and GBO tools. The following figure
-shows the components that make up these parts in gbo-demo v0.9.0:
+shows the components that make up these parts:
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
     direction TB
     adm[("Admission register")]
     reg[("Source registry")]
-    tools("GBO tools<br/><i>design only</i>")
+    tools("GBO tools<br/><i>undecided</i>")
   end
   tr[("Consent register")]
 
@@ -97,7 +97,7 @@ The parts have the following roles:
 | Policy rules | Policy set, its tests and its distribution | The rules are data for the PDP. Each bronhouder manages its own set. | [Policy rules](policy.md) |
 | Records | ADL, LDV logbooks, FSC txlog | Every decision, processing and transport leaves a record, linked by one trace ID. | [Records](records.md) |
 | Source configuration | Source metadata, source registry | The source describes its own services. GBO validates and activates that description. | [Source configuration](source-configuration.md) |
-| GBO tools | Translation layer, onboarding toolkit | Help a bronhouder without a GraphQL API. Not built. | [ADR-0027](../../decisions/0027-onboarding-toolkit.md) |
+| GBO tools | Translation layer, onboarding toolkit | Help a bronhouder without a GraphQL API. | [ADR-0027](../../decisions/0027-onboarding-toolkit.md) |
 
 ## The request path
 
@@ -156,8 +156,8 @@ The steps work as follows:
 4. The PDP writes the decision to the ADL, the audit record of decisions
    ([ADR-0036](../../decisions/0036-adl-decision-record.md)).
 5. On a deny, the source sees nothing. By design, the caller gets a
-   coarse reason code. The FSC Inway of demo v0.9.0 drops that code on
-   the way back.
+   coarse reason code, which the FSC Inway passes back
+   ([reason codes](../../concepts/authorization.md#reason-codes-two-layers)).
 6. On an allow, the Inway passes the request to the source gateway. Only
    the Inway can reach the gateway
    ([ADR-0033](../../decisions/0033-gateway-decrypts-after-allow.md)).
@@ -218,8 +218,6 @@ DvTP ([Q-10](../../traceability/answered-questions.md#q-10),
 [ADR-0021](../../decisions/0021-central-pap-signed-bundles.md)). The PSA
 has not decided who operates the central facilities (open decisions
 [B-06 and B-17](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister)).
-The demo runs everything in one stack and shares one PDP between the
-sources. That is a demo shortcut.
 
 ## Open points
 

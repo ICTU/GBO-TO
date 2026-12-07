@@ -263,4 +263,3 @@ The relying-party scenario has these open points:
 - Requirements: [REQ-74](../requirements/authorization.md#req-74), [REQ-44](../requirements/authorization.md#req-44), [REQ-46](../requirements/sources-identity.md#req-46), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-77](../requirements/eudi-issuance.md#req-77), [REQ-124](../requirements/eudi-issuance.md#req-124)
 - Findings: [F-70](../traceability/findings.md#f-70) (open), [F-82](../traceability/findings.md#f-82) (open), [F-83](../traceability/findings.md#f-83) (open)
 - Open questions: [Q-79](../traceability/open-questions.md#q-79) (open), [Q-30](../traceability/open-questions.md#q-30) (open), [Q-28](../traceability/open-questions.md#q-28) (open)
-- Demo increments: none

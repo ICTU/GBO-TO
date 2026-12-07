@@ -592,7 +592,7 @@ through the admission register and the contract decision. The decision in
   [F-72](../traceability/findings.md#f-72) (open),
   [F-79](../traceability/findings.md#f-79) (open),
   [F-87](../traceability/findings.md#f-87) (open),
-  [F-90](../traceability/findings-closed.md#f-90) (resolved in demo)
+  [F-90](../traceability/findings-closed.md#f-90) (closed)
 - Open questions: [Q-34](../traceability/open-questions.md#q-34),
   [Q-38](../traceability/open-questions.md#q-38),
   [Q-68](../traceability/open-questions.md#q-68)

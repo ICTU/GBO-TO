@@ -37,8 +37,8 @@ flowchart LR
   subgraph obs["Observability, not audit"]
     direction TB
     all("All services")
-    jg[("Traces<br/>Jaeger, 7 days")]
-    lk[("Logs<br/>Loki, 7 days")]
+    jg[("Traces")]
+    lk[("Logs")]
     all --> jg
     all --> lk
   end
@@ -46,8 +46,7 @@ flowchart LR
 --8<-- "mermaid/classes.mmd"
   class pdp,comp,fsc basis
   class adl,ldv,tx store
-  class all ext
-  class jg,lk mock
+  class all,jg,lk ext
   class adl,ldv,tx zoom
   style dec fill:#F5F3FF,stroke:#7C3AED
   style proc fill:#F5F3FF,stroke:#7C3AED
@@ -64,9 +63,9 @@ Thick border: click to zoom in.*
 
 Each record answers one question:
 
-| Record | Standard | Question it answers | Writer | Store in the demo |
+| Record | Standard | Question it answers | Writer | Store |
 |---|---|---|---|---|
-| Decision | Authorization Decision Log (ADL) | Which decision did the PDP take on this request or contract? | The PDP | Postgres database `ftv_adl` |
+| Decision | Authorization Decision Log (ADL) | Which decision did the PDP take on this request or contract? | The PDP | The ADL database of the PDP |
 | Processing | Logboek Dataverwerkingen (LDV) 1.0.0 | Which organization processed which personal data, for which activity? | Each component, in the logbook of its own controller | One logbook per controller |
 | Transport | FSC-Logging (draft) | Which FSC transaction took place between which peers? | FSC Inway and Outway | Transaction log per FSC peer |
 
@@ -155,14 +154,12 @@ the record of the register lands in the trace of the request.
 
 The PDP writes one ADL record for each evaluation, contract decisions
 included ([REQ-71](../../requirements/logging-audit.md#req-71)). The PDP
-does not start without the database `ftv_adl`, so the ADL runs in every
-deployment profile. A reader gets the SELECT-only role `adl_reader`.
+does not start without its ADL database. A reader gets a SELECT-only role.
 
 The record holds the AuthZEN request and the answer `{allow, reason}`.
 By design, the Inway returns that reason to the consumer, so per-field
 detail cannot go into the answer. The record therefore holds only what
-the consumer can also see. The FSC Inway of demo v0.9.0 drops the reason
-on the way back ([F-72](../../traceability/findings.md#f-72)).
+the consumer can also see ([F-72](../../traceability/findings.md#f-72)).
 
 ## Records per controller (LDV)
 
@@ -171,20 +168,18 @@ record per processing and per data subject. It writes to the logbook of
 its own controller
 ([REQ-72](../../requirements/logging-audit.md#req-72),
 [ADR-0026](../../decisions/0026-ldv-integration.md)). Only trace metadata
-crosses an organization boundary, so the demo runs one logbook image as
-seven logbooks:
+crosses an organization boundary, so each controller runs its own
+logbook:
 
-| Logbook | Controller | Writers |
-|---|---|---|
-| `logboek-bd` | Belastingdienst | `bron-sidecar`, `graphql-server` |
-| `logboek-brp` | RvIG | `brp-sidecar`, `brp-graphql-server` |
-| `logboek-lvg` | LVG | `lvg-sidecar`, `lvg-graphql-server` |
-| `logboek-toestemming` | GBO consent facility (toestemmingsvoorziening) | `consent-register`, `consent-portal-backend` |
-| `logboek-eudi-adapter` | GBO issuance facility | `eudi-adapter` |
-| `logboek-afnemer` | Hypotheek-BV (demo consumer) | `dienstverlener-backend`, `integrator-backend` |
-| `logboek-ir` | Installatie Register (demo consumer) | `ir-backend` |
+| Controller | Writers |
+|---|---|
+| Bronhouder | The source gateway and the source |
+| GBO consent facility (toestemmingsvoorziening) | The consent register and the portal backend |
+| GBO issuance facility | The EUDI adapter |
+| GBO, for the ASI provider | The ASIP |
+| Consumer | The consumer application |
 
-In production, each controller runs its own logbook, and GBO ships the
+Each controller runs its own logbook, and GBO ships the
 LDV client. Each record carries the trace context, a versioned processing
 activity, and the data subject in the own pseudonym space of the
 controller. If the component calls another party, the record also points
@@ -201,9 +196,6 @@ Three properties make the records reliable:
   the BSN check digit test (elfproef), and refuses a match. The check is word-bounded, so a
   20-digit OIN passes.
 - Separate tokens. A component that can write cannot read with that token.
-
-In demo v0.9.0, the ASIP writes no LDV records, although it processes
-personal data.
 
 ## How to read a chain
 
@@ -249,40 +241,24 @@ Two gaps limit this route
   because it has no citizen identifier
   ([Q-27](../../traceability/open-questions.md#q-27)).
 - No pointer leads from the decision to the consent logbook. The ADL has
-  no field like `nextLogbookId`. The demo applies option 3 of
-  [Q-25](../../traceability/open-questions.md#q-25): a reader calls the
-  consent logbook by trace ID.
+  no field like `nextLogbookId`. The working assumption of
+  [Q-25](../../traceability/open-questions.md#q-25) is that a reader calls
+  the consent logbook by trace ID.
 
 The register records form a second index over the chain. Every source
 call leads to a status lookup, and the register logs it with trace ID and
 consent ID.
 
-## Gaps in demo v0.9.0
-
-The records have these known gaps:
-
-| Gap | Effect | Link |
-|---|---|---|
-| ADL behind the Inway is not correlated | The Inway sends neither `traceparent` nor `Fsc-Transaction-Id` to the PDP. The record gets a random trace and no transaction ID. A reader finds it through the stored request headers. The fix is upstream in open-fsc | |
-| No policy version | The records carry `policies: 0`. A reader cannot see which policy decided | [REQ-59](../../requirements/logging-audit.md#req-59) |
-| Only `{allow, reason}` | The record lacks the consent status answer and the configuration. Nobody can replay a decision from it | [F-72](../../traceability/findings.md#f-72) |
-| BSN in the decision logs | In the EUDI and ASI routes, the ADL and the console log hold the plain BSN. Neither masks it | [REQ-60](../../requirements/logging-audit.md#req-60), [ADR-0043](../../decisions/0043-identifiers-out-of-pdp-input.md) (proposed) |
-| A chain reads forward only | The read starts at the consumer, and no pointer leads to the consent logbook | [F-68](../../traceability/findings.md#f-68) |
-
-No record type has tamper evidence or a retention period in demo v0.9.0.
-Who can read which records, and how long they are kept, is open
-([Q-08](../../traceability/open-questions.md#q-08)).
-
 ## Compared with the Globaal Ontwerp
 
 The Globaal Ontwerp names the three standards and leaves their use in GBO
-open. The demo fills it in as follows:
+open. The TO fills it in as follows:
 
-| Topic | Globaal Ontwerp | Demo v0.9.0 |
+| Topic | Globaal Ontwerp | TO design |
 |---|---|---|
 | Standards | FSC-Logging, LDV and ADL are available. The GBO use is open | One authoritative record per standard ([ADR-0036](../../decisions/0036-adl-decision-record.md), [ADR-0026](../../decisions/0026-ldv-integration.md)) |
 | Chain-wide traceability | Agreements still to make | The W3C trace ID is the join key, with the transaction ID next to it ([ADR-0035](../../decisions/0035-w3c-trace-context.md)) |
-| Link with the authorization chain | Still to make | The PDP writes the ADL. The record is not correlated behind the Inway, and it has no pointer to the consent logbook |
+| Link with the authorization chain | Still to make | The PDP writes the ADL. The link to the consent logbook is open ([Q-25](../../traceability/open-questions.md#q-25)) |
 
 ## Open points
 
@@ -297,7 +273,13 @@ The main open points in the records are these:
   ([F-54](../../traceability/findings.md#f-54)).
 - How a reader finds the step from the decision to the consent logbook
   ([Q-25](../../traceability/open-questions.md#q-25)).
-- Read access and retention of the records
+- The decision record must name the policy version that decided
+  ([REQ-59](../../requirements/logging-audit.md#req-59)).
+- Behind the FSC Inway, the ADL record has its own trace and no
+  transaction ID. The fix depends on open-fsc
+  ([ADR-0036](../../decisions/0036-adl-decision-record.md),
+  [R23](../../risks.md#r23)).
+- Read access, retention and tamper evidence of the records
   ([Q-08](../../traceability/open-questions.md#q-08)).
 
 ## Traceability
@@ -309,7 +291,7 @@ The main open points in the records are these:
   [REQ-71](../../requirements/logging-audit.md#req-71),
   [REQ-72](../../requirements/logging-audit.md#req-72)
 - Findings: [F-54](../../traceability/findings.md#f-54) (open),
-  [F-67](../../traceability/findings-closed.md#f-67) (resolved in demo),
+  [F-67](../../traceability/findings-closed.md#f-67) (closed),
   [F-68](../../traceability/findings.md#f-68) (open),
   [F-72](../../traceability/findings.md#f-72) (open)
 - Open questions: [Q-08](../../traceability/open-questions.md#q-08) (open),

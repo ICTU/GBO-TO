@@ -2,8 +2,7 @@
 
 GBO authorizes every data request with policy-based access control. A
 policy engine decides, and the FSC Inway of the source enforces the
-decision. The authorization model on this page is the model that
-gbo-demo v0.9.0 builds. The model realizes capability
+decision. The model realizes capability
 [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie).
 
 The model follows from seven architecture decisions:
@@ -38,9 +37,9 @@ point:
 |---|---|---|---|
 | ① | Organization identity | Is this a legitimate organization? | mTLS with PKIoverheid certificates at every FSC connection ([Identity and trust](identity-trust.md)) |
 | ② | Organization permission | Can this organization use this service? | FSC contract and access token, issued by the FSC Manager of the provider. Contract acceptance is a policy decision on the admission register ([Admission and contract acceptance](#admission-and-contract-acceptance)) |
-| ③ | Access basis | Is there a consent, or a verified PID of the citizen? | PDP policy: the regime follows from the evidence ([Regime selection](#regime-selection)). The policy verifies the consent proof and gets the status online ([Consent verification in policy](#consent-verification-in-policy)). The design has a Gov-to-Gov regime on a legal basis. Demo v0.9.0 does not build it |
+| ③ | Access basis | Is there a consent, or a verified PID of the citizen? | PDP policy: the regime follows from the evidence ([Regime selection](#regime-selection)). The policy verifies the consent proof and gets the status online ([Consent verification in policy](#consent-verification-in-policy)). A Gov-to-Gov regime on a legal basis is needed and open ([R2](../risks.md#r2)) |
 | ④ | Data scope | Which fields, records, and years can the source return? | PDP policy: per-field rules, the subject placeholder, and the year filter ([Rule model](#rule-model)) |
-| ⑤ | Request validity | Is the request well-formed and complete? | Request mapper: FTV GraphQL profile, limits, and schema pins ([Query mapping](#query-mapping-ftv-graphql-profile)). The source gateway accepts only the judged request shape. Demo v0.9.0 does not build rate limiting ([Risks](../risks.md)) |
+| ⑤ | Request validity | Is the request well-formed and complete? | Request mapper: FTV GraphQL profile, limits, and schema pins ([Query mapping](#query-mapping-ftv-graphql-profile)). The source gateway accepts only the judged request shape. Rate limiting is open ([Risks](../risks.md)) |
 
 No central authorization server exists. Concerns ① and ② are in the FSC
 layer, federated per organization. The PDP of the source evaluates
@@ -91,8 +90,7 @@ The components in the diagram have these roles:
   No separate PEP service exists ([F-35](../traceability/findings-closed.md#f-35)).
   The PEP passes the request unchanged and never parses it
   ([REQ-42](../requirements/authorization.md#req-42)).
-- The PDP is OpenFTV release v0.1.0 with embedded OPA/Rego. The demo
-  builds it from the tag and patches in the FTV GraphQL mapper.
+- The PDP is OpenFTV with embedded OPA/Rego and the FTV GraphQL mapper.
   The mapper builds the field list and does nothing else.
   It does not verify consent, does not call BSNk, and reads no flow. The
   policy establishes every fact that it decides on
@@ -149,8 +147,8 @@ regime because no token is present. This asymmetry has two consequences:
 
 - The PID regime needs its own positive evidence: a verified PID
   disclosure, bound to the subject of the query
-  ([REQ-45](../requirements/eudi-issuance.md#req-45)). In demo v0.9.0,
-  the EUDI adapter does not authenticate the callback that carries the PID.
+  ([REQ-45](../requirements/eudi-issuance.md#req-45)). The callback that
+  carries the PID must be authenticated.
 - The actor lists of the PID rules (`designated_issuers`, `asip`) must
   stay disjoint from the consent consumers in every environment. If the
   lists overlap, a consumer can skip consent: it leaves out the token. A
@@ -192,7 +190,7 @@ scope itself ([REQ-48](../requirements/authorization.md#req-48)). The file
 `lib.rego`
 only reads the request and holds no checks.
 
-Demo v0.9.0 has five rules:
+The examples in this TO use five rules:
 
 | Rule | Regime | Service | What it grants | Own reasons to refuse |
 |---|---|---|---|---|
@@ -395,13 +393,9 @@ then the caller.
 As a result, if the consent is revoked and the year check also fails, the
 code is `CONSENT_WITHDRAWN`.
 
-Demo v0.9.0 has two limits for reason codes:
-
-- The FSC Inway loses the reason. It reads `reasonUser`, but the PDP
-  sends `reason_user`. Upstream has a fix that was not released at the
-  time of demo v0.9.0.
-- The consumer backend shows the citizen only `FIELD_NOT_PERMITTED`, with
-  an offer to consent again. Every other code becomes `UNAVAILABLE`.
+The design relies on the FSC Inway to pass the coarse reason code to the
+consumer. The Inway and the PDP must agree on the field name of that code
+(`reason_user`).
 
 The ADL is the audit source ([ADR-0036](../decisions/0036-adl-decision-record.md)).
 It holds only the consumer code. As a result, a supervisor can
@@ -476,8 +470,8 @@ What a consumer can request depends on two sides
   defines this catalog.
 
 What is technically allowed is the intersection of both sides. No text in
-the GO, the PSA, or the FR-DvTP names that intersection. In demo v0.9.0,
-the DvTP scopes are spread over the rules, the portal, and the field
+the GO, the PSA, or the FR-DvTP names that intersection. Without a
+catalog, the DvTP scopes are spread over the rules, the portal, and the field
 coverage. The proposal is one DvTP catalog as the single source for
 scopes, fields, and portal text. The proposal also adds an intersection
 check at activation
@@ -486,5 +480,5 @@ check at activation
 ## Traceability
 
 - Requirements: [REQ-04](../requirements/authorization.md#req-04), [REQ-06](../requirements/authorization.md#req-06), [REQ-08](../requirements/authorization.md#req-08), [REQ-17](../requirements/authorization.md#req-17), [REQ-18](../requirements/authorization.md#req-18), [REQ-42](../requirements/authorization.md#req-42), [REQ-44](../requirements/authorization.md#req-44), [REQ-45](../requirements/eudi-issuance.md#req-45), [REQ-48](../requirements/authorization.md#req-48), [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-63](../requirements/admission.md#req-63), [REQ-64](../requirements/sources-identity.md#req-64), [REQ-68](../requirements/consent.md#req-68), [REQ-74](../requirements/authorization.md#req-74), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-90](../requirements/asi.md#req-90), [REQ-97](../requirements/authorization.md#req-97), [REQ-106](../requirements/consent.md#req-106), [REQ-110](../requirements/admission.md#req-110), [REQ-121](../requirements/consent.md#req-121), [REQ-123](../requirements/admission.md#req-123)
-- Findings: [F-35](../traceability/findings-closed.md#f-35) (resolved in demo), [F-52](../traceability/findings.md#f-52) (open), [F-56](../traceability/findings-closed.md#f-56) (closed), [F-70](../traceability/findings.md#f-70) (open), [F-72](../traceability/findings.md#f-72) (open), [F-74](../traceability/findings.md#f-74) (open), [F-77](../traceability/findings.md#f-77) (open), [F-83](../traceability/findings.md#f-83) (open), [F-90](../traceability/findings-closed.md#f-90) (resolved in demo)
+- Findings: [F-35](../traceability/findings-closed.md#f-35) (closed), [F-52](../traceability/findings.md#f-52) (open), [F-56](../traceability/findings-closed.md#f-56) (closed), [F-70](../traceability/findings.md#f-70) (open), [F-72](../traceability/findings.md#f-72) (open), [F-74](../traceability/findings.md#f-74) (open), [F-77](../traceability/findings.md#f-77) (open), [F-83](../traceability/findings.md#f-83) (open), [F-90](../traceability/findings-closed.md#f-90) (closed)
 - Open questions: [Q-14](../traceability/open-questions.md#q-14) (open), [Q-15](../traceability/answered-questions.md#q-15) (answered), [Q-16](../traceability/answered-questions.md#q-16) (answered), [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open)

@@ -227,8 +227,8 @@ verified PID as positive evidence
 
 ## The rules
 
-Demo v0.9.0 has five rules. Each rule names its regime, the FSC services
-it serves, and the fields it can grant:
+The examples in this TO use five rules. Each rule names its regime, the
+FSC services it serves, and the fields it can grant:
 
 | Rule | Regime | Service | Grants |
 |---|---|---|---|
@@ -300,8 +300,7 @@ The main open points in authorization are these:
 - The ADL record does not hold the consent status that the PDP used, so a
   decision cannot be replayed from the record
   ([F-72](../../traceability/findings.md#f-72)).
-- The FSC Inway of demo v0.9.0 loses the reason code on the way back to
-  the consumer
+- The FSC Inway must pass the reason code back to the consumer
   ([detail](../../concepts/authorization.md#reason-codes-two-layers)).
 - How to model fields, recursion and arguments for future sources
   ([Q-14](../../traceability/open-questions.md#q-14)).
@@ -320,5 +319,5 @@ The main open points in authorization are these:
 - Findings: [F-70](../../traceability/findings.md#f-70) (open),
   [F-72](../../traceability/findings.md#f-72) (open),
   [F-77](../../traceability/findings.md#f-77) (open),
-  [F-90](../../traceability/findings-closed.md#f-90) (resolved in demo)
+  [F-90](../../traceability/findings-closed.md#f-90) (closed)
 - Open questions: [Q-14](../../traceability/open-questions.md#q-14) (open)
