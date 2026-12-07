@@ -1022,12 +1022,14 @@ The PSA splits the consent function into two capabilities:
 backend). The requirements for this split keep the BSN out of the
 register, and fix where the citizen identity comes from.
 
-The consent portal backend receives the BSN from the
-validated portal token. It derives a reference to the citizen (an HMAC of
-the BSN). On the first consent, it asks BSNk for values. It sends only the
-reference and the encrypted values to the register. The register stores
-the polymorphic values under the reference. It is open whether register
-and backend stay two systems, and which of them is the BSNk participant
+The consent portal backend receives the BSN from the validated portal
+token. The register knows the citizen under a reference (an HMAC of the
+BSN) and stores the polymorphic values under it. It is open who derives
+that reference and who asks BSNk for values: the backend or the register.
+In one option, the backend does both and sends only the reference and the
+encrypted values to the register. The working assumption
+([route D](pseudonymization.md#route-d)) puts both in the register. It is
+also open whether register and backend stay two systems
 ([Q-49](../traceability/open-questions.md#q-49),
 [ADR 0040](../decisions/0040-route-d-citizen-recognition.md), proposed).
 
@@ -1139,9 +1141,9 @@ requirements for this function cover these topics:
 - revocation
 - the notice about the rights of the citizen at the consumer
 
-The consent portal backend derives the reference to the
-citizen (an HMAC of the BSN) from the validated portal token. The backend
-asks the register for the consents under that reference. It shows them as
+The backend asks the register for the consents under the reference to
+the citizen (an HMAC of the BSN). Who derives that reference is open
+([Q-49](../traceability/open-questions.md#q-49)). It shows them as
 active, expired, or revoked. On a
 revocation, the backend checks ownership and asks the register to set the
 status to revoked. The record stays.
@@ -1449,10 +1451,6 @@ The model says what the register knows. It does not say in which tables or
 which product. It is open whether the register and the consent portal
 backend (S01 and S02) are one system or two:
 [Q-49](../traceability/open-questions.md#q-49).
-
-The register needs a persistent store and a fixed signing key, so that
-proofs stay valid after a restart
-([Q-55](../traceability/open-questions.md#q-55)).
 
 ### Citizen
 

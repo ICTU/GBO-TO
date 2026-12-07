@@ -266,9 +266,9 @@ ASIP. The profile needs these external facilities to apply in full:
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Logged in with DigiD (mock) | the BSN, with `acr` and `amr` set to `digid-mock`, and no PID attributes |
+| 5 | Logged in with DigiD | the BSN, with `acr` and `amr` naming DigiD, and no PID attributes |
 | 2 | A QTSP without BSN authority reads the token | no readable BSN *(proposal)* |
-| 3 | Logged in with the NL Wallet | the BSN, `family_name`, `given_name`, `birthdate`, and `nationalities`, with `acr` and `amr` set to `nl-wallet`. No place of birth ([F-94](../traceability/findings.md#f-94)). |
+| 6 | Logged in with the NL Wallet | the BSN, `family_name`, `given_name`, `birthdate`, and `nationalities`, with `acr` and `amr` naming the NL Wallet. No place of birth ([F-94](../traceability/findings.md#f-94)). |
 | 4 | The means delivers no BSN | no authorization code. The citizen sees the request page again, and the transaction stays. |
 
 - **Verification**: test
@@ -427,8 +427,6 @@ ASIP. The profile needs these external facilities to apply in full:
         - What the QTSP must deliver (REQ-TSP-6.1.3.2-01 to -03) is a
           requirement on the QTSP. It belongs in a candidate connection
           condition.
-        - No client enters outside this admission, for example from a
-          configuration file.
 
 ## REQ-89: The right of a registered client is re-checked periodically {#req-89}
 
@@ -487,7 +485,7 @@ ASIP. The profile needs these external facilities to apply in full:
 |---|---|---|
 | 1 | The citizen refuses, before or instead of a login | `access_denied` to the QTSP, without a login |
 | 2 | The citizen logs in and the means identifies him | authorization code to the QTSP |
-| 3 | The means does not identify him: DigiD (mock) gets no BSN of nine digits, or the wallet gives no usable PID | the page again, with the reason. The transaction stays. |
+| 3 | The means does not identify him: DigiD delivers no valid BSN, or the wallet gives no usable PID | the page again, with the reason. The transaction stays. |
 | 4 | Refused in the wallet, or the session expired | the request page again, with the reason. The transaction stays. |
 | 5 | The means is unreachable. This includes the case where the shared attributes cannot be fetched after a completed session. | error page (503). The transaction stays for another means. |
 | 6 | A decision without a transaction cookie, with the cookie of another transaction, or for an unknown, used, or expired transaction | error page (400), no redirect |
@@ -541,7 +539,6 @@ ASIP. The profile needs these external facilities to apply in full:
 | # | Case | Outcome |
 |---|---|---|
 | 1 | Registered QTSP | the legal name from the entry. A changed name shows after the next re-check. |
-| 2 | Client from the configuration without a name | the `client_id` (code, demo glue) |
 | 3 | Data service without a source name in the configuration | the authorization server does not start |
 | 4 | Request with `authorization_details` | the attributes, and what the QTSP gets to see |
 | 5 | Request without `authorization_details` | no attributes and no promise about them |
@@ -1035,11 +1032,12 @@ ASIP. The profile needs these external facilities to apply in full:
       [Q-70](../traceability/open-questions.md#q-70) (normalization for each kind of value),
       [ADR 0039](../decisions/0039-asi-source-described-attributes.md).
     - **Notes**:
-        - The value schema of an attribute marks what free text is. The
-          source metadata define this through `value_schema`. The marker is
-          the JSON Schema `format`.
-        - A code without a `format` is not normalized: nationality `nl`
-          against `NL` is no variation.
+        - The source metadata give each attribute a value schema
+          (`value_schema`). The JSON Schema `format` in it marks a value that
+          is not free text, such as a date.
+        - A code has no `format`. How the ASIP tells a code apart from free
+          text is open
+          ([Q-70](../traceability/open-questions.md#q-70)).
         - Normalization rules (ICAO Doc 9303, diacritics, hyphens, white
           space, case) are not a requirement.
 

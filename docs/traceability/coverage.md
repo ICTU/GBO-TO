@@ -514,7 +514,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-88](../requirements/asi.md#req-88) | ready for review | test | 9 |
 | [REQ-89](../requirements/asi.md#req-89) | ready for review | test | 3 |
 | [REQ-90](../requirements/asi.md#req-90) | ready for review | test | 7 |
-| [REQ-91](../requirements/asi.md#req-91) | ready for review | test | 5 |
+| [REQ-91](../requirements/asi.md#req-91) | ready for review | test | 4 |
 | [REQ-92](../requirements/asi.md#req-92) | ready for review | test | 3 |
 | [REQ-93](../requirements/asi.md#req-93) | ready for review | test | 4 |
 | [REQ-94](../requirements/asi.md#req-94) | ready for review | test | 3 |

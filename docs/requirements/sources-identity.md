@@ -115,8 +115,8 @@ mechanism.
             value schemas with `pointer`, `join`, `const`, and `each`.
             `gbo-simple-v1` applies to the `eudi` capability only
             ([ADR 0039](../decisions/0039-asi-source-described-attributes.md)).
-        - For DvTP, the offer of a source is in the GBO rules.
-            The source does not publish it. For DvTP, the requirement covers the
+        - For DvTP, the source does not publish its offer.
+            For DvTP, the requirement covers the
             supply side. The legal ceiling per service, and whether a data set is
             mandatory or optional, come from the catalogue (FR-32,
             [F-74](../traceability/findings.md#f-74),
@@ -191,8 +191,8 @@ mechanism.
 | 2 | Refresh fails, no previous version or grace over | source `blocked` |
 | 3 | Active version of a source past grace | issuance for that source refused (HTTP 503) |
 | 4 | Certificate set of one source missing | that source blocked, the others activated |
-| 5 | One configured source without a valid version | no new release for any source, and the active release stays (*deviates from the requirement, see notes*) |
-| 6 | One source past grace | offer list for all sources HTTP 503 (*deviates from the requirement*) |
+| 11 | One configured source without a valid version | a new release for the other sources. That source stays on its last valid version, or is `blocked` without one |
+| 12 | One source past grace | offer list without that source. The other sources stay in the list |
 | 7 | Roll back to a stored release | active. Automatic promotion does not undo that. |
 | 8 | Roll back to a release the adapter cannot load | refused |
 | 9 | Source publishes the same version with other content | not activated |
@@ -224,17 +224,12 @@ mechanism.
             at least one hour of validity.
             The source states are `pending`, `active`, `stale`, `blocked`, and
             `rollout_required`.
-        - Design choice: promotion of a new version needs a valid version of
-            every configured source. This way, no source drops out of the release
-            without notice.
-            As a result, new metadata of other sources waits until the failing
-            source is repaired, or until the operator removes it from the
-            configuration.
-        - The offer list `/eudi-offers.json` takes the shortest grace of all
-            sources.
-            As a result, the list fails for all sources at the same time. That
-            breaks the rule that the failure of one source must not stop issuance
-            for other sources.
+        - Design choice: promotion works per source. A source without a valid
+            version does not hold back the new metadata of other sources. Its
+            state shows that it dropped out, so it does not drop out without
+            notice.
+        - The offer list `/eudi-offers.json` leaves out a source past grace.
+            The other sources stay in the list.
         - Policy bundles do not have this lifecycle
             ([F-52](../traceability/findings.md#f-52),
             [F-59](../traceability/findings-closed.md#f-59)). PSA S06 asks the same for

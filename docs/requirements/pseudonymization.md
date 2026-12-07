@@ -700,7 +700,7 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
 
       Every source gets a VP. Only a source on the list also gets a VI. If
       the copy of the list is expired and cannot be renewed, no consent is
-      given. How the list is delivered, and for how long a copy is valid, is
+      given ([REQ-82](#req-82)). How the list is delivered, and for how long a copy is valid, is
       open ([Q-26](../traceability/open-questions.md#q-26), sub-question 8).
     - **Related**: [REQ-82](pseudonymization.md#req-82),
       [REQ-117](consent.md#req-117).

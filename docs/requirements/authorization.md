@@ -94,9 +94,7 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
       PDP. Interface agreement: the consumer codes.
     - **Related**: [REQ-32](logging-audit.md#req-32), [REQ-71](logging-audit.md#req-71),
       [REQ-74](#req-74), [F-72](../traceability/findings.md#f-72).
-    - **Notes**: the ADL records only the consumer code. The detail per
-      field goes to the operator.
-      Design choice: the order is first the proof, then the state of the
+    - **Notes**: design choice: the order is first the proof, then the state of the
       consent, then the question, then the caller.
 
 ### REQ-18: The PDP decides on facts that it established itself, and never on what the consumer declares {#req-18}
