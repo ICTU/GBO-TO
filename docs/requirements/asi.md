@@ -906,13 +906,10 @@ ASIP. The profile needs these external facilities to apply in full:
         - The wallet shows the authorization server and not the QTSP. The
           purpose in the registration explains the relation
           ([REQ-91](#req-91)).
-        - The same-device route runs only in tests. A real run needs the ASI
-          route on https in the simulation environment.
         - Which means come next to the wallet is [Q-36](../traceability/open-questions.md#q-36).
-        - The verifier accepts a PID whose revocation status cannot be
-          established.
-          A sub-question of [Q-36](../traceability/open-questions.md#q-36) asks whether a PID with an unknown
-          revocation status, or a revoked PID, can lead to an identification.
+        - Whether a PID with an unknown revocation status, or a revoked PID,
+          can lead to an identification is open
+          ([Q-36](../traceability/open-questions.md#q-36)).
 
 ## REQ-103: An authorization can be bound to the requested attributes, and the ASIP then processes only those attributes {#req-103}
 

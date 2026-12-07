@@ -275,8 +275,6 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
           token.
           For that reason, the last two sentences of the requirement are
           necessary.
-        - The disjointness test knows only the local consumers. For the
-          simulation, it gives no guarantee.
         - With positive PID evidence ([REQ-45](eudi-issuance.md#req-45)),
           these two sentences lapse.
         - Grants carry no properties, such as `flow` or `subject_id_type`.

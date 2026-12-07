@@ -362,7 +362,7 @@ on one of these groups:
 > A private consumer SHOULD send the consent proof unchanged, including the
 > identifier of the citizen as it is in the proof.
 
-- **Status**: candidate, depends on the outcome of #377
+- **Status**: candidate
 
 ??? note "Source and notes"
 

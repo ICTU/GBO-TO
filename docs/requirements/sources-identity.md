@@ -101,10 +101,7 @@ mechanism.
         [ADR 0017](../decisions/0017-gbo-simple-v1.md),
         [ADR 0039](../decisions/0039-asi-source-described-attributes.md).
     - **Notes**:
-        - The requirement is built for EUDI issuance and, since #592, for the
-            ASIP. The Source Registry is a shared module in
-            `services/source-registry`. The ASIP reads the active release every 5
-            seconds.
+        - The requirement applies to EUDI issuance and to the ASIP.
         - The `eudi` capability describes each attestation with `type_id`,
             `type_version`, `offers`, `graphql`, `mapping_profile`, `display`,
             and `claims`. Each claim has one `gbo-simple-v1` rule in `source`, a

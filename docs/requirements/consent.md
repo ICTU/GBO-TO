@@ -1368,7 +1368,7 @@ next request on a revoked consent with `CONSENT_WITHDRAWN`
 | # | Case | Outcome |
 |---|---|---|
 | 1 | Active | button visible, revoked after the citizen approves |
-| 2 | Retrieved (still valid) | button visible, revoked after the citizen approves (to build after [Q-42](../traceability/open-questions.md#q-42)) |
+| 2 | Retrieved (still valid) | button visible, revoked after the citizen approves (waits for [Q-42](../traceability/open-questions.md#q-42)) |
 | 3 | Expired | no button. The backend refuses a direct request: `CONSENT_NOT_REVOCABLE`. The status stays expired |
 | 4 | Already revoked | no button. The backend refuses a direct request: `CONSENT_NOT_REVOCABLE`. No new registration |
 | 5 | The consent of another citizen | refused ([REQ-40](#req-40)) |
