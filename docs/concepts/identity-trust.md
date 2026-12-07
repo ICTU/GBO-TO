@@ -47,8 +47,7 @@ bronhouder. Simulation Peer IDs are not OINs, for example
 `0000009950HYPBV00000`. Until
 [PR #242](https://github.com/ICTU/GBO-demo/pull/242), the demo used one
 field for both values. In demo v0.9.0, the source configuration keeps
-`provider_peer_id` as a separate field
-([`source_configuration.go#L35-L44`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L35-L44)).
+`provider_peer_id` as a separate field.
 
 It is open whether policy can read the Peer ID of a consumer as its OIN.
 The alternative is that policy takes that link from the admission register
@@ -70,15 +69,11 @@ The certificate content decides the result:
 | The configured OIN or name differs from the certificate | Refused: the component does not load the set |
 | No 20-digit OIN, or not exactly one organization name | Refused (`CERTIFICATE_SET_INVALID`) |
 
-The rule is in
-[`development_ca_provider.go#L280-L288`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/development_ca_provider.go#L280-L288)
-and
-[`source-registry/onboarding/service.go#L293-L297`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L293-L297).
 The source document also names its `source_oin`. This value must equal the
 OIN in the certificate set. If it differs, the onboarding refuses the
 document ([Source onboarding](source-onboarding.md)). The issuer name, the
 description, and the logo that the wallet shows also come from the
-certificate ([PR #321](https://github.com/ICTU/GBO-demo/pull/321)).
+certificate.
 
 This rule has these consequences:
 
@@ -201,9 +196,7 @@ responsibilities around these certificates:
   central issuance server holds them.
 
 To verify the PID that the wallet discloses, the issuance server also
-trusts PID issuers. Its list of PID trust anchors holds these CAs
-([`issuance_server.toml.example#L3-L9`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/config/issuance_server.toml.example#L3-L9),
-[`issuance_release.go#L120-L121`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_release.go#L120-L121)):
+trusts PID issuers. Its list of PID trust anchors holds these CAs:
 
 - The BZK pre-production PID issuer CA.
 - The GBO development issuer CA.
@@ -246,13 +239,13 @@ The demo and production use different PKI parts:
 
 | Area | Demo | Production |
 |---|---|---|
-| FSC group root | A self-hosted CA: cfssl with a root and intermediate CA (`GBO-DEMO Root CA`) ([`fsc-infra/pki/generate-root-ca.sh`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/generate-root-ca.sh)) | PKIoverheid |
-| FSC certificate requests | The FSC `ca-certportal` in front of cfssl ([`fsc-infra/docker-compose.yml#L60-L72`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L60-L72)) | The PKIoverheid issuance process of each organization |
-| Organization certificates | Per organization, a group certificate with `serialNumber` = OIN, and internal mTLS certificates ([`bootstrap-bd-mock.sh#L48`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/bootstrap-bd-mock.sh#L48)) | PKIoverheid certificates of each organization |
-| PDP AuthZEN endpoint | A self-signed certificate that the Inways pin as CA ([`generate-pdp-cert.sh`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/generate-pdp-cert.sh)) | An organization certificate |
-| EUDI issuer and reader CAs | Two pre-provisioned development CAs. The demo never generates them, and onboarding stops without them ([`Makefile#L268-L272`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L268-L272)) | A QTSP for the seal, an access CA, and a registration certificate provider |
-| Source leaf certificates | The development CA provider mints source-bound issuer, reader, and status-list leafs, under a separate privileged command ([`Makefile#L326-L336`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L326-L336)) | Issued per bronhouder, per role |
-| ASIP seal and QTSP client certificates | From the same development CAs ([`Makefile#L276-L283`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L276-L283), [`#L320-L324`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L320-L324)) | A qualified seal certificate, and access certificates of admitted QTSPs |
+| FSC group root | A self-hosted CA: cfssl with a root and intermediate CA (`GBO-DEMO Root CA`) | PKIoverheid |
+| FSC certificate requests | The FSC `ca-certportal` in front of cfssl | The PKIoverheid issuance process of each organization |
+| Organization certificates | Per organization, a group certificate with `serialNumber` = OIN, and internal mTLS certificates | PKIoverheid certificates of each organization |
+| PDP AuthZEN endpoint | A self-signed certificate that the Inways pin as CA | An organization certificate |
+| EUDI issuer and reader CAs | Two pre-provisioned development CAs. The demo never generates them, and onboarding stops without them | A QTSP for the seal, an access CA, and a registration certificate provider |
+| Source leaf certificates | The development CA provider mints source-bound issuer, reader, and status-list leafs, under a separate privileged command | Issued per bronhouder, per role |
+| ASIP seal and QTSP client certificates | From the same development CAs | A qualified seal certificate, and access certificates of admitted QTSPs |
 | PID trust anchor | The BZK pre-production PID issuer CA | The notified PID providers |
 
 In the demo, the development CA fills all EUDI roles at the same time.

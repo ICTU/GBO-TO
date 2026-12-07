@@ -94,8 +94,7 @@ the gateway refuses a request in these cases:
 | An `Upgrade` or `Content-Encoding` header | `400` |
 
 The path check compares the raw request target byte for byte. It does not
-clean or decode the path
-([`transport.go`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport.go)).
+clean or decode the path.
 The PDP refuses the same forms. The second check at the gateway covers a
 request that reaches the gateway by another route.
 
@@ -172,8 +171,7 @@ further:
 Substitution works only on query variables. If the query text holds a
 literal placeholder, the PDP allows it, the gateway leaves it, and the
 query finds nobody. In demo v0.9.0, no rule accepts `consent:pseudonym`,
-and no source API answers on a pseudonym
-([#474](https://github.com/ICTU/GBO-demo/issues/474)).
+and no source API answers on a pseudonym.
 
 ## Pass-through without consent
 
@@ -305,8 +303,8 @@ The three controls work as follows:
 
 | Control | What it does | Where |
 |---|---|---|
-| Schema pins | The policy bundle pins the digest of each copy. An evaluation against a schema that is not pinned gets `CONFIG_ERROR SCHEMA_MISMATCH`. | [`graphql_schemas.rego`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/graphql_schemas.rego) |
-| Drift check | A CI job compares each copy with the schema that the source runs. | [`check-schema-drift.sh`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/check-schema-drift.sh) |
+| Schema pins | The policy bundle pins the digest of each copy. An evaluation against a schema that is not pinned gets `CONFIG_ERROR SCHEMA_MISMATCH`. | |
+| Drift check | A CI job compares each copy with the schema that the source runs. | |
 | Transport subset | The gateway runs only the request form that the PDP judged. | [The transport subset](#the-transport-subset) |
 
 The copy has no directives. In demo v0.9.0, the copies are `bd.graphql`
@@ -331,8 +329,7 @@ fields of the view
 source records the relation in its service description, and the
 reference policy denies another entry point. A filter that the schema
 cannot express stays a tested invariant of the source. The test for the
-death certificate is not built
-([#425](https://github.com/ICTU/GBO-demo/issues/425)).
+death certificate is not built.
 
 ## Three demo sources
 

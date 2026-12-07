@@ -14,9 +14,7 @@ For the components, see the [building block view](../building-blocks/components.
 For the step-by-step flow, see
 [Admission and activation](../runtime/admission.md).
 
-The behavior on this page is the behavior of gbo-demo v0.9.0
-([docs/source-onboarding.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/source-onboarding.md),
-[docs/source-metadata-cache.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/source-metadata-cache.md)).
+The behavior on this page is the behavior of gbo-demo v0.9.0.
 
 ## Why the source owns its description
 
@@ -61,7 +59,7 @@ owner:
 | Legal OIN, organization name, issuer name and logo | bronhouder, through its certificate | certificate set under the key `source_id` ([Identity and trust](identity-trust.md)) |
 | Access to the metadata and data services | bronhouder and GBO, by agreement | FSC contracts and grant hashes |
 | Data service, query, parameters, offers, display, claims, attributes | bronhouder | the source document at `/.well-known/gbo` |
-| Shape of an ASI attribute value (`value_schema`) | GBO, until the EU catalog of attributes exists | [`schemas/asi-attributes.json`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json) |
+| Shape of an ASI attribute value (`value_schema`) | GBO, until the EU catalog of attributes exists | |
 | SD-JWT VC Type Metadata | GBO generates it from the document | source registry |
 | Candidates, states, releases, active pointer | GBO | source registry (PostgreSQL) |
 
@@ -89,8 +87,7 @@ Onboarding goes through nine steps:
 1. Configure: the operator adds one file per source in
    `sources/configured/`. The file name is the stable `source_id`. The file
    names the transport, the location of the metadata, and the FSC Peer ID
-   of the provider
-   ([`source_configuration.go#L16-L28`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L16-L28)).
+   of the provider.
    It does not name the OIN or the organization name. These come from the
    certificate set.
 2. Discover the contracts: for the `fsc` transport, the reconciler looks
@@ -104,19 +101,16 @@ Onboarding goes through nine steps:
 4. Validate: the reconciler validates schema, origin, version, validity
    window, query, mapping, offers, claims, and the binding to the data
    contract. The `source_oin` in the document must equal the OIN in the
-   certificate set
-   ([`source-registry/onboarding/service.go#L403-L413`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L403-L413)).
+   certificate set.
 5. Candidate: a valid result becomes a complete candidate with state
    `rollout_required`. This candidate is not active. An invalid result
    does not replace the last complete candidate.
 6. Promote: an operator promotes a complete candidate set. In the demo,
    the reconciler can do this itself (`--auto-promote`). Promotion is a
-   separate step
-   ([`reconcile_command.go#L134-L151`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/reconcile_command.go#L134-L151)).
+   separate step.
 7. Immutable release: promotion writes one release from the complete
    candidate set. The SHA-256 of the content identifies the release. A
-   release never changes
-   ([`postgresregistry/store.go#L300-L390`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/postgresregistry/store.go#L300-L390)).
+   release never changes.
 8. Active pointer: in the same database transaction, promotion sets the
    singleton `active_release_id`. If a promotion fails, the previous
    release stays active.
@@ -131,11 +125,10 @@ Four readers use the active release:
 |---|---|---|
 | EUDI adapter | source snapshot (source, query, mapping, FSC grant, validity window), Type Metadata, offer catalog `/eudi-offers.json` | live, by polling |
 | Issuance init container | `issuance_server.toml`: offers, disclosure, certificates, trust anchors | at a restart of the issuance server |
-| ASIP | per data service: query, attribute mapping, legal name of the authentic source, discovery records | live, every 5 seconds ([`asi-provider/main.go#L101`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L101)) |
+| ASIP | per data service: query, attribute mapping, legal name of the authentic source, discovery records | live, every 5 seconds |
 | Developer portal and landing page | the offers that a citizen can start, from the adapter | live |
 
-The source registry is a shared module,
-[`services/source-registry`](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/source-registry)
+The source registry is a shared module
 (`onboarding`, `postgresregistry`, `asisnapshot`). The reconciler writes to
 it with the writer role. The adapter, the issuance init container, and the
 ASIP read it with the reader role. The reconciler has no Kubernetes API
@@ -145,8 +138,7 @@ registry.
 ## Transports
 
 A source has two legs: the metadata leg and the data leg. Each leg selects
-its own transport
-([`service.go#L18-L28`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L18-L28)):
+its own transport:
 
 | Transport | Metadata leg | Data leg | Authenticated |
 |---|---|---|---|
@@ -164,8 +156,7 @@ Five rules apply when the two legs combine transports:
 - `provider_peer_id` is on the leg that speaks FSC, never on both.
 
 The registry reports both legs separately, as `transport_authenticated`
-and `data_transport_authenticated`
-([`service.go#L56-L66`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L56-L66)).
+and `data_transport_authenticated`.
 A single flag hides an FSC-authenticated data call whose description came
 over an unauthenticated channel. The party that controls the document
 decides the query, the mapping, and the wallet claims.
@@ -184,7 +175,7 @@ an onboarding phase:
     bronhouder ([AV-08](../requirements/admission.md#av-08),
     [F-71](../traceability/findings.md#f-71)). The demo does not record
     this agreement. The need for agreement is only an instruction in
-    [`source-metadata/README.md`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/source-metadata/README.md).
+    `source-metadata/README.md`.
 
 - `unsecured` is for local demonstrations. Only the local compose file
   mounts that source (`sources/local-demo/`). Deployments use only
@@ -219,10 +210,7 @@ result:
 | FSC Manager unreachable | source `blocked`: `FSC_MANAGER_UNAVAILABLE` |
 | Validated candidate without promotion | not active |
 
-The reason codes are in
-[`service.go#L141-L152`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L141-L152).
-Automatic promotion is off by default
-([`reconcile_command.go#L197`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/reconcile_command.go#L197)).
+Automatic promotion is off by default.
 Compose and the Helm example turn it on for the demo. Then the source file
 is the management action. Demo v0.9.0 does not build two things: control
 over who can do that action, and a record of the admission decision
@@ -239,8 +227,7 @@ five parts:
 
 - Freshness: a successful check is fresh for at most 15 minutes. After
   that, it is stale for at most one hour. At acceptance, a document must
-  be valid for at least one more hour
-  ([`source_metadata_cache.go#L10-L14`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata_cache.go#L10-L14)).
+  be valid for at least one more hour.
   The issuance route shows `X-GBO-Metadata-Cache: fresh|stale`.
 - States per source: each source has one of five application states.
   Kubernetes conditions are a separate thing.
@@ -254,26 +241,21 @@ five parts:
   for that source get HTTP 503.
 - Version rule: activation refuses a lower version than the last
   validated candidate. It also refuses the same version with other
-  content
-  ([`source_registry_backend.go#L163-L175`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_backend.go#L163-L175)).
-  The rule has no test
-  ([#610](https://github.com/ICTU/GBO-demo/issues/610)).
+  content.
+  The rule has no test.
 - Rollback: an operator activates a stored release with
   `activate-source-release --release-id`. The command refuses a release
   that the adapter cannot load. An auto-promoter respects the rollback
   until new candidate content arrives.
 
-Demo v0.9.0 has two deviations from the isolation rule
-([#606](https://github.com/ICTU/GBO-demo/issues/606)):
+Demo v0.9.0 has two deviations from the isolation rule:
 
-- Promotion needs a valid version of every configured source
-  ([`registry.go#L133-L158`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/registry.go#L133-L158)).
+- Promotion needs a valid version of every configured source.
   The aim of this design is that no source leaves the wallet offer
   without notice. As a side effect, one broken source freezes new
   releases for all sources.
 - The offer list `/eudi-offers.json` takes the shortest grace of all
-  sources
-  ([`source_release_runtime.go#L95-L100`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L95-L100)).
+  sources.
   So the list fails for all sources at the same time.
 
 Source releases have the lifecycle that policy bundles lack: validation
@@ -298,7 +280,7 @@ If material is missing, onboarding fails hard for that source only:
 |---|---|
 | No set for the `source_id` | source `blocked`: `CERTIFICATE_SET_NOT_FOUND` |
 | Set without OIN or organization name | source `blocked`: `CERTIFICATE_SET_INVALID` |
-| Mounted material differs from the active release | GBO generates no issuance configuration ([`issuance_release.go#L113-L116`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_release.go#L113-L116)) |
+| Mounted material differs from the active release | GBO generates no issuance configuration |
 | Two sources behind one FSC peer | each source has its own set |
 
 The reconciler gets only public leaf certificates and public CA
@@ -310,13 +292,13 @@ see [Identity and trust](identity-trust.md).
 ## The source document
 
 The document is JSON, validated against
-[`gbo-source-metadata-v1.schema.json`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-source-metadata-v1.schema.json).
+`gbo-source-metadata-v1.schema.json`.
 The format is closed: validation refuses unknown fields. The envelope has
 these fields:
 
 | Field | Meaning |
 |---|---|
-| `schema_version` | `1.0` or `1.1`. Version 1.1 adds the `asi` capability ([`#L17-L23`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-source-metadata-v1.schema.json#L17-L23)) |
+| `schema_version` | `1.0` or `1.1`. Version 1.1 adds the `asi` capability |
 | `source_oin` | 20-digit OIN. It must equal the OIN in the certificate set |
 | `version` | Numeric version. One version identifies one content |
 | `issued_at`, `expires_at` | Validity window. At acceptance, at least one hour must remain |
@@ -345,8 +327,7 @@ structured content:
 Earlier versions had separate `mapping`, `attribute_schema`, and
 `type_metadata` blocks. The format removed them. GBO derives the mapping
 from `claims`. It generates the SD-JWT VC Type Metadata from `display` and
-`claims`
-([`type_metadata.go#L64`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/type_metadata.go#L64)).
+`claims`.
 Each Type Metadata field has a fixed origin in the document:
 
 | Type Metadata | Derived from |
@@ -361,8 +342,7 @@ Each Type Metadata field has a fixed origin in the document:
 
 Because the schema comes from the same rules as the projection, a source
 cannot publish a schema that differs from what the mapping fills. Five
-validation rules apply to the claims
-([`source_claims.go#L216-L242`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_claims.go#L216-L242)):
+validation rules apply to the claims:
 
 - A `summary` placeholder must be a claim name.
 - Validation refuses reserved names (`vct`, `vct#integrity`, `iss`,
@@ -411,8 +391,7 @@ three parts:
     | `const` | a fixed value of the member type |
     | `each` with `pointer` | for each element of a list, the field at `pointer` |
 
-The `identifier` must exist in the attribute catalog of GBO,
-[`schemas/asi-attributes.json`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json).
+The `identifier` must exist in the attribute catalog of GBO.
 The catalog gives a `value_schema` for each identifier. The identifiers
 are placeholders until the EU catalog of attributes exists
 ([Q-31](../traceability/open-questions.md#q-31)).
@@ -420,11 +399,9 @@ are placeholders until the EU catalog of attributes exists
 The profile `gbo-simple-v1` applies only to the `eudi` capability. The `asi`
 capability composes values, because a source cannot always deliver a
 catalog value with a copy. For example, a house number is three BRP
-fields. The BRP document shows this composition
-([`brp-graphql-server/config/gbo-source-metadata.json#L204`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/config/gbo-source-metadata.json#L204)).
+fields. The BRP document shows this composition.
 
-Onboarding applies six rules to `asi`
-([`source_registration.go#L396-L406`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registration.go#L396-L406)):
+Onboarding applies six rules to `asi`:
 
 - If `asi` has an error, onboarding refuses the whole source, also if
   `eudi` is valid. The active release stays.
@@ -483,8 +460,7 @@ Seven points are open:
   issuer and status-list certificates of every source
   ([Q-17](../traceability/open-questions.md#q-17)).
 - ASI resource list: in demo v0.9.0, the ASI authorization server takes
-  its data services from configuration. It does not use the descriptions
-  ([#592](https://github.com/ICTU/GBO-demo/issues/592)).
+  its data services from configuration. It does not use the descriptions.
 - Scale: how many sources the ASIP must connect, and how fast, is open
   ([Q-38](../traceability/open-questions.md#q-38), sub-question 1).
 

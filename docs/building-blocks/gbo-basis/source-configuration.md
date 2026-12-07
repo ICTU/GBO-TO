@@ -242,7 +242,7 @@ versioning rules are these:
 
 - Activation refuses a lower `version` than the last validated candidate.
   It also refuses the same version with other content. This rule has no
-  test ([#610](https://github.com/ICTU/GBO-demo/issues/610)).
+  test.
 - A change to `claims` or `display` needs a new `type_version`, because
   `vct#integrity` covers the exact bytes of the Type Metadata. GBO never
   deletes a published type version automatically.
@@ -250,8 +250,7 @@ versioning rules are these:
   command refuses a release that the adapter cannot load. An auto-promoter
   keeps the rollback until new content arrives.
 
-Demo v0.9.0 has two deviations from the isolation rule
-([#606](https://github.com/ICTU/GBO-demo/issues/606)). Promotion needs a
+Demo v0.9.0 has two deviations from the isolation rule. Promotion needs a
 valid version of every configured source, so one broken source freezes new
 releases for all sources. The offer list `/eudi-offers.json` takes the
 shortest grace of all sources, so it fails for all sources at the same

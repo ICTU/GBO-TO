@@ -403,8 +403,7 @@ The demo follows flow B of pattern A. It differs in four steps:
 The main open points in the ASI provider are these:
 
 - The QTSP can read the BSN in the access token
-  ([F-86](../../traceability/findings.md#f-86),
-  [#595](https://github.com/ICTU/GBO-demo/issues/595)).
+  ([F-86](../../traceability/findings.md#f-86)).
 - The register of relying parties and the certificate profile for QTSPs do
   not exist ([F-85](../../traceability/findings.md#f-85)).
 - Nothing links the citizen who logs in at the QTSP to the citizen who

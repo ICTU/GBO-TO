@@ -263,7 +263,7 @@ The records have these known gaps:
 
 | Gap | Effect | Link |
 |---|---|---|
-| ADL behind the Inway is not correlated | The Inway sends neither `traceparent` nor `Fsc-Transaction-Id` to the PDP. The record gets a random trace and no transaction ID. A reader finds it through the stored request headers. The fix is upstream in open-fsc | [#369](https://github.com/ICTU/GBO-demo/issues/369) |
+| ADL behind the Inway is not correlated | The Inway sends neither `traceparent` nor `Fsc-Transaction-Id` to the PDP. The record gets a random trace and no transaction ID. A reader finds it through the stored request headers. The fix is upstream in open-fsc | |
 | No policy version | The records carry `policies: 0`. A reader cannot see which policy decided | [REQ-59](../../requirements/logging-audit.md#req-59) |
 | Only `{allow, reason}` | The record lacks the consent status answer and the configuration. Nobody can replay a decision from it | [F-72](../../traceability/findings.md#f-72) |
 | BSN in the decision logs | In the EUDI and ASI routes, the ADL and the console log hold the plain BSN. Neither masks it | [REQ-60](../../requirements/logging-audit.md#req-60), [ADR-0043](../../decisions/0043-identifiers-out-of-pdp-input.md) (proposed) |

@@ -45,8 +45,7 @@ artifact and makes no statement about the architecture.
 
 ## Policy authoring
 
-All authorization policies are Rego in version control
-([`policies/`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies)),
+All authorization policies are Rego in version control,
 with tests next to the rules. The set has four parts:
 
 | Part | Files | Role |
@@ -80,19 +79,15 @@ several times:
 - A second file with the same name replaced the first, because the PAP
   keys policies by file name.
 - The PAP reports a module that does not compile as loaded, while the old
-  policy continues to decide
-  ([#151](https://github.com/ICTU/GBO-demo/issues/151)).
+  policy continues to decide.
 
-The local safety net is `make policy-check`
-([`Makefile#L92-L106`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L92-L106)).
+The local safety net is `make policy-check`.
 It refuses non-Rego files and duplicate file names under `policies/`. Then
 it runs `opa check`. Every make target that starts the PDP depends on it.
 
-`make policy-test` adds `opa fmt --diff` and `opa test`
-([`Makefile#L115-L117`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L115-L117)).
+`make policy-test` adds `opa fmt --diff` and `opa test`.
 CI repeats these steps. CI also checks that the generated files are up to
-date
-([`ci.yml#L135-L182`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L135-L182)).
+date.
 
 Validation and a visible fallback at activation are not built
 ([RL-05](../requirements/authorization.md#rl-05)). If a PDP gets a
@@ -114,8 +109,8 @@ The demo distributes policy in two modes:
 
 | Mode | How | When |
 |---|---|---|
-| Mount (default) | The PDP image carries the policies ([`Dockerfile#L62-L67`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/Dockerfile#L62-L67)). Compose mounts `./policies` over them ([`docker-compose.yml#L157`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L157)) | Every `make demo*` target. Edit and save while you write Rego |
-| Bundle (opt-in) | The OpenFTV Manager stores the policies in Postgres. Bundle `gbo-pdp` collects every policy with tag `gbo-authz`, with a version. If `PDP_BUNDLE_MANAGER` is set, the PDP pulls the bundle at start ([`docker-compose.yml#L145-L149`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L145-L149)) | `make demo-manager`, `make manager-seed` |
+| Mount (default) | The PDP image carries the policies. Compose mounts `./policies` over them | Every `make demo*` target. Edit and save while you write Rego |
+| Bundle (opt-in) | The OpenFTV Manager stores the policies in Postgres. Bundle `gbo-pdp` collects every policy with tag `gbo-authz`, with a version. If `PDP_BUNDLE_MANAGER` is set, the PDP pulls the bundle at start | `make demo-manager`, `make manager-seed` |
 
 ```mermaid
 sequenceDiagram
@@ -157,30 +152,26 @@ The distribution has these properties:
 - The PDP pulls, and nothing pushes. The PDP authorizes its own management
   endpoints with the decision policy. That policy denies every request
   that is not a data request, so a push gets 403
-  ([F-51](../traceability/findings.md#f-51),
-  [`gbo-pdp.yaml#L18-L32`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L18-L32)).
+  ([F-51](../traceability/findings.md#f-51)).
   The bundle has no push targets. The PDP pulls at start, so a new seed
   needs a PDP restart.
 - The seed script retires policy and does not delete it. A delete fails
   upstream on a foreign key to the audit trail. The seed script removes
-  the bundle tag from every policy that left version control
-  ([`seed-openftv-manager.py#L116-L122`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L116-L122)).
+  the bundle tag from every policy that left version control.
   Without that reconciliation, a renamed rule stays in the bundle
   ([RL-04](../requirements/authorization.md#rl-04)).
 - Cedar policies authorize the management API. The Manager authorizes
   its own API with Cedar policies, separate from the Rego decision policy:
-  [`admin.cedar`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/admin.cedar),
-  [`auditor.cedar`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/auditor.cedar),
+  `admin.cedar`,
   and
-  [`pdp-bundle.cedar`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/pdp-bundle.cedar).
+  `pdp-bundle.cedar`.
   Since OpenFTV v0.1.0, the bundle pull runs through the same authorizer.
   The PDP shows no identity, so `pdp-bundle.cedar` allows only GET on the
   one bundle path ([RL-02](../requirements/authorization.md#rl-02)).
 - The Cedar store seeds once. The Manager seeds its Cedar policies into
   Postgres only while the store is empty. After that, the Manager uses the
   store as the source of truth. An existing volume does not pick up a
-  changed Cedar file
-  ([CHANGELOG](https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L737-L747)).
+  changed Cedar file.
   While its policy store is empty, the engine switches authorization off.
 - Writing and publishing are separate. The realm has the roles `admin`,
   `author`, and `auditor`. Publication uses a non-personal deployment
@@ -189,7 +180,7 @@ The distribution has these properties:
 - The bundle has no signature. The bundle has an ID and a version. A bundle
   gets a signature only when it crosses an organization boundary. Inside
   one organization, signing is not planned
-  ([#426](https://github.com/ICTU/GBO-demo/issues/426), closed as not
+  (closed as not
   planned). If a bronhouder lets another organization build or host
   its bundles, signing and verification become a requirement
   ([F-09](../traceability/findings-closed.md#f-09)).
@@ -208,9 +199,9 @@ Rules use data from four sources, each with its own lifecycle:
 
 | Source | Examples | Lifecycle |
 |---|---|---|
-| In the rule | `allowed_years` of EUD0001, `designated_issuers` shared by the EUDI rules ([`eudi_helper.rego#L13-L20`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L13-L20)), the `asip` peer of ASI0001 | Changes with the policy set |
+| In the rule | `allowed_years` of EUD0001, `designated_issuers` shared by the EUDI rules, the `asip` peer of ASI0001 | Changes with the policy set |
 | In the bundle | Schema digests per FSC service (`graphql_schemas.rego`) | Generated from the bundled schemas. CI checks drift |
-| PIP pull | Admission register: `active`, `allowed_source_peer_ids`, integrator mandates `acts_for` ([`dvtp-onboarding.yaml`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml)) | Refreshed every 5 seconds |
+| PIP pull | Admission register: `active`, `allowed_source_peer_ids`, integrator mandates `acts_for` | Refreshed every 5 seconds |
 | Per request | The consent proof and its status, resolved by the policy itself (`consent.rego`) | Status live, keys cached 300 seconds ([Consent](consent.md#verification-and-status)) |
 
 A place on a PID actor list (`designated_issuers`, `asip`) is an admission

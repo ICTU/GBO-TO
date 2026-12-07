@@ -41,8 +41,7 @@ records are at three processings
 Traces and logs are for debugging. They are sampled or best-effort, and
 nobody cites them as evidence. The audit records are in separate stores
 with their own guarantees
-([REQ-32](../requirements/logging-audit.md#req-32),
-[OBSERVABILITY.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/OBSERVABILITY.md#L61-L64)).
+([REQ-32](../requirements/logging-audit.md#req-32)).
 The components write their records to these stores:
 
 ```mermaid
@@ -89,15 +88,12 @@ Four rules apply to correlation:
   on every outbound call.
 - The component looks for the trace ID in a fixed order: `traceparent`,
   then `Fsc-Transaction-Id`, then `X-Request-Id`, then the ambient span.
-  If none of these is present, it starts a new trace
-  ([`tracecontext.go#L78`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L78),
-  [`#L181`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L181)).
+  If none of these is present, it starts a new trace.
 - The transaction ID never replaces an incoming trace. A component that
   starts or receives an FSC transaction records the transaction ID next to
   the trace ID.
 - If an entry component receives no `traceparent`, it can tie its new
-  trace to the UUIDv7 transaction ID that it mints
-  ([`consumerhttp.go#L166-L182`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumerhttp/consumerhttp.go#L166-L182)).
+  trace to the UUIDv7 transaction ID that it mints.
   If a request crosses FSC once, the trace ID and the transaction ID then
   have the same value. After a second FSC hop, they differ.
 
@@ -117,8 +113,7 @@ the Inway calls the PDP over AuthZEN on a fresh context, with only
 The Inway copies the headers of the original request into the AuthZEN
 context. When the policy calls the consent register (toestemmingsregister) for a status, it
 reads the trace from this context. The status request carries the trace
-ID of the request with a new span. It also carries the transaction ID
-([`consent.rego#L190-L245`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L245)).
+ID of the request with a new span. It also carries the transaction ID.
 As a result, the LDV record of the register lands in the trace of the
 request.
 
@@ -133,8 +128,7 @@ consent issuance and the later query. The two do not share a trace
 ([F-16](../traceability/findings-closed.md#f-16)).
 
 In most services, operational logs carry the trace ID through structured
-logging
-([`graphql-server/slogctx.go#L15-L24`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/slogctx.go#L15-L24)).
+logging.
 Logs and traces join on equal identifiers. Time stamps play no part in
 the join. In demo v0.9.0, the operational logs of `bron-sidecar`,
 `eudi-adapter`, and `asi-provider` carry no trace ID.
@@ -145,11 +139,9 @@ The PDP writes one ADL record for each evaluation, to the Postgres
 database `ftv_adl`
 ([REQ-71](../requirements/logging-audit.md#req-71),
 [ADR-0036](../decisions/0036-adl-decision-record.md)). The PDP does not
-start without this database, so the ADL runs in every deployment profile
-([`docker-compose.yml#L117-L126`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L126)).
+start without this database, so the ADL runs in every deployment profile.
 Contract-acceptance decisions are ADL records too. A reader gets a
-SELECT-only role, `adl_reader`
-([`adl-reader.sql`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql)).
+SELECT-only role, `adl_reader`.
 
 The embedded OPA also writes a console decision log line for each
 evaluation. This line goes to Loki. It holds the full policy result: for
@@ -160,8 +152,7 @@ record alone ([F-53](../traceability/findings-closed.md#f-53)).
 
 The ADL record holds the AuthZEN request and answer. OpenFTV takes only
 `allow` and `reason` from the policy. On a deny, `reason` becomes
-`reason_user.en`
-([`authz.rego#L42-L51`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L42-L51)).
+`reason_user.en`.
 Per-field detail cannot go in the answer, because the FSC Inway returns
 the reason to the consumer. So the record can hold only what the consumer
 can also see ([F-72](../traceability/findings.md#f-72)).
@@ -171,9 +162,7 @@ The decision record has five known gaps:
 - No correlation behind the Inway: the Inway sends neither `traceparent`
   nor `Fsc-Transaction-Id` to the PDP. The record gets a random trace and
   no `adl.fsc.transaction_id`. A reader finds the record through the
-  request headers stored in it
-  ([`adl.go#L48-L66`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/adl.go#L48-L66),
-  [#369](https://github.com/ICTU/GBO-demo/issues/369)). The fix is
+  request headers stored in it. The fix is
   upstream in open-fsc.
 - No policy version: the records carry `policies: 0`
   ([REQ-59](../requirements/logging-audit.md#req-59)). A reader cannot
@@ -199,9 +188,8 @@ its own controller
 [ADR-0026](../decisions/0026-ldv-integration.md)). Only trace metadata
 crosses an organization boundary. A shared logbook breaks this rule,
 so the demo runs one
-[`ldv-logboek`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/README.md)
-image as seven logbooks
-([`docker-compose.yml#L410-L598`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L410-L598)):
+`ldv-logboek`
+image as seven logbooks:
 
 | Logbook | Controller | Writers |
 |---|---|---|
@@ -214,8 +202,7 @@ image as seven logbooks
 | `logboek-eudi-adapter` | GBO | `eudi-adapter` |
 
 In production, GBO does not build these logbooks. Each controller runs
-its own logbook, and GBO ships the client
-([`services/ldv-client`](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/ldv-client)).
+its own logbook, and GBO ships the client.
 The client holds the parts that are the same everywhere: configuration,
 the acknowledged write, trace and span IDs, and the attribute map. It
 also decodes FSC claims and derives the data subject.
@@ -250,16 +237,14 @@ Each record carries five elements:
   `dpl.core.foreign_operation.processor` names the FSC peer of the caller.
   At the consent register, this is the peer verified from
   `Fsc-Authorization`
-  ([`client.go#L441-L452`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/client.go#L441-L452),
-  [REQ-76](../requirements/consent.md#req-76)).
+  ([REQ-76](../requirements/consent.md#req-76)).
 
 The LDV integration rests on six design choices:
 
 - One record per data subject: a further data subject of the same
   processing gets a child record under the first record. In the
   death-certificate flow, every further person that the certificate names
-  gets a child record
-  ([`ldv_query.go#L218-L285`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/ldv_query.go#L218-L285)).
+  gets a child record.
   A query over several tax years gives one record per activity.
 - Each logbook has its own pseudonym space: the pseudonym key is per
   controller. The same citizen is not recognizable across the logbooks of
@@ -270,12 +255,10 @@ The LDV integration rests on six design choices:
 - The logbook refuses a BSN: it scans every write for a nine-digit run
   that passes the BSN checksum (elfproef). The scan covers all values, the record name,
   and the resource. The logbook refuses a match. The check is
-  word-bounded, so a 20-digit OIN passes
-  ([`validate.go#L141-L157`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L141-L157)).
+  word-bounded, so a 20-digit OIN passes.
 - Durable first, delivered after: a component stores the record in a
   local outbox, with an fsync, before its response leaves. It delivers
-  the record afterwards with retries
-  ([`outbox.go#L17-L38`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox.go#L17-L38)).
+  the record afterwards with retries.
   A logbook outage delays records. It does not fail requests and does not
   lose records.
 
@@ -303,8 +286,7 @@ GBO-delivered component that processes personal data.
 The LDV read extension is `POST /data-processing-operations`. It selects
 records by `traceId`, `processingActivityId`, or `dataSubjectId`. A read
 starts at the application that started the processing. From there, a
-reader follows `nextLogbookId`
-([docs/ldv/README.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ldv/README.md)).
+reader follows `nextLogbookId`.
 For one DvTP query, a reader does these steps:
 
 1. Call the consumer logbook with trace ID `T`.
@@ -313,8 +295,7 @@ For one DvTP query, a reader does these steps:
 3. Call the source logbook with `T`. It returns the records of the source
    gateway and of the source.
 4. Use the transaction ID for the FSC transaction logs. Find the ADL
-   record through the transaction ID in the stored request headers
-   ([#369](https://github.com/ICTU/GBO-demo/issues/369)).
+   record through the transaction ID in the stored request headers.
 5. Call the consent logbook with `T`. No record points there.
 
 ```mermaid
@@ -363,8 +344,7 @@ Two gaps limit this route ([F-68](../traceability/findings.md#f-68)):
   `nextLogbookId`. The demo applies option 3 of
   [Q-25](../traceability/open-questions.md#q-25): a reader calls the
   consent logbook by trace ID. The chain view in the developer portal
-  shows that logbook as "reached without pointer"
-  ([`dev-portal-backend/ldv.go`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/ldv.go)).
+  shows that logbook as "reached without pointer".
 
 A caller can fill `nextLogbookId` only if the source publishes the read
 API of its logbook. In demo v0.9.0, the source metadata does not carry
@@ -395,9 +375,7 @@ The source gateway replaces the placeholder after the allow
 ([ADR-0033](../decisions/0033-gateway-decrypts-after-allow.md),
 [Pseudonymization](pseudonymization.md)).
 
-In the EUDI and ASI routes, the query variables hold the plain BSN
-([`eudi-adapter/source_metadata.go#L273`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L273),
-[`asi-provider/internal/graphqlsource/source.go#L94`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94)).
+In the EUDI and ASI routes, the query variables hold the plain BSN.
 Neither decision log masks anything. The ADL has no masking option, and
 the console log ignores the OPA mask policy
 ([F-54](../traceability/findings.md#f-54)).

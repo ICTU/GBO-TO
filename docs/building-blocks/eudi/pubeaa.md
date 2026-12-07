@@ -281,8 +281,7 @@ error path:
   ([REQ-58](../../requirements/eudi-issuance.md#req-58)).
 
 The offer list is an exception to the isolation per source. If one source
-is past its grace period, `/eudi-offers.json` answers 503 for every source
-([#606](https://github.com/ICTU/GBO-demo/issues/606)). For all
+is past its grace period, `/eudi-offers.json` answers 503 for every source. For all
 triggers, see [Error paths](../../runtime/eudi-issuance.md#error-paths).
 
 ## The callback gap
@@ -322,8 +321,7 @@ v0.9.0 builds neither.*
 
 No mechanism binds the BSN in the callback to a checked disclosure
 ([REQ-45](../../requirements/eudi-issuance.md#req-45),
-[Q-18](../../traceability/open-questions.md#q-18),
-[#133](https://github.com/ICTU/GBO-demo/issues/133)). The PDP sees the
+[Q-18](../../traceability/open-questions.md#q-18)). The PDP sees the
 designated issuer peer and a BSN, so it allows. The list of designated
 issuers is the only gate of the PID regime
 ([F-70](../../traceability/findings.md#f-70)). The demo uses the gap
@@ -378,8 +376,7 @@ requester and the living parents
 
 The preferred design puts the relation in filter arguments of the
 published schema. The policy then requires these arguments with fixed
-values ([#425](https://github.com/ICTU/GBO-demo/issues/425),
-[Q-14](../../traceability/open-questions.md#q-14)). In demo v0.9.0, a
+values ([Q-14](../../traceability/open-questions.md#q-14)). In demo v0.9.0, a
 caller can ask for the death certificate of any BSN, because of the callback gap.
 
 ## Trust roles and the PuB-EAA provider

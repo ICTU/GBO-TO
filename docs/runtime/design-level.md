@@ -77,8 +77,8 @@ Demo v0.9.0 handles a Gov-to-Gov request as follows:
 | Request | Result | Evidence |
 |---|---|---|
 | Government peer without an admission for the source | Contract refused: `PARTY_NOT_IN_REGISTRY` or `SOURCE_NOT_ALLOWED` | [Admission](admission.md#contract-admission) |
-| Admitted peer, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) | [`engine_test.rego#L351`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L351) |
-| Service without a rule for the field | denied: `NO_APPLICABLE_RULE` | [`engine.rego#L282`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L282) |
+| Admitted peer, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) | |
+| Service without a rule for the field | denied: `NO_APPLICABLE_RULE` | |
 
 The chain fails closed. Until a rule set with its own evidence exists, a
 government consumer gets no data.
@@ -234,8 +234,7 @@ Each hop of the presentation carries the following data:
 For this scenario, demo v0.9.0 has these limits:
 
 - The demo has no relying party for GBO attestations. The ASI wallet
-  verifier asks only for the PID
-  ([`asi-wallet-verifier/README.md`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-wallet-verifier/README.md)).
+  verifier asks only for the PID.
 - Trust uses the development CA chain. The test wallet and the demo
   verifiers trust the development issuer CA.
 - Every attestation is valid for 365 days. A status list exists per type,
