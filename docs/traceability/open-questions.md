@@ -925,3 +925,43 @@ PID regimes, so it denies an OOTS request without its own evidence.
 There is no working assumption, because the demo has no OOTS route.
 
 Forum, options, working assumption and links: [issue #81](https://github.com/ICTU/GBO-TO/issues/81).
+
+### Q-86: Must a source withhold a delivery under a consent when it cannot register or record it? {#q-86}
+
+- **Status**: open
+
+A source that delivers data under a consent registers the delivery at
+the data usage index and records it in a delivery logbook. The demo
+withholds the data when one of these steps fails. ADR 0026 decides the
+opposite for log records: a local outbox, and an outage never fails the
+request. The choice trades the availability of the chain against the
+completeness of what the citizen sees. The working assumption is that
+the source withholds the data.
+
+Forum, options, working assumption and links: [issue #132](https://github.com/ICTU/GBO-TO/issues/132).
+
+### Q-87: What counts as a use of a consent? {#q-87}
+
+- **Status**: open
+
+FR-11 and FR-22 ask the register to record when data was first retrieved
+under a consent. How the register learns of a delivery has an answer in
+the demo: the data usage index. What counts as a use is still open: a
+status lookup, a delivery, or only a delivery with data. The working
+assumption counts every 200 answer of a source to a request with a
+consent token.
+
+Forum, options, working assumption and links: [issue #133](https://github.com/ICTU/GBO-TO/issues/133).
+
+### Q-88: Which person key lets a citizen see every processing about them through the data usage index? {#q-88}
+
+- **Status**: open
+
+The data usage index finds uses by consent. A general overview of what
+happened with the data of a citizen must find registrations by person.
+The index then needs a person key that is the same for every source,
+without a BSN. The known routes are a BSNk pseudonym, an own key service
+as in the TransparantieApp, or no index at all. The working assumption
+is that the index finds uses by consent only.
+
+Forum, options, working assumption and links: [issue #134](https://github.com/ICTU/GBO-TO/issues/134).
