@@ -15,7 +15,8 @@ Per data service, the ASIP must know three things:
 
 An ASIP with this knowledge in code breaks
 [REQ-64](../requirements/sources-identity.md#req-64). A GBO component
-works only with the description that the source publishes itself. With the adapter, a new source needs a code change in the ASIP.
+works only with the description that the source publishes itself. Then
+a new source needs a code change in the ASIP.
 
 [Q-38](../traceability/open-questions.md#q-38) named three options: code,
 GBO configuration, or a description that the source publishes. On
@@ -79,9 +80,11 @@ The decision has seven parts:
 
 ## Consequences
 
-- A new source for the ASIP needs a description and a configured data
-  service. It needs no code. The discovery records and the legal name of
-  the source follow the description without a restart.
+- A new source for the ASIP needs a description. It needs no code and
+  no data service configuration in the ASIP
+  ([REQ-64](../requirements/sources-identity.md#req-64)). The discovery
+  records and the legal name of the source follow the description
+  without a restart.
 - If no current description exists (absent, without `asi`, or stale),
   the ASIP answers 503 for verify, retrieve, and discovery
   ([REQ-93](../requirements/asi.md#req-93)).
@@ -103,8 +106,6 @@ The decision has seven parts:
 
 These points are open:
 
-- The authorization server takes its data services from the
-  descriptions of the sources.
 - The identifiers and value schemas move to the EU catalogue of
   attributes when it exists
   ([Q-31](../traceability/open-questions.md#q-31)).

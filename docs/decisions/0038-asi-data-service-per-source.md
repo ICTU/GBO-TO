@@ -55,7 +55,8 @@ The decision has four parts:
   Directory. It is open who registers them
   ([Q-67](../traceability/open-questions.md#q-67)).
 - The authorization server takes its list of data services from the
-  source descriptions ([ADR-0039](0039-asi-source-described-attributes.md)).
+  source descriptions ([REQ-64](../requirements/sources-identity.md#req-64),
+  [ADR-0039](0039-asi-source-described-attributes.md)).
 - It is open whether an ASIP for several sources makes GBO an
   intermediary in the sense of article 9(4)
   ([Q-37](../traceability/open-questions.md#q-37)).

@@ -69,7 +69,7 @@ This decision compared three options:
   broken module stops every decision
   ([F-52](../traceability/findings.md#f-52)). Validation before
   activation and a visible fallback to the last valid set are a guideline
-  for bronhouders (RL-05).
+  for bronhouders ([RL-05](../requirements/authorization.md#rl-05)).
 - The ADL does not record the policy version that made the decision
   ([REQ-59](../requirements/logging-audit.md#req-59)).
 - The PSA mentions ODRL. This mention stays a deviation

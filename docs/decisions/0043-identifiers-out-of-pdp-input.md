@@ -37,9 +37,10 @@ The proposal has three parts:
 
 ## Why proposed, not accepted
 
-The input side gives no guarantee. If the team picks
-masking, [REQ-60](../requirements/logging-audit.md#req-60) must
-change, because it says "never rely only on masking".
+The team has not chosen between keeping identifiers out of the input
+and masking the decision logs. If the team picks masking,
+[REQ-60](../requirements/logging-audit.md#req-60) must change, because
+it says "never rely only on masking".
 
 ## Considered options
 
@@ -63,8 +64,8 @@ change, because it says "never rely only on masking".
   run of nine digits that passes the BSN checksum (elfproef)
   ([ADR-0026](0026-ldv-integration.md)). This ADR covers the decision
   logs only.
-- Until a decision on this ADR, the BSN in the EUDI and ASI decision logs is
-  a known risk ([Risks and technical debt](../risks.md)).
+- Until a decision on this ADR, the BSN in the EUDI and ASI decision
+  logs is a known risk ([Risks and technical debt](../risks.md)).
 
 ## Traceability
 

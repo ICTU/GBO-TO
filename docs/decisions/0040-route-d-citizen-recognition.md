@@ -49,9 +49,6 @@ passes the BSN:
   BSNk transform values.
 - To show and revoke consents, the service needs no BSNk call.
 
-If the portal backend derives the reference and activates, and the
-register stores PI and PP, both must be one BSNk participant (Q-49).
-
 ## Considered options
 
 [BSNk preconditions](../requirements/pseudonymization.md#routes-abc)

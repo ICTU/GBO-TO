@@ -63,8 +63,8 @@ The decision has four parts:
 
 - The integrator gets a separate admission and acts as processor
   ([AV-06](../requirements/admission.md#av-06)).
-- Whether a mandate has a validity period is open
-  ([REQ-106](../requirements/consent.md#req-106)).
+- A mandate has a validity period. Outside it, the engine denies as if
+  there is no mandate ([REQ-106](../requirements/consent.md#req-106)).
 - The admission register is also a request-time input, in addition to a
   contract-time input. A suspended consumer with a valid contract can
   still query directly. [REQ-110](../requirements/admission.md#req-110)

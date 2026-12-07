@@ -78,8 +78,8 @@ The decision has four parts:
   ([ADR-0036](0036-adl-decision-record.md)).
 - A private consumer must send trace context and record the transaction
   ID ([AV-01](../requirements/admission.md#av-01)).
-- The operational logs of the source gateway, the EUDI adapter, and the
-  ASIP carry the trace ID.
+- Processing log records, operational log records, and spans all carry
+  the trace ID ([REQ-55](../requirements/logging-audit.md#req-55)).
 
 ## Traceability
 
