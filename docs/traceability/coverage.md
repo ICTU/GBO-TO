@@ -353,7 +353,7 @@ Each register entry has one row. The row names the TO pages and the decisions th
 | [F-96](findings.md#f-96) | ETSI does not name RFC 9207, so a QTSP that verifies at several ASIPs has no defense against mix-up | open | [ADR-0037](../decisions/0037-asi-oauth-front-door.md), [ASI verification: a QTSP verifies or retrieves an attribute](../runtime/asi-verification.md) |
 | [F-97](findings.md#f-97) | FR-22 to FR-24 name the same statuses with different words, and the rationale of FR-23 contradicts its criteria | open | [Consent](../concepts/consent.md), [Constraints](../constraints.md), [DvTP: the citizen views and revokes consents](../runtime/dvtp-citizen-access.md) |
 | [F-98](findings.md#f-98) | FR-DvTP v0.9 contradicts decisions and its own criteria on four points, and PSA S02 is ambiguous on one point | open | [Pseudonymization](../concepts/pseudonymization.md), [Constraints](../constraints.md), [ADR-0040](../decisions/0040-route-d-citizen-recognition.md) |
-| [F-103](findings.md#f-103) | The LDV read extension has no paging, so a reader cannot get all records of a large trace | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md) |
+| [F-103](findings.md#f-103) | The LDV read extension has no paging, so a reader cannot get all records of a large trace | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md), [Data usage: a source registers a delivery, and the citizen sees the uses](../runtime/data-usage.md) |
 
 ### Open questions
 
@@ -438,9 +438,9 @@ Each register entry has one row. The row names the TO pages and the decisions th
 | [Q-77](open-questions.md#q-77) | What is a change of a consent: a new consent or an amendment of the existing one? | open | [Consent](../concepts/consent.md) |
 | [Q-78](open-questions.md#q-78) | How does the reference policy show that it is not tied to one policy language or engine? | open | [Policy rules and their management](../building-blocks/gbo-basis/policy.md), [Policy lifecycle](../concepts/policy-lifecycle.md) |
 | [Q-79](open-questions.md#q-79) | Does GBO build the OOTS adapter, or does the OOTS-V operator extend its facility with the GBO interface? | open | [OOTS channel](../building-blocks/oots.md), [Context and scope](../context.md), [ADR-0020](../decisions/0020-as4-bridge-for-oots.md), [ADR-0024](../decisions/0024-canonical-semantic-models.md), [Design-level scenarios](../runtime/design-level.md), [Runtime view](../runtime/index.md) |
-| [Q-86](open-questions.md#q-86) | Must a source withhold a delivery under a consent when it cannot register or record it? | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md) |
+| [Q-86](open-questions.md#q-86) | Must a source withhold a delivery under a consent when it cannot register or record it? | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md), [Data usage: a source registers a delivery, and the citizen sees the uses](../runtime/data-usage.md) |
 | [Q-87](open-questions.md#q-87) | What counts as a use of a consent? | open | [Consent](../concepts/consent.md), [ADR-0046](../decisions/0046-data-usage-index.md), [DvTP: the citizen views and revokes consents](../runtime/dvtp-citizen-access.md) |
-| [Q-88](open-questions.md#q-88) | Which person key lets a citizen see every processing about them through the data usage index? | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md) |
+| [Q-88](open-questions.md#q-88) | Which person key lets a citizen see every processing about them through the data usage index? | open | [Logging, audit and traceability](../concepts/logging.md), [ADR-0046](../decisions/0046-data-usage-index.md), [Data usage: a source registers a delivery, and the citizen sees the uses](../runtime/data-usage.md) |
 
 ### Standards feedback items
 
