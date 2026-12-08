@@ -149,8 +149,7 @@ several times:
 - A second file with the same name replaced the first, because the loader
   keys policies by file name.
 - At hot reload, the PDP reports a module that does not compile as loaded,
-  while the old policy keeps deciding
-  ([#151](https://github.com/ICTU/GBO-demo/issues/151)).
+  while the old policy keeps deciding.
 
 `make policy-check` is the local safety net. It refuses non-Rego files and
 duplicate file names, and then it runs `opa check`. Every make target that
@@ -236,7 +235,7 @@ Bundle mode has these properties:
   demo v0.9.0, no Cedar policy grants `author` an action, so only `admin`
   writes and publishes.
 - The bundle has no signature. Inside one organization, signing is not
-  planned ([#426](https://github.com/ICTU/GBO-demo/issues/426)). If a
+  planned. If a
   bronhouder lets another organization build or host its bundles,
   signing and verification become a requirement
   ([F-09](../../traceability/findings-closed.md#f-09)).

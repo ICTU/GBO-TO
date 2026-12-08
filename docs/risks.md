@@ -76,7 +76,6 @@ Each risk belongs to one group:
       registration ([Q-31](traceability/open-questions.md#q-31),
       [Q-67](traceability/open-questions.md#q-67))
     - a simulation deployment
-      ([#594](https://github.com/ICTU/GBO-demo/issues/594))
 - **Follow-up**: Three items track this risk:
     - the proposed ADRs [0041](decisions/0041-asi-seal-format.md) and
       [0042](decisions/0042-asi-attribute-token-binding.md)
@@ -131,13 +130,9 @@ Each risk belongs to one group:
 - **Risk**: The issuance server verifies the PID disclosure. The gap is
   behind it: the adapter route `POST /attestations/{source}/{type}` has
   no caller authentication
-  ([`source_release_runtime.go#L69-L81`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L69-L81),
-  plain `ListenAndServe` at
-  [`main.go#L700`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L700)).
+  (plain `ListenAndServe`).
   The developer portal shows the gap: its playground posts a typed BSN
-  straight to the adapter through `/eudi-api/`
-  ([`EudiQrPanel.tsx#L36-L51`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/developer-portal/src/components/EudiQrPanel.tsx#L36-L51),
-  [`nginx.conf#L36-L42`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/developer-portal/nginx.conf#L36-L42)).
+  straight to the adapter through `/eudi-api/`.
 - **Impact**: Any caller that reaches the adapter can post an arbitrary
   BSN. The adapter calls the source over FSC as the designated issuer. As
   a result, the PDP allows the request, and the adapter returns the claims
@@ -149,8 +144,7 @@ Each risk belongs to one group:
 - **Follow-up**: Authenticate the callback (mTLS or a signed request from
   the issuance server), or let the adapter verify the SD-JWT itself. Bind
   the disclosure to the request. Restrict the PID trust list to PID
-  issuers ([REQ-45](requirements/eudi-issuance.md#req-45),
-  [#133](https://github.com/ICTU/GBO-demo/issues/133)). The QTSP callback
+  issuers ([REQ-45](requirements/eudi-issuance.md#req-45)). The QTSP callback
   already uses a secret path and CA-pinned TLS.
 - **Related**: [F-70](traceability/findings.md#f-70),
   [Q-18](traceability/open-questions.md#q-18),
@@ -196,8 +190,7 @@ Each risk belongs to one group:
 
 ### R21: The absence of a consent proof selects the PID regime {#r21}
 
-- **Risk**: A request without a consent proof is in the PID regime
-  ([`engine.rego#L168-L181`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L168-L181)).
+- **Risk**: A request without a consent proof is in the PID regime.
   The only control is the list of designated issuers per EUDI rule. A
   consumer on that list can skip consent: it leaves out the consent
   proof.
@@ -207,9 +200,7 @@ Each risk belongs to one group:
   simulation consumer, only an inspection shows that it is disjoint.
 - **Follow-up**: Make positive PID evidence at the point where the wallet
   presentation is verified. Bind this evidence to the subject of the
-  query ([REQ-45](requirements/eudi-issuance.md#req-45),
-  [#133](https://github.com/ICTU/GBO-demo/issues/133),
-  [#381](https://github.com/ICTU/GBO-demo/issues/381)). Until then, test
+  query ([REQ-45](requirements/eudi-issuance.md#req-45)). Until then, test
   the disjointness per environment.
 - **Related**: [F-70](traceability/findings.md#f-70),
   [REQ-74](requirements/authorization.md#req-74),
@@ -225,10 +216,8 @@ Each risk belongs to one group:
   the gateways publish no port and are only on `source-gateways` and
   `sources`. However, the source APIs (`graphql-server`,
   `brp-graphql-server`, `lvg-graphql-server`) are also on `backend` and
-  `fsc-infra`
-  ([`docker-compose.yml#L631-L636`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L631-L636)),
-  together with the consumer backend
-  ([`#L1080-L1082`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L1080-L1082)).
+  `fsc-infra`,
+  together with the consumer backend.
 - **Impact**: A party on those networks can reach a source API without
   the Inway, the PDP, and the gateway. The Helm chart has no
   NetworkPolicy. The decrypted value is not bound to one consent (no
@@ -247,8 +236,7 @@ Each risk belongs to one group:
 - **Risk**: The register listener for create, list, read, and revoke has
   no caller authentication. The consent portal (toestemmingsportaal) backend is its only
   intended caller ([REQ-39](requirements/consent.md#req-39)). In
-  Compose, the register is on `backend`
-  ([`docker-compose.yml#L737-L740`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L737-L740)).
+  Compose, the register is on `backend`.
 - **Impact**: Any party that reaches the register directly can create or
   revoke consents for every citizen.
 - **Follow-up**: Decide between authentication of the backend and network
@@ -265,8 +253,7 @@ Each risk belongs to one group:
   source in the consent.
 - **Impact**: A connected peer with a `consent_id` learns its status.
 - **Follow-up**: Restrict the status answer to the PDPs of the sources in
-  the consent ([REQ-76](requirements/consent.md#req-76),
-  [#382](https://github.com/ICTU/GBO-demo/issues/382)).
+  the consent ([REQ-76](requirements/consent.md#req-76)).
 - **Related**: [ADR-0032](decisions/0032-consent-proof.md).
 
 ## Privacy and audit
@@ -291,8 +278,7 @@ Each risk belongs to one group:
   ([ADR-0036](decisions/0036-adl-decision-record.md)). Three parts are
   missing:
     - Behind the FSC Inway, the record has its own random trace and no
-      transaction ID. The Inway passes neither to the PDP
-      ([#369](https://github.com/ICTU/GBO-demo/issues/369)).
+      transaction ID. The Inway passes neither to the PDP.
     - The record does not name the policy version
       ([REQ-59](requirements/logging-audit.md#req-59)).
     - The record holds only the allow and the reason. It does not hold the
@@ -309,13 +295,11 @@ Each risk belongs to one group:
 ### R26: The QTSP can read the BSN in the ASI token {#r26}
 
 - **Risk**: ETSI requires the identification data in the access token.
-  In the demo, a token claim holds the BSN in readable form
-  ([`tokens.go#L29`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/tokens.go#L29)).
+  In the demo, a token claim holds the BSN in readable form.
 - **Impact**: The QTSP holds the token. It can read a BSN that it is not
   allowed to process
   ([P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)).
-- **Follow-up**: Encrypt the identification data for the ASIP
-  ([#595](https://github.com/ICTU/GBO-demo/issues/595)). Send the gap to
+- **Follow-up**: Encrypt the identification data for the ASIP. Send the gap to
   ETSI ([E7](traceability/standards-feedback.md#e7)).
 - **Related**: [F-86](traceability/findings.md#f-86),
   [REQ-86](requirements/asi.md#req-86),
@@ -411,12 +395,10 @@ Each risk belongs to one group:
 ### R31: The backend revokes a revoked consent again {#r31}
 
 - **Risk**: A direct revoke of an expired or already revoked consent
-  returns HTTP 200, sets `REVOKED` again, and writes a new LDV record
-  ([`main.go#L282-L299`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282-L299)).
+  returns HTTP 200, sets `REVOKED` again, and writes a new LDV record.
 - **Impact**: The status history and the logbook get false entries.
 - **Follow-up**: Refuse the revoke with `CONSENT_NOT_REVOCABLE`
-  ([REQ-109](requirements/consent.md#req-109),
-  [#600](https://github.com/ICTU/GBO-demo/issues/600)).
+  ([REQ-109](requirements/consent.md#req-109)).
 - **Related**: [F-97](traceability/findings.md#f-97).
 
 ### R33: A suspended consumer keeps access {#r33}
@@ -519,7 +501,7 @@ Each risk belongs to one group:
 - **Risk**: By default, the PDP loads policies from a bind mount. Bundle
   distribution through the OpenFTV Manager is opt-in. Bundles are not
   signed. Signing is not planned while bundles stay inside one
-  organization ([#426](https://github.com/ICTU/GBO-demo/issues/426)).
+  organization.
   The policy store is cumulative, and one broken module stops every
   decision.
 - **Impact**: There is no integrity chain from author to runtime. There

@@ -77,8 +77,7 @@ cannot describe. For the record model, see
 ## The consent proof
 
 When the citizen gives consent, the consent register signs a JWT with
-these parts
-([`consent_token.go#L130-L152`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L130-L152)):
+these parts:
 
 | Part | Content |
 |---|---|
@@ -94,15 +93,13 @@ The proof holds no BSN and no PI
 ([REQ-20](../requirements/pseudonymization.md#req-20)). Only the source
 that a value in `encrypted_subject` was made for can read that value
 ([REQ-80](../requirements/pseudonymization.md#req-80)). The register
-refuses a proof without a pseudonym for every party
-([`consent_token.go#L45-L64`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L45-L64)).
+refuses a proof without a pseudonym for every party.
 The PDP denies such a proof too, with `CONSENT_CONTEXT_INVALID`. For how
 the values are made, see [Pseudonymization](pseudonymization.md).
 
 The portal returns the proof to the consumer in the URL fragment of the
 return redirect. The consumer frontend removes the proof from the visible
-URL at once
-([`consent-flow.md#L130-L133`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/consent-flow.md#L130-L133)).
+URL at once.
 The question of what the return redirect gives back is partly answered
 ([Q-44](../traceability/open-questions.md#q-44)).
 
@@ -133,24 +130,21 @@ proof.
 ### Bearer token
 
 The proof is a bearer token. The actor binding stops use by another
-consumer. It does not stop replay by the same consumer
-([`consent-flow.md#L268-L273`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/consent-flow.md#L268-L273)).
+consumer. It does not stop replay by the same consumer.
 Production needs a shorter validity and proof-of-possession binding to the
 FSC identity ([Risks](../risks.md)).
 
 The location and the rotation of the signing key are open
 ([Q-55](../traceability/open-questions.md#q-55)). If the register uses a
 persistent store, it needs a fixed signing key
-(`CONSENT_SIGNING_KEY_PATH`). Then proofs stay valid after a restart
-([`main.go#L84-L86`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L84-L86)).
+(`CONSENT_SIGNING_KEY_PATH`). Then proofs stay valid after a restart.
 
 ## Verification and status
 
 The PDP of the source decides only on a consent that it checked itself
 ([REQ-68](../requirements/consent.md#req-68)). It establishes the origin,
 the binding, and the status at evaluation time. The policy does this work.
-The request mapper has no part in it
-([`consent.rego`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego)).
+The request mapper has no part in it.
 The policy verifies the proof and gets the status in this sequence:
 
 ```mermaid
@@ -182,23 +176,19 @@ The policy handles keys, claims, and status as follows:
 - Keys: the policy gets the JWKS directly from the register. It caches
   the JWKS for 300 seconds and fetches it again on an unknown `kid`, so a
   new key works at once. No stale-key fallback exists, because the
-  register that serves the keys also answers the status
-  ([`consent.rego#L70-L90`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L70-L90)).
+  register that serves the keys also answers the status.
 - Claims: the policy verifies type, issuer, audience, required claims,
   `nbf`, `iat`, and `valid_until == exp`, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
-  forged token never reaches the register
-  ([`consent.rego#L169-L186`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L169-L186)).
+  forged token never reaches the register.
 - Status: the policy gets the status for each evaluation, with no cache,
   a 2-second timeout, and `raise_error: false`. The call carries
-  `traceparent` and `Fsc-Transaction-Id`
-  ([`consent.rego#L190-L200`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L200)).
+  `traceparent` and `Fsc-Transaction-Id`.
   It goes over FSC, from the Outway of the PDP (peer `…0800`) to the
   Inway of the register (peer `…0700`, FSC service `consent-status`).
 
 The register serves the status on its own listener. This listener serves
-nothing else
-([`status.go#L13-L26`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go#L13-L26)).
+nothing else.
 A lookup without an FSC peer gets 401. The register logs each lookup as a
 processing, with the calling peer as processor
 ([REQ-76](../requirements/consent.md#req-76)).
@@ -247,12 +237,9 @@ the validity:
   denies with `CONSENT_EXPIRED`. After that, the token check denies first,
   with `CONSENT_TOKEN_EXPIRED`.
 - In the demo, the consumer chooses the period with `validity_seconds`.
-  The default is one year, with no upper bound
-  ([`main.go#L48-L51`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L48-L51),
-  [`main.go#L421-L424`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L421-L424)).
+  The default is one year, with no upper bound.
   The citizen cannot change the period
-  ([F-11](../traceability/findings-closed.md#f-11),
-  [#380](https://github.com/ICTU/GBO-demo/issues/380)).
+  ([F-11](../traceability/findings-closed.md#f-11)).
 
 Since November 2, 2026, the question of who sets the validity period is
 open again ([Q-13](../traceability/open-questions.md#q-13)). Under FR-11,
@@ -269,13 +256,11 @@ The citizen views and revokes consents in the portal
 ([REQ-38](../requirements/consent.md#req-38)). Before it revokes a
 consent, the portal backend derives the reference of the citizen. It then
 checks that the consent belongs to that citizen
-([`portal.go#L268-L293`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L268-L293),
-[REQ-40](../requirements/consent.md#req-40)). Viewing and revoking
+([REQ-40](../requirements/consent.md#req-40)). Viewing and revoking
 need no BSNk call.
 
 The register sets the status to `REVOKED` and keeps the record. It writes
-the processing record in the same transaction
-([`main.go#L585-L596`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L585-L596)).
+the processing record in the same transaction.
 For the next request on that proof, the status is `REVOKED`, and the PDP
 denies with `CONSENT_WITHDRAWN`
 ([REQ-14](../requirements/consent.md#req-14)). Another active consent of
@@ -302,8 +287,7 @@ waits for the
 
 The LVG pilot uses repeated use. The Installatie Register keeps the proof.
 It sends a new request at every installer access, under one consent.
-Revocation stops this use
-([`lvg-ir.md#L59-L61`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/lvg-ir.md#L59-L61)).
+Revocation stops this use.
 
 ## The proof freezes at consent
 
@@ -351,7 +335,7 @@ the same tags. The tags are in order of sensitivity:
 | `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the status lookup and the citizen UI |
 | consent proof | Signed (ES256), audience-bound JWT with `consent_id`, `encrypted_subject`, `scopes`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values per source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
 | VI (encrypted identity) | Value that BSNk makes for one party and key version. That party decrypts it to the BSN. Only for a party on the BSN authorization list | high at the recipient, unreadable for others (readable in the demo: the mock does not encrypt) | Only inside the proof. The source gateway takes its own value after the allow |
-| VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others (readable in the demo) | Only inside the proof. Demo v0.9.0 does not build a VP for the consumer ([#478](https://github.com/ICTU/GBO-demo/issues/478)) |
+| VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others (readable in the demo) | Only inside the proof. Demo v0.9.0 does not build a VP for the consumer |
 | placeholder | `consent:identity` or `consent:pseudonym` in the place of the subject | none (identifies nobody) | Consumer → FSC → PDP → source gateway, which replaces it |
 | PI / PP | Polymorphic identity and pseudonym of BSNk. Only the requester can use them | medium (only BSNk can transform them) | Portal backend. Stored in the register under `subject_ref` (route D) |
 | `subject_ref` | HMAC of the BSN with the secret key of the portal | medium (computable from a BSN with the key) | Portal backend, register |

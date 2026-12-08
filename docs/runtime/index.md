@@ -6,8 +6,7 @@ these parts:
 
 - a sequence diagram with numbered steps,
 - the data that each hop carries,
-- the error and failure paths, with links to the tests in gbo-demo
-  [v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0),
+- the error and failure paths,
 - the main observations, with links to requirements, findings, and open
   questions.
 
