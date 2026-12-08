@@ -36,6 +36,9 @@ only at consent time. The decision has these parts:
   decrypts its own value locally, with its own keys
   ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
 - BSNk is not in the query path. The consumer gets no identifier.
+- [ADR-0047](0047-short-lived-consent-proof.md) (proposed) also calls
+  BSNk at each refresh of a proof, if BSNk allows it
+  ([Q-91](../traceability/open-questions.md#q-91)).
 
 ## Consequences
 

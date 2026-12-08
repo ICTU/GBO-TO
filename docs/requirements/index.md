@@ -329,6 +329,7 @@ The candidates are obligations for other participants, and each entry names the 
 | [AV-13](admission.md#av-13) | Bronhouder gives the instruction to revoke an attestation | EUDI | [Connection conditions](admission.md#connection-conditions) | — | candidate |
 | [AV-14](admission.md#av-14) | Consumer has registered contact details for GDPR rights | DvTP | [Connection conditions](admission.md#connection-conditions) | — | candidate |
 | [AV-15](admission.md#av-15) | Consumer declares an equivalent alternative at admission | DvTP | [Connection conditions](admission.md#connection-conditions) | — | candidate |
+| [AV-18](admission.md#av-18) | Consumer keeps the refresh token secret and refreshes with its own FSC identity | DvTP | [Connection conditions](admission.md#connection-conditions) | — | candidate |
 
 ### BSNk PP preconditions (BSNK)
 
@@ -339,7 +340,7 @@ BSNk PP imposes these preconditions on GBO, and they have no status of their own
 | [BSNK-01](pseudonymization.md#bsnk-01) | Only a recognized party can activate and transform | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-02](pseudonymization.md#bsnk-02) | Activation needs the BSN and check data | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-03](pseudonymization.md#bsnk-03) | A PI belongs to the requester and nobody else | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
-| [BSNK-04](pseudonymization.md#bsnk-04) | Transformation is possible only while the citizen is logged in | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
+| [BSNK-04](pseudonymization.md#bsnk-04) | The requester authenticates the citizen before a transformation | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-05](pseudonymization.md#bsnk-05) | At most four recipients per request | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-06](pseudonymization.md#bsnk-06) | The BSN Authorization List sets BSN or pseudonym | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-07](pseudonymization.md#bsnk-07) | The recipient is an OIN | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
@@ -347,6 +348,7 @@ BSNk PP imposes these preconditions on GBO, and they have no status of their own
 | [BSNK-09](pseudonymization.md#bsnk-09) | The recipient gets its keys through an Access Service or Key Requester | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-10](pseudonymization.md#bsnk-10) | The party that activates has the inspection duty | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 | [BSNK-11](pseudonymization.md#bsnk-11) | The interfaces are SOAP with PKIoverheid | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
+| [BSNK-12](pseudonymization.md#bsnk-12) | The requester randomizes the PI or PP before a transformation | DvTP | [BSNk preconditions](pseudonymization.md#bsnk-preconditions) | — | — |
 
 ## Removed numbers {#removed-numbers}
 

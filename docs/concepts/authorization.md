@@ -312,7 +312,7 @@ Each failure maps to its own reason code
 
 | Code | Cause |
 |---|---|
-| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type, issuer, or audience. A missing claim or no `encrypted_subject`. A `valid_until` that is not equal to `exp` |
+| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type, issuer, or audience. A missing claim or no `encrypted_subject`. A `valid_until` before `exp` |
 | `CONSENT_SIGNATURE_INVALID` | The token is no JWT, the algorithm is other than ES256, the key is unknown, or the signature does not verify |
 | `CONSENT_KEYS_UNAVAILABLE` | The policy cannot fetch the JWKS |
 | `CONSENT_TOKEN_EXPIRED` | The time is more than 30 seconds after `exp` |

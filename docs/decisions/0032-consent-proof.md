@@ -1,7 +1,7 @@
 # ADR-0032: The consent proof: signed, a value per source, a placeholder in the query, status online over FSC, verified in policy
 
 - Status: accepted
-- Date: 2026-11-02
+- Date: 2026-11-02 (updated 2026-12-08: `exp` at most `valid_until`)
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Supersedes: [ADR-0007](0007-consent-signed-token.md)
 - Deliberation: [REQ-68](../requirements/consent.md#req-68), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [F-44](../traceability/findings-closed.md#f-44), [F-61](../traceability/findings-closed.md#f-61), and demo [PR #238](https://github.com/ICTU/GBO-demo/pull/238), [PR #371](https://github.com/ICTU/GBO-demo/pull/371) ([#330](https://github.com/ICTU/GBO-demo/issues/330)), [PR #390](https://github.com/ICTU/GBO-demo/pull/390), [PR #469](https://github.com/ICTU/GBO-demo/pull/469), [#383](https://github.com/ICTU/GBO-demo/issues/383), [#473](https://github.com/ICTU/GBO-demo/issues/473)
@@ -44,7 +44,7 @@ with these properties:
   `kid`. The public keys are in the JWKS of the register.
 - The claims are `consent_id`, `scopes`, `scope_entries` (per source),
   `dienstverlener_oin`, `valid_until`, `iss`, `aud` (default
-  `gbo:dvtp:pdp`), `iat`, `nbf`, `exp` (equal to `valid_until`), and
+  `gbo:dvtp:pdp`), `iat`, `nbf`, `exp` (at most `valid_until`), and
   `jti`. The `dienstverlener_oin` is the represented party
   ([ADR-0034](0034-integrator-delegation.md)).
 - The `encrypted_subject` claim holds a `pseudonym` (VP) per source OIN.
@@ -159,6 +159,8 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
   consumer, but it does not stop replay by the same consumer. Production
   needs a shorter validity and a proof-of-possession binding to the FSC
   identity ([Risks and technical debt](../risks.md)).
+  [ADR-0047](0047-short-lived-consent-proof.md) (proposed) gives a short
+  proof with a refresh per consent.
 - The consumer holds no citizen identifier
   ([F-76](../traceability/findings.md#f-76)). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the
@@ -175,6 +177,9 @@ These points are open:
   ([Q-46](../traceability/open-questions.md#q-46))?
 - Who sets the validity period
   ([Q-13](../traceability/open-questions.md#q-13))?
+- Does BSNk allow a new transformation to refresh a running consent,
+  while the citizen is not logged in
+  ([Q-91](../traceability/open-questions.md#q-91))?
 
 The design came in three steps:
 
@@ -189,5 +194,5 @@ The design came in three steps:
 
 - Requirements: [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-14](../requirements/consent.md#req-14), [REQ-18](../requirements/authorization.md#req-18), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [AV-05](../requirements/admission.md#av-05), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
 - Findings: [F-44](../traceability/findings-closed.md#f-44) (resolved in demo), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open)
+- Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open)
 - Demo increments: [SL-08](../traceability/increments.md#sl-08) (done), [SL-23](../traceability/increments.md#sl-23) (done), [SL-47](../traceability/increments.md#sl-47) (done), [SL-51](../traceability/increments.md#sl-51) (done)
