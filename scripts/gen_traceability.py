@@ -4,7 +4,7 @@
 The script reads:
 
 - the registers: requirement pages (docs/requirements/*.md), findings,
-  open questions, demo increments and standards feedback
+  open questions and standards feedback
   (docs/traceability/*.md). Each entry is a heading
   "## ID — title {#anchor}" or "### ID — title {#anchor}" followed by a
   "- **Status**: ..." line. A requirement can have a numbered case table
@@ -14,8 +14,7 @@ The script reads:
 
 It writes docs/traceability/coverage.md with three tables:
 
-1. decision chains: ADR -> requirements -> increments -> findings ->
-   open questions;
+1. decision chains: ADR -> requirements -> findings -> open questions;
 2. where each ID is explained: ID -> TO pages and ADRs;
 3. verification: requirement -> method and number of cases.
 
@@ -36,7 +35,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 OUT = DOCS / "traceability" / "coverage.md"
 
-ID = r"(?:REQ|RL|AV|BSNK|F|Q|SL)-\d+[a-c]?|E\d+"
+ID = r"(?:REQ|RL|AV|BSNK|F|Q)-\d+[a-c]?|E\d+"
 HEAD = re.compile(rf"^#{{2,3}} ({ID})(?: —|:) (.+?) \{{#([a-z0-9-]+)\}}\s*$")
 STATUS = re.compile(r"^- \*\*Status\*\*: (.+)$")
 VERIFICATION = re.compile(r"^- \*\*Verification\*\*: (\S+?):?(?: (.*))?$")
@@ -49,7 +48,7 @@ CLOSED_PAGES = {"traceability/findings-closed.md": "F", "traceability/answered-q
 LINK = re.compile(rf"\[({ID})\]\(([^)]+)\)")
 KINDS = {"REQ": "Requirement", "RL": "Guideline", "AV": "Connection condition",
          "BSNK": "BSNk precondition", "F": "Finding", "Q": "Open question",
-         "SL": "Demo increment", "E": "Standards feedback items"}
+         "E": "Standards feedback items"}
 OPEN_F = {"open"}
 OPEN_Q = {"open", "partly answered"}
 
@@ -73,8 +72,8 @@ def short_status(s):
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)  # drop link markup
     if re.match(r"(accepted|proposed|superseded|deferred|rejected)\b", s):
         return s if len(s) <= 90 else s[:87] + "..."
-    for word in ("partly answered", "ready for review", "resolved in demo",
-                 "premise lapsed", "partly covered", "answered", "approved",
+    for word in ("partly answered", "ready for review", "premise lapsed",
+                 "partly covered", "answered", "approved",
                  "covered", "withdrawn", "superseded", "candidate", "planned",
                  "blocked", "dropped", "merged", "closed", "draft", "done",
                  "open", "fixed", "accepted", "proposed", "deferred",
@@ -89,7 +88,7 @@ def read_registers():
     files = sorted((DOCS / "requirements").glob("*.md")) + sorted(
         (DOCS / "traceability").glob("*.md"))
     for f in files:
-        if f.name in ("index.md", "coverage.md", "matrix.md"):
+        if f.name in ("index.md", "coverage.md"):
             continue
         rel = f.relative_to(DOCS).as_posix()
         cur = None
@@ -220,12 +219,11 @@ def build(reg, pages):
     adrs = {k: v for k, v in pages.items() if k.startswith("decisions/0")}
     w("## Decision chains\n")
     w("Each architecture decision has one row. The row names the requirements "
-      "that the decision serves and the demo increments that are its evidence. "
-      "It also names the findings that led to the decision or stay open "
+      "that the decision serves. It also names the findings that led to the decision or stay open "
       "against it, and the open questions that the decision depends on. "
       "An open finding or an open question is in bold.\n")
-    w("| Decision | Status | Requirements | Demo increments | Findings | Open questions |")
-    w("|---|---|---|---|---|---|")
+    w("| Decision | Status | Requirements | Findings | Open questions |")
+    w("|---|---|---|---|---|")
 
     def cell(ids, kinds, bold=None):
         sel = sorted({i for i in ids if kind(i) in kinds and i in reg}, key=sort_key)
@@ -241,7 +239,7 @@ def build(reg, pages):
         num = re.search(r"(\d{4})", rel).group(1)
         title = re.sub(r"^ADR-\d{4}:\s*", "", p["title"])
         w(f"| [ADR-{num}](../{rel}) {title} | {p['status']} | "
-          f"{cell(p['ids'], {'REQ', 'RL', 'AV', 'BSNK'})} | {cell(p['ids'], {'SL'})} | "
+          f"{cell(p['ids'], {'REQ', 'RL', 'AV', 'BSNK'})} | "
           f"{cell(p['ids'], {'F'}, OPEN_F)} | {cell(p['ids'], {'Q'}, OPEN_Q)} |")
 
     where = {}
@@ -253,7 +251,7 @@ def build(reg, pages):
     w("Each register entry has one row. The row names the TO pages and the "
       "decisions that explain the entry or depend on it. Open entries that "
       "no page cites are in [Not explained](#not-explained).\n")
-    for k in ("REQ", "RL", "AV", "BSNK", "SL", "F", "Q", "E"):
+    for k in ("REQ", "RL", "AV", "BSNK", "F", "Q", "E"):
         ids = sorted([i for i in reg if kind(i) == k], key=sort_key)
         if not ids:
             continue

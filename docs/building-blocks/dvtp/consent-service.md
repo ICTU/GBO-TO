@@ -30,8 +30,8 @@ flowchart LR
       db[("Consents,<br/>PI + PP per citizen")]
     end
   end
-  digid["DigiD<br/><i>mock</i>"]
-  bsnk["BSNk PP<br/><i>mock</i>"]
+  digid["DigiD"]
+  bsnk["BSNk PP"]
   inw("Register Inway<br/>FSC service consent-status")
   pdp("PDP of a source")
   log[("LDV logbook<br/>consent facility")]
@@ -203,6 +203,3 @@ The main open points in the consent facility are these:
   [Q-49](../../traceability/open-questions.md#q-49) (open),
   [Q-55](../../traceability/open-questions.md#q-55) (open),
   [Q-58](../../traceability/open-questions.md#q-58) (open)
-- Demo increments: [SL-11](../../traceability/increments.md#sl-11) (done),
-  [SL-47](../../traceability/increments.md#sl-47) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)
