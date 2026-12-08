@@ -3,8 +3,7 @@
 - Status: proposed (waits for the open question on the authorization server for issuance)
 - Date: 2026-11-10
 - Satisfies: [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
-- Deliberation: HAIP 1.0 section 4, ARF v3.0.0 ISSU_01a, ETSI TS 119 472-3 GEN-REQ-4.1-03 and -04, demo [#614](https://github.com/ICTU/GBO-demo/issues/614)
-- Implemented in: not implemented in gbo-demo v0.9.0. Work in [#614](https://github.com/ICTU/GBO-demo/issues/614).
+- Deliberation: HAIP 1.0 section 4, ARF v3.0.0 ISSU_01a, ETSI TS 119 472-3 GEN-REQ-4.1-03 and -04
 
 ## Context and problem statement
 

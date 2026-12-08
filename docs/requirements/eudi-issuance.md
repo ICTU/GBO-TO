@@ -410,15 +410,16 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
 > documented, and MUST NOT weaken issuance to wallets that follow the
 > profile.
 
-| Case | Outcome |
-|---|---|
-| Wallet that follows TS 119 472-3 | issued with the flows that GBO offers |
-| Wallet that needs a documented deviation | issued under that deviation only. Other wallets keep the full profile. |
-| Request outside the profile, without a documented deviation | refused |
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Wallet that follows TS 119 472-3 | issued with the flows that GBO offers |
+| 2 | Wallet that needs a documented deviation | issued under that deviation only. Other wallets keep the full profile. |
+| 3 | Request outside the profile, without a documented deviation | refused |
 
+- **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - ARF v3.0.0 Annex 2
@@ -434,10 +435,6 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
             [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj).
         - [PSA S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte).
     - **Addressee**: GBO-delivered component: the issuance facility.
-    - **Evidence**: not built in gbo-demo v0.9.0, which issues after a PID
-        disclosure on the nl-wallet stack
-        ([ADR 0018](../decisions/0018-eudi-disclosure-issuance.md)). Work in
-        [ICTU/GBO-demo#614](https://github.com/ICTU/GBO-demo/issues/614).
     - **Related**: [REQ-45](#req-45), [REQ-58](#req-58), [REQ-78](#req-78),
         [ADR 0018](../decisions/0018-eudi-disclosure-issuance.md),
         [ADR 0028](../decisions/0028-pubeaa-productization.md).

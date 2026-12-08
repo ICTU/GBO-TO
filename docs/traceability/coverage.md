@@ -487,9 +487,9 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-122](../requirements/consent.md#req-122) | draft | test | 4 |
 | [REQ-123](../requirements/admission.md#req-123) | draft | test | 4 |
 | [REQ-124](../requirements/eudi-issuance.md#req-124) | draft | test | 3 |
-| [REQ-125](../requirements/eudi-issuance.md#req-125) | draft | — | — |
+| [REQ-125](../requirements/eudi-issuance.md#req-125) | draft | test | 3 |
 
-16 of 88 requirements have no verification method yet.
+15 of 88 requirements have no verification method yet.
 
 ## Not explained
 
