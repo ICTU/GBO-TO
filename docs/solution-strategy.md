@@ -6,8 +6,6 @@ details. The pillars realize the
 [capabilities](https://ictu.github.io/GBO-PSA/main/capabilities/) of the
 PSA within the solution shape of the
 [GO](https://ictu.github.io/GBO-GO/main/#5-te-ontwikkelen-componenten).
-gbo-demo [v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0) implements
-every pillar that is marked "built".
 
 ## The generic chain
 
@@ -32,8 +30,8 @@ every pillar that is marked "built".
 
 | Pillar | Approach | Decisions | Detail |
 |---|---|---|---|
-| EUDI issuance | Issuance is disclosure-based OpenID4VCI on the nl-wallet stack. Sources feed it over FSC under the PID regime. The bronhouder is the PuB-EAA provider, and GBO operates the facility. Built. The PSA treats wallet support (P-06) as a hook outside version 1. | [ADR-0018](decisions/0018-eudi-disclosure-issuance.md), [ADR-0017](decisions/0017-gbo-simple-v1.md), [ADR-0028](decisions/0028-pubeaa-productization.md) | [EUDI issuance](runtime/eudi-issuance.md) |
-| ASI verification | An OAuth front door as specified in ETSI TS 119 478 clause 6.1 (verify, retrieve, authorization server). The QTSP is an OAuth client and does not take part in FSC. The design has one data service per authentic source and one token per data service. The source describes its ASI attributes. Built, demo grade. | [ADR-0037](decisions/0037-asi-oauth-front-door.md), [ADR-0038](decisions/0038-asi-data-service-per-source.md), [ADR-0039](decisions/0039-asi-source-described-attributes.md) | [ASI verification](runtime/asi-verification.md) |
+| EUDI issuance | Issuance is disclosure-based OpenID4VCI on the nl-wallet stack. Sources feed it over FSC under the PID regime. The bronhouder is the PuB-EAA provider, and GBO operates the facility. The PSA treats wallet support (P-06) as a hook outside version 1. | [ADR-0018](decisions/0018-eudi-disclosure-issuance.md), [ADR-0017](decisions/0017-gbo-simple-v1.md), [ADR-0028](decisions/0028-pubeaa-productization.md) | [EUDI issuance](runtime/eudi-issuance.md) |
+| ASI verification | An OAuth front door as specified in ETSI TS 119 478 clause 6.1 (verify, retrieve, authorization server). The QTSP is an OAuth client and does not take part in FSC. The design has one data service per authentic source and one token per data service. The source describes its ASI attributes. | [ADR-0037](decisions/0037-asi-oauth-front-door.md), [ADR-0038](decisions/0038-asi-data-service-per-source.md), [ADR-0039](decisions/0039-asi-source-described-attributes.md) | [ASI verification](runtime/asi-verification.md) |
 
 ## Audit and traceability
 
@@ -42,20 +40,19 @@ every pillar that is marked "built".
 | Audit | The design has three authoritative records: the ADL for authorization decisions, the LDV logbook of each controller for processings, and FSC-Logging for transport. Observability tools are not audit records. | [ADR-0036](decisions/0036-adl-decision-record.md), [ADR-0026](decisions/0026-ldv-integration.md) | [Logging, audit and traceability](concepts/logging.md) |
 | Traceability | W3C Trace Context is the correlation key. Each component records the FSC transaction ID next to the trace ID. | [ADR-0035](decisions/0035-w3c-trace-context.md) | [Correlation](concepts/logging.md#correlation-trace-id-and-transaction-id) |
 
-## Design-level and proposed elements
+## Outline and proposed elements
 
-Two strategy elements exist at design level only. Both reuse the generic
-chain:
+Two strategy elements are outlines. Both reuse the generic chain:
 
 - The AS4 bridge for SDG-OOTS
   ([ADR-0020](decisions/0020-as4-bridge-for-oots.md)) is a protocol
   adapter in front of the same FSC and authorization chain.
 - Gov-to-Gov needs its own positive evidence for the legal-basis regime
-  ([ADR-0031](decisions/0031-regime-from-evidence.md)). No rule set
-  exists for this regime ([R3](risks.md#r3)).
+  ([ADR-0031](decisions/0031-regime-from-evidence.md)). A rule set for
+  this regime is open ([R3](risks.md#r3)).
 
 Four decisions have the status proposed. Each one waits for an open
-question or a demo issue:
+question or a choice:
 
 - [ADR-0040](decisions/0040-route-d-citizen-recognition.md), citizen
   recognition, waits for [Q-49](traceability/open-questions.md#q-49).
@@ -64,8 +61,8 @@ question or a demo issue:
 - [ADR-0042](decisions/0042-asi-attribute-token-binding.md), per-attribute
   token binding, waits for [Q-33](traceability/open-questions.md#q-33).
 - [ADR-0043](decisions/0043-identifiers-out-of-pdp-input.md), identifiers
-  out of the PDP input, waits for demo issue
-  [#368](https://github.com/ICTU/GBO-demo/issues/368).
+  out of the PDP input, waits for the choice between keeping identifiers
+  out of the input and masking the decision logs.
 
 ## Traceability
 
