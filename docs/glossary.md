@@ -37,7 +37,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | ASI | — | Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e). | — |
 | ASI provider | ASI-provider | The GBO block of the EUDI wallet channel that offers the ASI. It consists of the ASIP and the ASI authorization server ([ASI provider](building-blocks/eudi/asi.md)). | — |
 | OOTS adapter | OOTS-adapter | The GBO block of the OOTS channel that answers EU evidence requests. Design only ([OOTS channel](building-blocks/oots.md)). | — |
-| Source gateway | — | The component in front of a source API (code name `bron-sidecar`). After the allow decision, it decrypts the value for its own OIN ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). | sidecar |
+| Source gateway | — | The component in front of a source API. After the allow decision, it decrypts the value for its own OIN ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). | sidecar |
 | Decryption component | — | The component of a source that reads the VI or VP for that source with its own keys. The source gateway calls it after the allow decision. | — |
 | Admission register | toelatingsregister | The register of admitted participants and integrator mandates. The PDP pulls it as a PIP (code name `dvtp-onboarding-register`). | onboarding register |
 | Source registry | — | The store of source descriptions: candidates, immutable releases, and the active release. | — |
