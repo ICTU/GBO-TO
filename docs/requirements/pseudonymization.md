@@ -33,7 +33,7 @@ The design works in four steps:
    `consent:identity` for a BSN API and `consent:pseudonym` for an API on
    the own pseudonym of the source. The PDP sees no identifier of the
    citizen.
-4. After the allow, the source gateway (`bron-sidecar`) takes the value
+4. After the allow, the source gateway takes the value
    for its own OIN. The decryption component of the source reads the
    value. The gateway checks that the value names its own OIN as
    recipient. Then the gateway puts the result in the place of the

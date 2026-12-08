@@ -244,7 +244,7 @@ such as the decryption by the source gateway, is a processing
           "iedere component legt de gebeurtenissen vast die voor zijn verantwoordelijkheid relevant zijn").
         - [GO, reused building blocks](https://ictu.github.io/GBO-GO/main/).
         - FR-31 criterion 1.
-    - **Addressee**: GBO-delivered component: source gateway (`bron-sidecar`),
+    - **Addressee**: GBO-delivered component: source gateway,
       consent register (toestemmingsregister), consent portal (toestemmingsportaal), EUDI adapter, and ASIP.
       The logbook and the source application of a bronhouder belong to that
       bronhouder ([P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)).
