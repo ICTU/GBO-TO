@@ -4,8 +4,7 @@
 - Date: 2026-08-24 (updated 2026-11-02: plain-Rego rules bound by regime and service)
 - Satisfies: [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Supersedes: [ADR-0008](0008-dienstencatalogus-ceiling.md)
-- Deliberation: [engine.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego) (design notes in comments), [REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97), [F-90](../traceability/findings-closed.md#f-90), demo commit [`80af776`](https://github.com/ICTU/GBO-demo/commit/80af776) (rules as plain Rego), [PR #527](https://github.com/ICTU/GBO-demo/pull/527) (service binding)
-- Implemented in: [policies/gbo](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo): [engine.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L168-L192) (regime and service binding), [lib.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L1-L7) (reads the request only), [rules/](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules), [engine_test.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L497-L501) (every rule names its services)
+- Deliberation: [REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97), [F-90](../traceability/findings-closed.md#f-90)
 
 ## Context and problem statement
 
@@ -55,7 +54,7 @@ The rule set is a closed world:
   request ([REQ-17](../requirements/authorization.md#req-17),
   [ADR-0013](0013-pdp-request-mapper.md)).
 
-The demo has five rules, as the following table shows:
+The reference policy has five rules, as the following table shows:
 
 | Rule | Regime | Service | Grants |
 |---|---|---|---|
@@ -86,12 +85,11 @@ The demo has five rules, as the following table shows:
 - The service catalog (dienstencatalogus) with a legal anchor from
   [ADR-0008](0008-dienstencatalogus-ceiling.md) stays an open governance
   question. [Risks and technical debt](../risks.md) tracks it.
-- gbo-demo v0.9.0 has no test that makes sure that every rule checks the
-  actor itself ([#604](https://github.com/ICTU/GBO-demo/issues/604)).
+- A test must make sure that every rule checks the actor itself
+  ([REQ-48](../requirements/authorization.md#req-48)).
 
 ## Traceability
 
 - Requirements: [REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97), [REQ-17](../requirements/authorization.md#req-17), [REQ-06](../requirements/authorization.md#req-06), [REQ-74](../requirements/authorization.md#req-74), [REQ-08](../requirements/authorization.md#req-08)
-- Findings: [F-21](../traceability/findings-closed.md#f-21) (closed), [F-23](../traceability/findings-closed.md#f-23) (closed), [F-90](../traceability/findings-closed.md#f-90) (resolved in demo)
+- Findings: [F-21](../traceability/findings-closed.md#f-21) (closed), [F-23](../traceability/findings-closed.md#f-23) (closed), [F-90](../traceability/findings-closed.md#f-90) (closed)
 - Open questions: [Q-14](../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-03b](../traceability/increments.md#sl-03b) (done), [SL-13](../traceability/increments.md#sl-13) (done), [SL-33](../traceability/increments.md#sl-33) (done)

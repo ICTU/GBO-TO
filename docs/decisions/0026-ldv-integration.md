@@ -3,12 +3,7 @@
 - Status: accepted
 - Date: 2026-08-24, proposed as "Logboek Dataverwerkingen integration". Rewritten and accepted on 2026-11-02.
 - Satisfies: [P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-13](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
-- Deliberation: reference architecture v0.6.2, gap 5 "traceability correlation" (archived and unpublished), [REQ-72](../requirements/logging-audit.md#req-72), [F-64](../traceability/findings-closed.md#f-64), [F-65](../traceability/findings-closed.md#f-65), [F-68](../traceability/findings.md#f-68), [F-69](../traceability/findings-closed.md#f-69), and demo [PR #303](https://github.com/ICTU/GBO-demo/pull/303) ([#302](https://github.com/ICTU/GBO-demo/issues/302)), [PR #366](https://github.com/ICTU/GBO-demo/pull/366), [docs/ldv/README.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ldv/README.md)
-- Implemented in:
-    - [services/ldv-logboek](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/README.md): the logbook stand-in, one instance per controller.
-    - [services/ldv-client](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client): the shared client ([outbox.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox.go#L17-L25)).
-    - [validate.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go): the BSN refusal.
-    - [docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L410-L598): the seven logbooks.
+- Deliberation: reference architecture v0.6.2, gap 5 "traceability correlation" (archived and unpublished), [REQ-72](../requirements/logging-audit.md#req-72), [F-64](../traceability/findings-closed.md#f-64), [F-65](../traceability/findings-closed.md#f-65), [F-68](../traceability/findings.md#f-68), [F-69](../traceability/findings-closed.md#f-69)
 
 ## Context and problem statement
 
@@ -58,16 +53,12 @@ The decision has four parts:
 3. OpenTelemetry spans, relabeled as LDV records. Not chosen: spans are
    sampled, and their delivery is not acknowledged
    ([REQ-32](../requirements/logging-audit.md#req-32)).
-4. A failed request when the logbook is down (the first demo version).
+4. A failed request when the logbook is down (an earlier prototype).
    The outbox replaced this option, because a withheld response does not
    undo a processing that already happened.
 
 ## Consequences
 
-- The demo runs one `ldv-logboek` image as seven logbooks:
-  Belastingdienst, BRP, consent (register and portal), EUDI adapter,
-  consumer (Hypotheek-BV and the integrator), LVG, and Installatie
-  Register. Twelve components write to them.
 - The decryption at the source gateway is a processing at the source.
   Each logbook uses its own pseudonym space. As a result, a pseudonym
   does not travel between the logbooks of different controllers
@@ -82,24 +73,22 @@ The decision has four parts:
   ID ([Q-27](../traceability/open-questions.md#q-27)).
 - Citizen access works per controller, through the read extension of
   each logbook ([F-65](../traceability/findings-closed.md#f-65)). A view of the
-  processings per consent is not built in demo v0.9.0.
+  processings per consent has no design.
 
 These points are open:
 
-- The register of processing activities is a stand-in without legal
-  status. Retention and read access are open
+- A register of processing activities with legal status is missing.
+  Retention and read access are open
   ([Q-08](../traceability/open-questions.md#q-08)).
 - Components write a local `dpl.gbo.*` extension that nobody ratified
   ([Q-72](../traceability/open-questions.md#q-72)).
 - No pointer leads from the decision at the source to the logbook of the
   consent register (toestemmingsregister) ([Q-25](../traceability/open-questions.md#q-25)).
-- In demo v0.9.0, the ASIP writes no LDV records.
 - Production needs WORM storage, hash chaining, or a notary for the
   logbooks ([REQ-32](../requirements/logging-audit.md#req-32)).
 
 ## Traceability
 
 - Requirements: [REQ-72](../requirements/logging-audit.md#req-72), [REQ-32](../requirements/logging-audit.md#req-32), [REQ-55](../requirements/logging-audit.md#req-55), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-76](../requirements/consent.md#req-76), [AV-02](../requirements/admission.md#av-02)
-- Findings: [F-07](../traceability/findings-closed.md#f-07) (closed), [F-63](../traceability/findings-closed.md#f-63) (closed), [F-64](../traceability/findings-closed.md#f-64) (resolved in demo), [F-65](../traceability/findings-closed.md#f-65) (closed), [F-68](../traceability/findings.md#f-68) (open), [F-69](../traceability/findings-closed.md#f-69) (resolved in demo)
+- Findings: [F-07](../traceability/findings-closed.md#f-07) (closed), [F-63](../traceability/findings-closed.md#f-63) (closed), [F-64](../traceability/findings-closed.md#f-64) (closed), [F-65](../traceability/findings-closed.md#f-65) (closed), [F-68](../traceability/findings.md#f-68) (open), [F-69](../traceability/findings-closed.md#f-69) (closed)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open), [Q-24](../traceability/answered-questions.md#q-24) (closed), [Q-25](../traceability/open-questions.md#q-25) (open), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-72](../traceability/open-questions.md#q-72) (open)
-- Demo increments: [SL-50](../traceability/increments.md#sl-50) (exploration done, build delivered)

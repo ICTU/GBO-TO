@@ -2,8 +2,8 @@
 
 A requirement in this technical design is a testable demand on what GBO
 builds, or on the interfaces between GBO and other parties. It follows
-from the design (GO, PSA, FR-DvTP), or the GBO team derived it from
-building the demo. Each requirement states where it comes from.
+from the design (GO, PSA, FR-DvTP), or the GBO team derived it from a
+finding. Each requirement states where it comes from.
 
 The arc42 sections explain the design, and the
 [architecture decisions](../decisions/index.md) record the choices. A
@@ -11,7 +11,7 @@ requirement states the need that a section or a decision serves. Each
 arc42 page and each ADR ends with a traceability footer. The footer lists
 the requirements that the page explains or depends on. The
 [traceability pages](../traceability/index.md) link requirements to
-findings, open questions, and demo increments.
+findings and open questions.
 
 ## When something is a requirement {#norm}
 
@@ -20,7 +20,7 @@ A `REQ-NN` counts as a requirement only with these four properties:
 1. **Testable**: MUST, MAY, or MUST NOT, with a result that you can
    observe.
 2. **Sourced**: it names the passage in the design that it follows from.
-   For a requirement derived from the demo, the source is the principle
+   For a derived requirement, the source is the principle
    or capability that it serves, with one sentence about the reason.
 3. **Addressed**: it is addressed to a component that GBO delivers, or to
    an interface agreement (see [Addressee](#addressee)).
@@ -38,7 +38,7 @@ own place:
 
 | Level | Example | Where it lands |
 |---|---|---|
-| Demo glue | mocks, seeds, provisioning, the fake DigiD | nowhere |
+| Stand-in | mocks, seeds, provisioning, a fake login | nowhere |
 | Implementation detail | a switch, a design pattern, a library | in the code |
 | Design decision | never cache the status, or keep keys for at most five minutes | an ADR, or a note on the requirement that it serves |
 
@@ -66,33 +66,58 @@ Each requirement entry has this format:
 
 > The [component] MUST [testable demand].
 
-| Case | Outcome |        (optional: what must hold, with the deny reason)
-|---|---|
+| # | Case | Outcome |    (optional: what must hold, with the deny reason)
+|---|---|---|
+| 1 | ... | ... |
 
 - **Source**: design — PSA S04, FR-34 criterion 1
              or: derived — serves PSA S01: why, in one sentence
 - **Addressee**: GBO-delivered component | interface agreement | guideline for bronhouders
-- **Evidence**: demo issue or PR, with a permalink to the test or the code;
-               or: not built — issue
 - **Related**: links only (REQ, F, Q, ADR)
 - **Notes**: only what a builder needs; an open point as a link to the Q
+- **Verification**: test | inspection | demonstration | analysis
 - **Status**: draft | ready for review | approved | covered | withdrawn
 ```
 
 The fields have these rules:
 
 - **Source**: the value is `design` if the design already states or
-  sharpens the requirement. The value is `derived` if the requirement
-  comes from the demo. PSA and GO links go to the published site. FR-DvTP
+  sharpens the requirement. The value is `derived` if the GBO team
+  derived the requirement from a finding. PSA and GO links go to the published site. FR-DvTP
   criteria are named without a link until the FRs are public. The
   archived reference architecture (v0.6.2) is no longer a source. The PSA
   passage replaces it.
-- **Evidence**: the place where the demo tests the requirement: an issue
-  or PR in gbo-demo, and a permalink to the test or the code. Later, test
-  tags with coverage from CI will replace this field.
 - **Related**: only references that work as links.
 - **Notes**: limits, design choices, and open points. No history: the
   page describes the design as it is.
+
+### Cases and verification {#cases}
+
+A case is one situation that must hold, with its outcome. The `#` column
+gives each case a number. Together with the ID, the number is the case
+ID, for example `REQ-48.1`. A test in the build refers to the case ID
+that it shows. These rules keep a case ID stable:
+
+- A new case gets the next free number, also if it goes between other
+  rows. The number is no row position.
+- A removed case keeps its number. Nobody uses that number again in the
+  same requirement.
+- A changed case keeps its number only if the same test still shows it.
+  Otherwise the case gets a new number.
+
+The verification field states how the build shows the requirement:
+
+| Method | Meaning |
+|---|---|
+| test | an automated test shows every case. The requirement has a case table. |
+| inspection | a reviewer checks the code, the configuration, or a document. |
+| demonstration | a person shows the behavior in a running system. |
+| analysis | an argument, a calculation, or a model shows the requirement. |
+
+A method other than `test` names its reason in one sentence, after a
+colon. An example is `inspection: a reviewer checks the configuration`. The script `scripts/gen_traceability.py` checks the case numbers
+and the field. The [coverage page](../traceability/coverage.md#verification)
+lists the method and the number of cases of each requirement.
 
 ### Status {#status}
 
@@ -151,13 +176,12 @@ If you write a requirement, do two checks:
 
 1. *Does the MUST sentence name a product or an implementation form that
    GBO does not deliver*? If so, reword the sentence to the role (PAP,
-   PDP, management API), and change the addressee. The use of a
-   product in the demo is a demo choice. It belongs in the evidence.
+   PDP, management API), and change the addressee. The product that an
+   implementation uses is no requirement.
 2. *Does the requirement assume that GBO runs something?* That is almost
    never certain. It is open which facilities are really central
    ([Q-10](../traceability/answered-questions.md#q-10),
-   [Q-02](../traceability/answered-questions.md#q-02)). The demo runs
-   everything in one stack, and that proves nothing about it. Write the
+   [Q-02](../traceability/answered-questions.md#q-02)). Write the
    requirement on the artifact or on the interface.
 
 ### Organization of the pages
@@ -170,7 +194,7 @@ another page, its number does not change.
 
 ## All requirements {#all-requirements}
 
-Every live number is in one of the following tables. The channel is GBO Basis (needed for every channel), DvTP, or EUDI. The source is `design` if the design already states the requirement, and `derived` if it comes from building the demo.
+Every live number is in one of the following tables. The channel is GBO Basis (needed for every channel), DvTP, or EUDI. The source is `design` if the design already states the requirement, and `derived` if the GBO team derived it from a finding.
 
 ### Requirements (REQ)
 
