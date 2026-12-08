@@ -937,7 +937,7 @@ validity period is open again
 | 2 | Second request within the validity | allowed (design FR-11 criterion 2, code: no reuse check) |
 | 3 | After the valid-until moment, within 30 s clock skew | denied: `CONSENT_EXPIRED` (code) |
 | 4 | More than 30 s after the valid-until moment | denied: `CONSENT_TOKEN_EXPIRED` (code) |
-| 5 | Valid-until missing, or different from the expiry time of the proof | denied: `CONSENT_CONTEXT_INVALID` (code) |
+| 5 | Valid-until missing, or earlier than the expiry time of the proof | denied: `CONSENT_CONTEXT_INVALID` (code) |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -986,10 +986,17 @@ validity period is open again
           ([ICTU/GBO-demo#382](https://github.com/ICTU/GBO-demo/issues/382)
           point 5,
           [ICTU/GBO-demo#380](https://github.com/ICTU/GBO-demo/issues/380)).
-        - Design choice: the expiry time of the proof is the valid-until
-          moment, with 30 s clock skew. So expiry gives two reason codes,
-          depending on the moment: `CONSENT_EXPIRED` within the skew, and
-          `CONSENT_TOKEN_EXPIRED` after it. The design accepts that.
+        - Design choice: the expiry time of the proof is at most the
+          valid-until moment, with 30 s clock skew. After the valid-until
+          moment, expiry gives two reason codes, depending on the moment:
+          `CONSENT_EXPIRED` within the skew, and `CONSENT_TOKEN_EXPIRED`
+          after it. The design accepts that.
+        - [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
+          (proposed) makes the expiry time of the proof earlier than the
+          valid-until moment. The consumer refreshes the proof while the
+          consent runs. Before the valid-until moment,
+          `CONSENT_TOKEN_EXPIRED` then means that the proof needs a
+          refresh.
         - FR-11 criterion 2 also asks to record when a consumer first fetched
           data: [Q-42](../traceability/open-questions.md#q-42).
 

@@ -966,6 +966,7 @@ BSNk allows it only sparingly, the facility transforms again only when the
 key version of a source or the BSN Authorization List changed
 ([BSNK-08](../requirements/pseudonymization.md#bsnk-08),
 [BSNK-06](../requirements/pseudonymization.md#bsnk-06)). The working
-assumption is yes, until BSNk answers.
+assumption is yes, until BSNk answers. The refresh is
+[ADR-0047](../decisions/0047-short-lived-consent-proof.md) (proposed).
 
 Forum, options, working assumption and links: [issue #158](https://github.com/ICTU/GBO-TO/issues/158).

@@ -65,6 +65,7 @@ These decisions are proposed:
 | [0041](0041-asi-seal-format.md) | Seal format of ASI results | [REQ-83](../requirements/asi.md#req-83) | [Q-32](../traceability/open-questions.md#q-32) |
 | [0042](0042-asi-attribute-token-binding.md) | Optional per-attribute token binding for ASI tokens | [REQ-103](../requirements/asi.md#req-103) | [Q-33](../traceability/open-questions.md#q-33) |
 | [0043](0043-identifiers-out-of-pdp-input.md) | Keep identifiers out of the PDP input instead of masking decision logs | [REQ-60](../requirements/logging-audit.md#req-60) | Demo [#368](https://github.com/ICTU/GBO-demo/issues/368) |
+| [0047](0047-short-lived-consent-proof.md) | Short-lived consent proof with a refresh per consent | [REQ-19](../requirements/consent.md#req-19), [REQ-69](../requirements/pseudonymization.md#req-69) | [Q-91](../traceability/open-questions.md#q-91) |
 
 ## Superseded
 
@@ -95,5 +96,5 @@ This decision is deferred:
 
 - Requirements: see the column "Serves" and the footer of each ADR.
 - Findings: see the footer of each ADR.
-- Open questions: [Q-32](../traceability/open-questions.md#q-32), [Q-33](../traceability/open-questions.md#q-33), [Q-49](../traceability/open-questions.md#q-49), [Q-74](../traceability/open-questions.md#q-74) (block proposed ADRs)
+- Open questions: [Q-32](../traceability/open-questions.md#q-32), [Q-33](../traceability/open-questions.md#q-33), [Q-49](../traceability/open-questions.md#q-49), [Q-74](../traceability/open-questions.md#q-74), [Q-91](../traceability/open-questions.md#q-91) (block proposed ADRs)
 - Demo increments: see the footer of each ADR.

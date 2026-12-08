@@ -121,7 +121,10 @@ Each risk belongs to one group:
   It does not stop replay by the same consumer within the validity
   period.
 - **Impact**: A stolen proof gives data access for its remaining life.
-- **Follow-up**: Make the validity period shorter. Bind the proof to the
+- **Follow-up**: Make the validity period shorter
+  ([ADR-0047](decisions/0047-short-lived-consent-proof.md), proposed).
+  Then the refresh token is the long-lived secret
+  ([AV-18](requirements/admission.md#av-18)). Bind the proof to the
   FSC identity with proof of possession
   ([ADR-0032](decisions/0032-consent-proof.md)).
 - **Related**: [REQ-68](requirements/consent.md#req-68),

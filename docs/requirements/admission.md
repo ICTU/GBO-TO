@@ -318,7 +318,7 @@ on one of these groups:
 | Channel | Obliged party | Candidates |
 |---|---|---|
 | All channels | bronhouder | [AV-07](#av-07) |
-| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15) |
+| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15), [AV-18](#av-18) |
 | DvTP | integrator | [AV-06](#av-06) |
 | DvTP | bronhouder | [AV-09](#av-09) |
 | EUDI | bronhouder | [AV-08](#av-08), [AV-10](#av-10), [AV-11](#av-11), [AV-12](#av-12), [AV-13](#av-13) |
@@ -633,3 +633,25 @@ on one of these groups:
         - [Q-62](../traceability/open-questions.md#q-62) sub-question 3.
     - **Related**: [REQ-117](consent.md#req-117)
 
+### AV-18: Consumer keeps the refresh token secret and refreshes with its own FSC identity {#av-18}
+
+> A private consumer SHOULD keep the refresh token of a consent secret. It
+> SHOULD send a refresh only over FSC, with its own FSC identity.
+
+- **Status**: candidate, depends on [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
+
+??? note "Source, evidence and notes"
+
+    - **Obliged party**: private consumer
+    - **Channel**: DvTP
+    - **Source**: design.
+      [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
+      (proposed) makes the proof short-lived. The refresh token is valid
+      until the consent ends, so it becomes the long-lived secret
+      ([R4](../risks.md#r4)).
+    - **Notes**: the register binds the token to the FSC peer that
+      exchanged the code. The binding stops use by another peer. It does
+      not stop use by a party that also controls the FSC identity of the
+      consumer.
+    - **Related**: [AV-05](admission.md#av-05),
+      [REQ-68](consent.md#req-68)
