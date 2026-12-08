@@ -27,7 +27,7 @@ flowchart LR
     end
     subgraph acc["Generic source access"]
       direction TB
-      gw("Source gateway<br/>bron-sidecar")
+      gw("Source gateway")
       dec("Decryption<br/>component")
     end
     api[("Source API<br/>GraphQL")]
