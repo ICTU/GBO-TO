@@ -87,7 +87,7 @@ The candidates apply to three types of party:
 ## BSNk preconditions
 
 BSNk PP sets preconditions that the DvTP design must respect
-([BSNK-01 to BSNK-11](requirements/pseudonymization.md#bsnk-preconditions)). These
+([BSNK-01 to BSNK-12](requirements/pseudonymization.md#bsnk-preconditions)). These
 preconditions are facts about an external facility. They are not
 requirements on GBO. Three of them shape the design most:
 

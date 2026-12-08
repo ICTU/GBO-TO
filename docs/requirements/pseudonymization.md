@@ -690,14 +690,14 @@ whether it keeps the PI.
 
 ### Overview
 
-BSNk sets 11 preconditions for the design, as listed in the following table:
+BSNk sets 12 preconditions for the design, as listed in the following table:
 
 | ID | Precondition | Kind | Status |
 |---|---|---|---|
 | [BSNK-01](#bsnk-01) | Only a recognized party can activate and transform | administrative | fixed, recognition open |
 | [BSNK-02](#bsnk-02) | Activation needs the BSN and check data | technical | fixed, delivery to check |
 | [BSNK-03](#bsnk-03) | A PI belongs to the requester and nobody else | technical | fixed |
-| [BSNK-04](#bsnk-04) | Transformation is possible only while the citizen is logged in | technical | fixed, application to check |
+| [BSNK-04](#bsnk-04) | The requester authenticates the citizen before a transformation | technical | fixed, application to check |
 | [BSNK-05](#bsnk-05) | At most four recipients per request | technical | fixed |
 | [BSNK-06](#bsnk-06) | The BSN Authorization List sets BSN or pseudonym | technical | fixed |
 | [BSNK-07](#bsnk-07) | The recipient is an OIN | technical | fixed |
@@ -705,6 +705,7 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
 | [BSNK-09](#bsnk-09) | The recipient gets its keys through an Access Service or Key Requester | technical | fixed, who fills the role is open |
 | [BSNK-10](#bsnk-10) | The party that activates has the inspection duty | technical | fixed |
 | [BSNK-11](#bsnk-11) | The interfaces are SOAP with PKIoverheid | technical | fixed |
+| [BSNK-12](#bsnk-12) | The requester randomizes the PI or PP before a transformation | technical | fixed, application to check |
 
 "Fixed" means that the precondition follows directly from the specification.
 
@@ -816,7 +817,7 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
       [REQ-80](pseudonymization.md#req-80).
     - **Kind**: technical.
 
-### BSNK-04: Transformation is possible only while the citizen is logged in {#bsnk-04}
+### BSNK-04: The requester authenticates the citizen before a transformation {#bsnk-04}
 
 > The requester must have authenticated the user at the requested level of
 > assurance before it requests a transformation.
@@ -825,14 +826,24 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
 
 ??? note "Source, evidence and notes"
 
-    - **What the specification says**: "MUST authenticate a User at the
-      requested Level of Assurance before requesting a transformation". A
-      Machtigingsdienst must have authenticated the representative and
-      registered the authorization (p. 135).
+    - **What the specification says**:
+        - "MUST authenticate a User at the requested Level of Assurance
+          before requesting a transformation". A Machtigingsdienst must have
+          authenticated the representative and registered the authorization
+          (p. 135).
+        - The rule does not say how long before. In the use cases, a
+          transformation is always a step in the handling of a login (p. 44,
+          54 to 55).
+        - BSNk cannot check the rule itself. The transformation service keeps
+          no state and cannot see that the same user comes back (p. 46).
+          BSNk logs every transformation for audit (p. 57).
     - **Why**: the specification gives no reason. The GBO team reads it as
       follows: a transformation delivers an identity to a recipient. The link
       to a fresh login stops a Participant from handing out identities of
-      citizens who are not present.
+      citizens who are not present. Thus the GBO team reads "before" as
+      "while the citizen is logged in". Whether a login at consent time also
+      covers a later transformation for the same consent is open
+      ([Q-91](../traceability/open-questions.md#q-91)).
     - **Consequence for the design**: BSNk makes all values in the proof when
       the citizen gives consent. At query time, days later and
       without the citizen, no party is allowed to transform. The design of #364
@@ -1068,6 +1079,36 @@ BSNk sets 11 preconditions for the design, as listed in the following table:
       does not block the design. The source and the PDP do not talk to BSNk, so
       nothing changes for them. The demo mock offers the BSNk interface as JSON
       instead of SOAP.
+    - **Kind**: technical.
+
+### BSNK-12: The requester randomizes the PI or PP before a transformation {#bsnk-12}
+
+> The requester randomizes the polymorphic identity or the polymorphic
+> pseudonym before it requests a transformation.
+
+- **Status**: fixed, application to check.
+
+??? note "Source, evidence and notes"
+
+    - **What the specification says**:
+        - The requester "SHOULD randomize the PP/PI to be transformed before
+          requesting a transformation, to enhance the privacy of the User"
+          (p. 135).
+        - In the use case, the requester randomizes first, so that BSNk
+          cannot recognize the value (p. 56).
+    - **Why**: a randomized copy works the same as the original, but nobody
+      can link the copy to the original. BSNk cannot link two copies to each
+      other either. Thus BSNk cannot see that the same user comes back
+      (p. 46).
+    - **Consequence for the design**: the register randomizes the PI and the
+      PP before each transformation. Without this step, BSNk gets the same
+      value at each transformation for one citizen. BSNk can then link all
+      consents of that citizen. If the register transforms again to refresh
+      a proof, BSNk can also link every refresh
+      ([Q-91](../traceability/open-questions.md#q-91)).
+    - **Related**: [BSNK-03](#bsnk-03),
+      [BSNK-04](#bsnk-04),
+      [Q-91](../traceability/open-questions.md#q-91).
     - **Kind**: technical.
 
 ### Open design choice: how does the register find the citizen again? {#recognition}
