@@ -941,3 +941,19 @@ citizen if GBO offers this flow. It also asks what that means for the
 requirements that assume only a PID disclosure.
 
 Forum, options, working assumption and links: [issue #85](https://github.com/ICTU/GBO-TO/issues/85).
+
+### Q-84: Must a PuB-EAA issuer verify a PID from the wallet before it issues? {#q-84}
+
+- **Status**: open
+
+Implementing Regulation (EU) 2025/1569, as amended by Implementing
+Regulation (EU) 2026/1735, makes ETSI TS 119 471 apply to QEAA and
+PuB-EAA providers. That standard requires the issuer to verify the PID
+received from the wallet before it issues to an EUDI Wallet. The ARF
+lets a wallet without a PID request a PuB-EAA. It is open whether a PID
+is always needed, or only when the wallet presents one. It is also open
+whether a PID check at an authorization server counts. The answer decides which
+login routes a PuB-EAA issuer can offer. In the working assumption, the
+issuer issues only after a PID disclosure.
+
+Forum, options, working assumption and links: [issue #86](https://github.com/ICTU/GBO-TO/issues/86).
