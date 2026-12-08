@@ -11,7 +11,7 @@
 A prototype of the Authentic Source Interface followed this ADR. Three
 core points of this proposal changed:
 
-- Retrieve is implemented. The ASIP offers clause 6.1.2 next to 6.1.1.
+- Retrieve is in the design. The ASIP offers clause 6.1.2 next to 6.1.1.
   EUDI issuance does not replace retrieve, because the QTSP issues the
   QEAA, and GBO does not ([REQ-101](../requirements/asi.md#req-101),
   [REQ-112](../requirements/asi.md#req-112)).

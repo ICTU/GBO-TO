@@ -22,7 +22,7 @@ If Rego walks a raw AST, the parsing mechanics go into every rule. Rego
 also cannot resolve parent types, verify consent proofs, or pseudonymize
 identifiers.
 
-The implemented design moves the request preparation into a mapper inside
+The adopted design moves the request preparation into a mapper inside
 the PDP service, before policy evaluation. The rules then use clean facts
 for each field. For this design, see [ADR-0013](0013-pdp-request-mapper.md).
 The intent stays the same: the query is the authorization object.

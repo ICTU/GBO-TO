@@ -18,7 +18,7 @@ GBO packages the source-side stack as a deployable toolkit. The toolkit
 has these parts:
 
 - FSC Inway and Manager.
-- The source gateway (`bron-sidecar`).
+- The source gateway.
 - Contract seeds.
 - Policy templates per route.
 - A reference onboarding process: certificate, FSC registration,
