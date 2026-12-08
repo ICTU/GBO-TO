@@ -21,7 +21,7 @@ BSN into the internal query of the bronhouder.
 With this decision, the PEP becomes a middlebox that transforms data.
 Also, a component with BSN authorization sits in shared infrastructure.
 
-In the implemented design, the PEP (the FSC Inway) only enforces
+In the adopted design, the PEP (the FSC Inway) only enforces
 decisions. The source owns the identifier resolution. For this design, see
 [ADR-0011](0011-sidecar-pseudonym-resolution.md).
 

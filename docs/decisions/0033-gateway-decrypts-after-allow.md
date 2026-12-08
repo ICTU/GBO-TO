@@ -26,7 +26,7 @@ policy task ([F-37](../traceability/findings-closed.md#f-37)).
 
 ## Decision
 
-A gateway that the source owns (`bron-sidecar`) sits between the source
+A gateway that the source owns sits between the source
 Inway and the source API. The gateway works as follows:
 
 - The evidence decides. If a consent token is present, the subject comes

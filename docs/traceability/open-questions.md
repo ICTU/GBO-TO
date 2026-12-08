@@ -351,9 +351,8 @@ question is whether the Netherlands requires that both are the same
 person. If so, the source side can check it in the verification request,
 or the authorization server can check it at login. It is also open
 whether the QTSP can rely on the identification by the authorization
-server. In the working assumption, the reference QTSP identifies the
-citizen itself with wallet data and no BSN, but the check itself is not
-built.
+server. In the working assumption, the QTSP identifies the citizen itself with
+wallet data and no BSN.
 
 Forum, options, working assumption and links: [issue #42](https://github.com/ICTU/GBO-TO/issues/42).
 
