@@ -20919,7 +20919,7 @@ full list is in the ADR.</p>
 <td><a href="#decisions-0004-federated-authorization">0004</a></td>
 <td>Five authorization concerns, federated evaluation, no central authorization server</td>
 <td><a href="#requirements-authorization-req-18">REQ-18</a>, <a href="#requirements-authorization-req-48">REQ-48</a></td>
-<td>The legal-basis path is not implemented</td>
+<td>The legal-basis path is open (<a href="#risks-r3">R3</a>)</td>
 </tr>
 <tr>
 <td><a href="#decisions-0005-bsnk-pp">0005</a></td>
@@ -21039,7 +21039,7 @@ full list is in the ADR.</p>
 <td><a href="#decisions-0039-asi-source-described-attributes">0039</a></td>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes described by the source (<code>asi</code> capability in source metadata)</td>
 <td><a href="#requirements-sources-identity-req-64">REQ-64</a>, <a href="#requirements-asi-req-92">REQ-92</a></td>
-<td>Partly implemented</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -22258,7 +22258,7 @@ line with the national Basisinrichting <abbr title="Once-Only Technical System">
 <li>The mapping of evidence types depends on canonical semantic models
   (<a href="#decisions-0024-canonical-semantic-models">ADR-0024</a>).</li>
 <li>The route needs a legal-basis policy path in the <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> style.
-  This path is not implemented either.
+  This path is open as well.
   <a href="#risks">Risks and technical debt</a> tracks both gaps.</li>
 </ul>
 <h2 id="decisions-0020-as4-bridge-for-oots-traceability">Traceability<a class="headerlink" href="#decisions-0020-as4-bridge-for-oots-traceability" title="Permanent link">&para;</a></h2>
@@ -22865,7 +22865,7 @@ must replace the placeholder, under three conditions:</p>
 <p>A transformation after the decision is a gateway task. It is not a
 policy task (<a href="#traceability-findings-closed-f-37">F-37</a>).</p>
 <h2 id="decisions-0033-gateway-decrypts-after-allow-decision">Decision<a class="headerlink" href="#decisions-0033-gateway-decrypts-after-allow-decision" title="Permanent link">&para;</a></h2>
-<p>A gateway that the source owns (<code>bron-sidecar</code>) sits between the source
+<p>A gateway that the source owns sits between the source
 Inway and the source API. The gateway works as follows:</p>
 <ul>
 <li>The evidence decides. If a consent token is present, the subject comes
@@ -23801,7 +23801,7 @@ capacity for this work.</p>
 has these parts:</p>
 <ul>
 <li><abbr title="Federated Service Connectivity">FSC</abbr> Inway and Manager.</li>
-<li>The source gateway (<code>bron-sidecar</code>).</li>
+<li>The source gateway.</li>
 <li>Contract seeds.</li>
 <li>Policy templates per route.</li>
 <li>A reference onboarding process: certificate, <abbr title="Federated Service Connectivity">FSC</abbr> registration,
@@ -24352,7 +24352,7 @@ consent proof that the service provider (dienstverlener) receives is an opaque r
 <p>With a pure lookup, the authorization evidence depends only on the
 availability and integrity of the register. The consumer gives the <abbr title="Policy Decision Point">PDP</abbr>
 nothing that the <abbr title="Policy Decision Point">PDP</abbr> can verify.</p>
-<p>The implemented design keeps the register and its status check for
+<p>The adopted design keeps the register and its status check for
 revocation on each request. But the consent itself becomes a signed
 artifact that the consumer presents and that the <abbr title="Policy Decision Point">PDP</abbr> can verify. For this
 design, see <a href="#decisions-0007-consent-signed-token">ADR-0007</a>.</p>
@@ -24447,7 +24447,7 @@ register with a legal anchor. The register maps each scope to its allowed fields
 query against the catalog. The consent portal (toestemmingsportaal) shows only catalog entries.</p>
 <h2 id="decisions-0008-dienstencatalogus-ceiling-why-it-was-superseded">Why it was superseded<a class="headerlink" href="#decisions-0008-dienstencatalogus-ceiling-why-it-was-superseded" title="Permanent link">&para;</a></h2>
 <p>A separate catalog is a second authorization source. It can drift away
-from the rules that enforce it. The implemented model puts the ceiling
+from the rules that enforce it. The adopted model puts the ceiling
 into the rules themselves: the coverage declarations in closed-world rules
 are the catalog (<a href="#decisions-0009-closed-world-rules">ADR-0009</a>).</p>
 <p>The question of the legal anchor stays open: a catalog based on a general administrative order (AMvB),
@@ -24476,7 +24476,7 @@ the <abbr title="Policy Enforcement Point">PEP</abbr> resolves <code>consent_id 
 <h2 id="decisions-0010-pep-bsn-resolution-why-it-was-superseded">Why it was superseded<a class="headerlink" href="#decisions-0010-pep-bsn-resolution-why-it-was-superseded" title="Permanent link">&para;</a></h2>
 <p>With this decision, the <abbr title="Policy Enforcement Point">PEP</abbr> becomes a middlebox that transforms data.
 Also, a component with <abbr title="Burgerservicenummer">BSN</abbr> authorization sits in shared infrastructure.</p>
-<p>In the implemented design, the <abbr title="Policy Enforcement Point">PEP</abbr> (the <abbr title="Federated Service Connectivity">FSC</abbr> Inway) only enforces
+<p>In the adopted design, the <abbr title="Policy Enforcement Point">PEP</abbr> (the <abbr title="Federated Service Connectivity">FSC</abbr> Inway) only enforces
 decisions. The source owns the identifier resolution. For this design, see
 <a href="#decisions-0011-sidecar-pseudonym-resolution">ADR-0011</a>.</p>
 <h2 id="decisions-0010-pep-bsn-resolution-traceability">Traceability<a class="headerlink" href="#decisions-0010-pep-bsn-resolution-traceability" title="Permanent link">&para;</a></h2>
@@ -24566,7 +24566,7 @@ the nID/iWlz production pattern.</p>
 <p>If Rego walks a raw AST, the parsing mechanics go into every rule. Rego
 also cannot resolve parent types, verify consent proofs, or pseudonymize
 identifiers.</p>
-<p>The implemented design moves the request preparation into a mapper inside
+<p>The adopted design moves the request preparation into a mapper inside
 the <abbr title="Policy Decision Point">PDP</abbr> service, before policy evaluation. The rules then use clean facts
 for each field. For this design, see <a href="#decisions-0013-pdp-request-mapper">ADR-0013</a>.
 The intent stays the same: the query is the authorization object.</p>
@@ -24676,7 +24676,7 @@ log line. The <abbr title="Federated Service Connectivity">FSC</abbr> transactio
 <p>A prototype of the Authentic Source Interface followed this ADR. Three
 core points of this proposal changed:</p>
 <ul>
-<li>Retrieve is implemented. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> offers clause 6.1.2 next to 6.1.1.
+<li>Retrieve is in the design. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> offers clause 6.1.2 next to 6.1.1.
   EUDI issuance does not replace retrieve, because the <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the
   <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not (<a href="#requirements-asi-req-101">REQ-101</a>,
   <a href="#requirements-asi-req-112">REQ-112</a>).</li>

@@ -4583,7 +4583,7 @@ the nID/iWlz production pattern.</p>
 <p>If Rego walks a raw AST, the parsing mechanics go into every rule. Rego
 also cannot resolve parent types, verify consent proofs, or pseudonymize
 identifiers.</p>
-<p>The implemented design moves the request preparation into a mapper inside
+<p>The adopted design moves the request preparation into a mapper inside
 the <abbr title="Policy Decision Point">PDP</abbr> service, before policy evaluation. The rules then use clean facts
 for each field. For this design, see <a href="../0013-pdp-request-mapper/">ADR-0013</a>.
 The intent stays the same: the query is the authorization object.</p>
