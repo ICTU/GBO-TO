@@ -74,7 +74,7 @@ carries the following data:
 | 5 | Portal backend → register | `GET /consents?subject_ref={subject_ref}` | `subject_ref` | — | Medium. The register refuses a listing without `subject_ref`. Only the network keeps other callers out ([REQ-39](../requirements/consent.md#req-39), [Q-58](../traceability/open-questions.md#q-58)) |
 | 6 | Register → portal backend | — | — | Records with `consent_id`, `subject_ref`, `dienstverlener_oin`, `scopes`, `use_case`, `status`, `valid_until` | The records hold no BSN, no PI or PP, and no proof values ([REQ-69](../requirements/pseudonymization.md#req-69)). The register logs `dataverwerking.toestemming-inzage` |
 | 7 | Portal backend → portal frontend | — | — | Records plus `effective_status` | The backend derives Revoked from the register status, Expired from `valid_until`, and otherwise Active. The payload holds no BSN ([REQ-20](../requirements/pseudonymization.md#req-20)) |
-| 8 | Portal frontend → citizen | (UI) | — | Overview | The overview shows the statuses active (shown as "Actief"), expired (shown as "Verlopen"), and revoked (shown as "Ingetrokken") ([REQ-38](../requirements/consent.md#req-38)). The status retrieved (shown as "Opgehaald") is open ([Q-42](../traceability/open-questions.md#q-42), [F-97](../traceability/findings.md#f-97)). The citizen can export the overview ([REQ-108](../requirements/consent.md#req-108)). The form of the export is open ([Q-52](../traceability/open-questions.md#q-52)) |
+| 8 | Portal frontend → citizen | (UI) | — | Overview | The overview shows the statuses active (shown as "Actief"), expired (shown as "Verlopen"), and revoked (shown as "Ingetrokken") ([REQ-38](../requirements/consent.md#req-38)). Instead of a status retrieved (shown as "Opgehaald"), the overview shows the uses of a consent ([ADR-0046](../decisions/0046-data-usage-index.md), [Data usage](data-usage.md)). What counts as a use is open ([Q-87](../traceability/open-questions.md#q-87), [F-97](../traceability/findings.md#f-97)). The citizen can export the overview ([REQ-108](../requirements/consent.md#req-108)). The form of the export is open ([Q-52](../traceability/open-questions.md#q-52)) |
 | 9 | Citizen → portal frontend | (UI) | Revoke on `consent_id` | — | The UI shows the button only for an active or retrieved consent ([REQ-109](../requirements/consent.md#req-109)) |
 | 10 | Portal frontend → portal backend | `DELETE /portal/consents/{id}` | `consent_id`, portal session | — | Revocation changes the status of the record. The register keeps the record |
 | 11 | Portal backend (internal) | — | BSN | `subject_ref` | As hop 3 |
@@ -131,8 +131,8 @@ The citizen-access flow has these properties and open points:
   of the reference with its reason. The register logs each read and the
   revocation under `subject_ref`. No record holds a BSN
   ([Logging](../concepts/logging.md#processing-records-ldv)).
-- **Three points are open.** The status retrieved
-  ([Q-42](../traceability/open-questions.md#q-42)), the form of the export
+- **Three points are open.** What counts as a use
+  ([Q-87](../traceability/open-questions.md#q-87)), the form of the export
   ([Q-52](../traceability/open-questions.md#q-52)), and whether the register
   records the revocation time
   ([Q-48](../traceability/open-questions.md#q-48)).
@@ -145,4 +145,4 @@ The citizen-access flow has these properties and open points:
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-24](../requirements/consent.md#req-24), [REQ-38](../requirements/consent.md#req-38), [REQ-39](../requirements/consent.md#req-39), [REQ-40](../requirements/consent.md#req-40), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-108](../requirements/consent.md#req-108), [REQ-109](../requirements/consent.md#req-109), [REQ-120](../requirements/consent.md#req-120)
 - Findings: [F-97](../traceability/findings.md#f-97) (open)
-- Open questions: [Q-42](../traceability/open-questions.md#q-42) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-52](../traceability/open-questions.md#q-52) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-58](../traceability/open-questions.md#q-58) (open)
+- Open questions: [Q-87](../traceability/open-questions.md#q-87) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-52](../traceability/open-questions.md#q-52) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-58](../traceability/open-questions.md#q-58) (open)

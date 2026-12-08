@@ -59,7 +59,7 @@ flowchart LR
             POL[Rego policy]
         end
         OUT[PDP Outway]
-        GW[Source gateway<br/>bron-sidecar]
+        GW[Source gateway]
         API[Source API]
     end
     REG[(Admission register)]

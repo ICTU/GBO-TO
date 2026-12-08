@@ -200,6 +200,12 @@ The client holds the parts that are the same everywhere: configuration,
 the acknowledged write, trace and span IDs, and the attribute map. It
 also decodes FSC claims and derives the data subject.
 
+GBO builds one logbook in production. For deliveries under a legal
+basis, GBO ships a delivery logbook as part of a reference component. The source runs that
+logbook as its own
+([ADR-0046](../decisions/0046-data-usage-index.md),
+[Data usage](../runtime/data-usage.md#the-reference-component)).
+
 Each record carries five elements:
 
 - Trace context, as defined in
@@ -414,11 +420,14 @@ points to must stay available as long as the record exists.
   [F-67](../traceability/findings-closed.md#f-67) (closed),
   [F-68](../traceability/findings.md#f-68) (open),
   [F-69](../traceability/findings-closed.md#f-69) (closed),
-  [F-72](../traceability/findings.md#f-72) (open)
+  [F-72](../traceability/findings.md#f-72) (open),
+  [F-103](../traceability/findings.md#f-103) (open)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open),
   [Q-25](../traceability/open-questions.md#q-25) (open),
   [Q-27](../traceability/open-questions.md#q-27) (open),
-  [Q-72](../traceability/open-questions.md#q-72) (open)
+  [Q-72](../traceability/open-questions.md#q-72) (open),
+  [Q-86](../traceability/open-questions.md#q-86) (open),
+  [Q-88](../traceability/open-questions.md#q-88) (open)
 - Decisions: [ADR-0026](../decisions/0026-ldv-integration.md),
   [ADR-0035](../decisions/0035-w3c-trace-context.md),
   [ADR-0036](../decisions/0036-adl-decision-record.md),
