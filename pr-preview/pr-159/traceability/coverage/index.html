@@ -5719,7 +5719,7 @@
 </tr>
 <tr>
 <td><a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a></td>
-<td>Transformation is possible only while the citizen is logged in</td>
+<td>The requester authenticates the citizen before a transformation</td>
 <td>fixed</td>
 <td><a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
@@ -5764,6 +5764,12 @@
 <td>The interfaces are SOAP with PKIoverheid</td>
 <td>fixed</td>
 <td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+</tr>
+<tr>
+<td><a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></td>
+<td>The requester randomizes the <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> before a transformation</td>
+<td>fixed</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>

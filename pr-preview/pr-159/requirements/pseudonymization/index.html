@@ -4166,7 +4166,7 @@
   <a href="#bsnk-04" class="md-nav__link">
     <span class="md-ellipsis">
       
-        BSNK-04: Transformation is possible only while the citizen is logged in
+        BSNK-04: The requester authenticates the citizen before a transformation
       
     </span>
   </a>
@@ -4244,6 +4244,17 @@
     <span class="md-ellipsis">
       
         BSNK-11: The interfaces are SOAP with PKIoverheid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bsnk-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BSNK-12: The requester randomizes the PI or PP before a transformation
       
     </span>
   </a>
@@ -5791,7 +5802,7 @@ query. The <a href="#recognition">open design choice</a>
 covers how the register finds the citizen again at a later login, and
 whether it keeps the <abbr title="Polymorphic identity">PI</abbr>.</p>
 <h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
-<p>BSNk sets 11 preconditions for the design, as listed in the following table:</p>
+<p>BSNk sets 12 preconditions for the design, as listed in the following table:</p>
 <table>
 <thead>
 <tr>
@@ -5822,7 +5833,7 @@ whether it keeps the <abbr title="Polymorphic identity">PI</abbr>.</p>
 </tr>
 <tr>
 <td><a href="#bsnk-04">BSNK-04</a></td>
-<td>Transformation is possible only while the citizen is logged in</td>
+<td>The requester authenticates the citizen before a transformation</td>
 <td>technical</td>
 <td>fixed, application to check</td>
 </tr>
@@ -5867,6 +5878,12 @@ whether it keeps the <abbr title="Polymorphic identity">PI</abbr>.</p>
 <td>The interfaces are SOAP with PKIoverheid</td>
 <td>technical</td>
 <td>fixed</td>
+</tr>
+<tr>
+<td><a href="#bsnk-12">BSNK-12</a></td>
+<td>The requester randomizes the <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> before a transformation</td>
+<td>technical</td>
+<td>fixed, application to check</td>
 </tr>
 </tbody>
 </table>
@@ -5998,7 +6015,7 @@ Personal Records Database (BRP).</p>
 <li><strong>Kind</strong>: technical.</li>
 </ul>
 </details>
-<h3 id="bsnk-04">BSNK-04: Transformation is possible only while the citizen is logged in<a class="headerlink" href="#bsnk-04" title="Permanent link">&para;</a></h3>
+<h3 id="bsnk-04">BSNK-04: The requester authenticates the citizen before a transformation<a class="headerlink" href="#bsnk-04" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>The requester must have authenticated the user at the requested level of
 assurance before it requests a transformation.</p>
@@ -6009,14 +6026,26 @@ assurance before it requests a transformation.</p>
 <details class="note">
 <summary>Source, evidence and notes</summary>
 <ul>
-<li><strong>What the specification says</strong>: "MUST authenticate a User at the
-  requested Level of Assurance before requesting a transformation". A
-  Machtigingsdienst must have authenticated the representative and
-  registered the authorization (p. 135).</li>
+<li><strong>What the specification says</strong>:<ul>
+<li>"MUST authenticate a User at the requested Level of Assurance
+  before requesting a transformation". A Machtigingsdienst must have
+  authenticated the representative and registered the authorization
+  (p. 135).</li>
+<li>The rule does not say how long before. In the use cases, a
+  transformation is always a step in the handling of a login (p. 44,
+  54 to 55).</li>
+<li>BSNk cannot check the rule itself. The transformation service keeps
+  no state and cannot see that the same user comes back (p. 46).
+  BSNk logs every transformation for audit (p. 57).</li>
+</ul>
+</li>
 <li><strong>Why</strong>: the specification gives no reason. The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team reads it as
   follows: a transformation delivers an identity to a recipient. The link
   to a fresh login stops a Participant from handing out identities of
-  citizens who are not present.</li>
+  citizens who are not present. Thus the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team reads "before" as
+  "while the citizen is logged in". Whether a login at consent time also
+  covers a later transformation for the same consent is open
+  (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
 <li><strong>Consequence for the design</strong>: BSNk makes all values in the proof when
   the citizen gives consent. At query time, days later and
   without the citizen, no party is allowed to transform. The design of #364
@@ -6297,6 +6326,41 @@ certificates, with a signature on every message.</p>
   does not block the design. The source and the <abbr title="Policy Decision Point">PDP</abbr> do not talk to BSNk, so
   nothing changes for them. The demo mock offers the BSNk interface as JSON
   instead of SOAP.</li>
+<li><strong>Kind</strong>: technical.</li>
+</ul>
+</details>
+<h3 id="bsnk-12">BSNK-12: The requester randomizes the <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> before a transformation<a class="headerlink" href="#bsnk-12" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>The requester randomizes the polymorphic identity or the polymorphic
+pseudonym before it requests a transformation.</p>
+</blockquote>
+<ul>
+<li><strong>Status</strong>: fixed, application to check.</li>
+</ul>
+<details class="note">
+<summary>Source, evidence and notes</summary>
+<ul>
+<li><strong>What the specification says</strong>:<ul>
+<li>The requester "SHOULD randomize the <abbr title="Polymorphic pseudonym">PP</abbr>/<abbr title="Polymorphic identity">PI</abbr> to be transformed before
+  requesting a transformation, to enhance the privacy of the User"
+  (p. 135).</li>
+<li>In the use case, the requester randomizes first, so that BSNk
+  cannot recognize the value (p. 56).</li>
+</ul>
+</li>
+<li><strong>Why</strong>: a randomized copy works the same as the original, but nobody
+  can link the copy to the original. BSNk cannot link two copies to each
+  other either. Thus BSNk cannot see that the same user comes back
+  (p. 46).</li>
+<li><strong>Consequence for the design</strong>: the register randomizes the <abbr title="Polymorphic identity">PI</abbr> and the
+  <abbr title="Polymorphic pseudonym">PP</abbr> before each transformation. Without this step, BSNk gets the same
+  value at each transformation for one citizen. BSNk can then link all
+  consents of that citizen. If the register transforms again to refresh
+  a proof, BSNk can also link every refresh
+  (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
+<li><strong>Related</strong>: <a href="#bsnk-03">BSNK-03</a>,
+  <a href="#bsnk-04">BSNK-04</a>,
+  <a href="../../traceability/open-questions/#q-91">Q-91</a>.</li>
 <li><strong>Kind</strong>: technical.</li>
 </ul>
 </details>
