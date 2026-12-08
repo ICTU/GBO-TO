@@ -4,7 +4,6 @@
 - Date: 2026-08-24
 - Satisfies: [S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus), [D-14](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [GO F4](https://ictu.github.io/GBO-GO/main/#f4-semantiek-eenheid-van-taal)
 - Deliberation: reference architecture v0.6.2, gap 3 (archived and unpublished)
-- Implemented in: partially. The GraphQL schemas of the sources come from the [gbo-semantiek source profiles](https://github.com/ICTU/gbo-semantiek). No route serializations other than SD-JWT VC exist.
 
 ## Context and problem statement
 

@@ -19,7 +19,6 @@ The requirements on this page cover only what is specific to the wallet.
 [ADR 0028](../decisions/0028-pubeaa-productization.md) record the design.
 The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
 
-Evidence links to gbo-demo point at tag `v0.9.0`.
 ## REQ-45: The source is queried only about the citizen from a verified PID disclosure {#req-45}
 
 > The GBO issuance facility MUST take the subject of a source query for an attestation only from a verified PID disclosure. A verified PID disclosure has a signature that was checked against a trust list of PID providers. The facility MUST be able to show that this disclosure belongs to this request. A request without such a disclosure MUST NOT reach the source. A request with a shared attestation that is not a PID MUST NOT reach the source. A request that does not provably come from the verifying party MUST NOT reach the source either.
@@ -28,16 +27,16 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Verified PID disclosure, provably for this request | source queried with the BSN from the PID (*proposal, binding not built*) |
-| 2 | Disclosure without a BSN | refused before the source with HTTP 400 (*from the code*) |
+| 1 | Verified PID disclosure, provably for this request | source queried with the BSN from the PID (*proposal*) |
+| 2 | Disclosure without a BSN | refused before the source with HTTP 400 |
 | 3 | Shared attestation is not a PID | refused (*proposal, reason open*) |
-| 4 | Request not provably from the verifying runtime | refused (*proposal and not built: the adapter route has no caller authentication*) |
-| 5 | Signature invalid or provider not on the list | no request to the adapter (*the issuance server verifies, without an independent test*) |
+| 4 | Request not provably from the verifying runtime | refused (*proposal*) |
+| 5 | Signature invalid or provider not on the list | no request to the adapter |
 
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design: ARF v3.0.0 Annex 2
         [OIA_12](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#OIA_12)
@@ -53,24 +52,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         issuance configuration that GBO generates. The issuance server is part
         of nl-wallet. What the issuance server verifies is a product property.
         This requirement does not cover it.
-    - **Evidence**: not built:
-        [ICTU/GBO-demo#133](https://github.com/ICTU/GBO-demo/issues/133).
-        Demo v0.9.0 has this state:
-        - The adapter trusts the BSN
-            ([`main.go#L23-L26`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L23-L26)).
-            It refuses a disclosure without a BSN in
-            [`#L249-L253`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L249-L253).
-        - The route `POST /attestations/{sourceID}/{typeID}`
-            ([`source_release_runtime.go#L69`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L69))
-            runs on a plain listener without caller authentication
-            ([`main.go#L700`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L700)).
-        - Issuance asks only for the BSN from the PID
-            ([`issuance_config.go#L162`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L162)).
-        - The trust list is in
-            [`issuance_server.toml.example#L3-L9`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/config/issuance_server.toml.example#L3-L9).
-            The code in
-            [`issuance_release.go#L120-L121`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_release.go#L120-L121)
-            adds the issuer CA of every source to it.
     - **Related**: [REQ-44](authorization.md#req-44), [REQ-57](#req-57),
         [REQ-60](logging-audit.md#req-60),
         [REQ-74](authorization.md#req-74),
@@ -81,9 +62,8 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         [ADR 0031](../decisions/0031-regime-from-evidence.md),
         [ADR 0043](../decisions/0043-identifiers-out-of-pdp-input.md).
     - **Notes**:
-        - The issuance server verifies the PID disclosure. For that reason
-            [SL-25](../traceability/increments.md#sl-25) (PID verification in the
-            adapter) was dropped.
+        - The issuance server verifies the PID disclosure. The adapter does not
+            verify it again.
         - The gap is in the callback. The signature check is in place. Any
             caller that reaches the adapter URL can post a body with any BSN. The
             adapter then calls the source over FSC as the designated issuer peer,
@@ -94,13 +74,11 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
             authenticates the callback. Both solutions also need the binding of
             the disclosure to the request.
         - With this requirement, the PID becomes positive evidence for the PID
-            regime. In demo v0.9.0, that regime is "no consent token" plus a list
+            regime. Without it, that regime is "no consent token" plus a list
             of designated issuers
-            ([`eudi_helper.rego#L13-L30`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L13-L30),
-            [F-70](../traceability/findings.md#f-70)).
-        - In demo v0.9.0, the trust list also holds the GBO development CA and
-            the issuer CAs of the sources. A PID verification must trust only PID
-            providers.
+            ([F-70](../traceability/findings.md#f-70)).
+        - A PID verification must trust only PID providers. The trust list must
+            not hold other CAs, such as the issuer CAs of the sources.
             How fresh the list must be is open
             ([Q-18](../traceability/open-questions.md#q-18), sub-question 4).
             Which list anchors PuB-EAA providers is open as well
@@ -108,8 +86,7 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         - Checking the revocation status of the PID is a SHOULD
             ([VCR_13](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_13)).
         - The reference QTSP authenticates its callback with a secret path over
-            CA-pinned HTTPS
-            ([`qtsp_issuance.go#L134-L142`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/qtsp_issuance.go#L134-L142)).
+            CA-pinned HTTPS.
             The source route does not.
         - The BSN from the PID stays in the PDP input and is in both decision
             logs. [REQ-60](logging-audit.md#req-60) is not met for EUDI
@@ -121,18 +98,18 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Requester with a marriage that ended by the death of the partner | certificate with the data of that partner (*from the code*) |
-| 2 | Partner died on another date than the dissolution | no certificate. The source returns nothing, and the adapter answers HTTP 404 (*from the code*). |
-| 3 | Date incomplete (only year and month) | certificate (*from the code*) |
-| 4 | Entry point without the BSN of a citizen | denied: `PID_NOT_PRESENT` (*from the code*) |
-| 5 | Field outside the view | denied: `FIELD_NOT_PERMITTED` (*from the code*) |
+| 1 | Requester with a marriage that ended by the death of the partner | certificate with the data of that partner |
+| 2 | Partner died on another date than the dissolution | no certificate. The source returns nothing, and the adapter answers HTTP 404. |
+| 3 | Date incomplete (only year and month) | certificate |
+| 4 | Entry point without the BSN of a citizen | denied: `PID_NOT_PRESENT` |
+| 5 | Field outside the view | denied: `FIELD_NOT_PERMITTED` |
 | 6 | Entry point with the BSN of someone other than the PID holder | the PDP cannot tell the difference, so this case depends on REQ-45 (*proposal*) |
 | 7 | Relation not marked in the service description | *proposal, outcome open* |
 
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: derived. The requirement serves
         [PSA S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
@@ -146,23 +123,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
     - **Addressee**: GBO-delivered component: the reference policy and the
         adapter. Interface agreement: the marking of the relation in the
         service description.
-    - **Evidence**: [PR #125](https://github.com/ICTU/GBO-demo/pull/125),
-        [PR #304](https://github.com/ICTU/GBO-demo/pull/304).
-        - The selection at the source is in
-            [`brp-graphql-server/main.go#L671-L705`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/main.go#L671-L705),
-            tested in
-            [`main_test.go#L183`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/main_test.go#L183)
-            and
-            [`#L190`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/main_test.go#L190).
-        - The closed field list is in
-            [`eud0002.rego#L33-L51`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0002.rego#L33-L51)
-            and the entry point is in
-            [`#L62-L66`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0002.rego#L62-L66),
-            tested in
-            [`eud0002_test.rego#L42`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0002_test.rego#L42).
-        - The subject comes from the PID
-            ([`source_metadata.go#L272-L273`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L272-L273)).
-        - The marking in the service description is not built.
     - **Related**: [REQ-45](#req-45), [REQ-64](sources-identity.md#req-64),
         [REQ-72](logging-audit.md#req-72), [REQ-78](#req-78),
         [AV-10](admission.md#av-10),
@@ -171,14 +131,12 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         [Q-14](../traceability/open-questions.md#q-14),
         [Q-20](../traceability/answered-questions.md#q-20).
     - **Notes**:
-        - Design choice: in demo v0.9.0, the relation runs through a view of
+        - Design choice: the relation runs through a view of
             the source. Filter arguments in the schema, which the policy requires
-            with fixed values, also meet the requirement
-            ([ICTU/GBO-demo#425](https://github.com/ICTU/GBO-demo/issues/425)).
+            with fixed values, also meet the requirement.
             In the view variant, the PDP does not see the relation and only limits
             the fields. The source carries the selection. The mechanism to check
-            argument values exists
-            ([`lib.rego#L30-L41`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L30-L41)).
+            argument values exists.
         - Representation is outside this requirement. A person who asks on
             behalf of another falls under Annex II point 2(a) of Implementing
             Regulation 2025/1569 and a mechanism of its own (PSA
@@ -204,7 +162,7 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 - **Verification**: test
 - **Status**: ready for review
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design: ARF v3.0.0 Annex 2
         [Reg_10a](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#Reg_10a)
@@ -219,22 +177,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         ("the bronhouder stays legally and substantively responsible").
     - **Addressee**: GBO-delivered component: the reconciler and the
         generator of the issuance configuration.
-    - **Evidence**: [ICTU/GBO-demo#225](https://github.com/ICTU/GBO-demo/issues/225),
-        [PR #237](https://github.com/ICTU/GBO-demo/pull/237),
-        [PR #247](https://github.com/ICTU/GBO-demo/pull/247),
-        [PR #276](https://github.com/ICTU/GBO-demo/pull/276).
-        - The set per source is in
-            [`issuance_config.go#L159-L180`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L159-L180).
-        - The blocking is in
-            [`source-registry/onboarding/service.go#L283-L297`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L283-L297),
-            tested in
-            [`service_test.go#L130`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L130),
-            [`fsc_contract_discovery_test.go#L225`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L225),
-            and
-            [`#L278`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L278).
-        - The check for differing material is in
-            [`issuance_release.go#L113-L116`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_release.go#L113-L116),
-            without a test.
     - **Related**: [REQ-64](sources-identity.md#req-64),
         [REQ-67](sources-identity.md#req-67), [REQ-77](#req-77),
         [F-50](../traceability/findings-closed.md#f-50),
@@ -244,25 +186,18 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         [ADR 0023](../decisions/0023-identity-convergence.md),
         [ADR 0028](../decisions/0028-pubeaa-productization.md).
     - **Notes**:
-        - The set also holds a certificate for the status list
-            ([`issuance_config.go#L179`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L179)).
-            [Q-17](../traceability/open-questions.md#q-17) (#225) covers whether
+        - The set also holds a certificate for the status list.
+            [Q-17](../traceability/open-questions.md#q-17) covers whether
             that certificate belongs to the source or to the facility, and who
             holds the keys. This requirement says which certificates exist. It
             does not say who keeps them.
         - No procedure exists to rotate and revoke certificates without a
-            wallet update
-            ([ICTU/GBO-demo#381](https://github.com/ICTU/GBO-demo/issues/381),
-            rows 2 and 3).
+            wallet update.
         - In production, a registered service also needs a registration
             certificate, and the seal key sits in a QSCD
             ([F-81](../traceability/findings.md#f-81)).
-        - In the demo, all sets hang under one development CA
-            ([`issuance_server.toml.example#L4-L5`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/config/issuance_server.toml.example#L4-L5)).
-            This CA is part of the demo configuration.
         - The reference QTSP gets a set of its own, and fails on an incomplete
-            set
-            ([`qtsp_issuance.go#L109-L131`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/qtsp_issuance.go#L109-L131)).
+            set.
             Missing QTSP material does not block source issuance.
 
 ## REQ-77: An attestation gets the validity and revocation policy of the bronhouder {#req-77}
@@ -271,15 +206,15 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Validity recorded by the bronhouder | issued with that validity (*proposal, demo v0.9.0 uses 365 days for every source*) |
-| 2 | Validity longer than 24 hours | status reference in the attestation (*from the code: status list per type*) |
+| 1 | Validity recorded by the bronhouder | issued with that validity (*proposal*) |
+| 2 | Validity longer than 24 hours | status reference in the attestation |
 | 3 | Source data changed while the attestation is still valid for at least 24 hours | revoked (*proposal, who signals the change is open*) |
 | 4 | Bronhouder revokes | status set to revoked (*proposal*) |
 
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - Implementing Regulation (EU)
@@ -304,15 +239,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         - [GO](https://ictu.github.io/GBO-GO/main/) ("GBO is legally not a
             PuB-EAA provider")
     - **Addressee**: GBO-delivered component: the issuance facility.
-    - **Evidence**: not built:
-        [ICTU/GBO-demo#381](https://github.com/ICTU/GBO-demo/issues/381) (rows
-        11 and 12), [ICTU/GBO-demo#225](https://github.com/ICTU/GBO-demo/issues/225).
-        In demo v0.9.0, the validity is fixed in
-        [`issuance_config.go#L166-L168`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L166-L168)
-        and
-        [`qtsp_issuance.go#L152`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/qtsp_issuance.go#L152).
-        The status list per type is in
-        [`issuance_config.go#L179`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L179).
     - **Related**: [REQ-58](#req-58), [REQ-64](sources-identity.md#req-64),
         [AV-12](admission.md#av-12),
         [AV-13](admission.md#av-13),
@@ -349,13 +275,13 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Schema with only single-valued claims | issued, with `sd` per claim (*from the code*) |
-| 2 | Schema with an object or a list (for example the parents per person) | issued, with disclosure per element (*proposal, demo v0.9.0 refuses it at validation*) |
+| 1 | Schema with only single-valued claims | issued, with `sd` per claim |
+| 2 | Schema with an object or a list (for example the parents per person) | issued, with disclosure per element (*proposal*) |
 
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design: ARF v3.0.0 Annex 2
         [ARB_30](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ARB_30)
@@ -369,13 +295,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/).
     - **Addressee**: GBO-delivered component: the mapping profile and the
         generation of Type Metadata in the EUDI adapter.
-    - **Evidence**: not built:
-        [ICTU/GBO-demo#381](https://github.com/ICTU/GBO-demo/issues/381),
-        row 13. Demo v0.9.0 has only single-valued datatypes in
-        [`profile.go#L117-L121`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/profile.go#L117-L121).
-        It sets `sd` per claim in
-        [`source_claims.go#L237-L241`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_claims.go#L237-L241)
-        ([PR #463](https://github.com/ICTU/GBO-demo/pull/463)).
     - **Related**: [REQ-57](#req-57), [REQ-64](sources-identity.md#req-64),
         [F-47](../traceability/findings.md#f-47),
         [Q-20](../traceability/answered-questions.md#q-20),
@@ -387,9 +306,8 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
             default), `allowed`, or `never`. GBO carries this value into the
             generated Type Metadata.
         - Whether NL Wallet shows nested claims and lets the holder share them
-            per element is wallet behavior (#381, row 13). That behavior decides
-            whether the demo can show this requirement end to end. It does not
-            decide whether the requirement applies.
+            per element is wallet behavior. That behavior does not decide whether
+            the requirement applies.
 
 ## REQ-116: An attestation contains only what the source answered, per its mapping, and an answer that does not fit gives no attestation {#req-116}
 
@@ -399,18 +317,18 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Answer fits the mapping | attestation with exactly the mapped claims. Fields outside the mapping stay out (code). |
-| 2 | Amount with cents, datatype `number` | value unchanged in the claim and without rounding (code) |
-| 3 | Mandatory claim missing | no attestation: HTTP 502, `GBO_SIMPLE_PATH_MISSING` in the log (code) |
-| 4 | Mandatory claim is `null`, or has another type | no attestation: HTTP 502, `GBO_SIMPLE_TYPE_MISMATCH` in the log (code) |
-| 5 | More than one result | no attestation: HTTP 502, `GBO_SIMPLE_RESULT_AMBIGUOUS` in the log (code) |
-| 6 | No result | not found: HTTP 404. The processing is still logged (code). |
-| 7 | Optional claim missing or `null` | claim left out, the rest issued (code) |
+| 1 | Answer fits the mapping | attestation with exactly the mapped claims. Fields outside the mapping stay out. |
+| 2 | Amount with cents, datatype `number` | value unchanged in the claim and without rounding |
+| 3 | Mandatory claim missing | no attestation: HTTP 502, `GBO_SIMPLE_PATH_MISSING` in the log |
+| 4 | Mandatory claim is `null`, or has another type | no attestation: HTTP 502, `GBO_SIMPLE_TYPE_MISMATCH` in the log |
+| 5 | More than one result | no attestation: HTTP 502, `GBO_SIMPLE_RESULT_AMBIGUOUS` in the log |
+| 6 | No result | not found: HTTP 404. The processing is still logged. |
+| 7 | Optional claim missing or `null` | claim left out, the rest issued |
 
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design: [PSA S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
         ("the bronhouder stays legally and substantively responsible for the
@@ -425,36 +343,17 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
     - **Addressee**: GBO-delivered component: the mapping profile and the
         issuance runtime of the EUDI adapter. Interface agreement: the mapping
         profile as part of the service description.
-    - **Evidence**: [PR #204](https://github.com/ICTU/GBO-demo/pull/204).
-        - The projection is in
-            [`profile.go#L126-L169`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/profile.go#L126-L169).
-            The runtime is in
-            [`main.go#L302-L316`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L302-L316).
-        - The test
-            [`profile_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/profile_test.go#L75)
-            uses the cases in
-            [`cases.json#L82-L145`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/internal/gbosimplev1/testdata/cases.json#L82-L145).
-            [`main_test.go#L582`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main_test.go#L582)
-            tests that only mapped claims are issued.
-            [`main_test.go#L609`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main_test.go#L609)
-            tests decimals.
-            [`ldv_test.go#L505`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L505)
-            tests an answer without a result.
     - **Related**: [REQ-64](sources-identity.md#req-64), [REQ-78](#req-78),
         [REQ-101](asi.md#req-101), [REQ-124](#req-124),
         [Q-38](../traceability/open-questions.md#q-38),
         [ADR 0017](../decisions/0017-gbo-simple-v1.md).
     - **Notes**:
         - Design choice: `gbo-simple-v1` only copies, renames, and flattens.
-            Selection, conversion, and conditions are not in it
-            ([`docs/gbo-simple-v1.md#L5-L19`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/gbo-simple-v1.md#L5-L19)).
+            Selection, conversion, and conditions are not in it.
             A source that needs another form delivers it itself. Claims derived
             from source data are an open decision of PSA S11.
-        - In demo v0.9.0, onboarding for EUDI accepts only whole amounts.
-            nl-wallet v0.5 cannot show a non-integer value
-            ([`source_claims.go#L220-L221`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_claims.go#L220-L221),
-            [`docs/gbo-simple-v1.md#L121`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/gbo-simple-v1.md#L121)).
-            That is a product property.
+        - nl-wallet v0.5 cannot show a non-integer value. That is a product
+            property.
         - If an error occurs, the consumer sees only 502. The error code is in
             the adapter log.
         - The ASIP does not use `gbo-simple-v1`. Its `asi` capability composes
@@ -476,7 +375,7 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design: [PSA S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus)
         ("mappings to OOTS-EDM and attestation schemas are explicit. They can be
@@ -485,9 +384,6 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
         (the bronhouder records in its GBO configuration which mapping applies),
         and [D-14](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/).
     - **Addressee**: GBO-delivered component: issuance (the EUDI adapter).
-    - **Evidence**: [REQ-116](#req-116) gives the evidence that only the
-        mapping of the bronhouder is applied. The traceability of the versions
-        is not checked.
     - **Related**: [REQ-59](logging-audit.md#req-59),
         [REQ-64](sources-identity.md#req-64),
         [REQ-66](sources-identity.md#req-66),
