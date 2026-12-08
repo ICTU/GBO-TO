@@ -171,9 +171,9 @@ part of GBO Basis and adds no decision of its own:
 |---|---|---|
 | FSC connection and admission | The adapter calls the source as an FSC consumer, with a contract after admission ([REQ-46](../requirements/sources-identity.md#req-46)) | Design |
 | PDP and policy | The PDP of the source decides on every field. OOTS needs a regime, evidence and a rule of its own | Not designed |
-| Source gateway | Without a consent proof, the gateway passes the query on unchanged | Built for other channels |
+| Source gateway | Without a consent proof, the gateway passes the query on unchanged | Design, shared with the other channels |
 | Source configuration | The Globaal Ontwerp takes the mapping configuration from the bronhouder. The source document has no OOTS capability | Not designed |
-| Records | ADL, LDV and the FSC txlog record the request like any other request | Built for other channels |
+| Records | ADL, LDV and the FSC txlog record the request like any other request | Design, shared with the other channels |
 
 A channel adapter that GBO delivers does only protocol translation
 ([REQ-44](../requirements/authorization.md#req-44)). It does not decide
