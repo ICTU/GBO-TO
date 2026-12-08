@@ -4,14 +4,12 @@
 - Date: 2026-08-24, rewritten on 2026-11-02. The rewrite made the bronhouder the PuB-EAA provider and GBO the technical issuance facility, and added the regulatory frame of F-81.
 - Satisfies: [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [P-06](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [GO: PuB-EAA issuance](https://ictu.github.io/GBO-GO/main/#uitgifte-van-attestaties-voor-de-eudi-wallet-pubeaa-uitgifte)
 - Deliberation: reference architecture v0.6.2, gap 7 (archived and unpublished), [F-81](../traceability/findings.md#f-81), [F-82](../traceability/findings.md#f-82), [REQ-77](../requirements/eudi-issuance.md#req-77)
-- Implemented in: demo grade. The issuance chain of [ADR-0018](0018-eudi-disclosure-issuance.md) works end to end with development CAs. [issuance_config.go#L166-L168](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L166-L168) fixes the validity at 365 days.
 
 ## Context and problem statement
 
 The government issues no PuB-EAAs. For this reason, the Netherlands
-relies on commercial QTSPs for attestations from government sources. The
-demo proves the issuance chain. Production status needs trust anchoring
-and governance. The demo leaves these out on purpose.
+relies on commercial QTSPs for attestations from government sources.
+Production status needs trust anchoring and governance.
 
 The first version of this ADR made the shared GBO facility the PuB-EAA
 provider that the member state notifies. That choice does not fit the
@@ -80,10 +78,9 @@ The proposal has seven parts:
   [AV-13](../requirements/admission.md#av-13)).
 - Notification and registration happen per bronhouder. They do not
   happen once for GBO.
-- Nobody tested the demo against ETSI TS 119 471, the certificate
-  profile, or the checks of ETSI TS 119 472-3.
-- The development CA of the demo stands in for all certificate roles at
-  once. Production separates the roles.
+- The issuance must conform to ETSI TS 119 471, the certificate profile,
+  and the checks of ETSI TS 119 472-3.
+- Each certificate role has its own CA.
 - The central facility holds the private keys of the issuer and
   status-list certificates of every source. That needs a decision on key
   custody ([Q-17](../traceability/open-questions.md#q-17)).
@@ -121,4 +118,3 @@ These points are open:
   [Q-28](../traceability/open-questions.md#q-28),
   [Q-30](../traceability/open-questions.md#q-30),
   [Q-75](../traceability/open-questions.md#q-75)
-- Demo increments: [SL-26](../traceability/increments.md#sl-26)

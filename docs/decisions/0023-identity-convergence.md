@@ -1,12 +1,9 @@
 # ADR-0023: Organization identity from the certificate, and separate EUDI certificate roles
 
 - Status: accepted (part A, organization identity), proposed (part B, EUDI certificate roles)
-- Date: 2026-08-24, rewritten on 2026-11-02 for gbo-demo v0.9.0. The rewrite split the ADR into organization identity and EUDI certificate roles, and moved the BSNk production part out.
+- Date: 2026-08-24, rewritten on 2026-11-02. The rewrite split the ADR into organization identity and EUDI certificate roles, and moved the BSNk production part out.
 - Satisfies: [P-07](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) (trust through recognized admission and trust anchors), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [F1](https://ictu.github.io/GBO-PSA/main/generieke-functies/#f1-identiteit-vertrouwen)
-- Deliberation: reference architecture v0.6.2, gap 2 and trust model comparison (archived and unpublished), [F-60](../traceability/findings-closed.md#f-60), [F-66](../traceability/findings-closed.md#f-66), [F-81](../traceability/findings.md#f-81), [SL-49](../traceability/increments.md#sl-49), and demo [PR #242](https://github.com/ICTU/GBO-demo/pull/242), [PR #247](https://github.com/ICTU/GBO-demo/pull/247), [PR #321](https://github.com/ICTU/GBO-demo/pull/321)
-- Implemented in:
-    - Part A: the OIN and the name come from the certificate in [development_ca_provider.go#L280-L288](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/development_ca_provider.go#L280-L288). The refusal of a set without OIN or name is in [source-registry/onboarding/service.go#L293-L297](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L293-L297). The Peer ID is separate from the OIN in [source_configuration.go#L35-L44](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L35-L44).
-    - Part B: not implemented. One development CA stands in for every role ([issuance_config.go#L159-L180](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L159-L180)).
+- Deliberation: reference architecture v0.6.2, gap 2 and trust model comparison (archived and unpublished), [F-60](../traceability/findings-closed.md#f-60), [F-66](../traceability/findings-closed.md#f-66), [F-81](../traceability/findings.md#f-81)
 
 ## Context and problem statement
 
@@ -21,7 +18,7 @@ GO and PSA dropped that goal. P-07 does not name PKI any more
 ([Q-07](../traceability/answered-questions.md#q-07)). Two separate questions
 remain.
 
-Question A is: who is this organization? The demo had three identity
+Question A is: who is this organization? A prototype had three identity
 carriers side by side: the FSC Peer ID, a configured OIN, and the
 certificate. One field mixed two identities, and the runtime held CA
 private keys ([F-60](../traceability/findings-closed.md#f-60)). Simulation Peer
@@ -86,16 +83,8 @@ set per source fail-hard ([ADR-0016](0016-source-owned-metadata.md)).
 - An attestation and a decision record name the bronhouder with an
   identity that an operator cannot fill in freely.
 - Consents are bound to the identity of the consumer. If that identity
-  changes, the consents become unusable. The migration in
-  [PR #244](https://github.com/ICTU/GBO-demo/pull/244) and
-  [PR #277](https://github.com/ICTU/GBO-demo/pull/277) showed that the
-  binding is real.
-- In the default demo onboarding, the demo publishes RvIG through the
-  Belastingdienst peer with the Belastingdienst OIN. That is a demo
-  shortcut, so it does not show one OIN per bronhouder. The certificate
-  sets still differ per source.
-- The demo development CA stands in for all EUDI roles at once.
-  Production separates the roles.
+  changes, the consents become unusable.
+- The EUDI roles each have their own CA.
 - The choice of the party that operates the Dutch access CA depends on
   Dutch EUDI governance. That choice is outside the decision scope of
   GBO.
@@ -115,7 +104,7 @@ These points are open:
 - Who holds the keys of the seal and status-list certificates: the
   bronhouder, or the central issuance facility
   ([Q-17](../traceability/open-questions.md#q-17))?
-- How does the migration from the self-generated CAs of the demo work?
+- How does the migration from self-generated CAs work?
 
 ## Traceability
 
@@ -130,5 +119,3 @@ These points are open:
   [Q-17](../traceability/open-questions.md#q-17),
   [Q-30](../traceability/open-questions.md#q-30),
   [Q-68](../traceability/open-questions.md#q-68)
-- Demo increments: [SL-34a](../traceability/increments.md#sl-34a),
-  [SL-49](../traceability/increments.md#sl-49)

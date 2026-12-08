@@ -1,11 +1,10 @@
 # Feedback on ETSI TS 119 478
 
-The demo found gaps and conflicts in ETSI TS 119 478 V1.1.1. In increment
-[SL-28](increments.md#sl-28), the demo built an Authentic Source Interface
-Provider (ASIP) mock to that standard. Each item gives the clause, the
-issue, and a proposal for the text. It also gives the related findings,
-open questions, and requirements. The finding or the open question holds
-the reasoning.
+Building an Authentic Source Interface Provider (ASIP) prototype to ETSI
+TS 119 478 V1.1.1 showed gaps and conflicts in that standard. Each item
+gives the clause, the issue, and a proposal for the text. It also gives
+the related findings, open questions, and requirements. The finding or
+the open question holds the reasoning.
 
 - **Audience**: ETSI ESI, the group that maintains the standard.
 - **Route**: through the Ministry of the Interior (BZK) and the EUDI
@@ -77,8 +76,7 @@ The feedback has ten items:
 - **Related**: [F-92](findings.md#f-92),
   [Q-29](open-questions.md#q-29), [Q-70](open-questions.md#q-70),
   [REQ-85](../requirements/asi.md#req-85),
-  [REQ-113](../requirements/asi.md#req-113). The demo returns
-  `MatchWithVariation` and never returns the stored value.
+  [REQ-113](../requirements/asi.md#req-113).
 - **Status**: open (submitter not decided).
 
 ## E3: A response names one authentic source {#e3}
@@ -93,7 +91,7 @@ The feedback has ten items:
 - **Related**: [F-89](findings.md#f-89),
   [REQ-94](../requirements/asi.md#req-94),
   [REQ-95](../requirements/asi.md#req-95),
-  [ADR-0038](../decisions/0038-asi-data-service-per-source.md). The demo
+  [ADR-0038](../decisions/0038-asi-data-service-per-source.md). The design
   follows the second option.
 - **Status**: open (submitter not decided).
 
@@ -117,9 +115,9 @@ The feedback has ten items:
 - **Clause**: 6.1.3.2.
 - **Issue**: clause 6.1.3.2 defines the scopes `verify` and `retrieve`.
   A token is then valid for every attribute of the data service. The
-  token does not show which attributes the citizen approved. The demo
-  binds per attribute with RFC 9396 `authorization_details` and a type of
-  its own. This works only between parties that know that type.
+  token does not show which attributes the citizen approved. A binding
+  per attribute with RFC 9396 `authorization_details` needs a type of its
+  own. That works only between parties that know the type.
 - **Proposal**: define an `authorization_details` type for the ASI, with
   data service, operations, and attribute identifiers. A member state that
   authorizes per attribute (art. 9(5)) can then do so in an interoperable
@@ -163,8 +161,6 @@ The feedback has ten items:
   pseudonym.
 - **Related**: [F-86](findings.md#f-86),
   [REQ-86](../requirements/asi.md#req-86).
-  [ICTU/GBO-demo#595](https://github.com/ICTU/GBO-demo/issues/595) holds
-  the demo work to protect the BSN in the token.
 - **Status**: open (submitter not decided).
 
 ## E8: Security profile left open, with conflicts on PAR and RS256 against the norms it references {#e8}
@@ -179,9 +175,7 @@ The feedback has ten items:
 - **Proposal**: fix one profile: client authentication, token binding,
   PAR or no PAR, and the algorithms.
 - **Related**: [F-84](findings.md#f-84),
-  [Q-66](open-questions.md#q-66). The demo records its choice per point
-  in
-  [`conformance/security-considerations.md`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md).
+  [Q-66](open-questions.md#q-66).
 - **Status**: open (submitter not decided).
 
 ## E9: RFC 9207 (`iss` in the authorization response) is missing {#e9}
@@ -229,6 +223,4 @@ The feedback has ten items:
   [F-96](findings.md#f-96) (all open)
 - Open questions: [Q-29](open-questions.md#q-29),
   [Q-32](open-questions.md#q-32), [Q-33](open-questions.md#q-33),
-  [Q-39](open-questions.md#q-39), [Q-40](open-questions.md#q-40),
-  [Q-41](open-questions.md#q-41)
-- Demo increments: [SL-28](increments.md#sl-28)
+  [Q-39](open-questions.md#q-39), [Q-40](open-questions.md#q-40),  [Q-41](open-questions.md#q-41)

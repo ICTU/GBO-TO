@@ -5,13 +5,11 @@
 - Satisfies: eIDAS Article 45e, [GO: verification and retrieval service for QTSPs](https://ictu.github.io/GBO-GO/main/#verificatie-en-retrievedienst-voor-qtsps-asi-provider), [PSA open decisions: central verification and retrieval service](https://ictu.github.io/GBO-PSA/main/vraagstukken/)
 - Superseded by: [ADR-0037](0037-asi-oauth-front-door.md)
 - Deliberation: reference architecture v0.6.2, gap 8 and ASI design (archived and unpublished)
-- Implemented in: not implemented in this form. The built route is [ADR-0037](0037-asi-oauth-front-door.md).
 
 ## Why superseded
 
-The demo built the Authentic Source Interface after this ADR
-([SL-28](../traceability/increments.md#sl-28)). Three core points of this
-proposal changed:
+A prototype of the Authentic Source Interface followed this ADR. Three
+core points of this proposal changed:
 
 - Retrieve is implemented. The ASIP offers clause 6.1.2 next to 6.1.1.
   EUDI issuance does not replace retrieve, because the QTSP issues the
@@ -77,4 +75,3 @@ The proposal left these points open:
   [REQ-112](../requirements/asi.md#req-112)
 - Findings: [F-80](../traceability/findings.md#f-80) (open),
   [F-87](../traceability/findings.md#f-87) (open)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28)
