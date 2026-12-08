@@ -599,7 +599,7 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Admission and service descriptions
 
-- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the recorded agreement of the bronhouder is not built).
+- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded).
 - **Decided**: admission is a register entry instead of a policy rule ([F-55](findings-closed.md#f-55)).
 - **PSA to decide**: accept or reject the role split "the source publishes, GBO validates and activates" (S10), and decide where central findability lives.
 
