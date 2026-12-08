@@ -477,6 +477,9 @@ The main open points in the PuB-EAA provider are these:
 - Whether the issuer must verify a PID from the wallet before every
   issuance, or whether another login is enough
   ([Q-84](../../traceability/open-questions.md#q-84)).
+- A wallet can offer more holder keys than the batch size. It is open
+  whether the issuer then refuses, caps, or issues one copy per key
+  ([Q-89](../../traceability/open-questions.md#q-89)).
 
 ## Traceability
 
@@ -501,4 +504,5 @@ The main open points in the PuB-EAA provider are these:
   [Q-28](../../traceability/open-questions.md#q-28) (open),
   [Q-30](../../traceability/open-questions.md#q-30) (open),
   [Q-83](../../traceability/open-questions.md#q-83) (open),
-  [Q-84](../../traceability/open-questions.md#q-84) (open)
+  [Q-84](../../traceability/open-questions.md#q-84) (open),
+  [Q-89](../../traceability/open-questions.md#q-89) (open)
