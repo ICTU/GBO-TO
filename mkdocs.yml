@@ -141,7 +141,7 @@ nav:
           - ASI verification: runtime/asi-verification.md
           - Admission and activation: runtime/admission.md
           - Policy distribution: runtime/policy-distribution.md
-          - Design-level scenarios: runtime/design-level.md
+          - Outline scenarios: runtime/design-level.md
       - Deployment view: deployment.md
       - Crosscutting concepts:
           - Authorization: concepts/authorization.md

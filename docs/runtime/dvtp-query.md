@@ -24,6 +24,11 @@ decision of the same PDP
 [REQ-62](../requirements/admission.md#req-62)). For that scenario, see
 [Admission and activation](admission.md).
 
+The sequence uses the
+[example sources](../building-blocks/gbo-basis/source-access.md#example-sources)
+of this TO: the Belastingdienst (BD) as source with service `bri`, and
+Hypotheek-BV (HV) as consumer.
+
 ## Sequence
 
 ```mermaid
@@ -44,11 +49,11 @@ sequenceDiagram
       participant CR as Consent register
     end
     box rgb(220,252,231) GBO Basis at the source
-      participant SC as bron-sidecar
+      participant SC as Source gateway
       participant DEC as Decryption component
     end
     box rgb(221,235,247) Source
-      participant SRC as graphql-server
+      participant SRC as Source API
     end
 
     Note over DV: Holds the consent proof.<br/>Holds no identifier of the citizen.
@@ -63,9 +68,9 @@ sequenceDiagram
         CR-->>PDP: ES256 public keys
     end
     PDP->>PDP: Verify the signature, then the claims (30 s skew)
-    PDP->>POUT: GET /consent-status/consents/{id}/status<br/>no cache, 2 s timeout
+    PDP->>POUT: GET /consent-status/consents/{id}/status<br/>no cache, short timeout
     POUT->>CRIN: FSC (mTLS and access token)
-    CRIN->>CR: GET /consents/{id}/status (port 4012)
+    CRIN->>CR: GET /consents/{id}/status (status listener)
     CR-->>PDP: ACTIVE, REVOKED or 404, back over FSC
     PDP->>PDP: Rules: actor, placeholder, scope, years, fields
     PDP-->>BDI: Allow with the granted fields
@@ -98,16 +103,16 @@ numbers refer to the steps of the sequence:
 | 7 | PDP → register | `GET /.well-known/jwks.json` | — | — | Direct, without FSC. Only if the cache is empty or older than 300 seconds, or if the `kid` is unknown |
 | 8 | Register → PDP | — | — | ES256 public keys | Low. No stale-key fallback |
 | 9 | PDP (internal) | Proof verification | `X-GBO-Consent-Token` | `consent_id`, `scopes`, `dienstverlener_oin`, and `valid_until` | The policy verifies the proof. The mapper does not ([REQ-68](../requirements/consent.md#req-68), [REQ-18](../requirements/authorization.md#req-18)). The policy does not read `encrypted_subject`. It only requires a pseudonym per party |
-| 10 | PDP → PDP Outway | `GET /consent-status/consents/{id}/status` | `consent_id`, `traceparent`, and `Fsc-Transaction-Id` | — | Medium: `consent_id`. Per evaluation, no cache, 2-second timeout, and `raise_error: false` |
-| 11 | PDP Outway → Register Inway | FSC service `consent-status` | Same as hop 10 | — | From the PDP peer `…0800` to the register peer `…0700` ([FSC peers](../deployment.md#fsc-peers), [REQ-76](../requirements/consent.md#req-76)) |
-| 12 | Register Inway → register | Status listener, port 4012 | `consent_id` | — | The listener serves only the status. If the request has no FSC peer, the listener answers 401. The register logs the lookup with the calling peer as processor |
+| 10 | PDP → PDP Outway | `GET /consent-status/consents/{id}/status` | `consent_id`, `traceparent`, and `Fsc-Transaction-Id` | — | Medium: `consent_id`. Per evaluation, no cache, and a short timeout. A failed lookup is a deny |
+| 11 | PDP Outway → Register Inway | FSC service `consent-status` | Same as hop 10 | — | From the peer of the PDP to the peer of the register ([REQ-76](../requirements/consent.md#req-76)) |
+| 12 | Register Inway → register | Status listener | `consent_id` | — | The listener serves only the status. If the request has no FSC peer, the listener answers 401. The register logs the lookup with the calling peer as processor |
 | 13 | Register → PDP | — | — | `{status}` or 404 | Only the status is online. The content of the consent comes from the proof ([F-61](../traceability/findings-closed.md#f-61)) |
 | 14 | PDP (internal) | Rules | Resolved consent, field list, and `subject` | Decision per field | DVT0001 binds the fields of service `bri`. It checks actor binding, placeholder, scope, years, and fields ([REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97)). The PDP input holds no BSN and no pseudonym |
 | 15 | PDP → BD Inway | AuthZEN decision | — | `decision: true`, granted fields | The engine adds the resolved consent to its response for the console log. The ADL records the request and the decision ([ADR-0036](../decisions/0036-adl-decision-record.md)) |
-| 16 | BD Inway → bron-sidecar | `POST /graphql` | Body 1:1, `X-GBO-Consent-Token`, and `Fsc-Authorization` | — | The Inway forwards only after the allow. Only the source Inways reach the source gateway ([REQ-81](../requirements/pseudonymization.md#req-81), [Network isolation](../concepts/pseudonymization.md#network-isolation-is-the-control)) |
-| 17 | Source gateway (internal) | Substitution | Proof, body | VI for `OWN_PEER_OIN` | If the request carries a consent token, the source gateway takes the subject from that token. The source gateway does not verify the token again |
+| 16 | BD Inway → source gateway | `POST /graphql` | Body 1:1, `X-GBO-Consent-Token`, and `Fsc-Authorization` | — | The Inway forwards only after the allow. Only the source Inways reach the source gateway ([REQ-81](../requirements/pseudonymization.md#req-81), [Network isolation](../concepts/pseudonymization.md#network-isolation-is-the-control)) |
+| 17 | Source gateway (internal) | Substitution | Proof, body | VI for the own OIN | If the request carries a consent token, the source gateway takes the subject from that token. The source gateway does not verify the token again |
 | 18 | Source gateway → decryption component | `POST /signed-encrypted-identity` | VI, own decryption keys, and scheme keys | — | For `consent:pseudonym`, the source gateway sends the VP to `/signed-encrypted-pseudonym`. No BSNk call in the query path ([REQ-21](../requirements/pseudonymization.md#req-21), [BSNK-09](../requirements/pseudonymization.md#bsnk-09)) |
-| 19 | Decryption component → source gateway | — | — | BSN, recipient OIN | **BSN**, inside the source boundary. In the demo, the three sources share one decryption component and one OIN |
+| 19 | Decryption component → source gateway | — | — | BSN, recipient OIN | **BSN**, inside the source boundary. Each source has its own decryption component and its own OIN |
 | 20 | Source gateway (internal) | Recipient check and substitution | BSN, recipient | Body with the BSN | The value must name the own OIN as recipient ([REQ-80](../requirements/pseudonymization.md#req-80)). The source gateway logs the decryption in the LDV logbook of the source |
 | 21 | Source gateway → source | `POST /graphql` | `variables.bsn` = BSN | — | **BSN** only at the source. The query and `operationName` stay the same |
 | 22 | Source → source gateway | — | — | `{data}` | Only the selected fields ([REQ-08](../requirements/authorization.md#req-08)). The source gateway logs the forward |
@@ -117,14 +122,13 @@ numbers refer to the steps of the sequence:
 
 An integrator is a software party that calls the source for a consumer
 under FSC delegation ([ADR-0034](../decisions/0034-integrator-delegation.md)).
-The demo runs this variant opt-in with `make demo-integrator`. The consent
-stays a consent to the consumer (Hypotheek-BV, peer `…0300`).
+The consent stays a consent to the consumer (Hypotheek-BV).
 
 ```mermaid
 sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
-      participant INT as integrator-backend
+      participant INT as Integrator backend
     end
     box rgb(220,252,231) GBO Basis
       participant IO as Integrator Outway
@@ -151,8 +155,8 @@ The integrator variant differs from the direct call in these hops:
 
 | # | What differs from the direct call |
 |---|---|
-| 1 | The admission register (`dvtp-onboarding-register`) supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and the rules ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
-| 2 | `integrator-backend` is the consumer backend behind the own Outway of the integrator (peer `…1100`). The proof is the proof that the portal gave to Hypotheek-BV |
+| 1 | The admission register supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and the rules ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
+| 2 | The integrator backend is behind the own Outway of the integrator. The proof is the proof that the portal gave to Hypotheek-BV |
 | 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager puts the delegator in `act.sub`. This is the reverse of RFC 8693 |
 | 6 | The Inway maps the delegator to `subject.attributes.outway_delegator_peer_id`. The policy reads that field and does not read the claim |
 | 7 | The consent binds the represented party. This is the delegator, or else `subject.id`. Every delegated call also needs a mandate for that party and the granting rule |
@@ -183,31 +187,31 @@ sequenceDiagram
       actor B as Citizen
     end
     box rgb(241,239,232) IR
-      participant K as keyper-mock (IR)
-      participant IRB as ir-backend
+      participant K as IR app
+      participant IRB as IR backend
     end
     box rgb(220,252,231) GBO Basis
       participant IRO as IR Outway
-      participant BDI as BD Inway (PEP)
-      participant PDP as OpenFTV PDP
-      participant LS as lvg-sidecar
+      participant LI as LVG Inway (PEP)
+      participant PDP as PDP of LVG
+      participant LS as LVG source gateway
     end
     box rgb(221,235,247) Source
-      participant LVG as lvg-graphql-server
+      participant LVG as LVG source API
     end
 
     Note over K: Holds the proof of the consent<br/>citizen to IR, scope lvg:vbo:eigendom
     B->>K: Approve the installer (IR consent, outside GBO)
     K->>IRB: Ownership check for a vboId, with the proof
     IRB->>IRO: POST /lvg/graphql<br/>vbo(bsn = consent:identity, vboId)
-    IRO->>BDI: FSC, service lvg on peer …0200
-    BDI->>PDP: AuthZEN evaluation
+    IRO->>LI: FSC, service lvg
+    LI->>PDP: AuthZEN evaluation
     PDP->>PDP: LVG0001 with the consent checks of DVT0001,<br/>scope pinned to lvg:vbo:eigendom
-    PDP-->>BDI: Allow
-    BDI->>LS: Body and proof unchanged
+    PDP-->>LI: Allow
+    LI->>LS: Body and proof unchanged
     LS->>LS: Decrypt the VI, replace the placeholder with the BSN
     LS->>LVG: vbo(bsn, vboId)
-    LVG-->>IRB: vboId or null, back through LS, BDI and IRO
+    LVG-->>IRB: vboId or null, back through LS, LI and IRO
     IRB-->>K: Ownership confirmed or not
 ```
 
@@ -215,10 +219,10 @@ The LVG variant differs from the direct call in these hops:
 
 | # | What differs from the direct call |
 |---|---|
-| 2 to 3 | `ir-backend` is the consumer backend with `QUERY_KIND=lvg`. The query is `vbo(bsn: $bsn, vboId: $vboId) { vboId }` with the placeholder in `$bsn` |
-| 4 | IR has its own peer `…1000`, so the actor binding tells IR apart from Hypotheek-BV. LVG is a logical source behind `bd-inway` on the shared provider peer |
+| 2 to 3 | The IR backend is the consumer backend. The query is `vbo(bsn: $bsn, vboId: $vboId) { vboId }` with the placeholder in `$bsn` |
+| 4 | IR has its own peer, so the actor binding tells IR apart from Hypotheek-BV. LVG has its own Inway and its own PDP |
 | 5 to 6 | Hops 6 to 14 of the main sequence apply: proof verification and the online status lookup. If a consent does not have the LVG scope, LVG0001 denies with `SCOPE_NOT_ALLOWED` |
-| 9 | `lvg-sidecar` logs `lvg-identiteit-ontsleuteling` and `lvg-bronquery-doorgifte` in the LVG logbook. `lvg-graphql-server` logs `lvg-vbo-eigendom`, also for `null` |
+| 9 | The LVG source gateway logs `lvg-identiteit-ontsleuteling` and `lvg-bronquery-doorgifte` in the LVG logbook. The LVG source API logs `lvg-vbo-eigendom`, also for `null` |
 | 11 to 12 | Three outcomes are possible: the `vboId` (the citizen is the owner), `null` (not the owner), or a deny (no valid consent). Only if the citizen is the owner does IR record the access of the installer |
 
 IR keeps the proof. At every access of an installer, IR asks again under
@@ -239,10 +243,9 @@ A deny carries two layers of reason
   console decision log. For a server fault, the request code is
   `PIP_UNAVAILABLE`, and the trace keeps the cause.
 
-In demo v0.9.0, the FSC Inway removes the consumer code. The Inway reads
-`reasonUser`, but the PDP sends `reason_user`.
-As a result, the consumer gets a deny without a code. The consumer backend
-then shows `UNAVAILABLE` to the citizen.
+The design relies on the FSC Inway to pass the coarse reason code to the
+consumer. The Inway and the PDP must agree on the field name of that code
+(`reason_user`).
 
 On every PDP deny, no request reaches the source gateway or the source. If one
 field has more than one reason, the administrator code is the first reason
@@ -269,19 +272,19 @@ The error paths have these triggers and codes:
 | A mutation or a subscription | `OPERATION_NOT_SUPPORTED` | `OPERATION_NOT_SUPPORTED` |
 | A delegated call without a mandate for this party and rule, or from a suspended integrator | `FIELD_NOT_PERMITTED` | `INTEGRATOR_NOT_REGISTERED` |
 | A delegated call while the admission register is not available | `ACCESS_DENIED` | `PIP_UNAVAILABLE`, trace `INTEGRATOR_REGISTER_UNAVAILABLE` |
-| After the allow: the proof has no value of the asked form for this source (a source not on the BSN authorization list has no VI) | HTTP 400 `the subject of the consent could not be filled in` | Source gateway log `subject substitution failed` (`ErrNoValue`), LDV decryption record with an error status |
-| After the allow: BSNk made the value for a different party | HTTP 400, with the message of the preceding row | `ErrRecipient` |
-| A request with a literal subject under a proof reaches the source gateway (so it did not pass the PDP) | HTTP 400, with the same message | `ErrLiteralSubject` |
-| The source gateway cannot log the decryption | HTTP 500 | `the decryption could not be logged; refusing the request` |
+| After the allow: the proof has no value of the asked form for this source (a source not on the BSN authorization list has no VI) | Refused by the source gateway | No value of the asked form. LDV decryption record with an error status |
+| After the allow: BSNk made the value for a different party | Refused by the source gateway | Value for another recipient |
+| A request with a literal subject under a proof reaches the source gateway (so it did not pass the PDP) | Refused by the source gateway | Literal subject under a proof |
+| The source gateway cannot log the decryption | Refused by the source gateway | Decryption not logged |
 | A request outside the transport subset reaches the source gateway | HTTP 404, 405, 400, or 415, before any decryption | The transport reason |
 
 The code `CONSENT_SCOPE_MISMATCH` does not exist. A consent without a
 matching scope gives `SCOPE_NOT_ALLOWED`. A year outside the consent gives
 `YEAR_NOT_COVERED`.
 
-## Observations
+## Properties and open points
 
-The DvTP run in demo v0.9.0 shows these facts:
+The DvTP query has these properties and open points:
 
 - The evidence selects the regime. A consent token, verified or not, puts
   the request in the consent regime. If the request has no consent token,
@@ -317,9 +320,8 @@ The DvTP run in demo v0.9.0 shows these facts:
   own keys ([REQ-21](../requirements/pseudonymization.md#req-21),
   [BSNK-04](../requirements/pseudonymization.md#bsnk-04)). A source keeps
   older keys while proofs for that key version are valid
-  ([AV-09](../requirements/admission.md#av-09)). In demo
-  v0.9.0, no demo rule accepts `consent:pseudonym`, because no demo source
-  takes a pseudonym.
+  ([AV-09](../requirements/admission.md#av-09)). A source API that answers
+  on a pseudonym is open ([Q-01](../traceability/open-questions.md#q-01)).
 - The PDP gives a clean deny instead of an HTTP error. For an unknown
   consent or an unreachable register, the PDP makes a policy decision with
   a reason in the decision record. The consumer does not get an upstream
@@ -340,4 +342,4 @@ The DvTP run in demo v0.9.0 shows these facts:
 
 - Requirements: [REQ-06](../requirements/authorization.md#req-06), [REQ-08](../requirements/authorization.md#req-08), [REQ-18](../requirements/authorization.md#req-18), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-42](../requirements/authorization.md#req-42), [REQ-48](../requirements/authorization.md#req-48), [REQ-55](../requirements/logging-audit.md#req-55), [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-68](../requirements/consent.md#req-68), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-81](../requirements/pseudonymization.md#req-81), [REQ-97](../requirements/authorization.md#req-97), [REQ-106](../requirements/consent.md#req-106), [REQ-110](../requirements/admission.md#req-110), [AV-01](../requirements/admission.md#av-01), [AV-05](../requirements/admission.md#av-05), [AV-06](../requirements/admission.md#av-06), [AV-09](../requirements/admission.md#av-09), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-09](../requirements/pseudonymization.md#bsnk-09)
 - Findings: [F-24](../traceability/findings-closed.md#f-24) (closed), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-70](../traceability/findings.md#f-70) (open), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-79](../traceability/findings.md#f-79) (open)
-- Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-53](../traceability/open-questions.md#q-53) (open)
+- Open questions: [Q-01](../traceability/open-questions.md#q-01) (partly answered), [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-53](../traceability/open-questions.md#q-53) (open)
