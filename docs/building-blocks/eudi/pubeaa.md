@@ -19,12 +19,12 @@ and the links to the code.
 flowchart LR
   subgraph front["Citizen side"]
     direction TB
-    portal["Developer portal<br/>QR panel"]
+    portal["Website with<br/>the offer"]
     wallet["NL Wallet"]
   end
   subgraph fac["Issuance facility"]
     direction TB
-    is("Issuance server<br/>nl-wallet v0.5.0")
+    is("Issuance server<br/>nl-wallet")
     init("Issuance init<br/>writes the server<br/>configuration")
     certs[("Certificate set<br/>per source")]
     subgraph ad["EUDI adapter"]
@@ -57,8 +57,7 @@ flowchart LR
   reg -. "poll" .-> rt
   reg -. "read" .-> init
 --8<-- "mermaid/classes.mmd"
-  class wallet ext
-  class portal mock
+  class wallet,portal ext
   class is,init,off,cb,tm,rt eudi
   class certs,lb,reg store
   class rec,pdp basis
@@ -100,8 +99,8 @@ these steps:
 sequenceDiagram
   autonumber
   actor B as Citizen
-  box rgb(241,239,232) Wallet and demo portal
-    participant P as Developer portal
+  box rgb(241,239,232) Wallet and offer page
+    participant P as Offer page
     participant W as NL Wallet
   end
   box rgb(255,237,213) PuB-EAA provider
@@ -217,10 +216,10 @@ schema in the Type Metadata always matches what the projection fills.
 The URL of the Type Metadata is the VCT of the type version. A change to
 the claims or the display changes the bytes behind that URL, so the change
 needs a new `type_version`. The profile gbo-simple-v1 allows only scalar
-claims. Nested claims are not built
+claims. Issuance must also issue nested claims
 ([REQ-78](../../requirements/eudi-issuance.md#req-78)).
 
-The demo has two attestation types:
+The examples in this TO use two attestation types:
 
 | Type | Source and service | Rule | Offers | Subject of the data |
 |---|---|---|---|---|
@@ -308,15 +307,15 @@ flowchart LR
   f2 -.-> cb
 --8<-- "mermaid/classes.mmd"
   class wallet ext
-  class x mock
+  class x ext
   class is,cb eudi
   class pdp basis
   class src source
   class f1,f2 planned
 ```
 
-*Figure 5: The callback gap. Dashed: the two fixes that REQ-45 names. Demo
-v0.9.0 builds neither.*
+*Figure 5: The callback gap. Dashed: the two fixes that REQ-45 names. The
+choice is open.*
 {: .caption }
 
 No mechanism binds the BSN in the callback to a checked disclosure
@@ -324,15 +323,10 @@ No mechanism binds the BSN in the callback to a checked disclosure
 [Q-18](../../traceability/open-questions.md#q-18)). The PDP sees the
 designated issuer peer and a BSN, so it allows. The list of designated
 issuers is the only gate of the PID regime
-([F-70](../../traceability/findings.md#f-70)). The demo uses the gap
-itself: a playground in the developer portal posts a typed BSN to the
-adapter.
+([F-70](../../traceability/findings.md#f-70)).
 
-The demo dropped a PID check in the adapter, because the issuance server
-checks the signature.
-The PID trust list of the issuance server is also too broad. Next to the
-PID provider, it trusts the GBO development CA and the issuer CA of every
-source. Both fixes of REQ-45 need a binding of the disclosure to the
+The PID trust list of the issuance server must hold only PID providers
+([ADR-0018](../../decisions/0018-eudi-disclosure-issuance.md)). Both fixes of REQ-45 need a binding of the disclosure to the
 request.
 
 ## Related-person attestation
@@ -376,8 +370,7 @@ requester and the living parents
 
 The preferred design puts the relation in filter arguments of the
 published schema. The policy then requires these arguments with fixed
-values ([Q-14](../../traceability/open-questions.md#q-14)). In demo v0.9.0, a
-caller can ask for the death certificate of any BSN, because of the callback gap.
+values ([Q-14](../../traceability/open-questions.md#q-14)).
 
 ## Trust roles and the PuB-EAA provider
 
@@ -398,7 +391,7 @@ flowchart LR
     iss[("Issuer certificate<br/>production: qualified seal<br/>in a QSCD")]
     rdr[("Reader certificate<br/>production: access certificate")]
     stl[("Status-list certificate")]
-    regc("Registration certificate<br/><i>not in the demo</i>")
+    regc[("Registration certificate")]
   end
   subgraph open["Open decisions"]
     direction TB
@@ -414,8 +407,8 @@ flowchart LR
 --8<-- "mermaid/classes.mmd"
   class bh source
   class fac eudi
-  class iss,rdr,stl store
-  class regc,q28,q30,q17 planned
+  class iss,rdr,stl,regc store
+  class q28,q30,q17 planned
   class fac zoom
   style legal fill:#FFFFFF,stroke:#6F94B8,stroke-dasharray:4 3
   style tech fill:#F4F5F7,stroke:#EA580C
@@ -424,8 +417,7 @@ flowchart LR
   click fac "../../../concepts/identity-trust/#eudi-trust-roles" "EUDI trust roles"
 ```
 
-*Figure 7: Trust roles in PuB-EAA issuance. Dashed: not built or not
-decided.*
+*Figure 7: Trust roles in PuB-EAA issuance. Dashed: no accepted decision.*
 {: .caption }
 
 [ADR-0028](../../decisions/0028-pubeaa-productization.md) (proposed)
@@ -444,8 +436,7 @@ for these parts:
 - A qualified seal in a QSCD.
 - Conformity with ETSI TS 119 471 and TS 119 472-3.
 
-Demo v0.9.0 is not checked against this frame. One development CA fills
-all roles. Three decisions are open: who designates the issuer
+Three decisions are open: who designates the issuer
 ([Q-28](../../traceability/open-questions.md#q-28)), on which trust list
 the providers appear ([Q-30](../../traceability/open-questions.md#q-30)),
 and who holds the keys ([Q-17](../../traceability/open-questions.md#q-17)).
@@ -454,9 +445,9 @@ For the certificate roles, see
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows flow A of pattern A. It differs in three points:
+The TO follows flow A of pattern A. It differs in three points:
 
-| Point | Globaal Ontwerp | Demo v0.9.0 |
+| Point | Globaal Ontwerp | TO design |
 |---|---|---|
 | Role of GBO | A technical, central and optional facility. GBO is not a PuB-EAA provider. | The same. The bronhouder is the provider ([ADR-0028](../../decisions/0028-pubeaa-productization.md), proposed). |
 | Authorization | An authorization facility (autorisatievoorziening) authorizes the PuB-EAA facility after a PID login. | The issuance server checks the PID itself. No separate authorization service exists. |

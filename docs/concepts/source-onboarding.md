@@ -14,8 +14,6 @@ For the components, see the [building block view](../building-blocks/components.
 For the step-by-step flow, see
 [Admission and activation](../runtime/admission.md).
 
-The behavior on this page is the behavior of gbo-demo v0.9.0.
-
 ## Why the source owns its description
 
 The bronhouder keeps control of its data
@@ -46,8 +44,8 @@ manages. The
 validation rules of the reconciler are the common profile.
 
 The mechanism (publish, validate, activate, roll back) is a GBO design
-decision. The document format `gbo-source-metadata-v1` is the proposal of
-the demo for the open PSA S10 decision. It is not a final interface
+decision. The document format `gbo-source-metadata-v1` is a proposal for
+the open PSA S10 decision. It is not a final interface
 agreement.
 
 Three inputs together describe a source. Each input has a different
@@ -105,8 +103,8 @@ Onboarding goes through nine steps:
 5. Candidate: a valid result becomes a complete candidate with state
    `rollout_required`. This candidate is not active. An invalid result
    does not replace the last complete candidate.
-6. Promote: an operator promotes a complete candidate set. In the demo,
-   the reconciler can do this itself (`--auto-promote`). Promotion is a
+6. Promote: an operator promotes a complete candidate set. The reconciler
+   can do this itself, but that option is off by default. Promotion is a
    separate step.
 7. Immutable release: promotion writes one release from the complete
    candidate set. The SHA-256 of the content identifies the release. A
@@ -173,13 +171,9 @@ an onboarding phase:
 
     The exception is admissible only with recorded agreement of the
     bronhouder ([AV-08](../requirements/admission.md#av-08),
-    [F-71](../traceability/findings.md#f-71)). The demo does not record
-    this agreement. The need for agreement is only an instruction in
-    `source-metadata/README.md`.
+    [F-71](../traceability/findings.md#f-71)).
 
-- `unsecured` is for local demonstrations. Only the local compose file
-  mounts that source (`sources/local-demo/`). Deployments use only
-  `sources/configured/`.
+- `unsecured` is not admissible in a deployment.
 
 Four bounds stay in place with every transport:
 
@@ -188,8 +182,7 @@ Four bounds stay in place with every transport:
 - The reconciler compares the OIN with the certificate.
 - Promotion is a separate step.
 
-The trust model for each transport is an open point in demo issue
-[#221](https://github.com/ICTU/GBO-demo/issues/221).
+The trust model for each transport is open.
 
 ## Contract and activation {#a-valid-contract-is-not-activation}
 
@@ -210,10 +203,8 @@ result:
 | FSC Manager unreachable | source `blocked`: `FSC_MANAGER_UNAVAILABLE` |
 | Validated candidate without promotion | not active |
 
-Automatic promotion is off by default.
-Compose and the Helm example turn it on for the demo. Then the source file
-is the management action. Demo v0.9.0 does not build two things: control
-over who can do that action, and a record of the admission decision
+Automatic promotion is off by default. Two points are open: control over
+who can promote, and a record of the admission decision
 (PSA B-09 in the
 [decision register](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister),
 [REQ-123](../requirements/admission.md#req-123)).
@@ -247,16 +238,6 @@ five parts:
   `activate-source-release --release-id`. The command refuses a release
   that the adapter cannot load. An auto-promoter respects the rollback
   until new candidate content arrives.
-
-Demo v0.9.0 has two deviations from the isolation rule:
-
-- Promotion needs a valid version of every configured source.
-  The aim of this design is that no source leaves the wallet offer
-  without notice. As a side effect, one broken source freezes new
-  releases for all sources.
-- The offer list `/eudi-offers.json` takes the shortest grace of all
-  sources.
-  So the list fails for all sources at the same time.
 
 Source releases have the lifecycle that policy bundles lack: validation
 before activation, bounded staleness, atomic promotion, and rollback
@@ -456,11 +437,9 @@ Seven points are open:
 - Traceability of versions: no record shows which versions of the
   mapping, the source schema, and the attestation schema an attestation
   used ([REQ-124](../requirements/eudi-issuance.md#req-124)).
-- Key custody: the central issuance server holds the private keys of the
-  issuer and status-list certificates of every source
+- Key custody: who holds the private keys of the issuer and status-list
+  certificates of every source
   ([Q-17](../traceability/open-questions.md#q-17)).
-- ASI resource list: in demo v0.9.0, the ASI authorization server takes
-  its data services from configuration. It does not use the descriptions.
 - Scale: how many sources the ASIP must connect, and how fast, is open
   ([Q-38](../traceability/open-questions.md#q-38), sub-question 1).
 

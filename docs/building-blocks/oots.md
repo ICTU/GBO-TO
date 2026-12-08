@@ -7,7 +7,6 @@ transport and the interaction with the citizen. GBO adds an OOTS adapter
 in front of GBO Basis, so the bronhouder sees a normal FSC request. This
 is interaction pattern B of the
 [Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/#patroon-b-grensoverschrijdend-verzoek-via-oots).
-The channel is design only: it is not built in demo v0.9.0.
 
 [Overview](index.md) › OOTS channel
 
@@ -28,8 +27,8 @@ flowchart LR
   end
   subgraph oa["GBO OOTS adapter"]
     direction TB
-    pa("Protocol adapter<br/><i>design only</i>")
-    map("Semantic mapping<br/>to SDG-EDM, optional<br/><i>design only</i>")
+    pa("Protocol adapter")
+    map("Semantic mapping<br/>to SDG-EDM, optional<br/><i>undecided</i>")
   end
   subgraph basis["GBO Basis, at each source"]
     direction LR
@@ -46,12 +45,13 @@ flowchart LR
 --8<-- "mermaid/classes.mmd"
   class burger,api source
   class ca,cs,ap,oov ext
-  class pa,map planned
+  class pa eudi
+  class map planned
   class pdp,gw basis
   class pa,map,pdp,gw zoom
   style eu fill:#F4F5F7,stroke:#D1D5DB
   style bi fill:#F4F5F7,stroke:#D1D5DB
-  style oa fill:#FFFFFF,stroke:#EA580C,stroke-dasharray:6 4
+  style oa fill:#F4F5F7,stroke:#EA580C
   style basis fill:#F4F5F7,stroke:#16A34A
   click pa "../../runtime/design-level/#sdg-oots" "SDG-OOTS scenario"
   click map "../../decisions/0024-canonical-semantic-models/" "Canonical semantic models"
@@ -59,8 +59,8 @@ flowchart LR
   click gw "../gbo-basis/source-access/" "Generic source access"
 ```
 
-*Figure 1: The OOTS channel. Dashed: design only (not built in demo
-v0.9.0). Grey: parties outside GBO.*
+*Figure 1: The OOTS channel. Dashed: no accepted decision. Grey: parties
+outside GBO.*
 {: .caption }
 
 The channel has these parts:
@@ -85,7 +85,7 @@ sequenceDiagram
     participant EU as EU authority
     participant OV as Basisinrichting OOTS
   end
-  box rgb(255,237,213) GBO OOTS adapter (design only)
+  box rgb(255,237,213) GBO OOTS adapter
     participant OA as OOTS adapter
   end
   box rgb(220,252,231) GBO Basis at the source
@@ -146,7 +146,7 @@ flowchart LR
   as4 --> a1
 --8<-- "mermaid/classes.mmd"
   class as4,g1 ext
-  class g2,a1 planned
+  class g2,a1 eudi
   class g3,a3 basis
   style go fill:#F4F5F7,stroke:#D1D5DB
   style adr fill:#F4F5F7,stroke:#D1D5DB
@@ -171,9 +171,9 @@ part of GBO Basis and adds no decision of its own:
 |---|---|---|
 | FSC connection and admission | The adapter calls the source as an FSC consumer, with a contract after admission ([REQ-46](../requirements/sources-identity.md#req-46)) | Design |
 | PDP and policy | The PDP of the source decides on every field. OOTS needs a regime, evidence and a rule of its own | Not designed |
-| Source gateway | Without a consent proof, the gateway passes the query on unchanged | Built for other channels |
+| Source gateway | Without a consent proof, the gateway passes the query on unchanged | Design, shared with the other channels |
 | Source configuration | The Globaal Ontwerp takes the mapping configuration from the bronhouder. The source document has no OOTS capability | Not designed |
-| Records | ADL, LDV and the FSC txlog record the request like any other request | Built for other channels |
+| Records | ADL, LDV and the FSC txlog record the request like any other request | Design, shared with the other channels |
 
 A channel adapter that GBO delivers does only protocol translation
 ([REQ-44](../requirements/authorization.md#req-44)). It does not decide
@@ -189,11 +189,10 @@ GBO then derives the OOTS-EDM evidence-type mappings from it. No central
 canonical model exists. Bronhouders and domains own their models
 ([Q-11](../traceability/answered-questions.md#q-11)).
 
-## What demo v0.9.0 does
+## An OOTS request without evidence of its own
 
-The demo does not touch OOTS. It has no adapter, no access point and no
-rule for OOTS. The following figure shows what happens if a peer sends an
-OOTS-like request today:
+No rule covers OOTS. The following figure shows what happens if a peer
+sends an OOTS-like request under the current rules:
 
 ```mermaid
 flowchart LR
@@ -206,7 +205,7 @@ flowchart LR
   q -- "no" --> p --> a
   a -- "no" --> d
 --8<-- "mermaid/classes.mmd"
-  class r planned
+  class r ext
   class q,a basis
   class p eudi
   class d dvtp
@@ -214,7 +213,7 @@ flowchart LR
   click a "../gbo-basis/authorization/#regime-from-evidence" "Regime from evidence"
 ```
 
-*Figure 4: An OOTS request in demo v0.9.0 ends in a deny.*
+*Figure 4: Without evidence of its own, an OOTS request ends in a deny.*
 {: .caption }
 
 The request carries no consent proof, so it enters the PID regime. The
@@ -227,14 +226,14 @@ its own, an OOTS request cannot get an allow. Risk
 ## Compared with the Globaal Ontwerp
 
 The TO design follows pattern B in the main line. It differs in the
-edge, and the demo has no part of it:
+edge:
 
-| Topic | Globaal Ontwerp | TO design | Demo v0.9.0 |
-|---|---|---|---|
-| AS4 access point | In the Basisinrichting OOTS | Domibus at the GBO edge ([ADR-0020](../decisions/0020-as4-bridge-for-oots.md)) | None |
-| Protocol translation to GraphQL | A translator in the Basisinrichting OOTS. OOTS-V must also support GraphQL | The FSC translator of the GBO adapter | None |
-| Semantic mapping | An optional GBO facility, configured by the bronhouder | An OOTS-EDM adapter, based on the canonical model per source ([ADR-0024](../decisions/0024-canonical-semantic-models.md)) | None |
-| Basis for the request | Policy checks a basis other than consent | A legal-basis path in the Gov-to-Gov style, needed and not built | No rule: the PDP denies |
+| Topic | Globaal Ontwerp | TO design |
+|---|---|---|
+| AS4 access point | In the Basisinrichting OOTS | Domibus at the GBO edge ([ADR-0020](../decisions/0020-as4-bridge-for-oots.md)) |
+| Protocol translation to GraphQL | A translator in the Basisinrichting OOTS. OOTS-V must also support GraphQL | The FSC translator of the GBO adapter |
+| Semantic mapping | An optional GBO facility, configured by the bronhouder | An OOTS-EDM adapter, based on the canonical model per source ([ADR-0024](../decisions/0024-canonical-semantic-models.md)) |
+| Basis for the request | Policy checks a basis other than consent | A legal-basis path in the Gov-to-Gov style, needed and open ([R2](../risks.md#r2)) |
 
 ## Open points
 
@@ -262,4 +261,3 @@ The main open points in the OOTS channel are these:
 - Findings: [F-70](../traceability/findings.md#f-70) (open)
 - Open questions: [Q-11](../traceability/answered-questions.md#q-11) (answered),
   [Q-79](../traceability/open-questions.md#q-79) (open)
-- Demo increments: none

@@ -2,8 +2,8 @@
 
 The Globaal Ontwerp gives each bronhouder a decentral configuration
 component ("decentraal configuratiecomponent"): the source configures what the central GBO
-facilities offer for it. In the demo, the source describes its own
-services in one document. GBO validates that description and activates
+facilities offer for it. The source describes its own services in one
+document. GBO validates that description and activates
 it as an immutable release. The EUDI adapter, the issuance server and the
 ASIP read only the active release. The
 [Source onboarding](../../concepts/source-onboarding.md) concept page has
@@ -121,8 +121,7 @@ flowchart LR
 *Figure 2: The owners of the parts that describe one source.*
 {: .caption }
 
-The source file is small. This is the file for the Belastingdienst in
-demo v0.9.0:
+The source file is small. This is an example file for the Belastingdienst:
 
 ```yaml
 metadata_endpoint:
@@ -198,9 +197,8 @@ The run has these steps:
 7. The readers poll the active pointer and swap the new release in
    memory.
 
-In the demo, the reconciler promotes by itself (`--auto-promote`).
-Automatic promotion is off by default. Compose and the Helm example turn
-it on, and then the source file is the management action.
+Promotion is a separate management action. The reconciler can promote by
+itself, but that option is off by default.
 
 ## A contract is not activation
 
@@ -218,8 +216,8 @@ are two decisions with two owners. Each situation has a fixed result:
 | FSC Manager unreachable | `FSC_MANAGER_UNAVAILABLE`. The candidate stays within grace |
 | Valid candidate without promotion | Not active |
 
-Demo v0.9.0 does not build two things. No control decides who can add a
-source file. No record keeps the admission decision
+Two points are open: who can add a source file, and the record that keeps
+the admission decision
 ([REQ-123](../../requirements/admission.md#req-123), PSA B-09 in the
 [decision register](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister)).
 
@@ -227,8 +225,8 @@ source file. No record keeps the admission decision
 
 Source metadata fails closed for each source, ages within fixed bounds,
 and can be rolled back
-([REQ-66](../../requirements/sources-identity.md#req-66)). The bounds in
-demo v0.9.0 are these:
+([REQ-66](../../requirements/sources-identity.md#req-66)). The bounds are
+these:
 
 | Bound | Value |
 |---|---|
@@ -241,20 +239,13 @@ The issuance route shows `X-GBO-Metadata-Cache: fresh` or `stale`. The
 versioning rules are these:
 
 - Activation refuses a lower `version` than the last validated candidate.
-  It also refuses the same version with other content. This rule has no
-  test.
+  It also refuses the same version with other content.
 - A change to `claims` or `display` needs a new `type_version`, because
   `vct#integrity` covers the exact bytes of the Type Metadata. GBO never
   deletes a published type version automatically.
 - An operator rolls back with `activate-source-release --release-id`. The
   command refuses a release that the adapter cannot load. An auto-promoter
   keeps the rollback until new content arrives.
-
-Demo v0.9.0 has two deviations from the isolation rule. Promotion needs a
-valid version of every configured source, so one broken source freezes new
-releases for all sources. The offer list `/eudi-offers.json` takes the
-shortest grace of all sources, so it fails for all sources at the same
-time.
 
 Policy bundles do not have this lifecycle of validation, bounded
 staleness, atomic promotion and rollback
@@ -334,11 +325,11 @@ authenticated FSC transport and the OIN in the certificate set.
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows the idea of the Globaal Ontwerp: the bronhouder
+The TO follows the idea of the Globaal Ontwerp: the bronhouder
 configures, and the central facilities read that configuration. It differs
 in three places:
 
-| Topic | Globaal Ontwerp | Demo v0.9.0 |
+| Topic | Globaal Ontwerp | TO design |
 |---|---|---|
 | Form of the configuration | A decentral configuration component at the bronhouder | One closed JSON document per source at `/.well-known/gbo`, a proposal for PSA S10 ([ADR-0016](../../decisions/0016-source-owned-metadata.md)) |
 | Findability | A service catalog (dienstencatalogus) with a shared profile and central findability, based on DCAT-AP-NL | No central findability and no DCAT-AP-NL reference ([F-57](../../traceability/findings.md#f-57)) |

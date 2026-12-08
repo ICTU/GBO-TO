@@ -171,5 +171,5 @@ open:
 - Findings: [F-70](traceability/findings.md#f-70) (open),
   [F-79](traceability/findings.md#f-79) (open),
   [F-86](traceability/findings.md#f-86) (open),
-  [F-90](traceability/findings-closed.md#f-90) (resolved in demo)
+  [F-90](traceability/findings-closed.md#f-90) (closed)
 - Open questions: [Q-47](traceability/open-questions.md#q-47) (open)
