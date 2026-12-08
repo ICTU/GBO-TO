@@ -216,10 +216,9 @@ Each record carries five elements:
     | `brp-persoon-id` | the own record ID of RvIG, for a person named in a certificate about another person | RvIG only |
 
 - A processing activity: `processing_activity_id` refers to a versioned,
-  resolvable activity, for example `bd-ib-2025@v1`. Each logbook serves a
-  stand-in register of processing activities
-  (`GET /verwerkingsactiviteiten`). The logbook validates writes against
-  this register. The stand-in has no legal status
+  resolvable activity, for example `bd-ib-2025@v1`. The logbook validates
+  writes against the register of processing activities of its controller.
+  Where that register lives is open
   ([Q-08](../traceability/open-questions.md#q-08)).
 - A pointer to the next logbook: if a component calls another party, it
   sets `dpl.read.nextLogbookId` to the read API of that party. The
