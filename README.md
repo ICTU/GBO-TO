@@ -14,7 +14,9 @@ The TO is level 3 of the GBO document chain:
 | 1 | [Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/) | [ICTU/GBO-GO](https://github.com/ICTU/GBO-GO) |
 | 2 | [Projectstartarchitectuur](https://ictu.github.io/GBO-PSA/main/) | [ICTU/GBO-PSA](https://github.com/ICTU/GBO-PSA) |
 | 3 | Technisch Ontwerp (this repository) | [ICTU/GBO-TO](https://github.com/ICTU/GBO-TO) |
-| 4 | gbo-demo | [ICTU/GBO-demo](https://github.com/ICTU/GBO-demo): reference implementation, ground truth for the behavior of GBO |
+
+The TO is the input for the build. The TO does not link to an
+implementation.
 
 ## Structure
 
@@ -25,35 +27,33 @@ three parts, all under `docs/`:
 |---|---|---|
 | arc42 | `docs/*.md`, `docs/runtime/`, `docs/concepts/`, `docs/decisions/` | The 12 [arc42](https://arc42.org/overview) sections, with an ADR log in MADR format. |
 | Requirements | `docs/requirements/` | Requirements (REQ), guidelines for bronhouders (RL), candidate connection conditions (AV), and BSNk preconditions (BSNK). |
-| Traceability | `docs/traceability/` | The design-to-demo matrix, demo increments (SL), findings (F), open questions (Q), and feedback to standards bodies (E1 to E10). |
+| Traceability | `docs/traceability/` | Findings (F), open questions (Q), and feedback to standards bodies (E1 to E10). |
 
 The TO absorbs the archived reference architecture v0.6.2. The ADR log
 holds its decisions, including the superseded ones. The TO also absorbs
-the traceability work that ran next to the demo. The IDs did not change.
+the traceability work that ran next to a prototype. The IDs did not change.
 
 ## Rules of this document
 
 When you change the TO, follow these four rules:
 
-- **Pin the demo tag.** Each version of the TO is pinned to one gbo-demo
-  tag. The pin for this version is
-  [v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0). The demo at
-  that tag is the ground truth. Link each statement about behavior to
-  code or a test at that tag, as
-  `https://github.com/ICTU/GBO-demo/blob/v0.9.0/<path>#L<n>`. Do not link
-  to `blob/main`, because paths move.
+- **Describe the design.** State behavior as the design demands it:
+  "The register refuses a second revocation." Do not describe what an
+  implementation does, and do not link to implementation code, issues,
+  or pull requests. A prototype can show that a choice works or that the
+  design has a gap. Record that result as a finding or an open question,
+  in terms of the design.
 - **Link, do not copy.** Link to PSA and GO content by URL (the `main`
   version). Do not restate it.
-- **Record every divergence.** Record each deviation from the PSA, the
-  GO, or the demo as an ADR, a finding, or a risk entry.
-- **Link IDs to their page.** Link each mention of a REQ, F, Q, or SL ID
-  to its anchor. End each arc42 page and each ADR with a "Traceability"
+- **Record every divergence.** Record each deviation from the PSA or the
+  GO as an ADR, a finding, or a risk entry.
+- **Link IDs to their page.** Link each mention of a REQ, F, or Q ID to
+  its anchor. End each arc42 page and each ADR with a "Traceability"
   section.
 
-To move the pin to a newer demo tag, do these steps:
-
-1. Check every changed statement against that tag.
-2. Update the links and the baseline in `docs/index.md`.
+Each requirement names its verification method. The build proves a
+requirement with a test that carries the ID of the requirement. The TO
+does not hold that evidence.
 
 ## Local development
 
@@ -89,6 +89,5 @@ The repository uses this workflow:
   version becomes the site default.
 - Keep `extra.document_version` in `mkdocs.yml` in sync with the tag.
 
-If a content change touches behavior, cite gbo-demo code at the pinned
-tag. If a change diverges from the PSA or the GO, add or update an ADR or
-a risk entry.
+If a change diverges from the PSA or the GO, add or update an ADR or a
+risk entry.
