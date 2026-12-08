@@ -3,16 +3,7 @@
 - Status: accepted
 - Date: 2026-11-23
 - Satisfies: [S02](https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
-- Deliberation: [Q-60](../traceability/answered-questions.md#q-60), [Q-44](../traceability/answered-questions.md#q-44), [Q-61](../traceability/open-questions.md#q-61) sub-question 2, [REQ-37](../requirements/consent.md#req-37), [REQ-111](../requirements/consent.md#req-111), [REQ-119](../requirements/consent.md#req-119), and demo [#427](https://github.com/ICTU/GBO-demo/issues/427), [#648](https://github.com/ICTU/GBO-demo/issues/648)
-- Implemented in:
-    - [par.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/par.go): the pushed request and its reference.
-    - [initiation.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/initiation.go): the checks against the registration.
-    - [authorize.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/authorize.go): resolve and decision.
-    - [token.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/token.go): the code and its exchange.
-    - [fschttp.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/fschttp/fschttp.go): `/par` and `/token` as an FSC service.
-    - [consentrequest.go](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/dienstverlener-backend/consentrequest/consentrequest.go): the consumer side.
-    - [consent-flow.md](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/docs/consent-flow.md): the flow, its reason codes and its demo shortcuts.
-
+- Deliberation: [Q-60](../traceability/answered-questions.md#q-60), [Q-44](../traceability/answered-questions.md#q-44), [Q-61](../traceability/open-questions.md#q-61) sub-question 2, [REQ-37](../requirements/consent.md#req-37), [REQ-111](../requirements/consent.md#req-111), and [REQ-119](../requirements/consent.md#req-119)
 ## Context and problem statement
 
 A consumer sends the citizen to the consent portal to give consent, and
@@ -60,9 +51,8 @@ reference must outlive the login. The code lives briefly.
 ## Considered options
 
 1. A pushed request over FSC and a code exchange over FSC (chosen).
-2. The request as parameters in the URL, as in demo v0.9.0. Nothing
-   proves its origin, and the whole request travels through the browser
-   and the login.
+2. The request as parameters in the URL. Nothing proves its origin,
+   and the whole request travels through the browser and the login.
 3. A signed request object in the URL (RFC 9101). The origin is
    provable without an FSC call. But the long request still travels
    through the browser and the login. Every consumer also needs a
@@ -75,7 +65,7 @@ reference must outlive the login. The code lives briefly.
    citizen leaves the flow of the consumer.
 
 For the proof, the alternative was the proof in the URL fragment of the
-return, as in demo v0.9.0. A URL has a limited length, and the proof
+return. A URL has a limited length, and the proof
 holds a value per source.
 
 ## Consequences
@@ -104,10 +94,10 @@ holds a value per source.
   peer of the consent register can therefore also connect to the consent
   status ([F-100](../traceability/findings.md#f-100)).
 - An integrator cannot start the flow yet. [REQ-37](../requirements/consent.md#req-37)
-  asks the request to name the integrator. Demo
-  [#702](https://github.com/ICTU/GBO-demo/issues/702) adds it.
+  asks the request to name the integrator. How the pushed request
+  carries it is open.
 - The proof is valid for the whole consent. A short-lived proof with
-  refresh is demo [#647](https://github.com/ICTU/GBO-demo/issues/647).
+  refresh is open.
 - The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.
 

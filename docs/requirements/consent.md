@@ -1049,7 +1049,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [ADR-0045](../decisions/0045-pushed-consent-request.md).
@@ -1060,15 +1060,10 @@ error, the return carries `error=access_denied` or `error=server_error`.
         - Tightened: the reference is bound to the citizen, so that a link
           passed on does not work for someone else.
     - **Addressee**: GBO-delivered component: the consent portal backend.
-    - **Evidence**: built in
-      [`par.go`](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/par.go)
-      and
-      [`authorize.go`](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/authorize.go),
-      tested in `authorize_test.go`.
     - **Related**: [REQ-37](#req-37), [REQ-111](#req-111),
       [REQ-127](#req-127), [Q-61](../traceability/open-questions.md#q-61).
     - **Notes**:
-        - The lifetime is configuration. The demo uses 10 minutes.
+        - The lifetime is configuration.
         - The citizen sees one text for every refused reference. The reason
           codes are for the logs and the tests.
 
@@ -1100,7 +1095,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 - **Verification**: test
 - **Status**: draft
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Source**: design:
         - [ADR-0045](../decisions/0045-pushed-consent-request.md).
@@ -1109,18 +1104,13 @@ error, the return carries `error=access_denied` or `error=server_error`.
         - RFC 7636 (PKCE).
     - **Addressee**: GBO-delivered component: the consent portal backend.
       Interface agreement: the token exchange over FSC.
-    - **Evidence**: built in
-      [`token.go`](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/consent/token.go)
-      and
-      [`fschttp.go`](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/consent-portal-backend/fschttp/fschttp.go),
-      tested in `authorize_test.go` and `token_test.go`.
     - **Related**: [REQ-119](#req-119), [REQ-126](#req-126),
       [AV-16](admission.md#av-16), [F-101](../traceability/findings.md#f-101).
     - **Notes**:
         - A reused code does not revoke the consent it gave. RFC 6749 says
           that the server SHOULD do so. [ADR-0045](../decisions/0045-pushed-consent-request.md)
           gives the reason.
-        - The code lifetime is configuration. The demo uses 60 seconds.
+        - The code lifetime is configuration.
 
 ## Role split between consent register and consent portal (S01/S02) {#consent-roles}
 

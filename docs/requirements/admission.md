@@ -598,7 +598,7 @@ on one of these groups:
 
 - **Status**: candidate
 
-??? note "Source, evidence and notes"
+??? note "Source and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
@@ -606,5 +606,3 @@ on one of these groups:
       [REQ-127](consent.md#req-127).
     - **Related**: [AV-04](#av-04), [AV-05](#av-05),
       [REQ-126](consent.md#req-126).
-    - **Notes**: the demo consumer backends do this in
-      [`consentrequest.go`](https://github.com/ICTU/GBO-demo/blob/afcef2065578f902b0f5531d9b18e2bae11fce37/services/dienstverlener-backend/consentrequest/consentrequest.go).
