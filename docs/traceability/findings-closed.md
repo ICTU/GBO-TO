@@ -40,7 +40,7 @@ These findings are closed, superseded, or no longer apply. Each entry says where
 ### F-08: No mTLS or certificate-bound token on FSC {#f-08}
 
 - **Status**: closed
-- **Point**: the old FSC mock identified organizations with an HMAC JWT and an OIN lookup, without mTLS.
+- **Point**: a prototype identified organizations with an HMAC JWT and an OIN lookup, without mTLS.
 - **Outcome**: the outcome has five parts:
     - Transport runs on OpenFSC, with mTLS between Outway and Inway and with contract-bound authorization.
     - The legal identity comes from the certificate ([F-60](#f-60)).
@@ -255,7 +255,7 @@ These findings are closed, superseded, or no longer apply. Each entry says where
 
 - **Status**: closed
 - **Point**: the log API exists inside the organization and on the peer-facing Manager. A prototype used the internal API.
-- **Outcome**: the internal route was a shortcut. The open [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid) decisions on access and aggregation, and [Q-08](open-questions.md#q-08), decide who can read the logs in production.
+- **Outcome**: the internal route fits a prototype only. The open [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid) decisions on access and aggregation, and [Q-08](open-questions.md#q-08), decide who can read the logs in a deployment.
 
 ### F-43: Grant properties as a trusted dispatch signal per contract {#f-43}
 
@@ -275,13 +275,13 @@ These findings are closed, superseded, or no longer apply. Each entry says where
 
 - **Status**: closed
 - **Point**: FSC v2.4.0 has no REST endpoint for Outway grant links. A prototype wrote the grant links with SQL.
-- **Outcome**: accepted as a shortcut. A REST endpoint is a candidate feature request to the FSC maintainers, together with [F-46](#f-46).
+- **Outcome**: accepted for a prototype. A REST endpoint is a candidate feature request to the FSC maintainers, together with [F-46](#f-46).
 
 ### F-46: Service endpoint update only through the Controller UI or database {#f-46}
 
 - **Status**: closed
 - **Point**: to change a service endpoint by REST, FSC v2.4.0 needs a delete and a re-create.
-- **Outcome**: accepted as a shortcut. A REST call for this change is a candidate feature request, together with [F-45](#f-45).
+- **Outcome**: accepted for a prototype. A REST call for this change is a candidate feature request, together with [F-45](#f-45).
 
 ### F-49: A flow-name suffix as the PDP source-profile discriminator was ad hoc {#f-49}
 

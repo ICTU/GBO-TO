@@ -20,7 +20,7 @@ query against the catalog. The consent portal (toestemmingsportaal) shows only c
 ## Why it was superseded
 
 A separate catalog is a second authorization source. It can drift away
-from the rules that enforce it. The implemented model puts the ceiling
+from the rules that enforce it. The adopted model puts the ceiling
 into the rules themselves: the coverage declarations in closed-world rules
 are the catalog ([ADR-0009](0009-closed-world-rules.md)).
 

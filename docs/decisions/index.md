@@ -25,7 +25,7 @@ These decisions are accepted:
 | [0001](0001-graphql-source-access.md) | GraphQL as the source access interface | [REQ-08](../requirements/authorization.md#req-08), [REQ-17](../requirements/authorization.md#req-17) | |
 | [0002](0002-opa-rego-authzen.md) | OPA/Rego in OpenFTV, the FSC Inway as PEP, AuthZEN with the FTV GraphQL profile | [REQ-04](../requirements/authorization.md#req-04), [REQ-42](../requirements/authorization.md#req-42) | Includes the decision "the FSC Inway is the PEP" |
 | [0003](0003-fsc-connectivity.md) | FSC for all domestic connectivity | [REQ-46](../requirements/sources-identity.md#req-46) | |
-| [0004](0004-federated-authorization.md) | Five authorization concerns, federated evaluation, no central authorization server | [REQ-18](../requirements/authorization.md#req-18), [REQ-48](../requirements/authorization.md#req-48) | The legal-basis path is not implemented |
+| [0004](0004-federated-authorization.md) | Five authorization concerns, federated evaluation, no central authorization server | [REQ-18](../requirements/authorization.md#req-18), [REQ-48](../requirements/authorization.md#req-48) | The legal-basis path is open ([R3](../risks.md#r3)) |
 | [0005](0005-bsnk-pp.md) | BSNk PP polymorphic pseudonyms for private-sector access | [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82) | BSNk is called only at consent time. The mock follows the BSNk interface and does not encrypt |
 | [0009](0009-closed-world-rules.md) | Closed-world per-field rules: the rule is the catalog | [REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97) | Supersedes 0008. Rules are bound by regime and service |
 | [0013](0013-pdp-request-mapper.md) | GraphQL request mapping in the PDP ahead of policy evaluation | [REQ-17](../requirements/authorization.md#req-17), [REQ-42](../requirements/authorization.md#req-42) | Supersedes 0012. The mapper only maps |
@@ -45,7 +45,7 @@ These decisions are accepted:
 | [0036](0036-adl-decision-record.md) | The ADL is the authoritative record of authorization decisions | [REQ-71](../requirements/logging-audit.md#req-71) | |
 | [0037](0037-asi-oauth-front-door.md) | Authentic Source Interface as an OAuth front door per ETSI TS 119 478 clause 6.1 | [REQ-112](../requirements/asi.md#req-112), [REQ-87](../requirements/asi.md#req-87), [REQ-102](../requirements/asi.md#req-102) | Supersedes 0029 |
 | [0038](0038-asi-data-service-per-source.md) | One data service per authentic source, one token per data service | [REQ-94](../requirements/asi.md#req-94), [REQ-95](../requirements/asi.md#req-95), [REQ-99](../requirements/asi.md#req-99) | |
-| [0039](0039-asi-source-described-attributes.md) | ASI attributes described by the source (`asi` capability in source metadata) | [REQ-64](../requirements/sources-identity.md#req-64), [REQ-92](../requirements/asi.md#req-92) | Partly implemented |
+| [0039](0039-asi-source-described-attributes.md) | ASI attributes described by the source (`asi` capability in source metadata) | [REQ-64](../requirements/sources-identity.md#req-64), [REQ-92](../requirements/asi.md#req-92) | |
 
 ## Proposed
 
