@@ -3,12 +3,7 @@
 - Status: accepted
 - Date: 2026-11-02
 - Satisfies: [P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie)
-- Deliberation: [REQ-71](../requirements/logging-audit.md#req-71), [F-53](../traceability/findings-closed.md#f-53), [F-63](../traceability/findings-closed.md#f-63), [F-72](../traceability/findings.md#f-72), and demo [PR #337](https://github.com/ICTU/GBO-demo/pull/337), [PR #373](https://github.com/ICTU/GBO-demo/pull/373) ([#332](https://github.com/ICTU/GBO-demo/issues/332))
-- Implemented in:
-    - [docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L126): the ADL is required in every profile.
-    - [adl-reader.sql](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql): the SELECT-only reader.
-    - [authz.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L42-L51): what the record carries.
-    - [dev-portal-backend/adl.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/adl.go#L48-L66): the lookup by transaction ID.
+- Deliberation: [REQ-71](../requirements/logging-audit.md#req-71), [F-53](../traceability/findings-closed.md#f-53), [F-63](../traceability/findings-closed.md#f-63), [F-72](../traceability/findings.md#f-72)
 
 ## Context and problem statement
 
@@ -68,8 +63,7 @@ The decision has four parts:
       ([F-72](../traceability/findings.md#f-72)).
     - Behind the FSC Inway, the record does not hold the trace ID or
       `adl.fsc.transaction_id`
-      ([#369](https://github.com/ICTU/GBO-demo/issues/369),
-      [ADR-0035](0035-w3c-trace-context.md)). The dev portal finds the
+      ([ADR-0035](0035-w3c-trace-context.md)). The dev portal finds the
       record through the stored request headers.
     - No pointer leads from the ADL record to the logbook of the consent register (toestemmingsregister) ([Q-25](../traceability/open-questions.md#q-25)).
     - In the EUDI and ASI routes, the record holds the plain BSN
@@ -87,6 +81,5 @@ The decision has four parts:
 ## Traceability
 
 - Requirements: [REQ-71](../requirements/logging-audit.md#req-71), [REQ-32](../requirements/logging-audit.md#req-32), [REQ-59](../requirements/logging-audit.md#req-59), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-06](../requirements/authorization.md#req-06)
-- Findings: [F-07](../traceability/findings-closed.md#f-07) (closed), [F-53](../traceability/findings-closed.md#f-53) (resolved in demo), [F-63](../traceability/findings-closed.md#f-63) (closed), [F-72](../traceability/findings.md#f-72) (open)
+- Findings: [F-07](../traceability/findings-closed.md#f-07) (closed), [F-53](../traceability/findings-closed.md#f-53) (closed), [F-63](../traceability/findings-closed.md#f-63) (closed), [F-72](../traceability/findings.md#f-72) (open)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open), [Q-25](../traceability/open-questions.md#q-25) (open)
-- Demo increments: [SL-04](../traceability/increments.md#sl-04) (done), [SL-50](../traceability/increments.md#sl-50) (exploration done, build delivered)

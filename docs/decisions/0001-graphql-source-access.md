@@ -4,7 +4,6 @@
 - Date: 2026-08-24 (ported from reference architecture v0.6.2)
 - Satisfies: [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-09](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [GO: GraphQL as a selective query mechanism](https://ictu.github.io/GBO-GO/main/#graphql-als-selectief-bevragingsmechanisme)
 - Deliberation: Reference architecture v0.6.2, decision 1, and its GraphQL + PBAC proposal (archived and unpublished)
-- Implemented in: [services/graphql-server](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server), [services/brp-graphql-server](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server), [services/lvg-graphql-server](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/lvg-graphql-server)
 
 ## Context and problem statement
 
@@ -39,4 +38,3 @@ filter, must travel inside the query. Then the PDP can enforce them.
 - Requirements: [REQ-08](../requirements/authorization.md#req-08), [REQ-11](../requirements/authorization.md#req-11), [REQ-17](../requirements/authorization.md#req-17)
 - Findings: none
 - Open questions: [Q-11](../traceability/answered-questions.md#q-11) (answered), [Q-14](../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-03a](../traceability/increments.md#sl-03a) (done), [SL-03b](../traceability/increments.md#sl-03b) (done)
