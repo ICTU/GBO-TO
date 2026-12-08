@@ -343,8 +343,3 @@ each unit as target architecture or scaffolding.
 - Open questions: [Q-08](traceability/open-questions.md#q-08),
   [Q-37](traceability/open-questions.md#q-37),
   [Q-79](traceability/open-questions.md#q-79)
-- Demo increments: [SL-26](traceability/increments.md#sl-26),
-  [SL-28](traceability/increments.md#sl-28),
-  [SL-42](traceability/increments.md#sl-42),
-  [SL-47](traceability/increments.md#sl-47),
-  [SL-51](traceability/increments.md#sl-51)

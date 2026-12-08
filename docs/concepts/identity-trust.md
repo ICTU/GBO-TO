@@ -44,8 +44,8 @@ An organization in the chain has three identifiers
 If the bronhouder runs its own peer, its Peer ID is its OIN. In other cases,
 the two values can differ. One peer can offer services of more than one
 bronhouder. Simulation Peer IDs are not OINs, for example
-`0000009950HYPBV00000`. Until [SL-49](../traceability/increments.md#sl-49)
-([PR #242](https://github.com/ICTU/GBO-demo/pull/242)), the demo used one
+`0000009950HYPBV00000`. Until
+[PR #242](https://github.com/ICTU/GBO-demo/pull/242), the demo used one
 field for both values. In demo v0.9.0, the source configuration keeps
 `provider_peer_id` as a separate field
 ([`source_configuration.go#L35-L44`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L35-L44)).
@@ -306,9 +306,6 @@ These points about identity and trust are open:
   [Q-35](../traceability/open-questions.md#q-35) (open),
   [Q-53](../traceability/open-questions.md#q-53) (open),
   [Q-68](../traceability/open-questions.md#q-68) (open)
-- Demo increments: [SL-34a](../traceability/increments.md#sl-34a) (done),
-  [SL-34c](../traceability/increments.md#sl-34c) (done),
-  [SL-49](../traceability/increments.md#sl-49) (done)
 - Decisions: [ADR-0003](../decisions/0003-fsc-connectivity.md),
   [ADR-0023](../decisions/0023-identity-convergence.md),
   [ADR-0028](../decisions/0028-pubeaa-productization.md) (proposed)

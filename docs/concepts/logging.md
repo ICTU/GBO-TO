@@ -265,9 +265,8 @@ The LDV integration rests on six design choices:
   controller. The same citizen is not recognizable across the logbooks of
   different controllers. A source logs under its own pseudonym, never
   under a value that the caller sends
-  ([F-69](../traceability/findings-closed.md#f-69)). Since
-  [SL-51](../traceability/increments.md#sl-51), no pseudonym travels in
-  the chain at all.
+  ([F-69](../traceability/findings-closed.md#f-69)). No pseudonym
+  travels in the chain at all.
 - The logbook refuses a BSN: it scans every write for a nine-digit run
   that passes the BSN checksum (elfproef). The scan covers all values, the record name,
   and the resource. The logbook refuses a match. The check is
@@ -388,7 +387,7 @@ handles the BSN as follows, per route:
 | Record | Consent route (DvTP) | EUDI and ASI routes |
 |---|---|---|
 | LDV | no BSN. The logbook refuses one | no BSN. The logbook refuses one |
-| ADL and console decision log | a placeholder, no identity ([SL-51](../traceability/increments.md#sl-51)) | the plain BSN, from the PID or the token |
+| ADL and console decision log | a placeholder, no identity | the plain BSN, from the PID or the token |
 | Spans and operational logs | no BSN | no BSN |
 
 In the consent route, the PDP input holds a placeholder for the subject.
@@ -459,9 +458,6 @@ points to must stay available as long as the record exists.
   [Q-25](../traceability/open-questions.md#q-25) (open),
   [Q-27](../traceability/open-questions.md#q-27) (open),
   [Q-72](../traceability/open-questions.md#q-72) (open)
-- Demo increments: [SL-38](../traceability/increments.md#sl-38) (done),
-  [SL-50](../traceability/increments.md#sl-50) (exploration done, build
-  delivered), [SL-51](../traceability/increments.md#sl-51) (done)
 - Decisions: [ADR-0026](../decisions/0026-ldv-integration.md),
   [ADR-0035](../decisions/0035-w3c-trace-context.md),
   [ADR-0036](../decisions/0036-adl-decision-record.md),

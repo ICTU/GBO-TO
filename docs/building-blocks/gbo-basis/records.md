@@ -315,6 +315,3 @@ The main open points in the records are these:
 - Open questions: [Q-08](../../traceability/open-questions.md#q-08) (open),
   [Q-25](../../traceability/open-questions.md#q-25) (open),
   [Q-27](../../traceability/open-questions.md#q-27) (open)
-- Demo increments: [SL-38](../../traceability/increments.md#sl-38) (done),
-  [SL-50](../../traceability/increments.md#sl-50) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)

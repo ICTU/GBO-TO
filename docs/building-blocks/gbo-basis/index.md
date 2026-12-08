@@ -248,6 +248,3 @@ The main open points in GBO Basis are these:
   [F-79](../../traceability/findings.md#f-79) (open)
 - Open questions: [Q-02](../../traceability/answered-questions.md#q-02) (answered),
   [Q-10](../../traceability/answered-questions.md#q-10) (answered)
-- Demo increments: [SL-42](../../traceability/increments.md#sl-42) (done),
-  [SL-45](../../traceability/increments.md#sl-45) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)

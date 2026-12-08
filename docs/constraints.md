@@ -30,9 +30,6 @@ The following principles constrain the technical design most directly:
 | [P-13](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Transparency and access for the citizen | The citizen views and revokes consents ([REQ-38](requirements/consent.md#req-38)). Each controller can answer an access request from its LDV logbook. |
 | [P-14](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Separation of generic and specific functions | GBO has one generic chain. Route-specific adapters are at the edge ([REQ-44](requirements/authorization.md#req-44)). |
 
-For the full list (P-01 to P-16) and the status of each principle in the
-demo, see the [matrix](traceability/matrix.md#architecture-principles).
-
 ## Design principles (PSA)
 
 The 14 design principles govern how the GBO components are built. Each
@@ -49,9 +46,6 @@ The following design principles constrain the TO most directly:
 | [D-09](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | API-first | All interfaces (koppelvlakken) are specified APIs. See [Context and scope](context.md). |
 | [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Least privilege | Authorization is closed-world: without a rule, there is no access. Only the FSC Inway reaches the source gateway ([REQ-81](requirements/pseudonymization.md#req-81)). |
 | [D-13](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Standardize where possible, make exceptions explicit | Exceptions to a standard are visible in the data and in the ADR log. An example is the `file` metadata transport ([AV-08](requirements/admission.md#av-08)). |
-
-For the full list (D-01 to D-14), see the
-[matrix](traceability/matrix.md#design-principles).
 
 ## Requirements
 
@@ -113,8 +107,7 @@ working assumption is
 
 FR-DvTP v0.9 contains the functional requirements FR-01 to FR-39 for the
 DvTP route. The document is not public. For this reason, the TO
-names a criterion without a link, for example "FR-34, criterion 1". The
-[matrix](traceability/matrix.md#fr-dvtp) gives the demo status per FR.
+names a criterion without a link, for example "FR-34, criterion 1".
 
 FR-DvTP v0.9 has known contradictions. If the text and a decision
 conflict, the requirements follow the decision. The known contradictions
@@ -191,5 +184,3 @@ policy language ([R16](risks.md#r16)).
 - Open questions: [Q-26](traceability/open-questions.md#q-26) (open),
   [Q-28](traceability/open-questions.md#q-28) (open),
   [Q-49](traceability/open-questions.md#q-49) (open)
-- Demo increments: [SL-28](traceability/increments.md#sl-28) (done),
-  [SL-51](traceability/increments.md#sl-51) (done)

@@ -106,4 +106,3 @@ coarse code ([REQ-06](../requirements/authorization.md#req-06),
 - Requirements: [REQ-06](../requirements/authorization.md#req-06), [REQ-74](../requirements/authorization.md#req-74)
 - Findings: [F-70](../traceability/findings.md#f-70) (open), [F-87](../traceability/findings.md#f-87) (open)
 - Open questions: [Q-30](../traceability/open-questions.md#q-30) (open), [Q-79](../traceability/open-questions.md#q-79) (open)
-- Demo increments: [SL-48](../traceability/increments.md#sl-48) (done)

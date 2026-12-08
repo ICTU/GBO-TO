@@ -395,5 +395,3 @@ The main open points in generic source access are these:
   [F-77](../../traceability/findings.md#f-77) (open),
   [F-79](../../traceability/findings.md#f-79) (open)
 - Open questions: [Q-14](../../traceability/open-questions.md#q-14) (open)
-- Demo increments: [SL-22](../../traceability/increments.md#sl-22) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)

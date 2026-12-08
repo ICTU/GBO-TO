@@ -202,6 +202,3 @@ The main open points in the consent facility are these:
   [Q-49](../../traceability/open-questions.md#q-49) (open),
   [Q-55](../../traceability/open-questions.md#q-55) (open),
   [Q-58](../../traceability/open-questions.md#q-58) (open)
-- Demo increments: [SL-11](../../traceability/increments.md#sl-11) (done),
-  [SL-47](../../traceability/increments.md#sl-47) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)

@@ -220,5 +220,3 @@ flowchart LR
   [F-87](../traceability/findings.md#f-87) (open)
 - Open questions: [Q-10](../traceability/answered-questions.md#q-10) (answered),
   [Q-17](../traceability/open-questions.md#q-17) (open)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28) (done),
-  [SL-51](../traceability/increments.md#sl-51) (done)

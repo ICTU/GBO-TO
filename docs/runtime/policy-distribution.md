@@ -184,8 +184,7 @@ Policy distribution in gbo-demo v0.9.0 has these properties and gaps:
   ([RL-04](../requirements/authorization.md#rl-04)).
 - **The policy set fails as a whole.** The policy set is one availability
   object. If one rule is faulty, the whole set fails, and every request
-  gets HTTP 500 instead of a deny. Since
-  [SL-45](../traceability/increments.md#sl-45), the same set also holds
+  gets HTTP 500 instead of a deny. The same set also holds
   the contract policy (`policies/fsc/`). As a result, one broken module
   stops the data exchange and also the admission of new participants
   ([F-52](../traceability/findings.md#f-52),
@@ -214,4 +213,3 @@ Policy distribution in gbo-demo v0.9.0 has these properties and gaps:
 - Requirements: [RL-01](../requirements/authorization.md#rl-01), [RL-02](../requirements/authorization.md#rl-02), [RL-03](../requirements/authorization.md#rl-03), [RL-04](../requirements/authorization.md#rl-04), [RL-05](../requirements/authorization.md#rl-05), [REQ-59](../requirements/logging-audit.md#req-59), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-62](../requirements/admission.md#req-62), [REQ-66](../requirements/sources-identity.md#req-66)
 - Findings: [F-09](../traceability/findings-closed.md#f-09) (open), [F-51](../traceability/findings.md#f-51) (open), [F-52](../traceability/findings.md#f-52) (open), [F-53](../traceability/findings-closed.md#f-53) (resolved in demo), [F-59](../traceability/findings-closed.md#f-59) (closed)
 - Open questions: [Q-21](../traceability/answered-questions.md#q-21) (answered), [Q-02](../traceability/answered-questions.md#q-02) (answered), [Q-08](../traceability/open-questions.md#q-08) (open)
-- Demo increments: [SL-44](../traceability/increments.md#sl-44) (done), [SL-45](../traceability/increments.md#sl-45) (done)

@@ -230,6 +230,3 @@ The main open points in the DvTP channel are these:
   [Q-13](../../traceability/open-questions.md#q-13) (open),
   [Q-46](../../traceability/open-questions.md#q-46) (open),
   [Q-49](../../traceability/open-questions.md#q-49) (open)
-- Demo increments: [SL-06a](../../traceability/increments.md#sl-06a) (done),
-  [SL-47](../../traceability/increments.md#sl-47) (done),
-  [SL-51](../../traceability/increments.md#sl-51) (done)

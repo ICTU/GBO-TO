@@ -91,10 +91,3 @@ question or a demo issue:
   [Q-33](traceability/open-questions.md#q-33) (open),
   [Q-38](traceability/open-questions.md#q-38) (partly answered),
   [Q-49](traceability/open-questions.md#q-49) (open)
-- Demo increments: [SL-28](traceability/increments.md#sl-28) (done),
-  [SL-45](traceability/increments.md#sl-45) (done),
-  [SL-46](traceability/increments.md#sl-46) (done),
-  [SL-47](traceability/increments.md#sl-47) (done),
-  [SL-48](traceability/increments.md#sl-48) (done),
-  [SL-50](traceability/increments.md#sl-50) (done),
-  [SL-51](traceability/increments.md#sl-51) (done)
