@@ -558,7 +558,7 @@ PDP at each bronhouder
   ([ADR-0026](decisions/0026-ldv-integration.md)). These gaps remain:
     - the citizen view of processings per consent is open
       ([P-13](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/))
-    - the register of processing activities is a stand-in
+    - the register of processing activities is open
       ([Q-08](traceability/open-questions.md#q-08))
     - the local `dpl.gbo.*` extension is not agreed
       ([Q-72](traceability/open-questions.md#q-72))
