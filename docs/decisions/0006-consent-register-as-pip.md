@@ -23,7 +23,7 @@ With a pure lookup, the authorization evidence depends only on the
 availability and integrity of the register. The consumer gives the PDP
 nothing that the PDP can verify.
 
-The implemented design keeps the register and its status check for
+The adopted design keeps the register and its status check for
 revocation on each request. But the consent itself becomes a signed
 artifact that the consumer presents and that the PDP can verify. For this
 design, see [ADR-0007](0007-consent-signed-token.md).
