@@ -3315,6 +3315,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5051,7 +5079,7 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 <tbody>
 <tr>
 <td><code>CONSENT_CONTEXT_INVALID</code></td>
-<td>Two tokens. A wrong type, issuer, or audience. A missing claim or no <code>encrypted_subject</code>. A <code>valid_until</code> that is not equal to <code>exp</code></td>
+<td>Two tokens. A wrong type, issuer, or audience. A missing claim or no <code>encrypted_subject</code>. A <code>valid_until</code> before <code>exp</code></td>
 </tr>
 <tr>
 <td><code>CONSENT_SIGNATURE_INVALID</code></td>

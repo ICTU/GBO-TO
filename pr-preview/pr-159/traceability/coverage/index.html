@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5003,6 +5031,14 @@
 <td><strong><a href="../findings/#f-54">F-54</a></strong></td>
 <td><strong><a href="../open-questions/#q-08">Q-08</a></strong></td>
 </tr>
+<tr>
+<td><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a> Short-lived consent proof with a refresh per consent</td>
+<td>proposed (waits for Q-91)</td>
+<td><a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a></td>
+<td>—</td>
+<td><strong><a href="../findings/#f-78">F-78</a></strong></td>
+<td><strong><a href="../open-questions/#q-46">Q-46</a></strong>, <strong><a href="../open-questions/#q-47">Q-47</a></strong>, <strong><a href="../open-questions/#q-55">Q-55</a></strong>, <strong><a href="../open-questions/#q-91">Q-91</a></strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="where-each-id-is-explained">Where each ID is explained<a class="headerlink" href="#where-each-id-is-explained" title="Permanent link">&para;</a></h2>
@@ -5058,7 +5094,7 @@
 <td><a href="../../requirements/consent/#req-14">REQ-14</a></td>
 <td>After revocation, the chain denies every later request on that consent</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/authorization/#req-17">REQ-17</a></td>
@@ -5076,7 +5112,7 @@
 <td><a href="../../requirements/consent/#req-19">REQ-19</a></td>
 <td>A consent has a finite validity, and after that the <abbr title="Policy Decision Point">PDP</abbr> denies</td>
 <td>ready for review</td>
-<td><a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a></td>
+<td><a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/pseudonymization/#req-20">REQ-20</a></td>
@@ -5094,7 +5130,7 @@
 <td><a href="../../requirements/consent/#req-23">REQ-23</a></td>
 <td>The consent register gets no <abbr title="Burgerservicenummer">BSN</abbr>, not even temporarily</td>
 <td>draft</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-24">REQ-24</a></td>
@@ -5244,7 +5280,7 @@
 <td><a href="../../requirements/pseudonymization/#req-69">REQ-69</a></td>
 <td>The consent register stores the polymorphic values under its own reference and no encrypted values per party</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/logging-audit/#req-71">REQ-71</a></td>
@@ -5256,7 +5292,7 @@
 <td><a href="../../requirements/logging-audit/#req-72">REQ-72</a></td>
 <td>A <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component that processes personal data writes an <abbr title="Logboek Dataverwerkingen">LDV</abbr> log record for each processing at its controller</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/authorization/#req-74">REQ-74</a></td>
@@ -5686,6 +5722,12 @@
 <td>candidate</td>
 <td><a href="../../constraints/">Constraints</a></td>
 </tr>
+<tr>
+<td><a href="../../requirements/admission/#av-18">AV-18</a></td>
+<td>Consumer keeps the refresh token secret and refreshes with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity</td>
+<td>candidate</td>
+<td><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="bsnk-preconditions">BSNk preconditions<a class="headerlink" href="#bsnk-preconditions" title="Permanent link">&para;</a></h3>
@@ -5721,7 +5763,7 @@
 <td><a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a></td>
 <td>The requester authenticates the citizen before a transformation</td>
 <td>fixed</td>
-<td><a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
+<td><a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a></td>
@@ -5733,7 +5775,7 @@
 <td><a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a></td>
 <td>The <abbr title="Burgerservicenummer">BSN</abbr> Authorization List sets <abbr title="Burgerservicenummer">BSN</abbr> or pseudonym</td>
 <td>fixed</td>
-<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/pseudonymization/#bsnk-07">BSNK-07</a></td>
@@ -5745,7 +5787,7 @@
 <td><a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a></td>
 <td>An encrypted value belongs to one key version</td>
 <td>fixed</td>
-<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a></td>
@@ -5769,7 +5811,7 @@
 <td><a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></td>
 <td>The requester randomizes the <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> before a transformation</td>
 <td>fixed</td>
-<td>—</td>
+<td><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a></td>
 </tr>
 </tbody>
 </table>
@@ -6563,7 +6605,7 @@
 <td><a href="../findings/#f-78">F-78</a></td>
 <td>The proof freezes at consent: parties, key versions, and proof form are fixed for the whole validity period</td>
 <td>open</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-79">F-79</a></td>
@@ -6972,13 +7014,13 @@
 <td><a href="../open-questions/#q-46">Q-46</a></td>
 <td>Is the integrator in the consent proof, or only in the register?</td>
 <td>open</td>
-<td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
+<td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-47">Q-47</a></td>
 <td>Which volumes must the chain handle, at start and later?</td>
 <td>open</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-48">Q-48</a></td>
@@ -7026,7 +7068,7 @@
 <td><a href="../open-questions/#q-55">Q-55</a></td>
 <td>Where is the signing key of the consent proof, and how is it rotated and retired?</td>
 <td>open</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../deployment/">Deployment view</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../deployment/">Deployment view</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-56">Q-56</a></td>
@@ -7176,7 +7218,7 @@
 <td><a href="../open-questions/#q-91">Q-91</a></td>
 <td>May the consent facility transform again for a running consent while the citizen is not logged in?</td>
 <td>open</td>
-<td><a href="../../decisions/0032-consent-proof/">ADR-0032</a></td>
+<td><a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, <a href="../../decisions/">Architecture decisions</a></td>
 </tr>
 </tbody>
 </table>
