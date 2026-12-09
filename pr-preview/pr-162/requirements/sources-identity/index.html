@@ -4908,13 +4908,23 @@ by itself.</p>
 </tr>
 <tr>
 <td>11</td>
-<td>One configured source without a valid version</td>
-<td>a new release for the other sources. That source stays on its last valid version, or is <code>blocked</code> without one</td>
+<td>One configured source fails to refresh</td>
+<td>a new release for the other sources. That source stays <code>stale</code> on its last valid version while that version is within grace. Without one, it is <code>blocked</code> and left out</td>
 </tr>
 <tr>
 <td>12</td>
 <td>One source past grace</td>
 <td>offer list without that source. The other sources stay in the list</td>
+</tr>
+<tr>
+<td>13</td>
+<td>One configured source <code>blocked</code> (contract or certificate set withdrawn, or metadata invalid), its last version still within grace</td>
+<td>a new release without that source. The other sources stay in it</td>
+</tr>
+<tr>
+<td>14</td>
+<td>No configured source has a usable version</td>
+<td>no new release. The active release stays</td>
 </tr>
 <tr>
 <td>7</td>
@@ -4970,6 +4980,9 @@ by itself.</p>
     version does not hold back the new metadata of other sources. Its
     state shows that it dropped out, so it does not drop out without
     notice.</li>
+<li>Design choice: the grace is for a source that cannot be reached. A
+    <code>blocked</code> source no longer validates, so it leaves the next
+    release, also when its last version is still within grace.</li>
 <li>The offer list <code>/eudi-offers.json</code> leaves out a source past grace.
     The other sources stay in the list.</li>
 <li>Policy bundles do not have this lifecycle
