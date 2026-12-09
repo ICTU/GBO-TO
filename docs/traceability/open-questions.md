@@ -940,3 +940,22 @@ PID regimes, so it denies an OOTS request without its own evidence.
 There is no working assumption, because the demo has no OOTS route.
 
 Forum, options, working assumption and links: [issue #81](https://github.com/ICTU/GBO-TO/issues/81).
+
+### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
+
+- **Status**: open
+
+A wallet asks for a new batch of an attestation without the citizen
+([ARF v3.0.0 Annex 2, ISSU_42](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_42)).
+It does so with a refresh token
+([OpenID4VCI 1.0, section 14.5](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-14.5)).
+At a renewal, the provider checks that the attributes are still valid
+([ETSI TS 119 471, REQ-EAASP-4.2.4.1-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=14)).
+
+[REQ-11](../requirements/authorization.md#req-11) forbids that a GBO
+component stores source data. It is open what the issuance facility
+keeps until the last re-issuance. The options are the attribute values,
+only a sealed subject identifier to query the source again, or nothing.
+There is no working assumption yet.
+
+Forum, options, working assumption and links: [issue #175](https://github.com/ICTU/GBO-TO/issues/175).
