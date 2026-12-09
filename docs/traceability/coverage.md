@@ -491,7 +491,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-63](../requirements/admission.md#req-63) | draft | test | 2 |
 | [REQ-64](../requirements/sources-identity.md#req-64) | ready for review | test | 11 |
 | [REQ-65](../requirements/sources-identity.md#req-65) | ready for review | test | 4 |
-| [REQ-66](../requirements/sources-identity.md#req-66) | ready for review | test | 10 |
+| [REQ-66](../requirements/sources-identity.md#req-66) | ready for review | test | 12 |
 | [REQ-67](../requirements/sources-identity.md#req-67) | draft | test | 3 |
 | [REQ-68](../requirements/consent.md#req-68) | draft | test | 7 |
 | [REQ-69](../requirements/pseudonymization.md#req-69) | ready for review | — | — |

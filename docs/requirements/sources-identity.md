@@ -188,8 +188,10 @@ mechanism.
 | 2 | Refresh fails, no previous version or grace over | source `blocked` |
 | 3 | Active version of a source past grace | issuance for that source refused (HTTP 503) |
 | 4 | Certificate set of one source missing | that source blocked, the others activated |
-| 11 | One configured source without a valid version | a new release for the other sources. That source stays on its last valid version, or is `blocked` without one |
+| 11 | One configured source fails to refresh | a new release for the other sources. That source stays `stale` on its last valid version while that version is within grace. Without one, it is `blocked` and left out |
 | 12 | One source past grace | offer list without that source. The other sources stay in the list |
+| 13 | One configured source `blocked` (contract or certificate set withdrawn, or metadata invalid), its last version still within grace | a new release without that source. The other sources stay in it |
+| 14 | No configured source has a usable version | no new release. The active release stays |
 | 7 | Roll back to a stored release | active. Automatic promotion does not undo that. |
 | 8 | Roll back to a release the adapter cannot load | refused |
 | 9 | Source publishes the same version with other content | not activated |
@@ -225,6 +227,9 @@ mechanism.
             version does not hold back the new metadata of other sources. Its
             state shows that it dropped out, so it does not drop out without
             notice.
+        - Design choice: the grace is for a source that cannot be reached. A
+            `blocked` source no longer validates, so it leaves the next
+            release, also when its last version is still within grace.
         - The offer list `/eudi-offers.json` leaves out a source past grace.
             The other sources stay in the list.
         - Policy bundles do not have this lifecycle
