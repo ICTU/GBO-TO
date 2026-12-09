@@ -33,16 +33,14 @@ unless that is the purpose of the change.
   `- **Status**:`, `- **Source**:`, `- **Addressee**:`, `- **Evidence**:`,
   `- **Related**:`, `- **Notes**:`, `- **Type**:`, `- **Trigger**:`,
   `- **Observation**:`, `- **Why it matters**:`, `- **Proposal**:`,
-  `- **Forum**:`, `- **Question**:`, `- **Why the demo cannot answer it**:`,
-  `- **Options**:`, `- **Current working assumption**:`, `- **Demo work**:`,
-  `- **What it showed**:`, `- **Produced**:`, `- **Explained in**:`,
-  `- **Answer**:`, `- **Landed in**:`, `- **History**:`, `- **Outcome**:`
+  `- **Forum**:`, `- **Question**:`, `- **Options**:`,
+  `- **Current working assumption**:`, `- **Answer**:`, `- **Landed in**:`, `- **History**:`, `- **Outcome**:`
   and similar labels. They are a data structure (a script reads
   `**Status**`). Keep the label. Rewrite the value.
-- The first status word after `- **Status**:` (open, closed, resolved in
-  demo, superseded, premise lapsed, answered, partly answered, draft,
-  ready for review, approved, covered, withdrawn, candidate, done, planned,
-  blocked, dropped, merged, accepted, proposed, deferred, fixed). Text
+- The first status word after `- **Status**:` (open, closed, superseded,
+  premise lapsed, answered, partly answered, draft, ready for review,
+  approved, covered, withdrawn, candidate, done, planned, blocked,
+  dropped, merged, accepted, proposed, deferred, fixed). Text
   after that word you may rewrite.
 - The whole `## Traceability` section at the end of a page (footer).
   Do not touch it.
@@ -79,7 +77,7 @@ unless that is the purpose of the change.
 7. **No Latin abbreviations**: "for example", "that is", name the items
    instead of "etc.".
 8. **No first person** (we, our, us). Name the actor: "the GBO team",
-   "the demo", "this design", "the TO".
+   "this design", "the TO".
 9. **No "not just / not only / not merely"**, no "It is not X, it is Y".
 10. **No and/or, no exclamation marks, no "please", no curly quotes.**
 11. **Dates**: "November 2, 2026" (month spelled out). Never "2 Nov 2026".
@@ -95,9 +93,10 @@ unless that is the purpose of the change.
 - **Present tense** for behavior. Simple past for history ("PR #363
   removed the property").
 - **Timeless wording**: no "currently, now, recently, soon, latest, at
-  present, not yet, new" to describe behavior. Anchor to the demo
-  release: "In demo v0.9.0, …", "not built in demo v0.9.0", or give the
-  date. "Not yet" → "not built", "open", or "no decision".
+  present, not yet, new" to describe behavior. State what the design
+  demands, not what an implementation does. If the design has no
+  decision, write "open" and link the open question. Give a date for
+  history. "Not yet" → "open" or "no decision".
 - **No directional words**: "the following", "the preceding", not
   above/below. For limits write "more than / less than".
 - **One new fact per sentence. Paragraphs: six sentences at most.**
@@ -156,8 +155,6 @@ unless that is the purpose of the change.
 | burger | citizen | user (except user of software) |
 | toestemming | consent | permission |
 | toestemmingsbewijs | consent proof (verified); consent token (the JWT before verification) | — |
-| increment (SL-NN) | demo increment | slice |
-| demo baseline | gbo-demo v0.9.0, "the demo" | "the current demo", "now" |
 
 The TO is written in English. Use the English term from the
 [glossary](docs/glossary.md) for every domain concept. On the first use
@@ -212,7 +209,7 @@ explains the diagram.
   flowchart and assign a class to every node: `basis` (GBO Basis),
   `dvtp` (GBO DvTP component), `eudi` (GBO EUDI or OOTS component),
   `source` (source or citizen), `ext` (external party), `store`
-  (register, log, store), `mock` (demo scaffolding), `planned` (design
+  (register, log, store), `mock` (stand-in), `planned` (design
   only). The legend is in the building block overview.
 - In a sequence diagram, group the participants in `box` blocks with the
   same colors: GBO Basis `rgb(220,252,231)`, DvTP `rgb(254,220,216)`,
@@ -245,8 +242,6 @@ python3 scripts/style_lint.py --summary   # all pages
 - Text in straight double quotes is source text. The linter ignores it
   and counts it as one word. Keep source quotes exact.
 - Roman numerals (Annex I, Part II) are fine.
-- The demo calls parts of an epic "slices". Write "part N of epic #336":
-  the TO reserves "demo increment" for SL-NN.
 
 Then run the traceability check and the strict build:
 
