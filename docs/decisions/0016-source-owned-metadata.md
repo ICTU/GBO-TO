@@ -154,8 +154,6 @@ status separately (`transport_authenticated`,
       broken source stops new releases for all sources.
     - The offer list `/eudi-offers.json` takes the shortest grace of all
       sources and fails for all sources at once.
-- The version rule has no test
-  ([ICTU/GBO-demo#610](https://github.com/ICTU/GBO-demo/issues/610)).
 - The origin depends on the authenticated transport and the OIN from the
   certificate set. The document itself is not signed.
 - With the `file` transport, the operator maintains the description

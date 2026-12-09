@@ -256,8 +256,8 @@ five parts:
   validated candidate. It also refuses the same version with other
   content
   ([`source_registry_backend.go#L163-L175`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_backend.go#L163-L175)).
-  The rule has no test
-  ([#610](https://github.com/ICTU/GBO-demo/issues/610)).
+  The test is
+  [`source_registry_backend_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/6de6c00f519f92c76294c5f2f6864d85a3d327bb/services/eudi-adapter/source_registry_backend_test.go#L75).
 - Rollback: an operator activates a stored release with
   `activate-source-release --release-id`. The command refuses a release
   that the adapter cannot load. An auto-promoter respects the rollback
