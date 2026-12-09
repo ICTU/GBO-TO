@@ -4,13 +4,7 @@
 - Date: 2026-11-02
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Supersedes: [ADR-0007](0007-consent-signed-token.md)
-- Deliberation: [REQ-68](../requirements/consent.md#req-68), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [F-44](../traceability/findings-closed.md#f-44), [F-61](../traceability/findings-closed.md#f-61), and demo [PR #238](https://github.com/ICTU/GBO-demo/pull/238), [PR #371](https://github.com/ICTU/GBO-demo/pull/371) ([#330](https://github.com/ICTU/GBO-demo/issues/330)), [PR #390](https://github.com/ICTU/GBO-demo/pull/390), [PR #469](https://github.com/ICTU/GBO-demo/pull/469), [#383](https://github.com/ICTU/GBO-demo/issues/383), [#473](https://github.com/ICTU/GBO-demo/issues/473)
-- Implemented in:
-    - [consent_token.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L20-L36): the proof.
-    - [consent.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego): the verification and the status check in policy.
-    - [status.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go): the status listener behind the register Inway.
-    - [lib.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L43-L53): the placeholders.
-    - [docker-compose.yml](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L141-L142): the status call over the PDP Outway.
+- Deliberation: [REQ-68](../requirements/consent.md#req-68), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [F-44](../traceability/findings-closed.md#f-44), [F-61](../traceability/findings-closed.md#f-61)
 
 ## Context and problem statement
 
@@ -122,7 +116,7 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
    requester only ([BSNK-03](../requirements/pseudonymization.md#bsnk-03)).
    BSNk transforms only while the citizen is logged in
    ([BSNK-04](../requirements/pseudonymization.md#bsnk-04)).
-6. Consent verification in the Go request mapper (the earlier demo). FTV
+6. Consent verification in the Go request mapper (an earlier prototype). FTV
    puts attribute retrieval inside the PDP. With verification in the
    mapper, the decision rests on facts that the policy did not establish
    ([REQ-18](../requirements/authorization.md#req-18)).
@@ -138,9 +132,8 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
 - The status check is a processing at the register. The register
   answers only an FSC peer that its Inway authenticated. The register
   logs that peer as the processor
-  ([REQ-76](../requirements/consent.md#req-76)). Any connected peer can
-  still ask the status of any consent whose ID it holds. A restriction
-  to the own PDP of the source is not built in demo v0.9.0.
+  ([REQ-76](../requirements/consent.md#req-76)). Only the PDP of a source
+  of that service gets the status.
 - A replay from (input, policy, data) is not possible. The policy
   fetches the status during the evaluation. The engine copies the
   resolved consent into its response for the console log. The ADL
@@ -162,8 +155,7 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
 - The consumer holds no citizen identifier
   ([F-76](../traceability/findings.md#f-76)). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the
-  consumer itself is not built
-  ([#478](https://github.com/ICTU/GBO-demo/issues/478)).
+  consumer itself is open ([Q-01](../traceability/open-questions.md#q-01)).
 
 These points are open:
 
@@ -178,16 +170,12 @@ These points are open:
 
 The design came in three steps:
 
-1. A consent PIP through a PEP pre-fetch
-   ([SL-08](../traceability/increments.md#sl-08)).
-2. A signed, actor-bound proof
-   ([SL-47](../traceability/increments.md#sl-47)).
-3. An encrypted value per source and a placeholder
-   ([SL-51](../traceability/increments.md#sl-51)).
+1. A consent PIP through a PEP pre-fetch.
+2. A signed, actor-bound proof.
+3. An encrypted value per source and a placeholder.
 
 ## Traceability
 
 - Requirements: [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-14](../requirements/consent.md#req-14), [REQ-18](../requirements/authorization.md#req-18), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [AV-05](../requirements/admission.md#av-05), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
-- Findings: [F-44](../traceability/findings-closed.md#f-44) (resolved in demo), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open)
+- Findings: [F-44](../traceability/findings-closed.md#f-44) (closed), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open)
 - Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open)
-- Demo increments: [SL-08](../traceability/increments.md#sl-08) (done), [SL-23](../traceability/increments.md#sl-23) (done), [SL-47](../traceability/increments.md#sl-47) (done), [SL-51](../traceability/increments.md#sl-51) (done)

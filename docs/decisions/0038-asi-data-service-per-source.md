@@ -3,12 +3,7 @@
 - Status: accepted
 - Date: 2026-11-02
 - Satisfies: Implementing Regulation (EU) [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj) article 9(4), as replaced by Implementing Regulation (EU) [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj) (the result names the body that is responsible for the authentic source), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-13](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
-- Deliberation: [F-89](../traceability/findings.md#f-89), and demo [PR #529](https://github.com/ICTU/GBO-demo/pull/529), [PR #534](https://github.com/ICTU/GBO-demo/pull/534), [PR #535](https://github.com/ICTU/GBO-demo/pull/535)
-- Implemented in:
-    - [config/dataservices.json](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/config/dataservices.json): the data services.
-    - [handler.go#L99-L105](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L99-L105): the routes per data service.
-    - [main.go#L115-L125](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L115-L125) and [accesstoken.go#L148](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/accesstoken.go#L148): the token audience per data service.
-    - [service.go#L201-L204](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L201-L204): one `resource` at the authorization server.
+- Deliberation: [F-89](../traceability/findings.md#f-89)
 
 ## Context and problem statement
 
@@ -36,8 +31,7 @@ The decision has four parts:
    ([REQ-94](../requirements/asi.md#req-94),
    [REQ-99](../requirements/asi.md#req-99)).
 2. Every response names the ASIP (`provider`) and the one authentic
-   source of the data service (`authenticSource`). Since step 5 of
-   [ICTU/GBO-demo#592](https://github.com/ICTU/GBO-demo/issues/592), the
+   source of the data service (`authenticSource`). The
    legal name comes from the description of the source
    ([ADR-0039](0039-asi-source-described-attributes.md)). A data service
    without an authentic source is not possible.
@@ -60,12 +54,9 @@ The decision has four parts:
 - Every data service needs its own records in the Data Service
   Directory. It is open who registers them
   ([Q-67](../traceability/open-questions.md#q-67)).
-- The demo has one data service: `brp`, with source `rvig`. A second data
-  service exists only in unit tests.
 - The authorization server takes its list of data services from the
-  configuration (`AZSP_RESOURCES`). It does not take the list from the
-  source descriptions ([ADR-0039](0039-asi-source-described-attributes.md),
-  an open part of #592).
+  source descriptions ([REQ-64](../requirements/sources-identity.md#req-64),
+  [ADR-0039](0039-asi-source-described-attributes.md)).
 - It is open whether an ASIP for several sources makes GBO an
   intermediary in the sense of article 9(4)
   ([Q-37](../traceability/open-questions.md#q-37)).
@@ -94,4 +85,3 @@ The decision considered three other options:
 - Open questions: [Q-37](../traceability/open-questions.md#q-37),
   [Q-67](../traceability/open-questions.md#q-67)
 - Standards feedback: [E3](../traceability/standards-feedback.md#e3)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28)

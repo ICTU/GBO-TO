@@ -5,8 +5,6 @@
 - Satisfies: [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [D-08](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Supersedes: [ADR-0014](0014-provider-signed-flow-claims.md)
 - Superseded by: [ADR-0031](0031-regime-from-evidence.md)
-- Deliberation: [gbo-demo CHANGELOG, v0.6.11](https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L839), and issues [#244](https://github.com/ICTU/GBO-demo/issues/244), [#277](https://github.com/ICTU/GBO-demo/issues/277), [#279](https://github.com/ICTU/GBO-demo/issues/279)
-- Implemented in: removed from gbo-demo. [#334](https://github.com/ICTU/GBO-demo/issues/334) removed the `flow` property ([PR #363](https://github.com/ICTU/GBO-demo/pull/363)). [#473](https://github.com/ICTU/GBO-demo/issues/473) removed the `subject_id_type` property ([PR #475](https://github.com/ICTU/GBO-demo/pull/475)). In gbo-demo v0.9.0, the seeds create grants without properties ([CHANGELOG](https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L787-L793)).
 
 ## Why superseded
 
@@ -20,8 +18,8 @@ evidence that the request carries
 After that change, no component read the `flow` property. The
 `subject_id_type` property also lost its reader. The source gateway
 takes the subject from the consent proof, and not from the contract
-([ADR-0033](0033-gateway-decrypts-after-allow.md)). The demo removed both
-properties. The following sections hold the original decision as
+([ADR-0033](0033-gateway-decrypts-after-allow.md)). Later work removed
+both properties. The following sections hold the original decision as
 history.
 
 ## Context and problem statement
@@ -49,7 +47,7 @@ section Properties). It worked as follows:
   rule, so the PDP denies with `NO_APPLICABLE_RULE`.
 - The source gateway reads `subject_id_type` from the same claim.
 
-The demo seeded three property sets:
+The decision used three property sets:
 
 | Contract | Properties |
 |---|---|
@@ -77,6 +75,5 @@ The decision had these consequences:
 ## Traceability
 
 - Requirements: [REQ-74](../requirements/authorization.md#req-74)
-- Findings: [F-32](../traceability/findings-closed.md#f-32) (resolved in demo), [F-43](../traceability/findings-closed.md#f-43) (superseded), [F-62](../traceability/findings-closed.md#f-62) (resolved in demo), [F-70](../traceability/findings.md#f-70) (open)
+- Findings: [F-32](../traceability/findings-closed.md#f-32) (closed), [F-43](../traceability/findings-closed.md#f-43) (superseded), [F-62](../traceability/findings-closed.md#f-62) (closed), [F-70](../traceability/findings.md#f-70) (open)
 - Open questions: [Q-15](../traceability/answered-questions.md#q-15) (answered)
-- Demo increments: [SL-24](../traceability/increments.md#sl-24) (dropped), [SL-48](../traceability/increments.md#sl-48) (done)

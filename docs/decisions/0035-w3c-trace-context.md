@@ -4,11 +4,7 @@
 - Date: 2026-11-02
 - Satisfies: [P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid), [D-08](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Supersedes: [ADR-0019](0019-fsc-transaction-id-tracing.md)
-- Deliberation: [REQ-55](../requirements/logging-audit.md#req-55), [F-67](../traceability/findings-closed.md#f-67), [F-41](../traceability/findings-closed.md#f-41), and demo [PR #366](https://github.com/ICTU/GBO-demo/pull/366) ([#365](https://github.com/ICTU/GBO-demo/issues/365)), [PR #329](https://github.com/ICTU/GBO-demo/pull/329)
-- Implemented in:
-    - [ldv-client/tracecontext.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L25-L32): the rule and the order.
-    - [consent.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L245): the status lookup carries the trace.
-    - The entry components [consumerhttp.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumerhttp/consumerhttp.go#L166-L182), [eudi-adapter/main.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L363-L368), and [asi-provider tracing.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/tracing/tracing.go#L61-L63).
+- Deliberation: [REQ-55](../requirements/logging-audit.md#req-55), [F-67](../traceability/findings-closed.md#f-67), [F-41](../traceability/findings-closed.md#f-41)
 
 ## Context and problem statement
 
@@ -79,16 +75,14 @@ The decision has four parts:
   `adl.fsc.transaction_id`. The cause is that the Inway sends neither
   header to the PDP. A reader finds the record through the request
   headers stored in it. The fix is upstream in open-fsc
-  ([#369](https://github.com/ICTU/GBO-demo/issues/369),
-  [ADR-0036](0036-adl-decision-record.md)).
+  ([ADR-0036](0036-adl-decision-record.md)).
 - A private consumer must send trace context and record the transaction
   ID ([AV-01](../requirements/admission.md#av-01)).
-- In demo v0.9.0, the operational logs of `bron-sidecar`,
-  `eudi-adapter`, and `asi-provider` carry no trace ID.
+- Processing log records, operational log records, and spans all carry
+  the trace ID ([REQ-55](../requirements/logging-audit.md#req-55)).
 
 ## Traceability
 
 - Requirements: [REQ-55](../requirements/logging-audit.md#req-55), [REQ-71](../requirements/logging-audit.md#req-71), [REQ-72](../requirements/logging-audit.md#req-72), [AV-01](../requirements/admission.md#av-01)
-- Findings: [F-16](../traceability/findings-closed.md#f-16) (closed), [F-39](../traceability/findings-closed.md#f-39) (resolved in demo), [F-40](../traceability/findings-closed.md#f-40) (resolved in demo), [F-41](../traceability/findings-closed.md#f-41) (resolved in demo), [F-67](../traceability/findings-closed.md#f-67) (resolved in demo)
+- Findings: [F-16](../traceability/findings-closed.md#f-16) (closed), [F-39](../traceability/findings-closed.md#f-39) (closed), [F-40](../traceability/findings-closed.md#f-40) (closed), [F-41](../traceability/findings-closed.md#f-41) (closed), [F-67](../traceability/findings-closed.md#f-67) (closed)
 - Open questions: none
-- Demo increments: [SL-07](../traceability/increments.md#sl-07) (done), [SL-38](../traceability/increments.md#sl-38) (done), [SL-50](../traceability/increments.md#sl-50) (exploration done, build delivered)

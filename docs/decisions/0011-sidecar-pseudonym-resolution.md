@@ -5,8 +5,7 @@
 - Satisfies: [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Supersedes: [ADR-0010](0010-pep-bsn-resolution.md)
 - Superseded by: [ADR-0033](0033-gateway-decrypts-after-allow.md)
-- Deliberation: source gateway de-pseudonymization ([SL-22](../traceability/increments.md#sl-22), [F-30](../traceability/findings-closed.md#f-30))
-- Implemented in: changed in gbo-demo. The source gateway does not call BSNk and does not read `subject_id_type` any more ([PR #469](https://github.com/ICTU/GBO-demo/pull/469), [#473](https://github.com/ICTU/GBO-demo/issues/473)). The request mapper does not pseudonymize any more ([#364](https://github.com/ICTU/GBO-demo/issues/364)). Code in gbo-demo v0.9.0: [services/bron-sidecar](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar)
+- Deliberation: source gateway de-pseudonymization ([F-30](../traceability/findings-closed.md#f-30))
 
 ## Why superseded
 
@@ -15,8 +14,8 @@ The mechanism changed in three places:
 - The source gateway does not call BSNk Transform at query time. It takes the
   value for its own OIN from the consent proof. The decryption component
   of the source reads this value.
-- The source gateway acts when a consent proof is present. The demo removed the
-  `subject_id_type` grant property
+- The source gateway acts when a consent proof is present. The
+  `subject_id_type` grant property is gone
   ([ADR-0031](0031-regime-from-evidence.md)).
 - The PDP request mapper does not pseudonymize a disclosed BSN any more.
   In the EUDI and ASI routes, the PDP input holds the plain BSN
@@ -63,6 +62,5 @@ contain only the PI.
 ## Traceability
 
 - Requirements: [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-60](../requirements/logging-audit.md#req-60)
-- Findings: [F-30](../traceability/findings-closed.md#f-30) (resolved in demo), [F-37](../traceability/findings-closed.md#f-37) (resolved in demo), [F-54](../traceability/findings.md#f-54) (open)
+- Findings: [F-30](../traceability/findings-closed.md#f-30) (closed), [F-37](../traceability/findings-closed.md#f-37) (closed), [F-54](../traceability/findings.md#f-54) (open)
 - Open questions: none
-- Demo increments: [SL-02](../traceability/increments.md#sl-02) (done), [SL-22](../traceability/increments.md#sl-22) (done), [SL-29](../traceability/increments.md#sl-29) (done)

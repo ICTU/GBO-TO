@@ -5,16 +5,14 @@
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S02](https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Supersedes: [ADR-0006](0006-consent-register-as-pip.md)
 - Superseded by: [ADR-0032](0032-consent-proof.md)
-- Deliberation: signed, actor-bound consent proof ([PR #238](https://github.com/ICTU/GBO-demo/pull/238), [SL-47](../traceability/increments.md#sl-47))
-- Implemented in: changed in gbo-demo. Since [PR #469](https://github.com/ICTU/GBO-demo/pull/469), the token does not carry `pi`. Verification moved from the request mapper into the policy ([#330](https://github.com/ICTU/GBO-demo/issues/330), [PR #371](https://github.com/ICTU/GBO-demo/pull/371)). The status goes over FSC ([#383](https://github.com/ICTU/GBO-demo/issues/383)).
+- Deliberation: signed, actor-bound consent proof
 
 ## Why superseded
 
-The demo changed three parts of this decision:
+Later work changed three parts of this decision:
 
 - The token carries no PI. It carries an encrypted value for each source
-  (`encrypted_subject`). The consumer names the citizen with a placeholder
-  ([SL-51](../traceability/increments.md#sl-51)).
+  (`encrypted_subject`). The consumer names the citizen with a placeholder.
 - The policy verifies the token and gets the status itself. The request
   mapper only maps.
 - The PDP asks for the status over FSC, through its own Outway, and not
@@ -69,6 +67,5 @@ The register stores no BSN and no PI.
 ## Traceability
 
 - Requirements: [REQ-68](../requirements/consent.md#req-68), [REQ-79](../requirements/pseudonymization.md#req-79)
-- Findings: [F-04](../traceability/findings-closed.md#f-04) (closed), [F-44](../traceability/findings-closed.md#f-44) (resolved in demo)
+- Findings: [F-04](../traceability/findings-closed.md#f-04) (closed), [F-44](../traceability/findings-closed.md#f-44) (closed)
 - Open questions: [Q-05](../traceability/answered-questions.md#q-05) (answered)
-- Demo increments: [SL-23](../traceability/increments.md#sl-23) (done), [SL-47](../traceability/increments.md#sl-47) (done), [SL-51](../traceability/increments.md#sl-51) (done)

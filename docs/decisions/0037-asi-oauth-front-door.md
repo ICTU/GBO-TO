@@ -1,18 +1,10 @@
 # ADR-0037: Authentic Source Interface as an OAuth front door per ETSI TS 119 478 clause 6.1
 
-- Status: accepted (demo grade)
+- Status: accepted
 - Date: 2026-11-02
 - Satisfies: eIDAS [article 45e](https://eur-lex.europa.eu/eli/reg/2014/910/oj), Implementing Regulation (EU) [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj) article 9, Implementing Regulation (EU) [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj) Annex IV, [GO: verification and retrieval service for QTSPs](https://ictu.github.io/GBO-GO/main/#verificatie-en-retrievedienst-voor-qtsps-asi-provider), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
 - Supersedes: [ADR-0029](0029-authentic-source-interface.md)
-- Deliberation: [SL-28](../traceability/increments.md#sl-28), [F-80](../traceability/findings.md#f-80), [F-87](../traceability/findings.md#f-87), and demo epic [ICTU/GBO-demo#336](https://github.com/ICTU/GBO-demo/issues/336)
-- Implemented in:
-    - [services/asi-provider](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-provider): the ASIP.
-    - [services/asi-authorization-server](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-authorization-server) and [services/asi-wallet-verifier](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-wallet-verifier).
-    - [services/asi-discovery-stub](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-discovery-stub): a stub.
-    - [services/qtsp-reference](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/qtsp-reference): the reference client.
-    - [asi0001.rego](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001.rego): the rule.
-    - The ASIP FSC peer in [fsc-infra/docker-compose.yml#L1664-L1669](https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1664-L1669).
-    - The [conformance matrix](https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml) and [docs/asi-route.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/asi-route.md).
+- Deliberation: [F-80](../traceability/findings.md#f-80), [F-87](../traceability/findings.md#f-87)
 
 ## Context and problem statement
 
@@ -30,8 +22,8 @@ design of the authorization part is a national choice
 ([F-80](../traceability/findings.md#f-80)).
 
 The reference architecture placed the interface "in front of" the FSC
-and PEP-PDP chain ([ADR-0029](0029-authentic-source-interface.md)). The
-demo showed that this placement is not correct. A QTSP is an EU party
+and PEP-PDP chain ([ADR-0029](0029-authentic-source-interface.md)). A
+prototype showed that this placement is not correct. A QTSP is an EU party
 with an access certificate and a register entitlement. A QTSP has no FSC
 peer, no OIN, and no PKIoverheid certificate
 ([F-87](../traceability/findings.md#f-87)). GBO needs two parts:
@@ -137,19 +129,14 @@ works as follows:
 - EUDI issuance does not replace retrieve, because the QTSP issues the
   QEAA, and GBO does not.
 - QTSP admission depends on a register and on access certificates that
-  do not exist on November 2, 2026. The demo uses a register file and
-  test certificates ([F-85](../traceability/findings.md#f-85)).
+  do not exist on November 2, 2026
+  ([F-85](../traceability/findings.md#f-85)).
 - If a QTSP needs attributes of two sources, it authorizes twice
   ([ADR-0038](0038-asi-data-service-per-source.md)).
-- The conformance matrix of v0.9.0 has 55 passed, 4 stub, 21 not
-  applicable, and 1 failing. The failing item is
-  REQ-ASIP-6.1.1.1-10-01: fuzzy matching asks for the value, and the
-  ASIP returns none ([F-92](../traceability/findings.md#f-92),
+- REQ-ASIP-6.1.1.1-10-01 conflicts with the design: fuzzy matching asks
+  for the value, and the ASIP returns none
+  ([F-92](../traceability/findings.md#f-92),
   [Q-29](../traceability/open-questions.md#q-29)).
-- The route runs locally only.
-  [ICTU/GBO-demo#594](https://github.com/ICTU/GBO-demo/issues/594)
-  tracks a deployment to the simulation environment with an external
-  QTSP.
 
 ## Considered options
 
@@ -164,7 +151,7 @@ The decision considered four other options:
 - Admit the QTSP in the PDP of the source (a Trusted List check as a
   rule). Not chosen. The PDP sees only the FSC actor. Admission belongs
   where the token is issued.
-- Offer clause 6.2 (ISO 15000) as well. Not in demo v0.9.0:
+- Offer clause 6.2 (ISO 15000) as well.
   [Q-64](../traceability/open-questions.md#q-64) holds this point open.
 
 ## Open points
@@ -177,12 +164,9 @@ profile open and conflicts with FAPI 2.0 on PAR and RS256
 ([F-84](../traceability/findings.md#f-84),
 [E8](../traceability/standards-feedback.md#e8)).
 
-The demo uses
-`private_key_jwt` and DPoP. It has no mTLS client authentication, no
-PAR, and no refresh tokens. The authorization server signs with ES256.
-The ASIP also accepts RS256, because RFC 9068 requires it.
-[security-considerations.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md)
-lists the demo choices.
+A prototype used `private_key_jwt` and DPoP, without mTLS client
+authentication, PAR, or refresh tokens. The authorization server signed
+with ES256. The ASIP also accepts RS256, because RFC 9068 requires it.
 
 These points of the profile are open:
 
@@ -201,8 +185,8 @@ These points of the profile are open:
 ### Citizen identification at the authorization server
 
 Citizen identification is open
-([Q-36](../traceability/open-questions.md#q-36)). The demo accepts two
-means:
+([Q-36](../traceability/open-questions.md#q-36)). A prototype accepted
+two means:
 
 - The NL Wallet over OpenID4VP, through the nl-wallet
   `verification_server`. It asks only the PID attributes of its
@@ -210,7 +194,7 @@ means:
   ([REQ-102](../requirements/asi.md#req-102)). The trusted PID issuers
   are a fixed list, and not a trusted list. The verifier accepts a PID
   with an undetermined revocation status.
-- A DigiD mock (stub). DigiD supplies only the BSN
+- DigiD. DigiD supplies only the BSN
   ([F-88](../traceability/findings.md#f-88)).
 
 These related points are open:
@@ -219,15 +203,12 @@ These related points are open:
   makes it mandatory ([F-94](../traceability/findings.md#f-94)).
 - The BSN is in plain text in the token, so the QTSP can read it
   ([F-86](../traceability/findings.md#f-86),
-  [E7](../traceability/standards-feedback.md#e7),
-  [ICTU/GBO-demo#595](https://github.com/ICTU/GBO-demo/issues/595)).
+  [E7](../traceability/standards-feedback.md#e7)).
 - Nothing links the citizen who logs in at the QTSP to the citizen who
   logs in at the authorization server
   ([F-93](../traceability/findings.md#f-93),
   [Q-40](../traceability/open-questions.md#q-40),
   [E6](../traceability/standards-feedback.md#e6)).
-- The same-device wallet login did not run on a phone in demo v0.9.0
-  ([ICTU/GBO-demo#596](https://github.com/ICTU/GBO-demo/issues/596)).
 - [P-05](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
   decides which means are recognized at the correct assurance level.
 
@@ -306,4 +287,3 @@ These points are open:
   [E8](../traceability/standards-feedback.md#e8),
   [E9](../traceability/standards-feedback.md#e9),
   [E10](../traceability/standards-feedback.md#e10)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28)

@@ -1,10 +1,9 @@
 # ADR-0016: Source-owned metadata and reconciliation-based onboarding
 
 - Status: accepted (mechanism). The document format is a proposal for PSA S10.
-- Date: 2026-08-24 (updated 2026-09-07 for the source registry and split transports in gbo-demo v0.6.11, and updated 2026-11-02 for the claims model, schema 1.1 with `asi`, the shared registry, activation, and certificate sets in gbo-demo v0.9.0)
+- Date: 2026-08-24 (updated 2026-09-07 for the source registry and split transports, and updated 2026-11-02 for the claims model, schema 1.1 with `asi`, the shared registry, activation, and certificate sets)
 - Satisfies: [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-04](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), [S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus), [S07](https://ictu.github.io/GBO-PSA/main/capabilities/#s07-gegevensontsluiting), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
-- Deliberation: [F-57](../traceability/findings.md#f-57), [F-58](../traceability/findings-closed.md#f-58), [SL-46](../traceability/increments.md#sl-46), [docs/source-onboarding.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/source-onboarding.md), [docs/source-metadata-cache.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/source-metadata-cache.md)
-- Implemented in: [eudi-adapter reconcile command](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/reconcile_command.go), [source registry backend](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_backend.go), shared registry module [services/source-registry](https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/source-registry) (`onboarding`, `postgresregistry`, `asisnapshot`), [gbo-source-metadata-v1 schema](https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-source-metadata-v1.schema.json), certificate set per source in [issuance_config.go#L159-L180](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L159-L180), ASIP reader in [asi-provider/main.go#L101](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L101)
+- Deliberation: [F-57](../traceability/findings.md#f-57), [F-58](../traceability/findings-closed.md#f-58)
 
 ## Context and problem statement
 
@@ -18,7 +17,7 @@ transport contract alone must not be enough to take a source into use
 PSA S10 leaves the content and the interface of the source-specific GBO
 configuration open. The following mechanism (publish, validate, activate,
 roll back) is a GBO design decision. The document format
-`gbo-source-metadata-v1` is the proposal of the demo for that open S10
+`gbo-source-metadata-v1` is a proposal for that open S10
 decision. It is not a final interface agreement.
 
 ## Decision
@@ -68,8 +67,7 @@ promotion.
 If a configured source has no contracts, it is blocked with
 `METADATA_CONTRACT_NOT_FOUND` or `DATA_CONTRACT_NOT_FOUND`. If the FSC
 Manager is unreachable, the result is `FSC_MANAGER_UNAVAILABLE`. Automatic
-promotion is off by default. Compose and the Helm example turn it on for
-the demo.
+promotion is off by default.
 
 ### Releases
 
@@ -148,14 +146,12 @@ status separately (`transport_authenticated`,
 - An operator can roll back with `activate-source-release --release-id`.
   An auto-promoter that watches the registry keeps that choice while the
   candidate set stays the same.
-- Two deviations from REQ-66 remain
-  ([ICTU/GBO-demo#606](https://github.com/ICTU/GBO-demo/issues/606)):
+- Two deviations from REQ-66 remain:
     - Promotion needs a valid version of every configured source. So one
       broken source stops new releases for all sources.
     - The offer list `/eudi-offers.json` takes the shortest grace of all
       sources and fails for all sources at once.
-- The version rule has no test
-  ([ICTU/GBO-demo#610](https://github.com/ICTU/GBO-demo/issues/610)).
+- The version rule has no test.
 - The origin depends on the authenticated transport and the OIN from the
   certificate set. The document itself is not signed.
 - With the `file` transport, the operator maintains the description
@@ -164,8 +160,7 @@ status separately (`transport_authenticated`,
   `expires_at` makes it temporary. The exception needs recorded consent of
   the bronhouder
   ([AV-08](../requirements/admission.md#av-08),
-  [F-71](../traceability/findings.md#f-71)). The demo does not record that
-  consent.
+  [F-71](../traceability/findings.md#f-71)).
 - If the GraphQL service of a source is already on FSC, the source can be
   onboarded before it publishes `/.well-known/gbo`. The data call stays
   bound to the contract.
@@ -185,7 +180,7 @@ The following points are open:
   findability ([F-57](../traceability/findings.md#f-57),
   [F-68](../traceability/findings.md#f-68),
   [AV-07](../requirements/admission.md#av-07)).
-- In demo v0.9.0, DvTP does not use the description. The DvTP offer of a
+- DvTP does not use the description. The DvTP offer of a
   source is in the GBO rules. The DvTP scope comes from the demand side
   ([F-74](../traceability/findings.md#f-74)).
 - Who can do the activation action, and how the admission decision is
@@ -213,4 +208,3 @@ The following points are open:
 - Open questions: [Q-17](../traceability/open-questions.md#q-17),
   [Q-19](../traceability/answered-questions.md#q-19),
   [Q-38](../traceability/open-questions.md#q-38)
-- Demo increments: [SL-46](../traceability/increments.md#sl-46)
