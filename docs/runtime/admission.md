@@ -162,15 +162,19 @@ check, but the request policy denies it on every call.
 
 At request time, the provider Manager puts the represented party in the
 `act` claim of the access token. The engine then requires a mandate for
-the represented party and for the granting rule
+the represented party
 ([`engine.rego#L246-L267`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267),
-[ADR-0034](../decisions/0034-integrator-delegation.md)). The engine
+[ADR-0034](../decisions/0034-integrator-delegation.md)). In demo v0.9.0,
+the mandate also names rule IDs, and the engine denies a call under a
+rule that the mandate does not name
+([`engine_test.rego#L699`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699)).
+[PR #807](https://github.com/ICTU/GBO-demo/pull/807) removes the rule IDs ([ICTU/GBO-demo#701](https://github.com/ICTU/GBO-demo/issues/701)). The engine
 decides as follows:
 
 | Situation at request time | Code | Tests (v0.9.0) |
 |---|---|---|
-| Registered integrator, mandate for the represented party and the rule | allow | [`engine_test.rego#L613`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L613) |
-| No mandate for the represented party or the rule | `INTEGRATOR_NOT_REGISTERED` | [`#L621`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621) |
+| Registered integrator, mandate for the represented party | allow | [`engine_test.rego#L613`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L613) |
+| No mandate for the represented party | `INTEGRATOR_NOT_REGISTERED` | [`#L621`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621), [`#L692`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692) |
 | The integrator is suspended | `INTEGRATOR_NOT_REGISTERED` | [`#L706`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L706) |
 | The register is missing from the PDP data | `INTEGRATOR_REGISTER_UNAVAILABLE` in the trace, request code `PIP_UNAVAILABLE`. The consumer sees `ACCESS_DENIED` | [`#L631`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L631) |
 

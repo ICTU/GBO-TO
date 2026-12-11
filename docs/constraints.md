@@ -128,6 +128,13 @@ are:
   "revocation no longer possible". FR-35 describes a register content
   that the design does not use ([F-98](traceability/findings.md#f-98)).
 
+One decision deviates from the text of an FR:
+
+- [Q-12](traceability/answered-questions.md#q-12) records FR-37 as a
+  registration of the integrator per service provider and use case. The
+  mandate of an integrator is per service provider, without the use case
+  ([ADR-0034](decisions/0034-integrator-delegation.md#change-2026-12-11)).
+
 ## Legal and regulatory constraints
 
 The PSA groups its principles by legal framework. The following
