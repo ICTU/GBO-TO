@@ -143,7 +143,7 @@ sequenceDiagram
     BDM-->>IO: Access token, sub = integrator, act.sub = Hypotheek-BV
     IO->>BDI: Body, headers and token
     BDI->>PDP: AuthZEN, subject.id = integrator,<br/>outway_delegator_peer_id = Hypotheek-BV
-    PDP->>PDP: Proof names Hypotheek-BV?<br/>Integrator active and mandated for Hypotheek-BV in DVT0001?
+    PDP->>PDP: Proof names Hypotheek-BV?<br/>Integrator active and mandated for Hypotheek-BV?
     PDP-->>BDI: Allow or deny
     Note over BDI: After an allow, hops 16 to 25 of the main sequence follow
 ```
@@ -152,11 +152,11 @@ The integrator variant differs from the direct call in these hops:
 
 | # | What differs from the direct call |
 |---|---|
-| 1 | The admission register (`dvtp-onboarding-register`) supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and the rules ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
+| 1 | The admission register (`dvtp-onboarding-register`) supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party. In demo v0.9.0, it also names rule IDs ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06), [ADR-0034](../decisions/0034-integrator-delegation.md#change-2026-12-11)) |
 | 2 | `integrator-backend` is the consumer backend behind the own Outway of the integrator (peer `…1100`). The proof is the proof that the portal gave to Hypotheek-BV |
 | 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager puts the delegator in `act.sub`. This is the reverse of RFC 8693 ([`integrator.md#L61-L67`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md#L61-L67)) |
 | 6 | The Inway maps the delegator to `subject.attributes.outway_delegator_peer_id`. The policy reads that field and does not read the claim |
-| 7 | The consent binds the represented party. This is the delegator, or else `subject.id` ([`lib.rego#L62-L72`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72)). Every delegated call also needs a mandate for that party and the granting rule ([`engine.rego#L253-L266`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266)) |
+| 7 | The consent binds the represented party. This is the delegator, or else `subject.id` ([`lib.rego#L62-L72`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72)). Every delegated call also needs a mandate for that party ([`engine.rego#L253-L266`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266)) |
 
 At the source, the source gateway and the source log the integrator as
 `foreignOperation.processor`. The LDV record has no field for "on behalf
@@ -275,7 +275,7 @@ The error paths have these triggers and codes:
 | The consumer omits the proof | `FIELD_NOT_PERMITTED` | PID regime: `PID_NOT_PRESENT` (placeholder) or `ACTOR_NOT_ALLOWED` (literal BSN) | [`engine_test.rego#L341-L355`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L341-L355), disjoint actors [`#L371`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L371) |
 | The mapper cannot build a complete field list | `COVERAGE_UNVERIFIABLE <subcode>` (`INVALID_QUERY` gives `FIELD_NOT_PERMITTED`) | The same code and subcode | [`engine_test.rego#L117-L129`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L117-L129), [`appendix_a_test.rego#L214-L219`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/appendix_a_test.rego#L214-L219) |
 | A mutation or a subscription | `OPERATION_NOT_SUPPORTED` | `OPERATION_NOT_SUPPORTED` | [`appendix_a_test.rego#L221-L225`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/appendix_a_test.rego#L221-L225) |
-| A delegated call without a mandate for this party and rule, or from a suspended integrator | `FIELD_NOT_PERMITTED` | `INTEGRATOR_NOT_REGISTERED` | [`engine_test.rego#L621-L629`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621-L629), [`#L692-L711`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L711) |
+| A delegated call without a mandate for this party, or from a suspended integrator | `FIELD_NOT_PERMITTED` | `INTEGRATOR_NOT_REGISTERED` | [`engine_test.rego#L621-L629`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621-L629), [`#L692-L711`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L711) |
 | A delegated call while the admission register is not available | `ACCESS_DENIED` | `PIP_UNAVAILABLE`, trace `INTEGRATOR_REGISTER_UNAVAILABLE` | [`engine_test.rego#L631-L642`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L631-L642) |
 | After the allow: the proof has no value of the asked form for this source (a source not on the BSN authorization list has no VI) | HTTP 400 `the subject of the consent could not be filled in` | Source gateway log `subject substitution failed` (`ErrNoValue`), LDV decryption record with an error status | [`substitution_test.go#L186`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L186) |
 | After the allow: BSNk made the value for a different party | HTTP 400, with the message of the preceding row | `ErrRecipient` | [`substitution_test.go#L112`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L112), [`#L234`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L234) |

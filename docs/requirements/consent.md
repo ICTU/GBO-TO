@@ -481,18 +481,19 @@ change between the review commit `819f3eb` and `v0.9.0`.
 > check the consent against the party that makes the connection.
 
 > The connecting party MUST have a registered mandate for that
-> service provider and that use. If there is no mandate, the request MUST be
-> denied. A mandate MUST have a validity. Outside that validity, a request
-> MUST be denied as if there is no mandate.
+> service provider. A mandate MUST name the represented service provider.
+> It MUST NOT name a use case, a data set, or a policy rule. If there is
+> no mandate, the request MUST be denied. A mandate MUST have a validity.
+> Outside that validity, a request MUST be denied as if there is no
+> mandate.
 
 > A contract in which a party connects on behalf of another party MAY come
 > into force only if that representation is registered.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent for service provider X, and integrator registered for X and this rule | allowed |
+| 1 | Consent for service provider X, and integrator registered for X | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
-| 3 | Integrator registered only for another rule | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal: not built)* |
 | 6 | The admission register delivers no data | denied: `INTEGRATOR_REGISTER_UNAVAILABLE` |
@@ -500,6 +501,8 @@ change between the review commit `819f3eb` and `v0.9.0`.
 | 8 | No registration of the representation | contract stays proposed: `DELEGATION_NOT_REGISTERED` |
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
 | 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
+| 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
+| 12 | Integrator registered for X, and the request falls under any rule of the source | the consent and the rule decide. The mandate adds no reason to deny *(built in [PR #807](https://github.com/ICTU/GBO-demo/pull/807), in no demo release)* |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -515,7 +518,9 @@ change between the review commit `819f3eb` and `v0.9.0`.
           "als een actor namens een andere partij handelt, gebruikt de
           autorisatiebeslissing zowel de handelende actor als de
           vertegenwoordigde partij", and "rol, reikwijdte en geldigheid van de
-          bevoegdheid").
+          bevoegdheid"). The scope of the authority is the scope of the
+          represented service provider
+          ([ADR 0034](../decisions/0034-integrator-delegation.md#change-2026-12-11)).
         - [PSA S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
           (a technical intermediary for transport or connectivity only gets no
           authority from that role to act on behalf of another party:
@@ -526,6 +531,11 @@ change between the review commit `819f3eb` and `v0.9.0`.
           reikwijdte en geldigheid").
         - Tightened: the requirement also applies when the contract comes into
           force.
+        - Changed on December 11, 2026: the mandate names no use case and no
+          rule ([ICTU/GBO-demo#701](https://github.com/ICTU/GBO-demo/issues/701),
+          [ADR 0034](../decisions/0034-integrator-delegation.md#change-2026-12-11)).
+          Case 3 covered an integrator that is registered only for another
+          rule. That case is removed.
     - **Addressee**: GBO-delivered component: the reference policy for
       requests and contracts, and the admission register with the mandates.
       Interface agreement: the FSC delegation
@@ -548,6 +558,12 @@ change between the review commit `819f3eb` and `v0.9.0`.
           [`dvt0001_test.rego#L113-L126`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L113-L126),
           and
           [`autosign_test.rego#L171-L203`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L171-L203).
+        - In demo v0.9.0, a mandate also names rule IDs, and the engine
+          denies a call under a rule that the mandate does not name
+          ([`engine_test.rego#L699-L704`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699-L704)).
+          [PR #807](https://github.com/ICTU/GBO-demo/pull/807) removes the
+          rule IDs and adds the test for case 12. That change is in no demo
+          release.
     - **Related**: [REQ-61](admission.md#req-61), [REQ-68](#req-68),
       [REQ-110](admission.md#req-110), [AV-06](admission.md#av-06),
       [F-56](../traceability/findings-closed.md#f-56),
@@ -561,6 +577,11 @@ change between the review commit `819f3eb` and `v0.9.0`.
           delegator, it is the subject ID of the caller.
         - The mandates are in the admission register and reach the PDP as
           `acts_for`.
+        - The mandate does not limit which data the integrator can ask for.
+          The consent proof of the represented party and the registered data
+          sets of that party limit the data. A narrower assignment to the
+          integrator is in the processing agreement
+          ([AV-06](admission.md#av-06)).
         - [Q-46](../traceability/open-questions.md#q-46) asks whether the
           integrator also belongs in the proof, or whether the mandate in the
           register is sufficient.

@@ -594,12 +594,14 @@ Each risk belongs to one group:
   deviates from RFC 8693. The route itself is built (opt-in) and has three
   parts ([ADR-0034](decisions/0034-integrator-delegation.md)):
     - an FSC delegated grant
-    - a mandate per integrator, provider, and rule in the admission
-      register
+    - a mandate per integrator and provider in the admission register
     - a consent that binds the represented party.
 - **Impact**: A mandate stays valid until someone removes it. It is not
   set who admits integrators and on which terms
-  ([AV-06](requirements/admission.md#av-06)).
+  ([AV-06](requirements/admission.md#av-06)). The design does not enforce
+  a narrower assignment to the integrator. The processing agreement
+  limits it
+  ([ADR-0034](decisions/0034-integrator-delegation.md#change-2026-12-11)).
 - **Follow-up**: Three items are open: mandate validity, the governance
   of admission ([Q-74](traceability/open-questions.md#q-74)), and a
   change log for admissions

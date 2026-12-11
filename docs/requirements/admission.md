@@ -428,7 +428,7 @@ on one of these groups:
 > An integrator SHOULD be admitted separately, with its own organization
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
-> SHOULD have a registration for each service provider and use case.
+> SHOULD have a registration for each service provider that it acts for.
 
 - **Status**: candidate
 
@@ -443,6 +443,12 @@ on one of these groups:
           [B-19](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister).
         - [F-73](../traceability/findings-closed.md#f-73).
         - [ICTU/GBO-demo#379](https://github.com/ICTU/GBO-demo/issues/379).
+        - Changed on December 11, 2026: the registration is per service
+          provider, without the use case ([ICTU/GBO-demo#701](https://github.com/ICTU/GBO-demo/issues/701),
+          [ADR 0034](../decisions/0034-integrator-delegation.md#change-2026-12-11)).
+          [Q-12](../traceability/answered-questions.md#q-12) records FR-37
+          v0.9 with the use case. The design follows the decision
+          ([Constraints](../constraints.md)).
     - **Related**: [REQ-106](consent.md#req-106) (the technical side: binding
       and mandate), [REQ-61](admission.md#req-61),
       [ADR 0034](../decisions/0034-integrator-delegation.md)

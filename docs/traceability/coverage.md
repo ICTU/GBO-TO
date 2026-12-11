@@ -526,7 +526,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-101](../requirements/asi.md#req-101) | ready for review | test | 4 |
 | [REQ-102](../requirements/asi.md#req-102) | ready for review | test | 4 |
 | [REQ-103](../requirements/asi.md#req-103) | draft | test | 5 |
-| [REQ-106](../requirements/consent.md#req-106) | ready for review | test | 10 |
+| [REQ-106](../requirements/consent.md#req-106) | ready for review | test | 11 |
 | [REQ-107](../requirements/consent.md#req-107) | ready for review | test | 5 |
 | [REQ-108](../requirements/consent.md#req-108) | ready for review | test | 4 |
 | [REQ-109](../requirements/consent.md#req-109) | ready for review | test | 5 |
