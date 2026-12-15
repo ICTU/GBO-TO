@@ -90,5 +90,5 @@ The decision has four parts:
 
 - Requirements: [REQ-106](../requirements/consent.md#req-106), [REQ-48](../requirements/authorization.md#req-48), [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-110](../requirements/admission.md#req-110), [AV-06](../requirements/admission.md#av-06)
 - Findings: [F-20](../traceability/findings-closed.md#f-20) (closed), [F-73](../traceability/findings-closed.md#f-73) (closed)
-- Open questions: [Q-12](../traceability/answered-questions.md#q-12) (answered), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-68](../traceability/open-questions.md#q-68) (open)
+- Open questions: [Q-12](../traceability/answered-questions.md#q-12) (answered), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-94](../traceability/open-questions.md#q-94) (open)
 - Demo increments: none
