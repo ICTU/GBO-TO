@@ -965,10 +965,10 @@ Forum, options, working assumption and links: [issue #175](https://github.com/IC
 - **Status**: open
 
 An integrator acts for a service provider with a mandate in the admission
-register ([REQ-106](../requirements/consent.md#req-106)). PSA S05 asks for
-the scope of that authority, and REQ-106 and
-[AV-06](../requirements/admission.md#av-06) read it as a use. A policy rule
-ID belongs to one source and cannot be that shared unit. The options are a
+register ([REQ-106](../requirements/consent.md#req-106),
+[AV-06](../requirements/admission.md#av-06)). PSA S05 asks for the scope
+of that authority. A policy rule ID belongs to one source, so different
+sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
 for a use case. The working assumption is a mandate for the service provider
 only, with any narrower assignment in the processing agreement.

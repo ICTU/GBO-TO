@@ -234,11 +234,11 @@ decides each data field of the field list separately, in these steps:
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.
 4. Every delegated call needs an integrator mandate for the represented
-   party
+   party. The scope of the mandate is open in
+   [Q-94](../traceability/open-questions.md#q-94).
+   In demo v0.9.0, the engine also checks the granting rule
    ([`engine.rego#L246-L267`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267)).
    The engine adds this check to every rule. No rule can leave it out.
-   In demo v0.9.0, the mandate also names the granting rule
-   ([ADR-0034](../decisions/0034-integrator-delegation.md#change-2026-12-11)).
 5. For each field, the first bound rule without reasons grants the field
    ([`engine.rego#L269-L306`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L269-L306)).
 6. The engine allows the request only if it allows every data field.

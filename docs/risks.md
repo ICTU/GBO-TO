@@ -588,24 +588,26 @@ Each risk belongs to one group:
 
 ### R18: Integrator mandates have no validity and no governance {#r18}
 
-- **Risk**: Three points of the integrator route are open. A mandate has
-  no validity period, and the integrator is not in the proof
+- **Risk**: In demo v0.9.0, a mandate has no validity period. The proof
+  does not name the integrator
   ([Q-46](traceability/open-questions.md#q-46)). The upstream `act.sub`
-  deviates from RFC 8693. The route itself is built (opt-in) and has three
+  deviates from RFC 8693. The opt-in route has three
   parts ([ADR-0034](decisions/0034-integrator-delegation.md)):
     - an FSC delegated grant
-    - a mandate per integrator and provider in the admission register
+    - a mandate per integrator, provider, and rule in the admission
+      register
     - a consent that binds the represented party.
 - **Impact**: A mandate stays valid until someone removes it. It is not
   set who admits integrators and on which terms
-  ([AV-06](requirements/admission.md#av-06)). The design does not enforce
-  a narrower assignment to the integrator. The processing agreement
-  limits it
-  ([ADR-0034](decisions/0034-integrator-delegation.md#change-2026-12-11)).
-- **Follow-up**: Three items are open: mandate validity, the governance
-  of admission ([Q-74](traceability/open-questions.md#q-74)), and a
-  change log for admissions
-  ([REQ-123](requirements/admission.md#req-123)).
+  ([AV-06](requirements/admission.md#av-06)).
+  Under the working assumption in [Q-94](traceability/open-questions.md#q-94),
+  the mandate covers the service provider. An integrator hired for one
+  service can use consents for other services of that provider.
+  The processing agreement sets any narrower limits.
+- **Follow-up**: Mandate scope ([Q-94](traceability/open-questions.md#q-94)),
+  validity, admission governance ([Q-74](traceability/open-questions.md#q-74)),
+  and a change log for admissions
+  ([REQ-123](requirements/admission.md#req-123)) remain open.
 - **Related**: [F-73](traceability/findings-closed.md#f-73) (closed),
   [REQ-106](requirements/consent.md#req-106),
   [Q-12](traceability/answered-questions.md#q-12).
