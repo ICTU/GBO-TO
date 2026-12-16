@@ -571,6 +571,7 @@ change between the review commit `819f3eb` and `v0.9.0`.
       [Q-12](../traceability/answered-questions.md#q-12),
       [Q-46](../traceability/open-questions.md#q-46),
       [Q-68](../traceability/open-questions.md#q-68),
+      [Q-94](../traceability/open-questions.md#q-94),
       [ADR 0034](../decisions/0034-integrator-delegation.md).
     - **Notes**:
         - The represented party is the FSC delegator. If there is no
@@ -1161,7 +1162,8 @@ the request ([ICTU/GBO-demo#427](https://github.com/ICTU/GBO-demo/issues/427)).
       [Q-53](../traceability/open-questions.md#q-53),
       [Q-59](../traceability/open-questions.md#q-59),
       [Q-60](../traceability/open-questions.md#q-60),
-      [Q-69](../traceability/open-questions.md#q-69).
+      [Q-69](../traceability/open-questions.md#q-69),
+      [Q-95](../traceability/open-questions.md#q-95).
     - **Notes**:
         - With these checks, a forged request can lead only to a consent to
           the real consumer, with the right name. The return also goes only to

@@ -959,3 +959,33 @@ only a sealed subject identifier to query the source again, or nothing.
 There is no working assumption yet.
 
 Forum, options, working assumption and links: [issue #175](https://github.com/ICTU/GBO-TO/issues/175).
+
+### Q-94: What is the scope of an integrator's mandate: the service provider, a service, or a use case? {#q-94}
+
+- **Status**: open
+
+An integrator acts for a service provider with a mandate in the admission
+register ([REQ-106](../requirements/consent.md#req-106)). PSA S05 asks for
+the scope of that authority, and REQ-106 and
+[AV-06](../requirements/admission.md#av-06) read it as a use. A policy rule
+ID belongs to one source and cannot be that shared unit. The options are a
+mandate for the service provider only, for one or more of its services, or
+for a use case. The working assumption is a mandate for the service provider
+only, with any narrower assignment in the processing agreement.
+
+Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).
+
+### Q-95: What happens to a running consent when its data set is no longer registered for the service? {#q-95}
+
+- **Status**: open
+
+If the registration names the data sets of a service, the consent facility
+checks a request against it once, at the start
+([REQ-111](../requirements/consent.md#req-111)). A registration can change
+later, while consents that name the data set are still valid. For a
+suspended consumer, [REQ-110](../requirements/admission.md#req-110) stops
+the data and leaves the consent unchanged. Nothing says the same for a data
+set that leaves the registration. The working assumption is that the
+consent facility no longer renews the proof of such a consent.
+
+Forum, options, working assumption and links: [issue #179](https://github.com/ICTU/GBO-TO/issues/179).
