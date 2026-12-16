@@ -5601,11 +5601,9 @@ path, only the status of the register MUST be reachable.</p>
 decision MUST check the consent against the represented party. It MUST NOT
 check the consent against the party that makes the connection.</p>
 <p>The connecting party MUST have a registered mandate for that
-service provider. A mandate MUST name the represented service provider.
-It MUST NOT name a use case, a data set, or a policy rule. If there is
-no mandate, the request MUST be denied. A mandate MUST have a validity.
-Outside that validity, a request MUST be denied as if there is no
-mandate.</p>
+service provider. If there is no mandate, the request MUST be denied.
+A mandate MUST have a validity. Outside that validity, a request MUST
+be denied as if there is no mandate.</p>
 <p>A contract in which a party connects on behalf of another party MAY come
 into force only if that representation is registered.</p>
 </blockquote>
@@ -5620,7 +5618,7 @@ into force only if that representation is registered.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Consent for service provider X, and integrator registered for X</td>
+<td>Consent for service provider X, and integrator with a valid mandate for X</td>
 <td>allowed</td>
 </tr>
 <tr>
@@ -5668,11 +5666,6 @@ into force only if that representation is registered.</p>
 <td>Integrator registered only for another service provider</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
-<tr>
-<td>12</td>
-<td>Integrator registered for X, and the request falls under any rule of the source</td>
-<td>the consent and the rule decide. The mandate adds no reason to deny <em>(built in <a href="https://github.com/ICTU/GBO-demo/pull/807">PR #807</a>, in no demo release)</em></td>
-</tr>
 </tbody>
 </table>
 <ul>
@@ -5691,9 +5684,7 @@ into force only if that representation is registered.</p>
   "als een actor namens een andere partij handelt, gebruikt de
   autorisatiebeslissing zowel de handelende actor als de
   vertegenwoordigde partij", and "rol, reikwijdte en geldigheid van de
-  bevoegdheid"). The scope of the authority is the scope of the
-  represented service provider
-  (<a href="../../decisions/0034-integrator-delegation/#change-2026-12-11">ADR 0034</a>).</li>
+  bevoegdheid").</li>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
   (a technical intermediary for transport or connectivity only gets no
   authority from that role to act on behalf of another party:
@@ -5704,11 +5695,6 @@ into force only if that representation is registered.</p>
   reikwijdte en geldigheid").</li>
 <li>Tightened: the requirement also applies when the contract comes into
   force.</li>
-<li>Changed on December 11, 2026: the mandate names no use case and no
-  rule (<a href="https://github.com/ICTU/GBO-demo/issues/701">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#701</a>,
-  <a href="../../decisions/0034-integrator-delegation/#change-2026-12-11">ADR 0034</a>).
-  Case 3 covered an integrator that is registered only for another
-  rule. That case is removed.</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy for
@@ -5717,15 +5703,19 @@ into force only if that representation is registered.</p>
   (<code>DelegatedServiceConnectionGrant</code>). Nothing changes for the consent
   components, because the proof already binds the service provider
   (<a href="#req-68">REQ-68</a>).</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/379">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#379</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/464">PR #464</a>. The demo builds
-  this as an opt-in path (<code>make demo-integrator</code>, documented in
+<li><strong>Evidence</strong>: Demo v0.9.0 offers this as an opt-in path
+  (<code>make demo-integrator</code>, documented in
   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md"><code>integrator.md</code></a>).
   Code and tests:<ul>
 <li>The represented party is in
   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L55-L72"><code>lib.rego#L55-L72</code></a>.</li>
-<li>The mandate is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>.</li>
+<li>In demo v0.9.0, the
+  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267">engine</a>
+  checks both the represented party and the granting rule.
+  The tests cover a mandate for
+  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L697">another provider</a>
+  and a mandate for
+  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699-L704">another rule</a>.</li>
 <li>The contract is in
   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L119-L139"><code>autosign.rego#L119-L139</code></a>.</li>
 <li>The tests are in
@@ -5733,12 +5723,6 @@ into force only if that representation is registered.</p>
   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L113-L126"><code>dvt0001_test.rego#L113-L126</code></a>,
   and
   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L171-L203"><code>autosign_test.rego#L171-L203</code></a>.</li>
-<li>In demo v0.9.0, a mandate also names rule IDs, and the engine
-  denies a call under a rule that the mandate does not name
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699-L704"><code>engine_test.rego#L699-L704</code></a>).
-  <a href="https://github.com/ICTU/GBO-demo/pull/807">PR #807</a> removes the
-  rule IDs and adds the test for case 12. That change is in no demo
-  release.</li>
 </ul>
 </li>
 <li><strong>Related</strong>: <a href="../admission/#req-61">REQ-61</a>, <a href="#req-68">REQ-68</a>,
@@ -5748,17 +5732,17 @@ into force only if that representation is registered.</p>
   <a href="../../traceability/answered-questions/#q-12">Q-12</a>,
   <a href="../../traceability/open-questions/#q-46">Q-46</a>,
   <a href="../../traceability/open-questions/#q-68">Q-68</a>,
+  <a href="../../traceability/open-questions/#q-94">Q-94</a>,
   <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The represented party is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. If there is no
   delegator, it is the subject ID of the caller.</li>
 <li>The mandates are in the admission register and reach the <abbr title="Policy Decision Point">PDP</abbr> as
   <code>acts_for</code>.</li>
-<li>The mandate does not limit which data the integrator can ask for.
-  The consent proof of the represented party and the registered data
-  sets of that party limit the data. A narrower assignment to the
-  integrator is in the processing agreement
-  (<a href="../admission/#av-06">AV-06</a>).</li>
+<li><a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope
+  of the mandate open. The working assumption is that the mandate
+  names only the service provider. The processing agreement sets
+  any narrower limits on the assignment.</li>
 <li><a href="../../traceability/open-questions/#q-46">Q-46</a> asks whether the
   integrator also belongs in the proof, or whether the mandate in the
   register is sufficient.</li>
@@ -6607,7 +6591,8 @@ differs from the registration.</p>
   <a href="../../traceability/open-questions/#q-53">Q-53</a>,
   <a href="../../traceability/open-questions/#q-59">Q-59</a>,
   <a href="../../traceability/open-questions/#q-60">Q-60</a>,
-  <a href="../../traceability/open-questions/#q-69">Q-69</a>.</li>
+  <a href="../../traceability/open-questions/#q-69">Q-69</a>,
+  <a href="../../traceability/open-questions/#q-95">Q-95</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>With these checks, a forged request can lead only to a consent to
   the real consumer, with the right name. The return also goes only to

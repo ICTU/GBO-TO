@@ -4860,7 +4860,10 @@ numbers refer to the steps of the sequence:</p>
 under <abbr title="Federated Service Connectivity">FSC</abbr> delegation (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>,
 <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md"><code>integrator.md</code></a>).
 The demo runs this variant opt-in with <code>make demo-integrator</code>. The consent
-stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
+stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).
+The sequence shows the rule check in demo v0.9.0.
+<a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope of the
+mandate open.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
@@ -4882,7 +4885,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
     BDM--&gt;&gt;IO: Access token, sub = integrator, act.sub = Hypotheek-BV
     IO-&gt;&gt;BDI: Body, headers and token
     BDI-&gt;&gt;PDP: AuthZEN, subject.id = integrator,&lt;br/&gt;outway_delegator_peer_id = Hypotheek-BV
-    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV?
+    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV in DVT0001?
     PDP--&gt;&gt;BDI: Allow or deny
     Note over BDI: After an allow, hops 16 to 25 of the main sequence follow</div>
 <p>The integrator variant differs from the direct call in these hops:</p>
@@ -4896,7 +4899,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>The admission register (<code>dvtp-onboarding-register</code>) supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party. In demo v0.9.0, it also names rule IDs (<a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../decisions/0034-integrator-delegation/#change-2026-12-11">ADR-0034</a>)</td>
+<td>The admission register (<code>dvtp-onboarding-register</code>) supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and the rules (<a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -4912,7 +4915,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
 </tr>
 <tr>
 <td>7</td>
-<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72"><code>lib.rego#L62-L72</code></a>). Every delegated call also needs a mandate for that party (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266"><code>engine.rego#L253-L266</code></a>)</td>
+<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72"><code>lib.rego#L62-L72</code></a>). Every delegated call also needs a mandate for that party and the granting rule (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266"><code>engine.rego#L253-L266</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -5134,7 +5137,7 @@ The error paths have these triggers and codes:</p>
 <td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/appendix_a_test.rego#L221-L225"><code>appendix_a_test.rego#L221-L225</code></a></td>
 </tr>
 <tr>
-<td>A delegated call without a mandate for this party, or from a suspended integrator</td>
+<td>A delegated call without a mandate for this party and rule, or from a suspended integrator</td>
 <td><code>FIELD_NOT_PERMITTED</code></td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
 <td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621-L629"><code>engine_test.rego#L621-L629</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L711"><code>#L692-L711</code></a></td>

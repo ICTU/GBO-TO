@@ -4865,13 +4865,6 @@ are:</p>
   "revocation no longer possible". FR-35 describes a register content
   that the design does not use (<a href="#traceability-findings-f-98">F-98</a>).</li>
 </ul>
-<p>One decision deviates from the text of an FR:</p>
-<ul>
-<li><a href="#traceability-answered-questions-q-12">Q-12</a> records FR-37 as a
-  registration of the integrator per service provider and use case. The
-  mandate of an integrator is per service provider, without the use case
-  (<a href="#decisions-0034-integrator-delegation-change-2026-12-11">ADR-0034</a>).</li>
-</ul>
 <h2 id="constraints-legal-and-regulatory-constraints">Legal and regulatory constraints<a class="headerlink" href="#constraints-legal-and-regulatory-constraints" title="Permanent link">&para;</a></h2>
 <p>The PSA groups its principles by legal framework. The following
 frameworks constrain this design:</p>
@@ -12853,7 +12846,10 @@ numbers refer to the steps of the sequence:</p>
 under <abbr title="Federated Service Connectivity">FSC</abbr> delegation (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>,
 <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md"><code>integrator.md</code></a>).
 The demo runs this variant opt-in with <code>make demo-integrator</code>. The consent
-stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
+stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).
+The sequence shows the rule check in demo v0.9.0.
+<a href="#traceability-open-questions-q-94">Q-94</a> leaves the scope of the
+mandate open.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
@@ -12875,7 +12871,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
     BDM--&gt;&gt;IO: Access token, sub = integrator, act.sub = Hypotheek-BV
     IO-&gt;&gt;BDI: Body, headers and token
     BDI-&gt;&gt;PDP: AuthZEN, subject.id = integrator,&lt;br/&gt;outway_delegator_peer_id = Hypotheek-BV
-    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV?
+    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV in DVT0001?
     PDP--&gt;&gt;BDI: Allow or deny
     Note over BDI: After an allow, hops 16 to 25 of the main sequence follow</div>
 <p>The integrator variant differs from the direct call in these hops:</p>
@@ -12889,7 +12885,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>The admission register (<code>dvtp-onboarding-register</code>) supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party. In demo v0.9.0, it also names rule IDs (<a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-admission-av-06">AV-06</a>, <a href="#decisions-0034-integrator-delegation-change-2026-12-11">ADR-0034</a>)</td>
+<td>The admission register (<code>dvtp-onboarding-register</code>) supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and the rules (<a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-admission-av-06">AV-06</a>)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -12905,7 +12901,7 @@ stays a consent to the consumer (Hypotheek-BV, peer <code>…0300</code>).</p>
 </tr>
 <tr>
 <td>7</td>
-<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72"><code>lib.rego#L62-L72</code></a>). Every delegated call also needs a mandate for that party (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266"><code>engine.rego#L253-L266</code></a>)</td>
+<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72"><code>lib.rego#L62-L72</code></a>). Every delegated call also needs a mandate for that party and the granting rule (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L266"><code>engine.rego#L253-L266</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -13127,7 +13123,7 @@ The error paths have these triggers and codes:</p>
 <td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/appendix_a_test.rego#L221-L225"><code>appendix_a_test.rego#L221-L225</code></a></td>
 </tr>
 <tr>
-<td>A delegated call without a mandate for this party, or from a suspended integrator</td>
+<td>A delegated call without a mandate for this party and rule, or from a suspended integrator</td>
 <td><code>FIELD_NOT_PERMITTED</code></td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
 <td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621-L629"><code>engine_test.rego#L621-L629</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L711"><code>#L692-L711</code></a></td>
@@ -15444,14 +15440,11 @@ The input does not say which party delegates. The check refuses a third
 counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.</p>
 <p>At request time, the provider Manager puts the represented party in the
-<code>act</code> claim of the access token. The engine then requires a mandate for
-the represented party
+<code>act</code> claim of the access token. <a href="#traceability-open-questions-q-94">Q-94</a>
+leaves the scope of the mandate open. In demo v0.9.0, the engine requires
+a mandate for the represented party and for the granting rule
 (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>,
-<a href="#decisions-0034-integrator-delegation">ADR-0034</a>). In demo v0.9.0,
-the mandate also names rule IDs, and the engine denies a call under a
-rule that the mandate does not name
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699"><code>engine_test.rego#L699</code></a>).
-<a href="https://github.com/ICTU/GBO-demo/pull/807">PR #807</a> removes the rule IDs (<a href="https://github.com/ICTU/GBO-demo/issues/701">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#701</a>). The engine
+<a href="#decisions-0034-integrator-delegation">ADR-0034</a>). The engine
 decides as follows:</p>
 <table>
 <thead>
@@ -15463,14 +15456,14 @@ decides as follows:</p>
 </thead>
 <tbody>
 <tr>
-<td>Registered integrator, mandate for the represented party</td>
+<td>Registered integrator, mandate for the represented party and the rule</td>
 <td>allow</td>
 <td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L613"><code>engine_test.rego#L613</code></a></td>
 </tr>
 <tr>
-<td>No mandate for the represented party</td>
+<td>No mandate for the represented party or the rule</td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621"><code>#L621</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692"><code>#L692</code></a></td>
+<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621"><code>#L621</code></a></td>
 </tr>
 <tr>
 <td>The integrator is suspended</td>
@@ -17577,11 +17570,11 @@ decides each data field of the field list separately, in these steps:</p>
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.</li>
 <li>Every delegated call needs an integrator mandate for the represented
-   party
+   party. The scope of the mandate is open in
+   <a href="#traceability-open-questions-q-94">Q-94</a>.
+   In demo v0.9.0, the engine also checks the granting rule
    (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>).
-   The engine adds this check to every rule. No rule can leave it out.
-   In demo v0.9.0, the mandate also names the granting rule
-   (<a href="#decisions-0034-integrator-delegation-change-2026-12-11">ADR-0034</a>).</li>
+   The engine adds this check to every rule. No rule can leave it out.</li>
 <li>For each field, the first bound rule without reasons grants the field
    (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L269-L306"><code>engine.rego#L269-L306</code></a>).</li>
 <li>The engine allows the request only if it allows every data field.</li>
@@ -18148,7 +18141,9 @@ citizen is (<a href="#traceability-findings-f-76">F-76</a>).</p>
 only the represented party, which is the consumer. The integrator needs
 its own mandate for each consumer in the admission register
 (<a href="#requirements-consent-req-106">REQ-106</a>). If this mandate is
-absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.</p>
+absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.
+<a href="#traceability-open-questions-q-94">Q-94</a> asks whether the mandate
+also names services or a use case.</p>
 <p>It is an open question whether the proof must also bind the integrator
 (<a href="#traceability-open-questions-q-46">Q-46</a>). The working assumption
 is that it does not. If the integrator is in the proof, a change of
@@ -18468,7 +18463,7 @@ the same tags. The tags are in order of sensitivity:</p>
 <ul>
 <li>Requirements: <a href="#requirements-consent-req-10">REQ-10</a>, <a href="#requirements-consent-req-12">REQ-12</a>, <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-pseudonymization-req-20">REQ-20</a>, <a href="#requirements-consent-req-38">REQ-38</a>, <a href="#requirements-consent-req-40">REQ-40</a>, <a href="#requirements-consent-req-68">REQ-68</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-consent-req-76">REQ-76</a>, <a href="#requirements-pseudonymization-req-79">REQ-79</a>, <a href="#requirements-pseudonymization-req-80">REQ-80</a>, <a href="#requirements-pseudonymization-req-82">REQ-82</a>, <a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-consent-req-107">REQ-107</a>, <a href="#requirements-consent-req-109">REQ-109</a>, <a href="#requirements-consent-req-117">REQ-117</a>, <a href="#requirements-consent-req-118">REQ-118</a>, <a href="#requirements-consent-req-120">REQ-120</a>, <a href="#requirements-admission-av-05">AV-05</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a></li>
 <li>Findings: <a href="#traceability-findings-closed-f-11">F-11</a> (closed), <a href="#traceability-findings-f-19">F-19</a> (open), <a href="#traceability-findings-closed-f-61">F-61</a> (closed), <a href="#traceability-findings-f-72">F-72</a> (open), <a href="#traceability-findings-f-76">F-76</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open), <a href="#traceability-findings-f-83">F-83</a> (open), <a href="#traceability-findings-f-97">F-97</a> (open)</li>
-<li>Open questions: <a href="#traceability-answered-questions-q-04">Q-04</a> (answered), <a href="#traceability-answered-questions-q-05">Q-05</a> (answered), <a href="#traceability-open-questions-q-13">Q-13</a> (open), <a href="#traceability-open-questions-q-42">Q-42</a> (open), <a href="#traceability-open-questions-q-43">Q-43</a> (partly answered), <a href="#traceability-open-questions-q-44">Q-44</a> (partly answered), <a href="#traceability-open-questions-q-45">Q-45</a> (open), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-48">Q-48</a> (open), <a href="#traceability-open-questions-q-49">Q-49</a> (open), <a href="#traceability-open-questions-q-51">Q-51</a> (open), <a href="#traceability-open-questions-q-54">Q-54</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-59">Q-59</a> (open), <a href="#traceability-open-questions-q-61">Q-61</a> (open), <a href="#traceability-open-questions-q-62">Q-62</a> (open), <a href="#traceability-open-questions-q-68">Q-68</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-73">Q-73</a> (open), <a href="#traceability-open-questions-q-76">Q-76</a> (open), <a href="#traceability-open-questions-q-77">Q-77</a> (open)</li>
+<li>Open questions: <a href="#traceability-answered-questions-q-04">Q-04</a> (answered), <a href="#traceability-answered-questions-q-05">Q-05</a> (answered), <a href="#traceability-open-questions-q-13">Q-13</a> (open), <a href="#traceability-open-questions-q-42">Q-42</a> (open), <a href="#traceability-open-questions-q-43">Q-43</a> (partly answered), <a href="#traceability-open-questions-q-44">Q-44</a> (partly answered), <a href="#traceability-open-questions-q-45">Q-45</a> (open), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-48">Q-48</a> (open), <a href="#traceability-open-questions-q-49">Q-49</a> (open), <a href="#traceability-open-questions-q-51">Q-51</a> (open), <a href="#traceability-open-questions-q-54">Q-54</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-59">Q-59</a> (open), <a href="#traceability-open-questions-q-61">Q-61</a> (open), <a href="#traceability-open-questions-q-62">Q-62</a> (open), <a href="#traceability-open-questions-q-68">Q-68</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-73">Q-73</a> (open), <a href="#traceability-open-questions-q-76">Q-76</a> (open), <a href="#traceability-open-questions-q-77">Q-77</a> (open), <a href="#traceability-open-questions-q-95">Q-95</a> (open)</li>
 <li>Demo increments: <a href="#traceability-increments-sl-01a">SL-01a</a> (done), <a href="#traceability-increments-sl-01b">SL-01b</a> (blocked), <a href="#traceability-increments-sl-11">SL-11</a> (done), <a href="#traceability-increments-sl-47">SL-47</a> (done), <a href="#traceability-increments-sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="concepts-pseudonymization" heading-number="8.3"><h1 id="concepts-pseudonymization-pseudonymization">Pseudonymization<a class="headerlink" href="#concepts-pseudonymization-pseudonymization" title="Permanent link">&para;</a></h1>
@@ -23103,12 +23098,12 @@ Inway and the source API. The gateway works as follows:</p>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="decisions-0034-integrator-delegation" heading-number="9.2.19"><h1 id="decisions-0034-integrator-delegation-adr-0034-an-integrator-connects-under-fsc-delegation-and-the-consent-binds-the-represented-party">ADR-0034: An integrator connects under <abbr title="Federated Service Connectivity">FSC</abbr> delegation, and the consent binds the represented party<a class="headerlink" href="#decisions-0034-integrator-delegation-adr-0034-an-integrator-connects-under-fsc-delegation-and-the-consent-binds-the-represented-party" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: accepted</li>
-<li>Date: 2026-11-02, changed on 2026-12-11 (<a href="#decisions-0034-integrator-delegation-change-2026-12-11">the mandate names no rule</a>)</li>
+<li>Date: 2026-11-02</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
-<li>Deliberation: <a href="#requirements-consent-req-106">REQ-106</a>, <a href="#traceability-findings-closed-f-20">F-20</a>, <a href="#traceability-findings-closed-f-73">F-73</a>, <a href="#traceability-answered-questions-q-12">Q-12</a>, and demo <a href="https://github.com/ICTU/GBO-demo/issues/379">#379</a>, <a href="https://github.com/ICTU/GBO-demo/pull/464">PR #464</a>, <a href="https://github.com/ICTU/GBO-demo/issues/701">#701</a>, <a href="https://github.com/ICTU/GBO-demo/pull/807">PR #807</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md">docs/integrator.md</a></li>
+<li>Deliberation: <a href="#requirements-consent-req-106">REQ-106</a>, <a href="#traceability-findings-closed-f-20">F-20</a>, <a href="#traceability-findings-closed-f-73">F-73</a>, <a href="#traceability-answered-questions-q-12">Q-12</a>, and <a href="#traceability-open-questions-q-94">Q-94</a></li>
 <li>Implemented in:<ul>
 <li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L62-L72">lib.rego</a>: the acting party and the represented party.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267">engine.rego</a>: the mandate check. In demo v0.9.0, this check also reads the granting rule.</li>
+<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267">engine.rego</a>: the mandate check.</li>
 <li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper.rego#L57-L65">dvtp_helper.rego</a>: the consent binds the represented party.</li>
 <li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L113-L125">autosign.rego</a>: the delegated grant.</li>
 <li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dvtp-onboarding-register/internal/onboarding/service.go#L50-L58">onboarding service.go</a>: <code>integrations</code> and <code>acts_for</code>.</li>
@@ -23138,13 +23133,12 @@ registered it (<a href="#requirements-consent-req-106">REQ-106</a>).</p>
   delegated grant only if the admission register has that integration.
   If not, the decision refuses with <code>DELEGATION_NOT_REGISTERED</code>
   (<a href="#decisions-0015-contract-acceptance-by-policy">ADR-0015</a>).</li>
-<li>Mandate. The admission register records per integrator the consumers
-  that it acts for (<code>integrations</code>, pulled into <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> as <code>acts_for</code>).
-  A mandate names the represented party. It names no use case, no data
-  set, and no policy rule. At request time, every delegated call needs an
-  active integrator with a mandate for the represented party:<ul>
-<li>If the mandate is missing or the integrator is suspended, the
-  engine denies with <code>INTEGRATOR_NOT_REGISTERED</code>.</li>
+<li>Mandate. The admission register records which consumers an integrator
+  represents in <code>integrations</code>. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> reads these mandates as
+  <code>acts_for</code>. At request time, every delegated call needs a mandate for
+  the represented party.<ul>
+<li>If the mandate is missing, the engine denies with
+  <code>INTEGRATOR_NOT_REGISTERED</code>.</li>
 <li>If the register data is missing, the engine denies with
   <code>INTEGRATOR_REGISTER_UNAVAILABLE</code>.</li>
 <li>The engine applies this check to every rule. No rule can leave it
@@ -23155,41 +23149,18 @@ registered it (<a href="#requirements-consent-req-106">REQ-106</a>).</p>
   <abbr title="Federated Service Connectivity">FSC</abbr> delegator, or the calling peer if there is no delegator. The
   consent gives the integrator no mandate.</li>
 </ul>
-<h2 id="decisions-0034-integrator-delegation-change-2026-12-11">Change of December 11, 2026: the mandate names no rule<a class="headerlink" href="#decisions-0034-integrator-delegation-change-2026-12-11" title="Permanent link">&para;</a></h2>
-<p>The decision of November 2, 2026 recorded a mandate per consumer and
-policy rule. Every delegated call needed a mandate for the represented
-party and for the granting rule. This change removes the rule from the
-mandate. It corrects the intended design. It is no demo shortcut.</p>
-<p>The design answers two questions with two registrations:</p>
-<ul>
-<li>Which data can the consumer ask for under consent? The admission
-  register records the data sets per service of the consumer
-  (<a href="https://github.com/ICTU/GBO-demo/issues/701">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#701</a>).
-  The consent portal checks them at the start of a consent request. The
-  source checks that the consent proof belongs to the
-  represented party and covers the requested data.</li>
-<li>Who can represent the consumer? The mandate answers only this
-  question.</li>
-</ul>
-<p>The change has three reasons:</p>
-<ul>
-<li>A rule ID belongs to the policy of one source. The admission register
-  records what the sources share: parties, services, and data sets.</li>
-<li>What an integrator can ask for follows from the consents of the
-  represented party. An integrator gets data only with a consent proof
-  of that party that covers the request.</li>
-<li>An integrator acts as processor for the consumer
-  (<a href="#requirements-admission-av-06">AV-06</a>). A narrower assignment
-  is a matter between those two parties. The processing agreement
-  limits it. Rule IDs in the mandate do not.</li>
-</ul>
-<p><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>
-asks that the decision uses the role, the scope, and the validity of an
-authority to act for another party. The decision still uses the acting
-party and the represented party. The role is processor. The scope of
-the authority is the scope of the represented party itself. The
-validity of a mandate is not built
-(<a href="#requirements-consent-req-106">REQ-106</a>, case 5).</p>
+<h2 id="decisions-0034-integrator-delegation-scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#decisions-0034-integrator-delegation-scope-of-the-mandate" title="Permanent link">&para;</a></h2>
+<p><a href="#traceability-open-questions-q-94">Q-94</a> remains open. The working
+assumption is that the mandate names only the service provider. The
+processing agreement sets any narrower limits on the assignment. Under
+this assumption, the mandate check cannot distinguish between two
+services of the same provider. The source still checks the consent and
+its own policy for each request.</p>
+<p>In demo v0.9.0, the
+<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L261-L267">engine</a>
+also checks the granting rule. Each source defines its own rule IDs.
+The open question is whether the register also needs to name services
+or a use case.</p>
 <h2 id="decisions-0034-integrator-delegation-considered-options">Considered options<a class="headerlink" href="#decisions-0034-integrator-delegation-considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li><abbr title="Federated Service Connectivity">FSC</abbr> delegation plus a mandate in the admission register (chosen).</li>
@@ -23208,22 +23179,6 @@ validity of a mandate is not built
 <ul>
 <li>The integrator gets a separate admission and acts as processor
   (<a href="#requirements-admission-av-06">AV-06</a>).</li>
-<li>The design does not enforce a narrower assignment to the integrator.
-  An integrator with a mandate can use every consent proof of the
-  represented party, at every source where it holds a delegated
-  contract. The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team accepts this consequence. The consumer limits
-  the integrator through the processing agreement, through the
-  delegated contracts that it signs, and through the consent proofs
-  that it hands over.</li>
-<li>The mandate is per consumer.
-  <a href="#traceability-answered-questions-q-12">Q-12</a> records FR-37 v0.9
-  as a registration per service provider and use case. The design
-  follows this decision (<a href="#constraints">Constraints</a>).</li>
-<li>Demo v0.9.0 implements the decision of November 2, 2026. Its
-  <code>integrations</code> entries carry <code>rules</code>, and its engine denies a call
-  under a rule that the mandate does not name. <a href="https://github.com/ICTU/GBO-demo/pull/807">PR #807</a> removes both
-  (<a href="https://github.com/ICTU/GBO-demo/issues/701">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#701</a>). That change is in no demo release. The links to code and
-  tests stay at v0.9.0 until the pin of the TO moves.</li>
 <li>In demo v0.9.0, a mandate has no validity period. It ends only when
   the register entry changes.</li>
 <li>The admission register is also a request-time input, in addition to a
@@ -23237,14 +23192,14 @@ validity of a mandate is not built
   decision admits the pair, but not the direction of the delegation. The
   mandate check at request time closes that gap.</li>
 <li>In the demo, the path is opt-in (<code>make demo-integrator</code>, peer <code>…1100</code>).</li>
-<li>One point is open: can policy read the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the
-  consumer (<a href="#traceability-open-questions-q-68">Q-68</a>)?</li>
+<li><a href="#traceability-open-questions-q-68">Q-68</a> asks whether the policy
+  can read the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the consumer.</li>
 </ul>
 <h2 id="decisions-0034-integrator-delegation-traceability">Traceability<a class="headerlink" href="#decisions-0034-integrator-delegation-traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-authorization-req-48">REQ-48</a>, <a href="#requirements-admission-req-61">REQ-61</a>, <a href="#requirements-admission-req-62">REQ-62</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-av-06">AV-06</a></li>
 <li>Findings: <a href="#traceability-findings-closed-f-20">F-20</a> (closed), <a href="#traceability-findings-closed-f-73">F-73</a> (closed)</li>
-<li>Open questions: <a href="#traceability-answered-questions-q-12">Q-12</a> (answered), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-68">Q-68</a> (open)</li>
+<li>Open questions: <a href="#traceability-answered-questions-q-12">Q-12</a> (answered), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-68">Q-68</a> (open), <a href="#traceability-open-questions-q-94">Q-94</a> (open)</li>
 <li>Demo increments: none</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="decisions-0035-w3c-trace-context" heading-number="9.2.20"><h1 id="decisions-0035-w3c-trace-context-adr-0035-w3c-trace-context-is-the-correlation-key-and-the-fsc-transaction-id-is-recorded-next-to-it">ADR-0035: W3C Trace Context is the correlation key, and the <abbr title="Federated Service Connectivity">FSC</abbr> transaction ID is recorded next to it<a class="headerlink" href="#decisions-0035-w3c-trace-context-adr-0035-w3c-trace-context-is-the-correlation-key-and-the-fsc-transaction-id-is-recorded-next-to-it" title="Permanent link">&para;</a></h1>
@@ -26409,26 +26364,28 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </ul>
 <h3 id="risks-r18">R18: Integrator mandates have no validity and no governance<a class="headerlink" href="#risks-r18" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: Three points of the integrator route are open. A mandate has
-  no validity period, and the integrator is not in the proof
+<li><strong>Risk</strong>: In demo v0.9.0, a mandate has no validity period. The proof
+  does not name the integrator
   (<a href="#traceability-open-questions-q-46">Q-46</a>). The upstream <code>act.sub</code>
-  deviates from RFC 8693. The route itself is built (opt-in) and has three
+  deviates from RFC 8693. The opt-in route has three
   parts (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>):<ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator and provider in the admission register</li>
+<li>a mandate per integrator, provider, and rule in the admission
+  register</li>
 <li>a consent that binds the represented party.</li>
 </ul>
 </li>
 <li><strong>Impact</strong>: A mandate stays valid until someone removes it. It is not
   set who admits integrators and on which terms
-  (<a href="#requirements-admission-av-06">AV-06</a>). The design does not enforce
-  a narrower assignment to the integrator. The processing agreement
-  limits it
-  (<a href="#decisions-0034-integrator-delegation-change-2026-12-11">ADR-0034</a>).</li>
-<li><strong>Follow-up</strong>: Three items are open: mandate validity, the governance
-  of admission (<a href="#traceability-open-questions-q-74">Q-74</a>), and a
-  change log for admissions
-  (<a href="#requirements-admission-req-123">REQ-123</a>).</li>
+  (<a href="#requirements-admission-av-06">AV-06</a>).
+  Under the working assumption in <a href="#traceability-open-questions-q-94">Q-94</a>,
+  the mandate covers the service provider. An integrator hired for one
+  service can use consents for other services of that provider.
+  The processing agreement sets any narrower limits.</li>
+<li><strong>Follow-up</strong>: Mandate scope (<a href="#traceability-open-questions-q-94">Q-94</a>),
+  validity, admission governance (<a href="#traceability-open-questions-q-74">Q-74</a>),
+  and a change log for admissions
+  (<a href="#requirements-admission-req-123">REQ-123</a>) remain open.</li>
 <li><strong>Related</strong>: <a href="#traceability-findings-closed-f-73">F-73</a> (closed),
   <a href="#requirements-consent-req-106">REQ-106</a>,
   <a href="#traceability-answered-questions-q-12">Q-12</a>.</li>
@@ -26834,7 +26791,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 </tr>
 <tr>
 <td>Mandate (<code>acts_for</code>)</td>
-<td>The registration in the admission register that an integrator acts for a consumer. It names no use case, no data set, and no policy rule (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>). The <abbr title="Policy Decision Point">PDP</abbr> reads it at request time.</td>
+<td>The admission register records which consumer an integrator represents. The <abbr title="Policy Decision Point">PDP</abbr> checks the mandate at request time. Its scope is open in <a href="#traceability-open-questions-q-94">Q-94</a>.</td>
 <td>—</td>
 </tr>
 <tr>

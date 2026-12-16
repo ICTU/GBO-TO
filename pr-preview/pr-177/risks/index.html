@@ -5774,26 +5774,28 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </ul>
 <h3 id="r18">R18: Integrator mandates have no validity and no governance<a class="headerlink" href="#r18" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: Three points of the integrator route are open. A mandate has
-  no validity period, and the integrator is not in the proof
+<li><strong>Risk</strong>: In demo v0.9.0, a mandate has no validity period. The proof
+  does not name the integrator
   (<a href="../traceability/open-questions/#q-46">Q-46</a>). The upstream <code>act.sub</code>
-  deviates from RFC 8693. The route itself is built (opt-in) and has three
+  deviates from RFC 8693. The opt-in route has three
   parts (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):<ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator and provider in the admission register</li>
+<li>a mandate per integrator, provider, and rule in the admission
+  register</li>
 <li>a consent that binds the represented party.</li>
 </ul>
 </li>
 <li><strong>Impact</strong>: A mandate stays valid until someone removes it. It is not
   set who admits integrators and on which terms
-  (<a href="../requirements/admission/#av-06">AV-06</a>). The design does not enforce
-  a narrower assignment to the integrator. The processing agreement
-  limits it
-  (<a href="../decisions/0034-integrator-delegation/#change-2026-12-11">ADR-0034</a>).</li>
-<li><strong>Follow-up</strong>: Three items are open: mandate validity, the governance
-  of admission (<a href="../traceability/open-questions/#q-74">Q-74</a>), and a
-  change log for admissions
-  (<a href="../requirements/admission/#req-123">REQ-123</a>).</li>
+  (<a href="../requirements/admission/#av-06">AV-06</a>).
+  Under the working assumption in <a href="../traceability/open-questions/#q-94">Q-94</a>,
+  the mandate covers the service provider. An integrator hired for one
+  service can use consents for other services of that provider.
+  The processing agreement sets any narrower limits.</li>
+<li><strong>Follow-up</strong>: Mandate scope (<a href="../traceability/open-questions/#q-94">Q-94</a>),
+  validity, admission governance (<a href="../traceability/open-questions/#q-74">Q-74</a>),
+  and a change log for admissions
+  (<a href="../requirements/admission/#req-123">REQ-123</a>) remain open.</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-73">F-73</a> (closed),
   <a href="../requirements/consent/#req-106">REQ-106</a>,
   <a href="../traceability/answered-questions/#q-12">Q-12</a>.</li>
