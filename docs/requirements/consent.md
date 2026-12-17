@@ -118,9 +118,10 @@ change between the review commit `819f3eb` and `v0.9.0`.
 |---|---|---|
 | 1 | Consumer, purpose, and at least one known set | recorded (code) |
 | 2 | No consumer | not recorded. The register refuses (code: HTTP 400 `dienstverlener_oin is required`) |
-| 3 | No set chosen | button disabled. The backend refuses: `CONSENT_SCOPE_MISSING` (not built in the backend in demo v0.9.0) |
-| 4 | No purpose | refused: `CONSENT_SCOPE_MISSING` (the demo fills in `hypotheek` (mortgage), which deviates) |
+| 3 | No set chosen | button disabled. The backend refuses: `CONSENT_SCOPE_MISSING` |
+| 4 | No purpose | refused: `CONSENT_SCOPE_MISSING` |
 | 5 | A set that the portal does not know | no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek") (code) |
+| 6 | A set that the portal does not know, in a direct request to the backend | refused: `CONSENT_SCOPE_MISSING`. Nothing is recorded |
 
 - **Verification**: test
 - **Status**: draft
@@ -142,16 +143,25 @@ change between the review commit `819f3eb` and `v0.9.0`.
           gegevensset").
     - **Addressee**: GBO-delivered component: the portal UI, the consent portal
       backend, and the consent register.
-    - **Evidence**: the work to build is
-      [ICTU/GBO-demo#601](https://github.com/ICTU/GBO-demo/issues/601). Code and tests:
+    - **Evidence**: [PR #757](https://github.com/ICTU/GBO-demo/pull/757)
+      builds the check in the backend
+      ([ICTU/GBO-demo#601](https://github.com/ICTU/GBO-demo/issues/601)).
+      Code and tests:
         - The consumer is mandatory in
           [`main.go#L417-L420`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L417-L420).
         - The UI shows no button without a set in
           [`PortaalConsent.tsx#L164-L171`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L164-L171).
         - The unknown set is in
           [`#L63-L75`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L63-L75).
-        - A part is not built: the backend and the register do not check the
-          set and the purpose.
+        - Before BSNk and before any record, the consent portal backend
+          refuses a consent without a set, with an unknown set, or without
+          a purpose
+          ([`portal.go#L405-L418`](https://github.com/ICTU/GBO-demo/blob/5273322126849df7dac5fda24ded5aaf93476424/services/consent-portal-backend/consent/portal.go#L405-L418)).
+          There is no default purpose. The tests for cases 3, 4, and 6 are
+          [`portal_test.go#L789`](https://github.com/ICTU/GBO-demo/blob/5273322126849df7dac5fda24ded5aaf93476424/services/consent-portal-backend/consent/portal_test.go#L789)
+          and
+          [`main_test.go#L577`](https://github.com/ICTU/GBO-demo/blob/5273322126849df7dac5fda24ded5aaf93476424/services/consent-portal-backend/main_test.go#L577).
+        - A part is not built: the consent register does not check the set.
     - **Related**: [REQ-10](#req-10), [REQ-37](consent.md#req-37),
       [REQ-68](#req-68), [REQ-106](#req-106),
       [REQ-111](consent.md#req-111),
