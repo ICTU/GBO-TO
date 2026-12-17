@@ -943,7 +943,7 @@ Forum, options, working assumption and links: [issue #81](https://github.com/ICT
 
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
 
-- **Status**: open
+- **Status**: partly answered
 
 A wallet asks for a new batch of an attestation without the citizen
 ([ARF v3.0.0 Annex 2, ISSU_42](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_42)).
@@ -956,7 +956,13 @@ At a renewal, the provider checks that the attributes are still valid
 component stores source data. It is open what the issuance facility
 keeps until the last re-issuance. The options are the attribute values,
 only a sealed subject identifier to query the source again, or nothing.
-There is no working assumption yet.
+
+One part is answered: the facility keeps only the original source
+request, sealed, while the refresh token is valid. Each re-issuance sends
+that request to the source again, and the facility revokes the previous
+batch. Still open is a legal assessment of the kept identifier and its
+longest retention period. In the working assumption, that period is at
+most 30 days.
 
 Forum, options, working assumption and links: [issue #175](https://github.com/ICTU/GBO-TO/issues/175).
 
