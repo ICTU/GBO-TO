@@ -73,8 +73,16 @@ share one OIN and one decryption component.
       consent register (what the proof carries), and the reference policy
       of the PDP (which fields are allowed under consent). Interface
       agreement: what the consumer sees.
-    - **Evidence**: to build:
-      [ICTU/GBO-demo#604](https://github.com/ICTU/GBO-demo/issues/604).
+    - **Evidence**: [PR #754](https://github.com/ICTU/GBO-demo/pull/754)
+      builds the test per rule
+      ([ICTU/GBO-demo#604](https://github.com/ICTU/GBO-demo/issues/604)):
+      [`engine_test.rego#L629`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/engine_test.rego#L629).
+      The BSN fields come from the bundled schemas
+      ([`graphql_schemas.rego#L17`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/graphql_schemas.rego#L17)).
+      Two more tests check that this list is not empty and that the test
+      fails on a consent rule that covers a BSN field
+      ([`#L636`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/engine_test.rego#L636),
+      [`#L641`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/engine_test.rego#L641)).
       [PR #469](https://github.com/ICTU/GBO-demo/pull/469) gives this evidence:
         - The consumer reads only the consent ID and the scopes
           ([`token.go#L11-L18`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/token.go#L11-L18)).
@@ -111,9 +119,10 @@ share one OIN and one decryption component.
           records about "this person" depends on the consent
           ([F-76](../traceability/findings.md#f-76),
           [Q-27](../traceability/open-questions.md#q-27)).
-        - In demo v0.9.0, the answer path depends only on the closed world of
-          the rules. No test checks, for each rule in the consent regime, that
-          the rule covers no BSN field.
+        - The test finds a BSN field by its type: every field of the scalar
+          `BSN` in a bundled schema. A field that returns a BSN with another
+          type, for example `String`, escapes the test. Each BSN field in the
+          bundled schemas has the type `BSN`.
 
 ### REQ-21: The source converts the value from the proof itself, only after a positive decision and without a central party {#req-21}
 
