@@ -284,8 +284,12 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
       criteria 2 and 3, and FR-17 criteria 2 and 3.
     - **Addressee**: GBO-delivered component: the reference engine and the
       rules of the PDP.
-    - **Evidence**: the actor-check test is not built:
-      [ICTU/GBO-demo#604](https://github.com/ICTU/GBO-demo/issues/604).
+    - **Evidence**: [PR #754](https://github.com/ICTU/GBO-demo/pull/754)
+      builds the test that every rule has its own actor check
+      ([ICTU/GBO-demo#604](https://github.com/ICTU/GBO-demo/issues/604)):
+      [`engine_test.rego#L584`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/engine_test.rego#L584).
+      The test fails on made-up rules without an actor check
+      ([`#L591`](https://github.com/ICTU/GBO-demo/blob/13a77bb37323151bc5a1895684c3c5f72dfc07d0/policies/gbo/engine_test.rego#L591)).
       [PR #507](https://github.com/ICTU/GBO-demo/pull/507) and
       [PR #464](https://github.com/ICTU/GBO-demo/pull/464) built these parts:
         - all fields
@@ -325,8 +329,10 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
         - In demo v0.9.0, designated issuers and allowed years are fixed in
           the rules. With more parties or years, they belong in a register
           ([REQ-61](admission.md#req-61)).
-        - The test that checks every rule for its own actor check does not
-          exist (#604).
+        - The actor-check test asks each rule, in its own regime, about a
+          peer that no rule knows, under a consent for another consumer. A
+          PID rule must refuse with `ACTOR_NOT_ALLOWED`, and a consent rule
+          with `CONSENT_ACTOR_MISMATCH`.
 
 ### REQ-74: The authorization regime follows from the evidence a request carries {#req-74}
 
