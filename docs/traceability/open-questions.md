@@ -956,7 +956,12 @@ At a renewal, the provider checks that the attributes are still valid
 component stores source data. It is open what the issuance facility
 keeps until the last re-issuance. The options are the attribute values,
 only a sealed subject identifier to query the source again, or nothing.
-There is no working assumption yet.
+
+The working assumption is the second option. The facility keeps only
+the original source request, sealed, while the refresh token is valid.
+Each re-issuance sends that request to the source again, and the facility
+revokes the previous batch. A legal assessment of the kept identifier and
+its retention period is still open.
 
 Forum, options, working assumption and links: [issue #175](https://github.com/ICTU/GBO-TO/issues/175).
 
