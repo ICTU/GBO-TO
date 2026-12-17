@@ -119,9 +119,11 @@ citizen is ([F-76](../traceability/findings.md#f-76)).
 An integrator calls the source for a consumer under FSC delegation
 ([ADR-0034](../decisions/0034-integrator-delegation.md)). The proof binds
 only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer and rule in the admission register
+its own mandate for each consumer in the admission register
 ([REQ-106](../requirements/consent.md#req-106)). If this mandate is
 absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`.
+[Q-94](../traceability/open-questions.md#q-94) asks whether the mandate
+also names services or a use case.
 
 It is an open question whether the proof must also bind the integrator
 ([Q-46](../traceability/open-questions.md#q-46)). The working assumption

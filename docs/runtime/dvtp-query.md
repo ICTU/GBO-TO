@@ -120,6 +120,9 @@ under FSC delegation ([ADR-0034](../decisions/0034-integrator-delegation.md),
 [`integrator.md`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md)).
 The demo runs this variant opt-in with `make demo-integrator`. The consent
 stays a consent to the consumer (Hypotheek-BV, peer `…0300`).
+The sequence shows the rule check in demo v0.9.0.
+[Q-94](../traceability/open-questions.md#q-94) leaves the scope of the
+mandate open.
 
 ```mermaid
 sequenceDiagram

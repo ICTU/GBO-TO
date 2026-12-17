@@ -481,18 +481,17 @@ change between the review commit `819f3eb` and `v0.9.0`.
 > check the consent against the party that makes the connection.
 
 > The connecting party MUST have a registered mandate for that
-> service provider and that use. If there is no mandate, the request MUST be
-> denied. A mandate MUST have a validity. Outside that validity, a request
-> MUST be denied as if there is no mandate.
+> service provider. If there is no mandate, the request MUST be denied.
+> A mandate MUST have a validity. Outside that validity, a request MUST
+> be denied as if there is no mandate.
 
 > A contract in which a party connects on behalf of another party MAY come
 > into force only if that representation is registered.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent for service provider X, and integrator registered for X and this rule | allowed |
+| 1 | Consent for service provider X, and integrator with a valid mandate for X | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
-| 3 | Integrator registered only for another rule | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal: not built)* |
 | 6 | The admission register delivers no data | denied: `INTEGRATOR_REGISTER_UNAVAILABLE` |
@@ -500,6 +499,7 @@ change between the review commit `819f3eb` and `v0.9.0`.
 | 8 | No registration of the representation | contract stays proposed: `DELEGATION_NOT_REGISTERED` |
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
 | 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
+| 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -532,15 +532,19 @@ change between the review commit `819f3eb` and `v0.9.0`.
       (`DelegatedServiceConnectionGrant`). Nothing changes for the consent
       components, because the proof already binds the service provider
       ([REQ-68](#req-68)).
-    - **Evidence**: [ICTU/GBO-demo#379](https://github.com/ICTU/GBO-demo/issues/379),
-      [PR #464](https://github.com/ICTU/GBO-demo/pull/464). The demo builds
-      this as an opt-in path (`make demo-integrator`, documented in
+    - **Evidence**: Demo v0.9.0 offers this as an opt-in path
+      (`make demo-integrator`, documented in
       [`integrator.md`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md)).
       Code and tests:
         - The represented party is in
           [`lib.rego#L55-L72`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L55-L72).
-        - The mandate is in
-          [`engine.rego#L246-L267`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267).
+        - In demo v0.9.0, the
+          [engine](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267)
+          checks both the represented party and the granting rule.
+          The tests cover a mandate for
+          [another provider](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L692-L697)
+          and a mandate for
+          [another rule](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L699-L704).
         - The contract is in
           [`autosign.rego#L119-L139`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L119-L139).
         - The tests are in
@@ -562,6 +566,10 @@ change between the review commit `819f3eb` and `v0.9.0`.
           delegator, it is the subject ID of the caller.
         - The mandates are in the admission register and reach the PDP as
           `acts_for`.
+        - [Q-94](../traceability/open-questions.md#q-94) leaves the scope
+          of the mandate open. The working assumption is that the mandate
+          names only the service provider. The processing agreement sets
+          any narrower limits on the assignment.
         - [Q-46](../traceability/open-questions.md#q-46) asks whether the
           integrator also belongs in the proof, or whether the mandate in the
           register is sufficient.

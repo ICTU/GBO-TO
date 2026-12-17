@@ -161,8 +161,9 @@ counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.
 
 At request time, the provider Manager puts the represented party in the
-`act` claim of the access token. The engine then requires a mandate for
-the represented party and for the granting rule
+`act` claim of the access token. [Q-94](../traceability/open-questions.md#q-94)
+leaves the scope of the mandate open. In demo v0.9.0, the engine requires
+a mandate for the represented party and for the granting rule
 ([`engine.rego#L246-L267`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267),
 [ADR-0034](../decisions/0034-integrator-delegation.md)). The engine
 decides as follows:
