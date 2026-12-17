@@ -258,8 +258,8 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
 | 6 | One source past grace | offer list for all sources HTTP 503 (*deviates from the requirement*) |
 | 7 | Roll back to a stored release | active. Automatic promotion does not undo that. |
 | 8 | Roll back to a release the adapter cannot load | refused |
-| 9 | Source publishes the same version with other content | not activated (code, no test) |
-| 10 | Source publishes a lower version than the last validated one | not activated (code, no test) |
+| 9 | Source publishes the same version with other content | not activated |
+| 10 | Source publishes a lower version than the last validated one | not activated |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -279,10 +279,12 @@ Evidence links to gbo-demo point at tag `v0.9.0`.
     - **Evidence**: [PR #205](https://github.com/ICTU/GBO-demo/pull/205),
         [PR #276](https://github.com/ICTU/GBO-demo/pull/276),
         [PR #463](https://github.com/ICTU/GBO-demo/pull/463). Not built: the
-        test for the version rule
-        ([ICTU/GBO-demo#610](https://github.com/ICTU/GBO-demo/issues/610)) and
-        the per-source isolation of promotion and offer list
+        per-source isolation of promotion and offer list
         ([ICTU/GBO-demo#606](https://github.com/ICTU/GBO-demo/issues/606)).
+        - The version rule (cases 9 and 10) is tested in
+            [`source_registry_backend_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/6de6c00f519f92c76294c5f2f6864d85a3d327bb/services/eudi-adapter/source_registry_backend_test.go#L75)
+            ([PR #753](https://github.com/ICTU/GBO-demo/pull/753),
+            [ICTU/GBO-demo#610](https://github.com/ICTU/GBO-demo/issues/610)).
         - Grace in
             [`service.go#L463-L476`](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L463-L476),
             tested in

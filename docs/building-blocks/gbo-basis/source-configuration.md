@@ -241,8 +241,8 @@ The issuance route shows `X-GBO-Metadata-Cache: fresh` or `stale`. The
 versioning rules are these:
 
 - Activation refuses a lower `version` than the last validated candidate.
-  It also refuses the same version with other content. This rule has no
-  test ([#610](https://github.com/ICTU/GBO-demo/issues/610)).
+  It also refuses the same version with other content
+  ([`source_registry_backend_test.go#L75`](https://github.com/ICTU/GBO-demo/blob/6de6c00f519f92c76294c5f2f6864d85a3d327bb/services/eudi-adapter/source_registry_backend_test.go#L75)).
 - A change to `claims` or `display` needs a new `type_version`, because
   `vct#integrity` covers the exact bytes of the Type Metadata. GBO never
   deletes a published type version automatically.
