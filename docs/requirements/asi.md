@@ -572,7 +572,8 @@ ASIP. The profile needs these external facilities to apply in full:
     - **Addressee**: GBO-delivered component: the authorization server.
     - **Related**: [REQ-88](#req-88), [REQ-89](#req-89), [REQ-90](#req-90),
       [REQ-95](#req-95), [REQ-102](#req-102), [REQ-103](#req-103),
-      [Q-36](../traceability/open-questions.md#q-36).
+      [Q-36](../traceability/open-questions.md#q-36),
+      [F-99](../traceability/findings.md#f-99).
     - **Notes**:
         - The page has other texts: why, what the QTSP learns, only this
           request, and where the citizen logs in. These texts are not a
@@ -580,7 +581,10 @@ ASIP. The profile needs these external facilities to apply in full:
         - The NL Wallet shows the authorization server and not the QTSP,
           because a fixed reader certificate cannot carry a name for each
           QTSP. The page and the purpose in that certificate explain the
-          relation ([REQ-102](#req-102)).
+          relation ([REQ-102](#req-102)). Wallets validate the registration
+          certificate only from August 11, 2028. Until then, the citizen does
+          not always see that purpose, and the page explains the relation on
+          its own ([F-99](../traceability/findings.md#f-99)).
         - The chosen safeguard is that the server does not start without a
           source name. The data services and source names come from the
           source descriptions.
