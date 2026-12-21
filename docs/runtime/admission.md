@@ -207,6 +207,11 @@ Contract admission has these properties and open points:
   also with a valid consent
   ([REQ-110](../requirements/admission.md#req-110),
   [Q-53](../traceability/open-questions.md#q-53)).
+- **A revoked contract stays usable until the token expires.** The
+  Manager issues no new token for a revoked contract. The Inway does not
+  check the contract of a token. A token that the Manager issued before
+  the revocation stays valid until its expiry time (`exp`)
+  ([Q-101](../traceability/open-questions.md#q-101)).
 - **Traceable register changes are open.** REQ-123 asks for a record of
   who changed which admission
   ([REQ-123](../requirements/admission.md#req-123)). The task
@@ -374,4 +379,4 @@ Source activation has these properties and open points:
 
 - Requirements: [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-63](../requirements/admission.md#req-63), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [REQ-106](../requirements/consent.md#req-106), [REQ-64](../requirements/sources-identity.md#req-64), [REQ-65](../requirements/sources-identity.md#req-65), [REQ-66](../requirements/sources-identity.md#req-66), [REQ-58](../requirements/eudi-issuance.md#req-58), [AV-06](../requirements/admission.md#av-06), [AV-08](../requirements/admission.md#av-08)
 - Findings: [F-55](../traceability/findings-closed.md#f-55) (closed), [F-56](../traceability/findings-closed.md#f-56) (closed), [F-52](../traceability/findings.md#f-52) (open), [F-73](../traceability/findings-closed.md#f-73) (closed), [F-57](../traceability/findings.md#f-57) (open), [F-58](../traceability/findings-closed.md#f-58) (closed), [F-59](../traceability/findings-closed.md#f-59) (closed), [F-71](../traceability/findings.md#f-71) (open)
-- Open questions: [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-74](../traceability/open-questions.md#q-74) (open), [Q-38](../traceability/open-questions.md#q-38) (partly answered)
+- Open questions: [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-74](../traceability/open-questions.md#q-74) (open), [Q-38](../traceability/open-questions.md#q-38) (partly answered), [Q-101](../traceability/open-questions.md#q-101) (open)

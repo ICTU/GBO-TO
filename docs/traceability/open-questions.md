@@ -1052,3 +1052,18 @@ The question is whether these calls go over FSC or get an exception. The working
 unless an ADR records an exception.
 
 Forum, options, working assumption and links: [issue #196](https://github.com/ICTU/GBO-TO/issues/196).
+
+### Q-101: How can FSC make the revocation of a contract take effect at once? {#q-101}
+
+- **Status**: open
+
+If a peer revokes an FSC contract, the Manager issues no new access token
+for it. The Inway does not check the contract of a token, and it gets no
+list of revoked contracts. FSC has no refresh tokens, so a token of a
+revoked contract stays valid until its expiry time (`exp`). The question
+is whether FSC needs a revocation that the Inway enforces at once, and
+which mechanism. The working assumption is a short token lifetime on the
+GBO Managers, and a policy check per call as the fast cut-off
+([Q-53](#q-53)).
+
+Forum, options, working assumption and links: [issue #198](https://github.com/ICTU/GBO-TO/issues/198).
