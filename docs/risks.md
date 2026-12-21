@@ -50,6 +50,7 @@ Each risk belongs to one group:
 | [R35](#r35) | The consumer sets the consent validity | DvTP |
 | [R36](#r36) | Attestations have no change feed | EUDI |
 | [R37](#r37) | BSNk recognition of the consent facility (toestemmingsvoorziening) is not settled | DvTP |
+| [R38](#r38) | GBO runs expressions that a source publishes (proposed design) | Security |
 
 ## Routes {#trajectories}
 
@@ -237,6 +238,20 @@ Each risk belongs to one group:
 - **Follow-up**: Restrict the status answer to the PDPs of the sources in
   the consent ([REQ-76](requirements/consent.md#req-76)).
 - **Related**: [ADR-0032](decisions/0032-consent-proof.md).
+
+### R38: GBO runs expressions that a source publishes {#r38}
+
+- **Risk**: The proposed mapping language lets GBO run expressions of a
+  bronhouder ([ADR-0049](decisions/0049-jsonata-mapping.md)). An expression
+  can use too much time or memory, or it can hold an error.
+- **Impact**: One mapping can slow down a facility that serves every
+  source. An error in a mapping gives a wrong attestation under the name of
+  the bronhouder.
+- **Follow-up**: No side effects and fixed limits
+  ([REQ-129](requirements/sources-identity.md#req-129)), example data with
+  the expected outcome, and activation as a separate step
+  ([REQ-65](requirements/sources-identity.md#req-65)). This risk exists only
+  if the team accepts the proposal.
 
 ## Privacy and audit
 
@@ -615,7 +630,8 @@ The design accepts the following technical debt on purpose:
   [REQ-88](requirements/asi.md#req-88),
   [REQ-106](requirements/consent.md#req-106),
   [REQ-109](requirements/consent.md#req-109),
-  [REQ-110](requirements/admission.md#req-110)
+  [REQ-110](requirements/admission.md#req-110),
+  [REQ-129](requirements/sources-identity.md#req-129)
 - Findings: [F-52](traceability/findings.md#f-52) (open),
   [F-54](traceability/findings.md#f-54) (open),
   [F-70](traceability/findings.md#f-70) (open),

@@ -1,0 +1,1356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lod.gbo-semantiek.nl/schemas/service-specification-bundled-v1.schema.json",
+  "title": "GBO service specification v1 (draft): published form",
+  "description": "The published form of a file with service definitions. The content of each file replaces its reference: the GraphQL documents, the authorization profiles, the mappings, the JSON Schemas and the code lists. Derived from service-definition.schema.json and authorization-profile.schema.json. The concept page Service definition of the GBO Technisch Ontwerp explains the format.",
+  "type": "object",
+  "required": [
+    "services"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Free text about the file, for example what the services have in common."
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/service"
+      },
+      "description": "The service definitions in this file. A service_id occurs once. A file may group services in any way, for example per source; the grouping has no meaning."
+    }
+  },
+  "$defs": {
+    "service": {
+      "type": "object",
+      "description": "One service definition: the header (identification and parameters) and the blocks queries, mappings and channels.",
+      "required": [
+        "service_id",
+        "version",
+        "source_id",
+        "queries",
+        "channels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+          "description": "The identifier of the service in the service catalogue, in the form <source>:<service>, in lower case.",
+          "examples": [
+            "bd:inkomensverklaring",
+            "brp:proof-of-birth"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/version",
+          "description": "The version of the service. A new version is a new release by the source. For an attestation it equals type_version. The authorization profiles of the service name the same version.",
+          "examples": [
+            "3.0"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "description": "The source that publishes the service and is responsible for the definition, also when it joins data from other sources. Each source decides on its own query.",
+          "examples": [
+            "belastingdienst",
+            "rvig"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Free text for the reader: what the service delivers, to whom, and what is special about it. Not used in processing.",
+          "examples": [
+            "Income statement for the EUDI wallet (PuB-EAA)."
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "description": "The values the service takes in, by name. A parameter comes from the request, unless `from` says that the channel takes it from the proof. In a query and in a mapping a parameter is parameters.<name>.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "type",
+              "required"
+            ],
+            "properties": {
+              "type": {
+                "description": "The type of the value: a base type (integer, string, boolean, date), or a datatype of the GBO model such as BSN or Kenteken. With a datatype of the model, the query variable that receives the parameter must have that same datatype.",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "integer",
+                      "string",
+                      "boolean",
+                      "date"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/modelDatatype"
+                  }
+                ],
+                "examples": [
+                  "integer",
+                  "BSN"
+                ]
+              },
+              "required": {
+                "type": "boolean",
+                "description": "Whether the service needs the parameter. If a required parameter is missing, in the request or in the proof, the service fails."
+              },
+              "allowed": {
+                "type": "array",
+                "items": {},
+                "description": "The values the consumer may choose from. Absent: every value of the type. The same list stands in the arguments of the authorization profile, and the parameters of an offer stay within it. Not used with `from`, because then the consumer does not choose.",
+                "examples": [
+                  [
+                    2024,
+                    2025
+                  ]
+                ]
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^proof(\\.[A-Za-z][A-Za-z0-9]*)?$",
+                "description": "Where the value comes from, if not from the request. `proof`: the key of the user that the channel establishes from the proof in the request (the PID in the wallet, the consent, the identification in an OOTS request); the type says which key, such as BSN or KVKnummer. `proof.<attribute>`: an eIDAS attribute of the user, such as proof.familyName, for a request that carries no national key; the service then looks up the person itself with a first query. The consumer cannot supply such a parameter and an offer cannot fix it.",
+                "examples": [
+                  "proof",
+                  "proof.familyName"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "required": [
+                "from"
+              ]
+            },
+            "then": {
+              "properties": {
+                "allowed": false
+              }
+            },
+            "description": "One parameter. The key is its name: letters, digits and underscores."
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "examples": [
+            {
+              "bsn": {
+                "type": "BSN",
+                "from": "proof",
+                "required": true
+              },
+              "jaar": {
+                "type": "integer",
+                "required": true,
+                "allowed": [
+                  2024,
+                  2025
+                ]
+              }
+            }
+          ]
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "service_reference",
+              "endpoint",
+              "document",
+              "variables",
+              "result_pointer"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "description": "The name of the query within the service. Its result is available to the mapping and to a later query as queries.result.<name>; the authorization profile refers to the query by this name. No hyphens: in a JSONata path a hyphen is a minus sign.",
+                "examples": [
+                  "via",
+                  "brp"
+                ]
+              },
+              "source_profile": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "The source profile whose GraphQL schema the query is validated against. Absent: the profile with the same name as the query. Needed when that name differs, for example because a service queries the same source twice.",
+                "examples": [
+                  "brp"
+                ]
+              },
+              "service_reference": {
+                "type": "string",
+                "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+                "description": "The name of the FSC service through which the source offers its API.",
+                "examples": [
+                  "bri"
+                ]
+              },
+              "endpoint": {
+                "type": "string",
+                "minLength": 1,
+                "default": "/graphql",
+                "description": "The path of the GraphQL API within the FSC service.",
+                "examples": [
+                  "/graphql"
+                ]
+              },
+              "document": {
+                "type": "string",
+                "description": "The GraphQL document."
+              },
+              "variables": {
+                "type": "object",
+                "description": "Where the value of every variable of the GraphQL document comes from. The key is the name of the variable, without the dollar sign. Every variable of the document has an entry.",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^(parameters\\.[A-Za-z_][A-Za-z0-9_]*|queries\\.result\\.[a-z][a-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)+)$",
+                  "description": "The origin of the value, written in full: parameters.<name> for a parameter of the service, or queries.result.<query>.<path> for a value from the result of an earlier query.",
+                  "examples": [
+                    "parameters.bsn",
+                    "queries.result.match.bsn"
+                  ]
+                },
+                "examples": [
+                  {
+                    "bsn": "parameters.bsn",
+                    "jaar": "parameters.jaar"
+                  },
+                  {
+                    "adresId": "queries.result.brp.woontOp.adresId"
+                  }
+                ]
+              },
+              "result_pointer": {
+                "type": "string",
+                "pattern": "^/data/.+",
+                "description": "Where the result is in the GraphQL response: a JSON Pointer, a path within the response and not a web address. It starts with /data/ and designates a field the document selects. What it designates is available as queries.result.<name>.",
+                "examples": [
+                  "/data/aangifteOverJaar"
+                ]
+              },
+              "optional": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the service continues when the source denies the query or returns nothing. An empty list stays an empty list in queries.result.<name>; a denied query leaves no result there, so the mapping can tell the two apart. If false, the service fails."
+              },
+              "exactly_one": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the query must return exactly one item, and queries.result.<name> is that one item instead of a list. With none or more than one the service fails. For a query that by its nature gives one item, and for finding a person."
+              },
+              "authorization": {
+                "$ref": "#/$defs/authorization_profile",
+                "description": "Optional. The authorization profile of this query."
+              }
+            },
+            "description": "One query to one source. Its result is available as queries.result.<name>."
+          },
+          "description": "Block 1. The queries the service sends to the sources, in the order in which they are executed. A later query can use the result of an earlier one."
+        },
+        "mappings": {
+          "$ref": "#/$defs/mappings",
+          "description": "Block 2, optional. The central mapping: it applies to every channel that has no mapping of its own. A channel for which no mapping applies delivers the result of the one query unchanged."
+        },
+        "channels": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "description": "Block 3. The channels through which the message leaves, one or more. The key is the channel, and the entry holds what that channel needs beyond the content of the message. What a channel delivers is channels.<channel>.result.",
+          "properties": {
+            "eudi": {
+              "type": "object",
+              "required": [
+                "type_id",
+                "format",
+                "attestation_legal_category",
+                "display",
+                "offers"
+              ],
+              "properties": {
+                "type_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                  "description": "The type of the attestation within the source, in lower case. With the source and the version it identifies the attestation.",
+                  "examples": [
+                    "inkomensverklaring"
+                  ]
+                },
+                "vct": {
+                  "type": "string",
+                  "description": "The verifiable credential type, only if a rulebook prescribes it. Absent: the issuance facility derives it from the source and the type."
+                },
+                "format": {
+                  "enum": [
+                    "dc+sd-jwt",
+                    "mso_mdoc"
+                  ],
+                  "description": "The format of the attestation: `dc+sd-jwt` (SD-JWT VC) or `mso_mdoc` (ISO/IEC 18013-5 mdoc)."
+                },
+                "attestation_legal_category": {
+                  "enum": [
+                    "PID",
+                    "QEAA",
+                    "PuB-EAA",
+                    "EAA"
+                  ],
+                  "description": "The legal category of the attestation under the eIDAS regulation. `PID`: person identification data. `QEAA`: attestation by a qualified trust service provider. `PuB-EAA`: attestation by or on behalf of the public body that is responsible for the authentic source. `EAA`: any other electronic attestation of attributes."
+                },
+                "cryptographically_bound_to": {
+                  "type": "string",
+                  "description": "The type of the attestation to which this one is cryptographically bound, for example the PID. Absent: no such binding."
+                },
+                "display": {
+                  "type": "object",
+                  "description": "The card in the wallet, per language tag. The issuance facility puts it in the Type Metadata of the attestation. The first language is the default.",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "$ref": "#/$defs/languageTag"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/display"
+                  },
+                  "examples": [
+                    {
+                      "nl-NL": {
+                        "name": "Inkomensverklaring",
+                        "summary": "€{{mappings.result.verzamelinkomen}}"
+                      }
+                    }
+                  ]
+                },
+                "mappings": {
+                  "$ref": "#/$defs/mappings",
+                  "description": "A mapping of this channel only, optional. It replaces the central mapping for this channel and has the same input (parameters, queries.result, code_lists)."
+                },
+                "offers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "items": {
+                    "$ref": "#/$defs/offer"
+                  },
+                  "description": "The variants of the service the citizen can choose from. A portal shows them as a list before the wallet opens; the chosen offer supplies the parameters that the citizen cannot fill in in the wallet.",
+                  "examples": [
+                    [
+                      {
+                        "id": "inkomensverklaring_2024",
+                        "label": "Inkomensverklaring 2024",
+                        "parameters": {
+                          "jaar": 2024
+                        }
+                      }
+                    ]
+                  ]
+                },
+                "values": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_:.-]*$"
+                  },
+                  "description": "The values this channel delivers, optional. The key is the name under which the channel delivers the value; it becomes the name of the claim. The order is the order of presentation. Absent: the channel delivers every value of mappings.result under its own name.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "pattern": "^mappings\\.result\\.[A-Za-z_][A-Za-z0-9_:.-]*$",
+                        "description": "Where the value comes from, written in full: mappings.result.<name>, a value of the mapping that applies to this channel (its own, otherwise the central one).",
+                        "examples": [
+                          "mappings.result.verzamelinkomen"
+                        ]
+                      },
+                      "label": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "The name of the value as the user of the channel sees it, per language.",
+                        "examples": [
+                          {
+                            "nl-NL": "Verzamelinkomen"
+                          }
+                        ]
+                      },
+                      "description": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "An explanation of the value for the user of the channel, per language. Only in a language that also has a label.",
+                        "examples": [
+                          {
+                            "nl-NL": "Bedrag in euro's"
+                          }
+                        ]
+                      },
+                      "sd": {
+                        "enum": [
+                          "always",
+                          "allowed",
+                          "never"
+                        ],
+                        "default": "always",
+                        "description": "Selective disclosure. `always`: the holder can always withhold the value; `allowed`: the issuer may make it withholdable; `never`: the value is always visible to who receives the attestation. For a nested value it is about the value as a whole; `parts` and `items` are about what is inside."
+                      },
+                      "parts": {
+                        "$ref": "#/$defs/valueParts",
+                        "description": "The parts of a value that is an object. If present, it names every part. The holder can then disclose each part separately. Only with the format `dc+sd-jwt`."
+                      },
+                      "items": {
+                        "$ref": "#/$defs/valuePart",
+                        "description": "What holds for each element of a value that is a list. The holder can then disclose each element separately. Only with the format `dc+sd-jwt`."
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "One value that the channel delivers.",
+                    "not": {
+                      "required": [
+                        "parts",
+                        "items"
+                      ]
+                    }
+                  }
+                },
+                "result_schema": {
+                  "type": "object",
+                  "description": "Optional. The JSON Schema of what the channel delivers."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The EUDI wallet: the message is an electronic attestation of attributes that the citizen receives in the wallet."
+            },
+            "oots": {
+              "type": "object",
+              "required": [
+                "type_id",
+                "format",
+                "handler",
+                "issuing_authority",
+                "display"
+              ],
+              "description": "The Once-Only Technical System: the message is a piece of evidence for an authority in another member state. Only the content of the evidence is described here; the envelope (the transport message, the error responses and the preview step) is the same for every service and is outside this specification. Writing the content as XML is work for the channel.",
+              "properties": {
+                "type_id": {
+                  "type": "string",
+                  "description": "The type of the evidence: the URI of the evidence type classification in the OOTS Semantic Repository."
+                },
+                "format": {
+                  "type": "string",
+                  "description": "The media type of the evidence, from the OOTS code list OOTSMediaTypes: `application/xml` for structured evidence, `application/pdf` for a document.",
+                  "examples": [
+                    "application/xml"
+                  ]
+                },
+                "conforms_to": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URI of the OOTS data model that prescribes the notation of the evidence. Needed for structured evidence. The handler follows this model."
+                },
+                "handler": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                  "description": "The name of the handler in the OOTS adapter that turns channels.oots.result into the evidence: it writes the values in the notation of `format` and `conforms_to`, and makes the PDF if `include_pdf` is true. A reference only: the handler belongs to the adapter and not to the service definition, and its existence is not checked. It changes the notation and not the content. The envelope around the evidence is generic and needs no handler per service.",
+                  "examples": [
+                    "evidence-of-birth"
+                  ]
+                },
+                "language": {
+                  "$ref": "#/$defs/languageTag",
+                  "description": "The language of the texts in the evidence, such as the name of a place.",
+                  "examples": [
+                    "nl-NL"
+                  ]
+                },
+                "include_pdf": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Whether a PDF with the same content goes with the evidence, for a reader without a system that shows the XML. The handler makes it. OOTS requires a readable version for structured evidence that does not follow an OOTS data model; otherwise it is optional. Has no meaning when `format` is already application/pdf."
+                },
+                "issuing_authority": {
+                  "type": "string",
+                  "description": "The authority that issues the evidence, by its source_id. The channel adapter states it as the issuing agent (sdg:Agent) in the evidence metadata.",
+                  "examples": [
+                    "rvig"
+                  ]
+                },
+                "validity_period": {
+                  "type": "string",
+                  "description": "The period for which the evidence is valid, if it has one. Absent: the evidence states no period."
+                },
+                "display": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "$ref": "#/$defs/languageTag"
+                  },
+                  "description": "The title and the description of the evidence, per language tag. They stand in the registration of the evidence type and in the response, and the user sees them in the preview. The first language is the default.",
+                  "examples": [
+                    {
+                      "nl-NL": {
+                        "name": "Bewijs van geboorte"
+                      },
+                      "en-GB": {
+                        "name": "Proof of birth"
+                      }
+                    }
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name"
+                    ],
+                    "description": "The title and the description in one language.",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the evidence.",
+                        "examples": [
+                          "Proof of birth"
+                        ]
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "One line about what the evidence is."
+                      }
+                    }
+                  }
+                },
+                "mappings": {
+                  "$ref": "#/$defs/mappings",
+                  "description": "A mapping of this channel only, optional. It replaces the central mapping for this channel and has the same input (parameters, queries.result, code_lists)."
+                },
+                "values": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_:.-]*$"
+                  },
+                  "description": "The values this channel delivers, optional. The key is the name under which the channel delivers the value: a property of the OOTS data model, such as foaf:familyName. The order is the order of presentation in the preview. Absent: the channel delivers every value of mappings.result under its own name.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "pattern": "^mappings\\.result\\.[A-Za-z_][A-Za-z0-9_:.-]*$",
+                        "description": "Where the value comes from, written in full: mappings.result.<name>, a value of the mapping that applies to this channel (its own, otherwise the central one).",
+                        "examples": [
+                          "mappings.result.verzamelinkomen"
+                        ]
+                      },
+                      "label": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "The name of the value as the user of the channel sees it, per language.",
+                        "examples": [
+                          {
+                            "nl-NL": "Verzamelinkomen"
+                          }
+                        ]
+                      },
+                      "description": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "An explanation of the value for the user of the channel, per language. Only in a language that also has a label.",
+                        "examples": [
+                          {
+                            "nl-NL": "Bedrag in euro's"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "One value that the channel delivers."
+                  }
+                },
+                "result_schema": {
+                  "type": "object",
+                  "description": "Optional. The JSON Schema of what the channel delivers."
+                }
+              },
+              "additionalProperties": false
+            },
+            "dvtp": {
+              "type": "object",
+              "required": [
+                "scope_id",
+                "display"
+              ],
+              "properties": {
+                "scope_id": {
+                  "type": "string",
+                  "description": "The scope of the consent: the same identifier as in the consent token. The fields of the queries are the maximum of what the consent covers.",
+                  "examples": [
+                    "bd:inkomen:2025"
+                  ]
+                },
+                "display": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "$ref": "#/$defs/languageTag"
+                  },
+                  "description": "The title and the description of the data set, per language tag. The consent portal shows them when it asks the citizen for consent, so they say in plain words which data is shared. The first language is the default.",
+                  "examples": [
+                    {
+                      "nl-NL": {
+                        "name": "Inkomen 2025",
+                        "description": "Je verzamelinkomen over 2025, volgens de Belastingdienst"
+                      }
+                    }
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name"
+                    ],
+                    "description": "The title and the description in one language.",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The title of the data set.",
+                        "examples": [
+                          "Inkomen 2025"
+                        ]
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "One line about what is shared."
+                      }
+                    }
+                  }
+                },
+                "jsonld_context": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URI of the JSON-LD context that links the names in the data set to the concepts of the GBO model."
+                },
+                "mappings": {
+                  "$ref": "#/$defs/mappings",
+                  "description": "A mapping of this channel only, optional. It replaces the central mapping for this channel and has the same input (parameters, queries.result, code_lists)."
+                },
+                "values": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_:.-]*$"
+                  },
+                  "description": "The data that is shared, by name, with the label under which the citizen sees it when giving consent. Without a mapping the service provider receives the result of the query unchanged: the entries then say what is in it and change nothing, and together they name every field the query asks for. With a mapping the entries work as in the other channels.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "pattern": "^(mappings\\.result\\.[A-Za-z_][A-Za-z0-9_:.-]*|queries\\.result\\.[a-z][a-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*)$",
+                        "description": "Where the data comes from, written in full. Without a mapping: queries.result.<query>.<path>, a field in the result of the query; for a list it means that field of every item. With a mapping: mappings.result.<name>. Only a reference, never an expression.",
+                        "examples": [
+                          "queries.result.bri.belastingjaar",
+                          "mappings.result.verzamelinkomen"
+                        ]
+                      },
+                      "label": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "The name of the value as the user of the channel sees it, per language.",
+                        "examples": [
+                          {
+                            "nl-NL": "Verzamelinkomen"
+                          }
+                        ]
+                      },
+                      "description": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "An explanation of the value for the user of the channel, per language. Only in a language that also has a label.",
+                        "examples": [
+                          {
+                            "nl-NL": "Bedrag in euro's"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "One piece of data that is shared."
+                  }
+                },
+                "result_schema": {
+                  "type": "object",
+                  "description": "Optional. The JSON Schema of what the channel delivers."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Data sharing with a service provider on the basis of the citizen's consent (DvTP, Delen via Toestemming met Private partijen): the message is a data set. The service provider queries the source itself, with the consent as proof. One consent can cover several services, each with its own scope."
+            },
+            "asi": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "authentic_source",
+                "operations",
+                "values"
+              ],
+              "description": "The Authentic Source Interface (ETSI TS 119 478, clause 6.1): the check that a qualified trust service provider (QTSP) does at the source before it issues a qualified attestation (QEAA). The QTSP offers a value; the adapter compares it with channels.asi.result and answers per attribute with Match, MatchWithVariation, NoMatch or Unknown. With `verify` no value leaves.",
+              "properties": {
+                "authentic_source": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "legal_name",
+                    "country"
+                  ],
+                  "description": "The register against which is checked, such as the Basisregistratie Personen. Every answer to the QTSP must name it, because the adapter answers on behalf of the register; the citizen sees it on the page where the request is approved. It differs from source_id, which is the organisation that publishes the service. An answer names exactly one register.",
+                  "properties": {
+                    "legal_name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "The legal name of the source.",
+                      "examples": [
+                        "Basisregistratie Personen"
+                      ]
+                    },
+                    "country": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$",
+                      "description": "The country of the source, as a two-letter code.",
+                      "examples": [
+                        "NL"
+                      ]
+                    }
+                  }
+                },
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "verify",
+                      "retrieve"
+                    ],
+                    "description": "One operation."
+                  },
+                  "description": "What a QTSP may do. `verify`: offer a value and hear whether it is right. `retrieve`: get the value itself. eIDAS requires only `verify`.",
+                  "examples": [
+                    [
+                      "verify"
+                    ]
+                  ]
+                },
+                "mappings": {
+                  "$ref": "#/$defs/mappings",
+                  "description": "A mapping of this channel only, optional. It replaces the central mapping for this channel and has the same input (parameters, queries.result, code_lists)."
+                },
+                "values": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_:.-]*$"
+                  },
+                  "description": "The values that can be verified, one or more. The key is the name of the value within the attribute, as in the value that is offered for verification.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "attribute": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The identifier of the attribute in the catalogue of attributes. Values with the same identifier form one attribute together, such as the parts of an address. The catalogue also states the form of the value.",
+                        "examples": [
+                          "https://gbo.example/attributes/age_over_18/1"
+                        ]
+                      },
+                      "offered": {
+                        "type": "string",
+                        "pattern": "^request\\.values\\.[A-Za-z_][A-Za-z0-9_:.-]*$",
+                        "description": "Where the value to be checked comes from, written in full: request.values.<name>, the value that the QTSP offers in its request, under the name of this entry. The adapter compares it with `value`. It does not reach the queries or the mapping, so it cannot influence the outcome. Needed for `verify`; not used with only `retrieve`, because then nothing is offered.",
+                        "examples": [
+                          "request.values.age_over_18"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^mappings\\.result\\.[A-Za-z_][A-Za-z0-9_:.-]*$",
+                        "description": "What the source says, written in full: mappings.result.<name>, a value of the mapping that applies to this channel (its own, otherwise the central one).",
+                        "examples": [
+                          "mappings.result.achttien_of_ouder"
+                        ]
+                      },
+                      "label": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "The name of the value for the citizen, per language: the page on which the citizen approves the request shows it.",
+                        "examples": [
+                          {
+                            "nl-NL": "18 jaar of ouder"
+                          }
+                        ]
+                      },
+                      "description": {
+                        "$ref": "#/$defs/localizedText",
+                        "description": "An explanation of the value for the user of the channel, per language. Only in a language that also has a label.",
+                        "examples": [
+                          {
+                            "nl-NL": "Bedrag in euro's"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "attribute",
+                      "value"
+                    ],
+                    "description": "One value that can be verified."
+                  },
+                  "minProperties": 1
+                },
+                "result_schema": {
+                  "type": "object",
+                  "description": "Optional. The JSON Schema of what the channel delivers."
+                }
+              },
+              "if": {
+                "properties": {
+                  "operations": {
+                    "contains": {
+                      "const": "verify"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "values": {
+                    "additionalProperties": {
+                      "required": [
+                        "offered"
+                      ]
+                    }
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "values": {
+                    "additionalProperties": {
+                      "properties": {
+                        "offered": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:\\.[0-9]+){0,2}$",
+      "description": "A version: one to three numbers separated by dots.",
+      "examples": [
+        "3.0",
+        "1.0.2"
+      ]
+    },
+    "languageTag": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$",
+      "description": "A language tag: a language and a region, such as nl-NL for Dutch and en-GB for English. Use the same tag for a language throughout a service.",
+      "examples": [
+        "nl-NL",
+        "en-GB"
+      ]
+    },
+    "localizedText": {
+      "type": "object",
+      "description": "A text per language. The key is the language tag.",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/languageTag"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text in this language."
+      },
+      "examples": [
+        {
+          "nl-NL": "Belastingjaar",
+          "en-GB": "Tax year"
+        }
+      ]
+    },
+    "display": {
+      "type": "object",
+      "description": "The card in the wallet, in one language.",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the attestation on the card.",
+          "examples": [
+            "Inkomensverklaring"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "One line about what the attestation is.",
+          "examples": [
+            "Verklaring van aangegeven inkomen"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "A short line on the card that shows the most important values. A value is written in full as {{mappings.result.<name>}}, and the channel must deliver it. The issuance facility replaces the reference by the name of the claim, because a wallet knows only the claims.",
+          "pattern": "^([^{]|\\{\\{mappings\\.result\\.[A-Za-z_][A-Za-z0-9_:.-]*\\}\\})*$",
+          "examples": [
+            "€{{mappings.result.verzamelinkomen}} ({{mappings.result.belastingjaar}})"
+          ]
+        },
+        "rendering": {
+          "type": "object",
+          "description": "Hints for the look of the card, such as colours. Passed on unchanged to the Type Metadata.",
+          "examples": [
+            {
+              "simple": {
+                "background_color": "#0b5394",
+                "text_color": "#ffffff"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+          "description": "The identifier of the offer within the service: lower case, with digits, and with a dot, an underscore or a hyphen between parts.",
+          "examples": [
+            "inkomensverklaring_2024"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "The text by which the citizen recognises the offer in the list.",
+          "examples": [
+            "Inkomensverklaring 2024"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "A longer explanation of the offer for the citizen."
+        },
+        "parameters": {
+          "type": "object",
+          "description": "The parameters this offer fixes, by name, with their value. They exist in the service, come from the request and stay within `allowed`. An empty object if the offer fixes nothing.",
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "boolean"
+            ],
+            "description": "The value of the parameter in this offer."
+          },
+          "examples": [
+            {
+              "jaar": 2024
+            }
+          ]
+        }
+      },
+      "description": "One variant of the service that a citizen can choose."
+    },
+    "modelDatatype": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$",
+      "description": "The name of a datatype of the published GBO model, as it occurs in the GraphQL schema of the source. This schema does not list them: the model does.",
+      "examples": [
+        "BSN",
+        "Kenteken",
+        "DatumIncompleet"
+      ]
+    },
+    "mappings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "The JSONata expression."
+        },
+        "result_schema": {
+          "type": "object",
+          "description": "Optional. The JSON Schema of the outcome."
+        },
+        "code_lists": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "description": "One code list."
+          },
+          "description": "The code lists, per name, with their header (name, version, source) and values."
+        }
+      },
+      "description": "The mapping, in one form: values, expression and file have all become expression.",
+      "required": [
+        "expression"
+      ]
+    },
+    "filePath": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)\\S(.*\\S)?$",
+      "description": "A path to a file. Relative: from the directory of this file, and it may go up with `../`. Absolute: starts with a slash; it works only on the machine where that file is.",
+      "examples": [
+        "inkomensverklaring.via.graphql",
+        "../gedeeld/adres.brp.graphql",
+        "/srv/gbo/gedeeld/adres.brp.graphql"
+      ]
+    },
+    "fileUrl": {
+      "type": "string",
+      "pattern": "^https?://\\S+$",
+      "description": "The web address of a file. Use https; http is allowed for internal use only, such as a server within one environment. The address should contain a version, so that the content behind it does not change.",
+      "examples": [
+        "https://voorbeeld.nl/diensten/3.0/inkomensverklaring.via.graphql",
+        "http://diensten.intern/3.0/inkomensverklaring.via.graphql"
+      ]
+    },
+    "valueParts": {
+      "type": "object",
+      "description": "The parts of an object, by name. The name is that of the part in the outcome of the mapping.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_:.-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/valuePart"
+      },
+      "examples": [
+        {
+          "resident_city": {
+            "label": {
+              "nl-NL": "Woonplaats"
+            }
+          },
+          "resident_country": {
+            "label": {
+              "nl-NL": "Land"
+            },
+            "sd": "never"
+          }
+        }
+      ]
+    },
+    "valuePart": {
+      "type": "object",
+      "description": "One part of an object, or every element of a list. It has no `value`: it is already in the value around it.",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/localizedText",
+          "description": "The name of the part as the citizen sees it, per language."
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText",
+          "description": "An explanation of the part, per language. Only in a language that also has a label."
+        },
+        "sd": {
+          "enum": [
+            "always",
+            "allowed",
+            "never"
+          ],
+          "default": "always",
+          "description": "Selective disclosure of this part. `always`: the holder can withhold it and still show the rest; `allowed`: the issuer may make it withholdable; `never`: it is visible whenever the value around it is shown."
+        },
+        "parts": {
+          "$ref": "#/$defs/valueParts",
+          "description": "The parts of this part, if it is an object itself."
+        },
+        "items": {
+          "$ref": "#/$defs/valuePart",
+          "description": "What holds for each element of this part, if it is a list."
+        }
+      },
+      "not": {
+        "required": [
+          "parts",
+          "items"
+        ]
+      },
+      "examples": [
+        {
+          "label": {
+            "nl-NL": "Woonplaats"
+          }
+        },
+        {
+          "sd": "always"
+        }
+      ]
+    },
+    "authorization_profile": {
+      "description": "The authorization profile of one query.",
+      "type": "object",
+      "required": [
+        "service_id",
+        "version",
+        "query",
+        "regime",
+        "actors",
+        "services",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+          "description": "The service to which the profile belongs; equal to service_id in the service definition.",
+          "examples": [
+            "bd:inkomensverklaring"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "The version of the service; equal to version in the service definition.",
+          "examples": [
+            "3.0"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "description": "The name of the query to which the profile belongs, as in the service definition.",
+          "examples": [
+            "via"
+          ]
+        },
+        "regime": {
+          "description": "The ground on which the data is delivered. It follows from the proof in the request. `consent`: a consent token of the citizen. `pid`: the person identification data the holder discloses from the wallet. `legal-obligation`: a legal duty, for OOTS the Evidence Request. `open`: a public source without a decision bound to a person. One value when every channel of the service carries the same proof. Otherwise a value per channel, with every channel of the service as a key.",
+          "oneOf": [
+            {
+              "enum": [
+                "consent",
+                "pid",
+                "legal-obligation",
+                "open"
+              ]
+            },
+            {
+              "type": "object",
+              "minProperties": 2,
+              "propertyNames": {
+                "enum": [
+                  "eudi",
+                  "asi",
+                  "oots",
+                  "dvtp"
+                ]
+              },
+              "additionalProperties": {
+                "enum": [
+                  "consent",
+                  "pid",
+                  "legal-obligation",
+                  "open"
+                ],
+                "description": "The regime of this channel."
+              },
+              "description": "The regime per channel, for a service whose channels carry a different proof."
+            }
+          ],
+          "examples": [
+            "pid",
+            {
+              "oots": "legal-obligation",
+              "eudi": "pid"
+            }
+          ]
+        },
+        "proof": {
+          "type": "object",
+          "description": "The proof the request must carry, per channel: the key is the channel, the value says what the proof must contain.",
+          "examples": [
+            {
+              "eudi": {
+                "pid": "bsn"
+              }
+            }
+          ]
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "An FSC peer id."
+          },
+          "description": "The organisations that may send the query, by their FSC peer id. Checked against subject.id in the AuthZEN request."
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "The name of an FSC service."
+          },
+          "description": "The FSC services through which the query may be sent. Checked against the service name in the AuthZEN request.",
+          "examples": [
+            [
+              "bri"
+            ]
+          ]
+        },
+        "action": {
+          "type": "string",
+          "default": "POST",
+          "description": "The HTTP method of the request."
+        },
+        "resource": {
+          "type": "string",
+          "default": "/graphql",
+          "description": "The path of the request."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$",
+            "description": "One field, as Type.field: the GraphQL type and the field in it."
+          },
+          "description": "Every field the query may select. A closed world: a query that selects any other field is denied as a whole. One list, including the fields of a structured datatype such as Bedrag.waarde. Derived from the GraphQL document, not written by hand.",
+          "examples": [
+            [
+              "AangifteInkomstenbelasting.verzamelinkomen",
+              "Bedrag.waarde"
+            ]
+          ]
+        },
+        "arguments": {
+          "type": "object",
+          "description": "The arguments of the fields, with the rule for each. The key is Type.field.argument.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "enum": [
+                  "variable",
+                  "literal"
+                ],
+                "description": "Where the value of the argument comes from: `variable` for a variable of the query, `literal` for a value fixed in the GraphQL document."
+              },
+              "required": {
+                "type": "boolean",
+                "description": "Whether the argument must be present."
+              },
+              "allowed": {
+                "type": "array",
+                "items": {},
+                "description": "The values the source accepts. Absent: every value. Equal to `allowed` of the service parameter that feeds the argument.",
+                "examples": [
+                  [
+                    2024,
+                    2025
+                  ]
+                ]
+              }
+            },
+            "description": "The rule for one argument."
+          },
+          "examples": [
+            {
+              "Query.aangifteOverJaar.jaar": {
+                "origin": "variable",
+                "required": true,
+                "allowed": [
+                  2024,
+                  2025
+                ]
+              }
+            }
+          ]
+        },
+        "deny_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "One code, in capitals."
+          },
+          "description": "The codes with which the rule can explain a denial.",
+          "examples": [
+            [
+              "PID_NOT_PRESENT",
+              "YEAR_NOT_ALLOWED"
+            ]
+          ]
+        },
+        "test_vector": {
+          "type": "object",
+          "required": [
+            "input",
+            "expected"
+          ],
+          "properties": {
+            "input": {
+              "type": "object",
+              "required": [
+                "subject",
+                "action",
+                "resource",
+                "context"
+              ],
+              "description": "The AuthZEN evaluation request as the decision point receives it, with subject, action, resource and context."
+            },
+            "expected": {
+              "type": "object",
+              "required": [
+                "decision"
+              ],
+              "properties": {
+                "decision": {
+                  "type": "boolean",
+                  "description": "True if the query must be allowed, false if it must be denied."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "The deny code that must be given with a denial."
+                }
+              },
+              "description": "The decision that must follow from the input."
+            }
+          },
+          "description": "An example request with the decision that must follow, to test the decision point with this profile."
+        }
+      }
+    }
+  }
+}

@@ -404,6 +404,8 @@ The main open points in the ASI provider are these:
   [F-88](../../traceability/findings.md#f-88)).
 - Who decides the seal format for all Dutch ASIPs
   ([Q-32](../../traceability/open-questions.md#q-32)).
+- Whether the ASIP can verify a derived value, such as `age_over_18`
+  ([ADR-0049](../../decisions/0049-jsonata-mapping.md), proposed).
 
 ## Traceability
 

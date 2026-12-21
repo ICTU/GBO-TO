@@ -46,6 +46,7 @@ The following design principles constrain the TO most directly:
 | [D-09](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | API-first | All interfaces (koppelvlakken) are specified APIs. See [Context and scope](context.md). |
 | [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Least privilege | Authorization is closed-world: without a rule, there is no access. Only the FSC Inway reaches the source gateway ([REQ-81](requirements/pseudonymization.md#req-81)). |
 | [D-13](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Standardize where possible, make exceptions explicit | Exceptions to a standard are visible in the data and in the ADR log. An example is the `file` metadata transport ([AV-08](requirements/admission.md#av-08)). |
+| [D-14](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Semantic and technical interoperability | A transformation to the format of a channel is explicit, has a version, and can be tested. The proposal is a mapping in the [service definition](concepts/service-definition.md) of the source. |
 
 ## Requirements
 
@@ -134,6 +135,7 @@ frameworks constrain this design:
 | eIDAS implementing regulations of 2026 (PuB-EAA) | CIR (EU) 2026/1735 (ETSI TS 119 471), CIR (EU) 2026/1731 (ETSI TS 119 412-6, TS 119 472-3), CIR (EU) 2026/1730, and CIR (EU) 2025/848 | PuB-EAA issuance falls under the same standard as QEAA issuance. The issuer needs designation and a registration with entitlement `PUB_EAA_Provider`. It also needs an access certificate, a registration certificate, and a qualified seal certificate with its own profile ([F-81](traceability/findings.md#f-81), [Q-28](traceability/open-questions.md#q-28)). |
 | BSN legislation (Wabb) | PSA framework 6 | Private parties must not process the BSN. This rule drives pseudonymization and the BSN exception for the QTSP ([F-86](traceability/findings.md#f-86)). |
 | Single Digital Gateway Regulation (EU 2018/1724) | [GO interaction patterns](https://ictu.github.io/GBO-GO/main/#3-interactiepatronen) | The OOTS connection over AS4 is an obligation under EU law, and GBO has no choice in it ([ADR-0020](decisions/0020-as4-bridge-for-oots.md)). |
+| European message formats | [OOTS data models](https://ec.europa.eu/digital-building-blocks/sites/display/OOTS/), [PID rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md), [Proof of Age](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification/blob/main/docs/annexes/annex-A/annex-A-av-profile.md) | Names, codes, and structure of evidence and attestations are set outside GBO. Neither GBO nor a source can change them, and the formats differ from each other. Source data needs a conversion per format ([ADR-0049](decisions/0049-jsonata-mapping.md), proposed). |
 
 ## Standards
 
@@ -155,9 +157,31 @@ The design builds directly on the following standards:
   ADL (Authorization Decision Log), FSC-Logging (draft), W3C Trace
   Context, and OpenTelemetry.
 
+The proposed service definition adds two standards: JSON Schema 2020-12
+([ADR-0050](decisions/0050-service-definition-schema.md)) for
+the format, and JSONata 2.0 for the mapping.
+
 If the design deviates from a standard that the PSA names, a risk entry
 records the deviation. For example, the design uses Rego instead of ODRL as
 policy language ([R16](risks.md#r16)).
+
+## Proposed changes to constraints {#proposed-changes}
+
+The TO also sets constraints on itself, in decisions and requirements. The
+proposed [service definition](concepts/service-definition.md) needs a
+change to six of them. Until the team accepts
+[ADR-0048](decisions/0048-service-definition.md) and
+[ADR-0049](decisions/0049-jsonata-mapping.md), the constraints in force
+apply:
+
+| Constraint in force | Proposed change | Reason |
+|---|---|---|
+| A mapping only copies. A source that needs another form delivers it itself ([ADR-0017](decisions/0017-gbo-simple-v1.md)) | A mapping can convert, in JSONata and within fixed limits | OOTS and the EUDI wallet prescribe another form than the source has. OOTS uses its own code lists: `MALE` for `Man`, and `UK` for `GB`. A family name includes its prefix, and the BRP holds the two parts apart. The Proof of Age requires `age_over_18`, and the BRP holds a date of birth. [Mappings](concepts/service-definition.md#mappings) has more examples |
+| Issuance must not add or convert a value ([REQ-64](requirements/sources-identity.md#req-64)) | Issuance must not add or convert a value beyond what the published mapping prescribes | [REQ-116](requirements/eudi-issuance.md#req-116) already has this wording. The bronhouder stays responsible, because it publishes the mapping |
+| The ASIP compares only values that the source holds as fields ([ADR-0039](decisions/0039-asi-source-described-attributes.md)) | The ASIP can also compare a value that the mapping derives, under [five conditions](decisions/0049-jsonata-mapping.md#derived-values-for-asi) | Without derivation, a QTSP that attests "18 or older" can verify only a date of birth, so it must process that date. That is more than it needs ([P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)). With this change, it asks only whether `age_over_18` is correct. The eIDAS regulation names age as an attribute to verify at the source |
+| An ASI request for several attributes gives one combined query ([REQ-92](requirements/asi.md#req-92)) | Each attribute has its own service with a fixed query. Three attributes give three queries | GBO can check a query before use only if the query is fixed. One fixed query for three attributes also asks the other two if the QTSP requests one. [ADR-0048](decisions/0048-service-definition.md#consequences) has an example |
+| One attestation has one query on one source ([ADR-0016](decisions/0016-source-owned-metadata.md)) | A definition can have several queries and sources. ASI keeps one source | The answer to some questions is spread over registers, and all parts must have the same date. The message can also hold only the outcome, and not the data of each source. [Several sources](concepts/service-definition.md#several-sources) lists the reasons |
+| Attestations have no nested claims ([accepted debt](risks.md#accepted-technical-debt)) | A mapping can return objects and lists, with selective disclosure for each part | European formats prescribe them: `address`, `place_of_birth`, and `nationalities` in the PID, and `legal_representative` in the EU Company Certificate. [REQ-78](requirements/eudi-issuance.md#req-78) asks for them. See [Nested claims](concepts/service-definition.md#nested-claims) |
 
 ## Traceability
 
@@ -166,7 +190,11 @@ policy language ([R16](risks.md#r16)).
   [REQ-44](requirements/authorization.md#req-44),
   [REQ-61](requirements/admission.md#req-61),
   [REQ-67](requirements/sources-identity.md#req-67),
+  [REQ-64](requirements/sources-identity.md#req-64),
+  [REQ-78](requirements/eudi-issuance.md#req-78),
   [REQ-81](requirements/pseudonymization.md#req-81),
+  [REQ-92](requirements/asi.md#req-92),
+  [REQ-116](requirements/eudi-issuance.md#req-116),
   [RL-01](requirements/authorization.md#rl-01) to
   [RL-05](requirements/authorization.md#rl-05),
   [AV-01](requirements/admission.md#av-01) to

@@ -148,6 +148,7 @@ nav:
           - Consent: concepts/consent.md
           - Pseudonymization: concepts/pseudonymization.md
           - Source onboarding: concepts/source-onboarding.md
+          - Service definition: concepts/service-definition.md
           - Identity and trust: concepts/identity-trust.md
           - Policy lifecycle: concepts/policy-lifecycle.md
           - Logging, audit and traceability: concepts/logging.md
@@ -187,6 +188,9 @@ nav:
               - ADR-0041 ASI seal format: decisions/0041-asi-seal-format.md
               - ADR-0042 ASI attribute token binding: decisions/0042-asi-attribute-token-binding.md
               - ADR-0043 Identifiers out of PDP input: decisions/0043-identifiers-out-of-pdp-input.md
+              - ADR-0048 Service definition: decisions/0048-service-definition.md
+              - ADR-0049 JSONata mapping: decisions/0049-jsonata-mapping.md
+              - ADR-0050 Service definition schema: decisions/0050-service-definition-schema.md
           - Deferred:
               - ADR-0022 Sector grants: decisions/0022-sector-grants.md
           - Superseded:

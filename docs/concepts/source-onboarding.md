@@ -433,7 +433,9 @@ Seven points are open:
   description.
 - DvTP does not use the description. The DvTP offer of a source is in the
   GBO rules. DvTP scope comes from the demand side. EUDI scope comes from
-  the supply side ([F-74](../traceability/findings.md#f-74)).
+  the supply side ([F-74](../traceability/findings.md#f-74)). The proposed
+  [service definition](service-definition.md) covers every channel
+  ([ADR-0048](../decisions/0048-service-definition.md)).
 - Traceability of versions: no record shows which versions of the
   mapping, the source schema, and the attestation schema an attestation
   used ([REQ-124](../requirements/eudi-issuance.md#req-124)).

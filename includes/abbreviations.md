@@ -14,6 +14,7 @@
 *[FTV]: Federatieve Toegangsverlening
 *[GBO]: Gemeenschappelijke Bronontsluiting
 *[Gov-to-Gov]: The route in which a government consumer gets data on a legal basis, without consent
+*[JSONata]: An expression language for JSON data
 *[LDV]: Logboek Dataverwerkingen
 *[OIN]: Organisatie-identificatienummer
 *[OOTS]: Once-Only Technical System
