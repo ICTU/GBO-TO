@@ -866,10 +866,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#design-level-and-proposed-elements" class="md-nav__link">
+  <a href="#outline-and-proposed-elements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Design-level and proposed elements
+        Outline and proposed elements
       
     </span>
   </a>
@@ -1824,7 +1824,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4266,62 +4266,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4556,9 +4500,7 @@ to the decisions that record its rationale and to the page that gives the
 details. The pillars realize the
 <a href="https://ictu.github.io/GBO-PSA/main/capabilities/">capabilities</a> of the
 PSA within the solution shape of the
-<a href="https://ictu.github.io/GBO-GO/main/#5-te-ontwikkelen-componenten">GO</a>.
-gbo-demo <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0">v0.9.0</a> implements
-every pillar that is marked "built".</p>
+<a href="https://ictu.github.io/GBO-GO/main/#5-te-ontwikkelen-componenten">GO</a>.</p>
 <h2 id="the-generic-chain">The generic chain<a class="headerlink" href="#the-generic-chain" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4652,13 +4594,13 @@ every pillar that is marked "built".</p>
 <tbody>
 <tr>
 <td>EUDI issuance</td>
-<td>Issuance is disclosure-based <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr> on the nl-wallet stack. Sources feed it over <abbr title="Federated Service Connectivity">FSC</abbr> under the <abbr title="Person Identification Data">PID</abbr> regime. The bronhouder is the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> operates the facility. Built. The PSA treats wallet support (P-06) as a hook outside version 1.</td>
+<td>Issuance is disclosure-based <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr> on the nl-wallet stack. Sources feed it over <abbr title="Federated Service Connectivity">FSC</abbr> under the <abbr title="Person Identification Data">PID</abbr> regime. The bronhouder is the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> operates the facility. The PSA treats wallet support (P-06) as a hook outside version 1.</td>
 <td><a href="../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../decisions/0028-pubeaa-productization/">ADR-0028</a></td>
 <td><a href="../runtime/eudi-issuance/">EUDI issuance</a></td>
 </tr>
 <tr>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</td>
-<td>An OAuth front door as specified in ETSI TS 119 478 clause 6.1 (verify, retrieve, authorization server). The <abbr title="Qualified Trust Service Provider">QTSP</abbr> is an OAuth client and does not take part in <abbr title="Federated Service Connectivity">FSC</abbr>. The design has one data service per authentic source and one token per data service. The source describes its <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes. Built, demo grade.</td>
+<td>An OAuth front door as specified in ETSI TS 119 478 clause 6.1 (verify, retrieve, authorization server). The <abbr title="Qualified Trust Service Provider">QTSP</abbr> is an OAuth client and does not take part in <abbr title="Federated Service Connectivity">FSC</abbr>. The design has one data service per authentic source and one token per data service. The source describes its <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes.</td>
 <td><a href="../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../decisions/0038-asi-data-service-per-source/">ADR-0038</a>, <a href="../decisions/0039-asi-source-described-attributes/">ADR-0039</a></td>
 <td><a href="../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</a></td>
 </tr>
@@ -4689,19 +4631,18 @@ every pillar that is marked "built".</p>
 </tr>
 </tbody>
 </table>
-<h2 id="design-level-and-proposed-elements">Design-level and proposed elements<a class="headerlink" href="#design-level-and-proposed-elements" title="Permanent link">&para;</a></h2>
-<p>Two strategy elements exist at design level only. Both reuse the generic
-chain:</p>
+<h2 id="outline-and-proposed-elements">Outline and proposed elements<a class="headerlink" href="#outline-and-proposed-elements" title="Permanent link">&para;</a></h2>
+<p>Two strategy elements are outlines. Both reuse the generic chain:</p>
 <ul>
 <li>The AS4 bridge for SDG-<abbr title="Once-Only Technical System">OOTS</abbr>
   (<a href="../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>) is a protocol
   adapter in front of the same <abbr title="Federated Service Connectivity">FSC</abbr> and authorization chain.</li>
 <li><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> needs its own positive evidence for the legal-basis regime
-  (<a href="../decisions/0031-regime-from-evidence/">ADR-0031</a>). No rule set
-  exists for this regime (<a href="../risks/#r3">R3</a>).</li>
+  (<a href="../decisions/0031-regime-from-evidence/">ADR-0031</a>). A rule set for
+  this regime is open (<a href="../risks/#r3">R3</a>).</li>
 </ul>
 <p>Four decisions have the status proposed. Each one waits for an open
-question or a demo issue:</p>
+question or a choice:</p>
 <ul>
 <li><a href="../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, citizen
   recognition, waits for <a href="../traceability/open-questions/#q-49">Q-49</a>.</li>
@@ -4710,8 +4651,8 @@ question or a demo issue:</p>
 <li><a href="../decisions/0042-asi-attribute-token-binding/">ADR-0042</a>, per-attribute
   token binding, waits for <a href="../traceability/open-questions/#q-33">Q-33</a>.</li>
 <li><a href="../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, identifiers
-  out of the <abbr title="Policy Decision Point">PDP</abbr> input, waits for demo issue
-  <a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a>.</li>
+  out of the <abbr title="Policy Decision Point">PDP</abbr> input, waits for the choice between keeping identifiers
+  out of the input and masking the decision logs.</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4737,13 +4678,6 @@ question or a demo issue:</p>
   <a href="../traceability/open-questions/#q-33">Q-33</a> (open),
   <a href="../traceability/open-questions/#q-38">Q-38</a> (partly answered),
   <a href="../traceability/open-questions/#q-49">Q-49</a> (open)</li>
-<li>Demo increments: <a href="../traceability/increments/#sl-28">SL-28</a> (done),
-  <a href="../traceability/increments/#sl-45">SL-45</a> (done),
-  <a href="../traceability/increments/#sl-46">SL-46</a> (done),
-  <a href="../traceability/increments/#sl-47">SL-47</a> (done),
-  <a href="../traceability/increments/#sl-48">SL-48</a> (done),
-  <a href="../traceability/increments/#sl-50">SL-50</a> (done),
-  <a href="../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

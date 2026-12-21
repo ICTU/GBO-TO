@@ -1612,10 +1612,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#level-2-shared-services-and-mocks" class="md-nav__link">
+  <a href="#level-2-external-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Level 2: shared services and mocks
+        Level 2: external services
       
     </span>
   </a>
@@ -1943,7 +1943,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4385,62 +4385,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4714,17 +4658,16 @@
 
 <h1 id="component-catalog">Component catalog<a class="headerlink" href="#component-catalog" title="Permanent link">&para;</a></h1>
 <p>This catalog is the lowest zoom level of the building block view. It lists
-every component of gbo-demo v0.9.0 with its responsibility and a link to
-its code. Each block is either part of the target architecture or <em>demo
-scaffolding</em>. Demo scaffolding makes the demo usable or observable.</p>
+the components of the design with their responsibilities. External roles
+are in the catalog where a <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component depends on them.</p>
 <p>To read the design from the top down, start at the
 <a href="../">overview</a>. It shows <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis and the channels that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis
 feeds, and each block there zooms in to this catalog.</p>
 <h2 id="all-components-in-one-view">All components in one view<a class="headerlink" href="#all-components-in-one-view" title="Permanent link">&para;</a></h2>
 <div class="mermaid">graph TB
-    subgraph CONSUMERS["Consumers (demo scaffolding)"]
-        CONS["Consumer backend&lt;br/&gt;Hypotheek-BV, Installatie Register"]
-        INTG[Integrator backend]
+    subgraph CONSUMERS["Consumers"]
+        CONS[Consumer application]
+        INTG[Integrator]
     end
 
     subgraph CONSENT["Consent chain (DvTP)"]
@@ -4733,9 +4676,9 @@ feeds, and each block there zooms in to this catalog.</p>
     end
 
     subgraph AUTHZ["Authorization chain"]
-        PDP["OpenFTV PDP v0.1.0&lt;br/&gt;FTV GraphQL mapper + OPA/Rego"]
-        POL["Policy set&lt;br/&gt;engine, consent PIP, five rules"]
-        ADM["Admission register&lt;br/&gt;(dvtp-onboarding-register)"]
+        PDP["OpenFTV PDP&lt;br/&gt;FTV GraphQL mapper + OPA/Rego"]
+        POL["Policy set&lt;br/&gt;engine, consent PIP, rules"]
+        ADM[Admission register]
     end
 
     subgraph FSCG["FSC group (per organization)"]
@@ -4746,8 +4689,8 @@ feeds, and each block there zooms in to this catalog.</p>
         TXLOG[Txlog API]
     end
 
-    subgraph SRC["Bronhouder (per source: BD, RvIG, LVG)"]
-        SIDE["Source gateway&lt;br/&gt;(bron-sidecar)"]
+    subgraph SRC["Bronhouder (per source)"]
+        SIDE[Source gateway]
         DEC[Decryption component]
         GQL[GraphQL source API]
         META["Source metadata&lt;br/&gt;/.well-known/gbo"]
@@ -4759,7 +4702,7 @@ feeds, and each block there zooms in to this catalog.</p>
         REC[Source reconciler]
     end
 
-    REG[("Source registry&lt;br/&gt;PostgreSQL")]
+    REG[("Source registry")]
 
     subgraph ASI["ASI chain"]
         ASIP[ASIP]
@@ -4772,7 +4715,7 @@ feeds, and each block there zooms in to this catalog.</p>
         LDV[("LDV logbooks&lt;br/&gt;per controller")]
     end
 
-    BSNK["BSNk PP&lt;br/&gt;(mock /v2)"]
+    BSNK[BSNk PP]
 
     CONS --&gt; OUT
     INTG --&gt;|delegated grant| OUT
@@ -4812,19 +4755,17 @@ feeds, and each block there zooms in to this catalog.</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-    class CONS,INTG mock
+    class CONS,INTG,BSNK ext
     class PORTAL,CREG dvtp
     class PDP,POL,DIR,MGR,OUT,IN,SIDE,DEC basis
     class ADM,REG,ADL,LDV,TXLOG store
     class GQL,META source
-    class ADP,ISS,REC,ASIP,AZSP,WV eudi
-    class BSNK ext</div>
-<p>The demo implements three routes end to end: the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query under
-consent, EUDI issuance, and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification for QTSPs. The SDG-<abbr title="Once-Only Technical System">OOTS</abbr>
-adapter has no implementation and is not in this view
-(<a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>). The <abbr title="Qualified Trust Service Provider">QTSP</abbr> and the
-Discover Interface are external roles. The <a href="../../context/">context view</a>
-shows them.</p>
+    class ADP,ISS,REC,ASIP,AZSP,WV eudi</div>
+<p>Three routes are detailed: the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query under consent, EUDI issuance,
+and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification for QTSPs. The SDG-<abbr title="Once-Only Technical System">OOTS</abbr> adapter is an outline and is
+not in this view (<a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>).
+The <abbr title="Qualified Trust Service Provider">QTSP</abbr> and the Discover Interface are external roles. The
+<a href="../../context/">context view</a> shows them.</p>
 <p>The status lookup is one edge in the diagram. It runs from the <abbr title="Policy Decision Point">PDP</abbr>'s own
 Outway to the register's Inway, as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. The
 dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every component that writes processing records
@@ -4836,66 +4777,55 @@ dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every c
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>Decides every data request and every <abbr title="Federated Service Connectivity">FSC</abbr> contract submission. The build uses <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> tag <code>v0.1.0</code> and patches in the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper. If a patch step changes nothing, the build fails. The <abbr title="Policy Decision Point">PDP</abbr> offers <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> 1.0 at <code>POST /authzen/v1/evaluation</code> over HTTPS. It writes one <abbr title="Authorization Decision Log">ADL</abbr> record per evaluation. It does not start without the <abbr title="Authorization Decision Log">ADL</abbr> database.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/openftv-pdp">services/openftv-pdp</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/Dockerfile#L9">Dockerfile</a></td>
+<td>Decides every data request and every <abbr title="Federated Service Connectivity">FSC</abbr> contract submission. The design uses <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> with the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper (<a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a>). The mapper is not part of <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> (<a href="../../risks/#r13">R13</a>). The <abbr title="Policy Decision Point">PDP</abbr> offers <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> 1.0 evaluation over HTTPS. It writes one <abbr title="Authorization Decision Log">ADL</abbr> record per evaluation. It does not decide without its <abbr title="Authorization Decision Log">ADL</abbr> store.</td>
 </tr>
 <tr>
 <td><abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper</td>
-<td>Implements the mapping function of the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile (<code>ftv-graphql/0.1</code>). It parses the raw body and resolves parent types from the bundled schema of the <abbr title="Federated Service Connectivity">FSC</abbr> service in the access token. It returns the field list with arguments as the source executes them, or <code>COVERAGE_UNVERIFIABLE</code> with a subcode. It accepts only queries. For any other operation it returns <code>OPERATION_NOT_SUPPORTED</code>. It applies fixed limits: body 1 MiB, depth 64, and 1000 field records. It verifies no token, reads no flow, and calls no external service.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/ftv-graphql-mapper">services/ftv-graphql-mapper</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L252-L268">limits</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go"><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> adapter</a></td>
+<td>Implements the mapping function of the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile (<code>ftv-graphql/0.1</code>). It parses the raw body and resolves parent types from the bundled schema of the <abbr title="Federated Service Connectivity">FSC</abbr> service in the access token. It returns the field list with arguments as the source executes them, or <code>COVERAGE_UNVERIFIABLE</code> with a subcode. It accepts only queries. For any other operation it returns <code>OPERATION_NOT_SUPPORTED</code>. It applies fixed limits to body size, depth, and the number of field records. It verifies no token, reads no flow, and calls no external service.</td>
 </tr>
 <tr>
 <td>Bundled schemas and pins</td>
-<td>One directive-free schema per <abbr title="Federated Service Connectivity">FSC</abbr> service (<code>bri</code>, <code>brp</code>, <code>lvg</code>). The policy bundle pins the digest of each schema. The policy denies an evaluation against another schema (<code>SCHEMA_MISMATCH</code>). A CI job compares the bundled schemas with the source schemas.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/schemas/pdp-mirror">schemas/pdp-mirror</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/graphql_schemas.rego">graphql_schemas.rego</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/check-schema-drift.sh">check-schema-drift.sh</a></td>
+<td>One directive-free schema per <abbr title="Federated Service Connectivity">FSC</abbr> service. The policy bundle pins the digest of each schema. The policy denies an evaluation against another schema (<code>SCHEMA_MISMATCH</code>). A drift check compares the bundled schemas with the source schemas.</td>
 </tr>
 <tr>
 <td>Policy entrypoint</td>
-<td>Allows the source-metadata fetch for two known peers, on the two metadata services only. It sends every other request to the rule engine. It passes only <code>allow</code> and the consumer's reason code to <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego">policies/authz.rego</a></td>
+<td>Allows the source-metadata fetch for known peers, on the metadata services only. It sends every other request to the rule engine. It passes only <code>allow</code> and the consumer's reason code to <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>.</td>
 </tr>
 <tr>
 <td>Rule engine</td>
 <td>Selects the regime from the evidence. If the request carries a consent token, the regime is consent. Without a token, the regime is <abbr title="Person Identification Data">PID</abbr>. The engine binds a field to the rules of that regime that serve the <abbr title="Federated Service Connectivity">FSC</abbr> service and name the field key. It denies a field that no rule covers (<code>NO_APPLICABLE_RULE</code>). The first bound rule without a reason grants the field. The engine checks the integrator mandate on every delegated call. It returns a coarse reason code to the consumer and keeps the per-field codes for the operator.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L173-L192">policies/gbo/engine.rego</a></td>
 </tr>
 <tr>
 <td>Request reader</td>
 <td>Reads the field list, the arguments, the caller, the represented party, and the time from the input. It does no checks.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego">policies/gbo/lib.rego</a></td>
 </tr>
 <tr>
 <td>Consent <abbr title="Policy Information Point">PIP</abbr></td>
-<td>Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with 30 s skew, and required claims. It fetches the JWKS directly from the register and caches it for 300 s. It fetches the status for each evaluation over <abbr title="Federated Service Connectivity">FSC</abbr>, through the <abbr title="Policy Decision Point">PDP</abbr>'s Outway. The status fetch has no cache and a 2 s timeout. Every failure has its own reason code. The engine copies the resolved consent into its response.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego">policies/gbo/consent.rego</a></td>
+<td>Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with a bounded clock skew, and required claims. It fetches the JWKS directly from the register and caches it for a bounded time. It fetches the status for each evaluation over <abbr title="Federated Service Connectivity">FSC</abbr>, through the <abbr title="Policy Decision Point">PDP</abbr>'s Outway. The status fetch has no cache and a short timeout. Every failure has its own reason code. The engine copies the resolved consent into its response.</td>
 </tr>
 <tr>
 <td>Authorization rules</td>
-<td>Five plain-Rego rules, listed in the next table. Each rule names its regime, its <abbr title="Federated Service Connectivity">FSC</abbr> services, and its fields. It also states its own reasons to deny.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/policies/gbo/rules">policies/gbo/rules</a></td>
+<td>Plain-Rego rules, listed in the next table. Each rule names its regime, its <abbr title="Federated Service Connectivity">FSC</abbr> services, and its fields. It also states its own reasons to deny.</td>
 </tr>
 <tr>
 <td>Contract acceptance policy</td>
 <td>Decides whether a provider's <abbr title="Federated Service Connectivity">FSC</abbr> Manager signs a submitted contract. It accepts grant types service connection and delegated service connection. It applies eight ordered refusal codes, from <code>NOT_AN_AUTOSIGN_REQUEST</code> to <code>DELEGATION_NOT_REGISTERED</code>. It keeps a missing register (<code>ADMISSION_REGISTER_UNAVAILABLE</code>) apart from a missing entry (<code>PARTY_NOT_IN_REGISTRY</code>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L167-L174">policies/fsc/autosign.rego</a></td>
 </tr>
 <tr>
 <td>Admission register (toelatingsregister)</td>
-<td>Holds the admitted participants: bronhouders, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> system participants (EDI issuer, <abbr title="Policy Decision Point">PDP</abbr>, <abbr title="Authentic Source Interface Provider">ASIP</abbr>), and consumers. Each entry has <code>active</code> and <code>allowed_source_peer_ids</code>. The register also holds integrator mandates (<code>integrations</code>) and serves them as <code>acts_for</code>. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pulls it every 5 s over a network that only the <abbr title="Policy Decision Point">PDP</abbr> shares. The register deactivates an entry and never deletes it. It keeps no change log (<a href="../../requirements/admission/#req-123">REQ-123</a>). It is a SQLite database with an admin UI.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/dvtp-onboarding-register">services/dvtp-onboarding-register</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml"><abbr title="Policy Information Point">PIP</abbr> pull</a></td>
+<td>Holds the admitted participants: bronhouders, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> system participants (EDI issuer, <abbr title="Policy Decision Point">PDP</abbr>, <abbr title="Authentic Source Interface Provider">ASIP</abbr>), and consumers. Each entry has <code>active</code> and <code>allowed_source_peer_ids</code>. The register also holds integrator mandates (<code>integrations</code>) and serves them as <code>acts_for</code>. The <abbr title="Policy Decision Point">PDP</abbr> pulls it as a <abbr title="Policy Information Point">PIP</abbr>, and only the <abbr title="Policy Decision Point">PDP</abbr> reaches it. The register deactivates an entry and never deletes it. It records every change of an entry (<a href="../../requirements/admission/#req-123">REQ-123</a>).</td>
 </tr>
 </tbody>
 </table>
 <p>The <abbr title="Person Identification Data">PID</abbr> regime has no positive evidence of its own. A request without a
 consent token enters it (<a href="../../traceability/findings/#f-70">F-70</a>). For this
 reason, the <abbr title="Person Identification Data">PID</abbr> rules admit only named actors. These actor lists must stay
-apart from the consent consumers. The five rules grant these fields:</p>
+apart from the consent consumers. The examples in this TO use five rules:</p>
 <table>
 <thead>
 <tr>
@@ -4904,7 +4834,6 @@ apart from the consent consumers. The five rules grant these fields:</p>
 <th>Services</th>
 <th>What it grants</th>
 <th>Own deny reasons</th>
-<th>File</th>
 </tr>
 </thead>
 <tbody>
@@ -4914,7 +4843,6 @@ apart from the consent consumers. The five rules grant these fields:</p>
 <td><code>bri</code></td>
 <td>Income declaration fields under consent</td>
 <td>consent codes, <code>SCOPE_NOT_ALLOWED</code>, <code>CONSTRAINT_MISMATCH</code>, <code>YEAR_NOT_COVERED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego">dvt0001.rego</a></td>
 </tr>
 <tr>
 <td>LVG0001</td>
@@ -4922,15 +4850,13 @@ apart from the consent consumers. The five rules grant these fields:</p>
 <td><code>lvg</code></td>
 <td>Ownership check at LVG, scope <code>lvg:vbo:eigendom</code></td>
 <td>consent codes, <code>SCOPE_NOT_ALLOWED</code>, <code>CONSTRAINT_MISMATCH</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/lvg0001.rego">lvg0001.rego</a></td>
 </tr>
 <tr>
 <td>EUD0001</td>
 <td>pid</td>
 <td><code>bri</code></td>
-<td>Income statement (inkomensverklaring) to the wallet, years 2024 and 2025</td>
+<td>Income statement (inkomensverklaring) to the wallet, per tax year</td>
 <td><code>PID_NOT_PRESENT</code>, <code>ACTOR_NOT_ALLOWED</code>, <code>YEAR_NOT_ALLOWED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0001.rego">eud0001.rego</a></td>
 </tr>
 <tr>
 <td>EUD0002</td>
@@ -4938,29 +4864,24 @@ apart from the consent consumers. The five rules grant these fields:</p>
 <td><code>brp</code></td>
 <td>Death certificate ("akte van overlijden") to the wallet</td>
 <td><code>PID_NOT_PRESENT</code>, <code>ACTOR_NOT_ALLOWED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0002.rego">eud0002.rego</a></td>
 </tr>
 <tr>
 <td>ASI0001</td>
 <td>pid</td>
 <td><code>brp</code></td>
-<td>Fields of the Personal Records Database (BRP) behind the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes, for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> peer <code>…1200</code> only</td>
+<td>Fields of the Personal Records Database (BRP) behind the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes, for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> only</td>
 <td><code>PID_NOT_PRESENT</code>, <code>ACTOR_NOT_ALLOWED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001.rego">asi0001.rego</a></td>
 </tr>
 </tbody>
 </table>
-<p>The EUDI rules share one actor list, <code>designated_issuers</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L16-L20">eudi_helper.rego</a>).
-The consent rules share the consent checks in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper.rego">dvtp_helper.rego</a>.</p>
+<p>The EUDI rules share one actor list, <code>designated_issuers</code>. The consent
+rules share one set of consent checks.</p>
 <h3 id="rule-shape">Rule shape<a class="headerlink" href="#rule-shape" title="Permanent link">&para;</a></h3>
 <p>A rule is plain Rego. It declares what it covers and states its reasons to
 deny. If a rule has no deny reason for a field, it grants that field.
 <code>box2Inkomen</code> and <code>box3Inkomen</code> are not in <code>covers_fields</code>, so the engine
-denies them under consent. This excerpt from
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L13-L80">DVT0001</a>
-shows the shape of a rule:</p>
+denies them under consent. This excerpt from DVT0001 shows the shape of a
+rule:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">rule_id</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"DVT0001"</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">regime</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"consent"</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">services</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">{</span><span class="s2">"bri"</span><span class="p">}</span>
@@ -5000,29 +4921,24 @@ binding, and the two layers of reason codes. The decisions are in
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Consent portal (toestemmingsportaal) frontend</td>
-<td>The citizen UI. It has a DigiD login (mock), one toggle per data set, a consent overview, and revocation. It shows only the requested data sets and refuses a data set that it cannot describe. It checks the return origin against an allowlist. It returns the consent proof in the URL fragment, or <code>status=denied</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/toestemmingsportaal-frontend">toestemmingsportaal-frontend</a></td>
+<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It shows only the requested data sets and refuses a data set that it cannot describe. It checks the return origin against an allowlist. It returns the consent proof in the URL fragment, or <code>status=denied</code>.</td>
 </tr>
 <tr>
 <td>Consent portal backend</td>
-<td>Keeps the <abbr title="Burgerservicenummer">BSN</abbr> away from the register and the consumer. The type system enforces this boundary, and the backend never sends a <abbr title="Burgerservicenummer">BSN</abbr> to the register. It derives <code>subject_ref</code> as a keyed HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>, with a key version. It activates a citizen at BSNk once and stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> in the register. At each consent, it reads the <abbr title="Burgerservicenummer">BSN</abbr> authorization list and has BSNk transform the values. Every configured source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/consent-portal-backend">services/consent-portal-backend</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go">portal.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go">subjectref.go</a></td>
+<td>Keeps the <abbr title="Burgerservicenummer">BSN</abbr> away from the register and the consumer. It never sends a <abbr title="Burgerservicenummer">BSN</abbr> to the register. It derives <code>subject_ref</code> as a keyed HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>, with a key version. It activates a citizen at BSNk once and stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> in the register. At each consent, it reads the <abbr title="Burgerservicenummer">BSN</abbr> authorization list and has BSNk transform the values. Every configured source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>.</td>
 </tr>
 <tr>
 <td>Consent register (toestemmingsregister)</td>
-<td>Stores consent records: <code>subject_ref</code>, consumer, scopes, scope entries per source, purpose (<code>use_case</code>), validity, and status. It also stores the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (route D, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>). It stores no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>. It signs the consent proof and serves the JWKS. A separate listener serves only the status, published as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. By default, the register keeps its data in memory. If it uses Postgres, it requires a persistent signing key.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/consent-register">services/consent-register</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go">status.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic.go">polymorphic.go</a></td>
+<td>Stores consent records: <code>subject_ref</code>, consumer, scopes, scope entries per source, purpose (<code>use_case</code>), validity, and status. It also stores the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (route D, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>). It stores no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>. It signs the consent proof and serves the JWKS. A separate listener serves only the status, published as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. The register keeps its records and its signing key in a persistent store.</td>
 </tr>
 <tr>
 <td>Consent proof</td>
-<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code> (equal to <code>exp</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>). The <abbr title="Policy Decision Point">PDP</abbr> denies a token in the old form with <code>pi</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L22-L80">consent_token.go</a></td>
+<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code> (equal to <code>exp</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -5040,46 +4956,40 @@ decision is <a href="../../decisions/0032-consent-proof/">ADR-0032</a>.</p>
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GraphQL source API</td>
-<td>The query endpoint of the source. Sources identify a citizen by <abbr title="Burgerservicenummer">BSN</abbr>. The demo has three sources. Service <code>bri</code> is a Belastingdienst profile with income declarations per year. Service <code>brp</code> is a BRP profile with the personal record (persoonslijst) and the death certificate view. Service <code>lvg</code> is an LVG mock for the LVG pilot (<code>vbo(bsn, vboId) { vboId }</code>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/graphql-server">graphql-server</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/brp-graphql-server">brp-graphql-server</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/lvg-graphql-server">lvg-graphql-server</a></td>
+<td>The query endpoint of the source. Sources identify a citizen by <abbr title="Burgerservicenummer">BSN</abbr>. The examples in this TO use three sources. Service <code>bri</code> is a Belastingdienst profile with income declarations per year. Service <code>brp</code> is a BRP profile with the personal record (persoonslijst) and the death certificate view. Service <code>lvg</code> is an LVG profile for the LVG pilot (<code>vbo(bsn, vboId) { vboId }</code>).</td>
 </tr>
 <tr>
-<td>Source gateway (bron-sidecar)</td>
+<td>Source gateway</td>
 <td>Source-owned gateway between the Inway and the API, one instance per source. Its behavior depends on the presence of a consent token. With a token, it takes the value for its own <abbr title="Organisatie-identificatienummer">OIN</abbr> from <code>encrypted_subject</code> and has the decryption component read it. It checks that the value names its own <abbr title="Organisatie-identificatienummer">OIN</abbr>. Then it replaces the placeholder. It refuses a literal subject under a token. Without a token, it passes the request through. It accepts only the transport shape the <abbr title="Policy Decision Point">PDP</abbr> judged: <code>POST</code>, one path, no query string.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/bron-sidecar">services/bron-sidecar</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go">substitution</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport.go">transport.go</a></td>
 </tr>
 <tr>
 <td>Decryption component</td>
-<td>Reads a <abbr title="Encrypted identity">VI</abbr> or <abbr title="Encrypted pseudonym">VP</abbr> with the source's own keys. It calls no other service, so there is no BSNk call at query time. The demo uses the <code>bsnk-mock</code> image with only the decryption endpoints. The three demo sources share one instance and one <abbr title="Organisatie-identificatienummer">OIN</abbr>. Production needs one instance per source.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/decryption/decryption.go">decryption.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bsnk-mock/README.md">bsnk-mock README</a></td>
+<td>Reads a <abbr title="Encrypted identity">VI</abbr> or <abbr title="Encrypted pseudonym">VP</abbr> with the source's own keys. It calls no other service, so there is no BSNk call at query time. Each source has its own decryption component and its own <abbr title="Organisatie-identificatienummer">OIN</abbr>.</td>
 </tr>
 <tr>
 <td>Source metadata endpoint</td>
 <td>Serves the source-owned description at <code>/.well-known/gbo</code> over a separate <abbr title="Federated Service Connectivity">FSC</abbr> metadata service.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/source_metadata.go">source_metadata.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/config/gbo-source-metadata.json">BD document</a></td>
 </tr>
 </tbody>
 </table>
-<p>Only the source Inways can reach the source gateway. Because of this
+<p>Only the source Inways can reach the source gateway
+(<a href="../../requirements/pseudonymization/#req-81">REQ-81</a>). Because of this
 network isolation, every request at the gateway comes after a <abbr title="Policy Decision Point">PDP</abbr>
 decision. For this reason, the gateway does not verify the token again
 (<a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>,
 <a href="../../traceability/findings/#f-79">F-79</a>). The
 <a href="../../deployment/#deployment-units-and-network-zones">deployment view</a> shows the
-networks.</p>
+network zones.</p>
 <h3 id="source-metadata-document">Source metadata document<a class="headerlink" href="#source-metadata-document" title="Permanent link">&para;</a></h3>
 <p>A source describes its own products in one JSON document. It serves the
 document at <code>/.well-known/gbo</code>. For a source without an endpoint, an
 operator supplies it through the <code>file</code> transport. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates the
-document against
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/gbo-source-metadata-v1.schema.json">gbo-source-metadata-v1</a>
-(<code>urn:gov:nl:gbo:schema:gbo-source-metadata:1</code>).</p>
+document against the schema <code>urn:gov:nl:gbo:schema:gbo-source-metadata:1</code>.</p>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> holds no catalog of sources, years, or schemas. This document is the
 catalog, and the source owns it (<a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>). The document
 format is a proposal for the open PSA decision on S10.</p>
@@ -5142,9 +5052,8 @@ schema has no <code>unit</code>. The reconciler refuses reserved claim names (<c
 (<a href="../../requirements/eudi-issuance/#req-78">REQ-78</a>).</p>
 <p>The adapter puts the <abbr title="Burgerservicenummer">BSN</abbr> from the <abbr title="Person Identification Data">PID</abbr> into <code>$bsn</code> and the year of the offer
 into <code>$jaar</code>. It reads the result at <code>result_pointer</code> and copies each
-<code>source.pointer</code> into its claim. This shortened excerpt from the
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/config/gbo-source-metadata.json">Belastingdienst document</a>
-(version 2.4.0) shows how the query plan and the claims relate:</p>
+<code>source.pointer</code> into its claim. This shortened example of an income
+statement shows how the query plan and the claims relate:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"type_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inkomensverklaring"</span><span class="p">,</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"type_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.4"</span><span class="p">,</span>
@@ -5174,13 +5083,11 @@ into <code>$jaar</code>. It reads the result at <code>result_pointer</code> and 
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="p">}</span>
 </code></pre></div>
-<p>The
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/config/gbo-source-metadata.json">BRP document</a>
-(version 2.6.0, schema 1.1) also publishes the <code>asi</code> capability. This
-excerpt shows two of its attributes:</p>
+<p>A BRP document with schema 1.1 also publishes the <code>asi</code> capability. This
+example shows two of its attributes:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"authentic_source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"legal_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Basisregistratie Personen (mock)"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">},</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"authentic_source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"legal_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Basisregistratie Personen"</span><span class="p">,</span><span class="w"> </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">},</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"graphql"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">"service_reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"brp"</span><span class="p">,</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/graphql"</span><span class="p">,</span>
@@ -5203,22 +5110,19 @@ excerpt shows two of its attributes:</p>
 <li>Access decisions. The EUD and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> rules decide which fields a channel
   can receive. The mapping of the source has no part in that decision.</li>
 <li>The <code>value_schema</code> of an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attribute. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> keeps it per attribute
-  identifier in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json">schemas/asi-attributes.json</a>
-  until an EU catalog of attributes exists.</li>
+  identifier in a <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> attribute catalog until an EU catalog of attributes
+  exists (<a href="../../traceability/open-questions/#q-31">Q-31</a>).</li>
 </ul>
 <p>Provenance rests on the authenticated <abbr title="Federated Service Connectivity">FSC</abbr> transport and the <abbr title="Organisatie-identificatienummer">OIN</abbr> in the
 certificate set. The source does not sign the document. The document also
 has no reference to an <abbr title="Logboek Dataverwerkingen">LDV</abbr> read API or a DCAT-AP-NL entry
 (<a href="../../traceability/findings/#f-57">F-57</a>, <a href="../../requirements/admission/#av-07">AV-07</a>).</p>
 <h3 id="source-configuration-on-the-gbo-side">Source configuration on the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> side<a class="headerlink" href="#source-configuration-on-the-gbo-side" title="Permanent link">&para;</a></h3>
-<p>The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> configuration per source is small: one YAML file, named after the
-<code>source_id</code>. The file names where the description comes from and how <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
-reaches the data. This is
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/sources/configured/belastingdienst.yaml"><code>sources/configured/belastingdienst.yaml</code></a>:</p>
+<p>The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> configuration per source is small. It names where the
+description comes from and how <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> reaches the data:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">metadata_endpoint</span><span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">transport</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fsc</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">provider_peer_id</span><span class="p">:</span><span class="w"> </span><span class="s">"99999999900000000200"</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">provider_peer_id</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;FSC</span><span class="nv"> </span><span class="s">Peer</span><span class="nv"> </span><span class="s">ID</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">bronhouder&gt;"</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">service_reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gbo-metadata-bd</span>
 </code></pre></div>
 <p>An optional <code>data_access</code> block (<code>transport</code>, <code>provider_peer_id</code>) gives the
@@ -5233,7 +5137,7 @@ the name comes from its <code>O</code>. <abbr title="Gemeenschappelijke Brononts
 (<a href="../../requirements/sources-identity/#req-67">REQ-67</a>). The configuration holds
 the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID apart from the <abbr title="Organisatie-identificatienummer">OIN</abbr>. The data service and the grant hash
 come from the source document and the <abbr title="Federated Service Connectivity">FSC</abbr> contracts in force. They never
-come from this file.</p>
+come from the configuration.</p>
 <p>A valid <abbr title="Federated Service Connectivity">FSC</abbr> contract activates nothing. A source becomes active only after
 three steps: it is configured, its candidate is valid, and an operator
 promotes a release (<a href="../../requirements/sources-identity/#req-65">REQ-65</a>). If
@@ -5241,17 +5145,11 @@ a precondition is missing, the reconciler reports
 <code>METADATA_CONTRACT_NOT_FOUND</code>, <code>DATA_CONTRACT_NOT_FOUND</code>, or
 <code>FSC_MANAGER_UNAVAILABLE</code>. <a href="../../concepts/source-onboarding/">Source onboarding</a>
 and <a href="../../runtime/admission/">admission and activation</a> explain the lifecycle.</p>
-<p>In demo v0.9.0, the RvIG source
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/sources/configured/rvig.yaml">rvig.yaml</a>)
-uses the Belastingdienst peer <code>…0200</code> and the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the Belastingdienst.
-This is a demo shortcut. The demo therefore does not show one <abbr title="Organisatie-identificatienummer">OIN</abbr> per
-bronhouder.</p>
 <h3 id="source-schema-and-the-pdp-copy">Source schema and the <abbr title="Policy Decision Point">PDP</abbr> copy<a class="headerlink" href="#source-schema-and-the-pdp-copy" title="Permanent link">&para;</a></h3>
 <p>The source owns its schema. The <abbr title="Policy Decision Point">PDP</abbr> holds a directive-free copy per <abbr title="Federated Service Connectivity">FSC</abbr>
 service to resolve parent types. The year selector is in the query, so the
-<abbr title="Policy Decision Point">PDP</abbr> can enforce consent per year. This excerpt from the
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/pdp-mirror/bd.graphql">BD copy</a>
-shows the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> part:</p>
+<abbr title="Policy Decision Point">PDP</abbr> can enforce consent per year. This excerpt from the <abbr title="Policy Decision Point">PDP</abbr> copy for the
+income source shows the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> part:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">type</span><span class="w"> </span><span class="err">IngeschrevenPersoon</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nl">bsn</span><span class="p">:</span><span class="w"> </span><span class="n">BSN</span><span class="err">!</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="n">heeftBelastingjaarAangifte</span><span class="p">(</span><span class="n">belastingjaren</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="no">Int</span><span class="err">!]):</span><span class="w"> </span><span class="p">[</span><span class="no">BelastingjaarAangifte</span><span class="err">!]</span>
@@ -5266,72 +5164,60 @@ of the deceased partner from the marriage history is a security-sensitive
 invariant. The source holds this selection and its tests. The policy does
 not contain it
 (<a href="../../requirements/eudi-issuance/#req-57">REQ-57</a>,
-<a href="../../traceability/findings/#f-47">F-47</a>). For the view, see the
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/pdp-mirror/eudi/brp.graphql">BRP copy</a>
-and
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0002.rego">EUD0002</a>:</p>
+<a href="../../traceability/findings/#f-47">F-47</a>). The <abbr title="Policy Decision Point">PDP</abbr> copy for BRP and rule
+EUD0002 use this view:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">type</span><span class="w"> </span><span class="err">Query</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">ingeschrevenPersoon</span><span class="p">(</span><span class="n">bsn</span><span class="p">:</span><span class="w"> </span><span class="no">BSN</span><span class="err">!</span><span class="p">)</span><span class="err">:</span><span class="w"> </span><span class="n">IngeschrevenPersoon</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="n">akteVanOverlijden</span><span class="p">(</span><span class="n">bsn</span><span class="p">:</span><span class="w"> </span><span class="no">BSN</span><span class="err">!</span><span class="p">)</span><span class="err">:</span><span class="w"> </span><span class="err">[</span><span class="n">AkteVanOverlijden</span><span class="err">!]!</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="level-2-fsc-group">Level 2: <abbr title="Federated Service Connectivity">FSC</abbr> group<a class="headerlink" href="#level-2-fsc-group" title="Permanent link">&para;</a></h2>
-<p>The <abbr title="Federated Service Connectivity">FSC</abbr> group <code>fsc-demo</code> runs OpenFSC v2.4.0. The
-<a href="../../deployment/#fsc-peers">deployment view</a> lists the peers. The group has
-the following components:</p>
+<p>The design uses OpenFSC v2.4.0. Each organization runs its own <abbr title="Federated Service Connectivity">FSC</abbr> peer.
+The <a href="../../deployment/#fsc-peers">deployment view</a> lists the peers. The
+group has the following components:</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Directory</td>
 <td>The registry of the group. It signs service publications automatically. It signs nothing else.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml">fsc-infra/docker-compose.yml</a></td>
 </tr>
 <tr>
 <td>Manager (per organization)</td>
-<td>Issues access tokens for contracted connections. The token carries the signed <code>service_name</code>, which binds the <abbr title="Policy Decision Point">PDP</abbr> rules to a service. The provider Managers of BD, BRP, and the consent register decide contract acceptance through the <abbr title="Policy Decision Point">PDP</abbr> (<abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> autosign).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L701-L702">bd-manager</a></td>
+<td>Issues access tokens for contracted connections. The token carries the signed <code>service_name</code>, which binds the <abbr title="Policy Decision Point">PDP</abbr> rules to a service. The provider Managers of the bronhouders and of the consent register decide contract acceptance through the <abbr title="Policy Decision Point">PDP</abbr> (<abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> autosign).</td>
 </tr>
 <tr>
 <td>Inway (per provider)</td>
-<td><code>bd-inway</code> and <code>brp-inway</code> are the <abbr title="Policy Enforcement Point">PEP</abbr>. Their <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> plugin sends every request with its body to the <abbr title="Policy Decision Point">PDP</abbr> before the request reaches the source gateway. <code>cr-inway</code> has no <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> hook. Behind <code>cr-inway</code>, the contract authorizes <code>consent-status</code>, and the register reads the calling peer from the <code>Fsc-Authorization</code> token.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L773-L775">bd-inway</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1117">cr-inway</a></td>
+<td>The Inway of a source is the <abbr title="Policy Enforcement Point">PEP</abbr>. Its <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> plugin sends every request with its body to the <abbr title="Policy Decision Point">PDP</abbr> before the request reaches the source gateway. The Inway of the consent register has no <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> hook. There, the contract authorizes <code>consent-status</code>, and the register reads the calling peer from the <code>Fsc-Authorization</code> token.</td>
 </tr>
 <tr>
 <td>Outway (per consumer)</td>
-<td>Opens mTLS connections to Inways under a grant hash. Grant links give each contracted service a path: <code>/bri</code>, <code>/brp</code>, <code>/lvg</code>, <code>/consent-status</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-contract.sh">seed-bri-contract.sh</a></td>
+<td>Opens mTLS connections to Inways under a grant hash. Grant links give each contracted service a path, for example <code>/bri</code> or <code>/consent-status</code>.</td>
 </tr>
 <tr>
 <td>Grants</td>
-<td>Service-connection grants carry no properties. The demo removed <code>flow</code> in <a href="https://github.com/ICTU/GBO-demo/pull/363">PR #363</a> and <code>subject_id_type</code> in <a href="https://github.com/ICTU/GBO-demo/issues/473">#473</a>. The regime follows from the evidence on the request (<a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-contract.sh#L60-L71">seed-bri-contract.sh</a></td>
+<td>Service-connection grants carry no properties. The regime follows from the evidence on the request (<a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>).</td>
 </tr>
 <tr>
 <td>Delegated grants</td>
 <td>An integrator connects under a <code>DelegatedServiceConnectionGrant</code>. The integrator, the represented consumer and the provider sign it. The provider's Manager admits it only for a registered integration (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-delegation-int.sh">seed-bri-delegation-int.sh</a></td>
 </tr>
 <tr>
 <td>Consent-status service</td>
-<td>The register peer <code>…0700</code> publishes <code>consent-status</code>. The <abbr title="Policy Decision Point">PDP</abbr> peer <code>…0800</code> connects to it with grant link <code>/consent-status</code>. The register's Manager signs the connection only for peers in the admission register.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L647-L668">fsc-seed-consent-status</a></td>
+<td>The register's peer publishes <code>consent-status</code>. The <abbr title="Policy Decision Point">PDP</abbr>'s peer connects to it. The register's Manager signs the connection only for peers in the admission register.</td>
 </tr>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr> peer</td>
-<td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> peer <code>…1200</code> has an Outway only. It holds a contract for <code>brp</code> on <code>…0200</code> with grant link <code>/brp</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L711-L729">fsc-seed-asip</a></td>
+<td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> has its own peer with an Outway only. It holds a contract for the BRP data service.</td>
 </tr>
 <tr>
 <td>Txlog API (per peer)</td>
 <td>Records each transport transaction (<abbr title="Federated Service Connectivity">FSC</abbr>-Logging). It is the authoritative transport record. The <abbr title="Authorization Decision Log">ADL</abbr> records the decisions, and the <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbooks record the processings.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml">fsc-infra/docker-compose.yml</a></td>
 </tr>
 </tbody>
 </table>
@@ -5342,130 +5228,99 @@ the following components:</p>
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>EUDI adapter</td>
-<td>The bridge between the issuance server and the <abbr title="Federated Service Connectivity">FSC</abbr> chain. The issuance server calls <code>POST /attestations/{sourceID}/{typeID}</code>. The adapter takes the <abbr title="Burgerservicenummer">BSN</abbr> from the disclosed <abbr title="Person Identification Data">PID</abbr> and builds the query from the source's published <code>graphql</code> block. It calls the source through the EDI Outway with <code>Fsc-Grant-Hash</code> and <code>traceparent</code>. It projects the answer into claims through gbo-simple-v1. It writes two <abbr title="Logboek Dataverwerkingen">LDV</abbr> records per issuance: one for the <abbr title="Burgerservicenummer">BSN</abbr> read and one for the assembly of the attestation. It fetches source data per request and stores none (<a href="../../requirements/authorization/#req-11">REQ-11</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/eudi-adapter">services/eudi-adapter</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L65-L95">routes</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_issuance.go">ldv_issuance.go</a></td>
+<td>The bridge between the issuance server and the <abbr title="Federated Service Connectivity">FSC</abbr> chain. The issuance server calls <code>POST /attestations/{sourceID}/{typeID}</code>. The adapter takes the <abbr title="Burgerservicenummer">BSN</abbr> from the disclosed <abbr title="Person Identification Data">PID</abbr> and builds the query from the source's published <code>graphql</code> block. It calls the source through its own Outway with <code>Fsc-Grant-Hash</code> and <code>traceparent</code>. It projects the answer into claims through gbo-simple-v1. It writes two <abbr title="Logboek Dataverwerkingen">LDV</abbr> records per issuance: one for the <abbr title="Burgerservicenummer">BSN</abbr> read and one for the assembly of the attestation. It fetches source data per request and stores none (<a href="../../requirements/authorization/#req-11">REQ-11</a>).</td>
 </tr>
 <tr>
 <td>Adapter callback and public endpoints</td>
-<td>The callback route has no caller authentication (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>). The same listener serves <code>GET /eudi-offers.json</code> (the offer catalog for the frontends) and <code>GET /types/...</code> (Type Metadata).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L69-L95">source_release_runtime.go</a></td>
+<td>The callback must authenticate its caller and bind the call to the verified disclosure (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../risks/#r5">R5</a>). A separate public listener serves the offer catalog and the Type Metadata (<code>GET /types/...</code>).</td>
 </tr>
 <tr>
 <td>Issuance error contract</td>
 <td>The adapter returns 400 for offer parameters outside the offer, or for a <abbr title="Person Identification Data">PID</abbr> without a <abbr title="Burgerservicenummer">BSN</abbr>. It returns 404 if there is no result. If a result does not fit the claims, it returns 502 with <code>GBO_SIMPLE_PATH_MISSING</code>, <code>GBO_SIMPLE_TYPE_MISMATCH</code>, <code>GBO_SIMPLE_RESULT_TYPE</code>, or <code>GBO_SIMPLE_RESULT_AMBIGUOUS</code>. It never issues a partial attestation (<a href="../../requirements/eudi-issuance/#req-116">REQ-116</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/eudi-adapter/internal/gbosimplev1">internal/gbosimplev1</a></td>
 </tr>
 <tr>
 <td>Issuance server</td>
-<td>The nl-wallet issuance server (v0.5.0). It does <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr> disclosure and <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr> issuance (<code>dc+sd-jwt</code>). It verifies the <abbr title="Person Identification Data">PID</abbr> disclosure against <code>issuer_trust_anchors</code>. That list also holds non-<abbr title="Person Identification Data">PID</abbr> anchors: the development issuer CA and the issuer CA of every source. An attestation is valid for 365 days. Each type has one status list (<a href="../../requirements/eudi-issuance/#req-77">REQ-77</a>). A second use case, <code>qtsp-attestation</code>, issues the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr>'s test statement. An init step writes the server configuration from the active release.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/eudi-issuance-server">services/eudi-issuance-server</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go">issuance_config.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/qtsp_issuance.go">qtsp_issuance.go</a></td>
+<td>The nl-wallet issuance server. It does <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr> disclosure and <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr> issuance (<code>dc+sd-jwt</code>). It verifies the <abbr title="Person Identification Data">PID</abbr> disclosure against a trust list that holds <abbr title="Person Identification Data">PID</abbr> providers only (<a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>). The bronhouder sets the validity per attestation type (<a href="../../requirements/eudi-issuance/#req-77">REQ-77</a>). Each type has one status list. An init step writes the server configuration from the active release.</td>
 </tr>
 <tr>
 <td>Source reconciler</td>
-<td>Reconciles the configured sources to a desired state. It discovers the <abbr title="Federated Service Connectivity">FSC</abbr> contracts. It fetches the source document over <abbr title="Federated Service Connectivity">FSC</abbr>, or reads the file for the <code>file</code> transport. It validates the document, and it validates the <code>asi</code> capability against the attribute catalog. Then it writes candidates and statuses. Promotion creates an immutable release and activates it. The <code>--auto-promote</code> flag is for the demo only.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/reconcile_command.go">reconcile_command.go</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go">source_configuration.go</a></td>
+<td>Reconciles the configured sources to a desired state. It discovers the <abbr title="Federated Service Connectivity">FSC</abbr> contracts. It fetches the source document over <abbr title="Federated Service Connectivity">FSC</abbr>, or reads the file for the <code>file</code> transport. It validates the document, and it validates the <code>asi</code> capability against the attribute catalog. Then it writes candidates and statuses. Promotion creates an immutable release and activates it. An operator promotes explicitly. Automatic promotion is off by default.</td>
 </tr>
 <tr>
 <td>Source registry</td>
-<td>A shared Go module with a PostgreSQL store. The store holds candidates, statuses, immutable releases (content-addressed by SHA-256), and one active-release pointer. It has a writer role and a read-only role. The readers are the adapter, the issuance init step, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The states are <code>pending</code>, <code>active</code>, <code>stale</code>, <code>blocked</code>, and <code>rollout_required</code>. A source is fresh for 15 min and then has a stale grace period of 1 h (<a href="../../requirements/sources-identity/#req-66">REQ-66</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/source-registry">services/source-registry</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata_cache.go#L10-L14">source_metadata_cache.go</a></td>
+<td>A store of candidates, statuses, immutable releases (content-addressed by SHA-256), and one active-release pointer. It has a writer role and a read-only role. The readers are the adapter, the issuance init step, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The states are <code>pending</code>, <code>active</code>, <code>stale</code>, <code>blocked</code>, and <code>rollout_required</code>. A source stays fresh for a set period and then has a set stale grace period (<a href="../../requirements/sources-identity/#req-66">REQ-66</a>).</td>
 </tr>
 <tr>
 <td>Release runtime</td>
 <td>Polls the active-release pointer in the adapter. If the release changes, it rebuilds the attestation bindings. If an error occurs, it keeps the previous snapshot.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go">source_release_runtime.go</a></td>
 </tr>
 <tr>
 <td>gbo-simple-v1 profile</td>
 <td>A minimal mapping profile that fails closed. It maps one source object to flat claims through RFC 6901 pointers. It allows only scalar data types, with no conversions or expressions.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/eudi-adapter/internal/gbosimplev1">profile</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/gbo-simple-v1.md">docs/gbo-simple-v1.md</a></td>
 </tr>
 <tr>
 <td>Certificate set (per source)</td>
-<td>Issuer, reader, and status-list leaf certificates per source. Sources never share them. A separate privileged command mints the leaves under pre-provisioned CAs. It never mints a CA. Missing or incomplete material blocks only that source (<code>CERTIFICATE_SET_NOT_FOUND</code>, <code>CERTIFICATE_SET_INVALID</code>) (<a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/development_ca_provider.go">development_ca_provider.go</a></td>
+<td>Issuer, reader, and status-list leaf certificates per source. Sources never share them. The leaves are issued under pre-provisioned CAs. Missing or incomplete material blocks only that source (<code>CERTIFICATE_SET_NOT_FOUND</code>, <code>CERTIFICATE_SET_INVALID</code>) (<a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>).</td>
 </tr>
 </tbody>
 </table>
 <p>The issuance route runs under the <abbr title="Person Identification Data">PID</abbr> regime: it carries no consent token.
 The <abbr title="Burgerservicenummer">BSN</abbr> from the <abbr title="Person Identification Data">PID</abbr> is in the <abbr title="Policy Decision Point">PDP</abbr> input and in both decision logs
-(<a href="../../requirements/logging-audit/#req-60">REQ-60</a>,
-<a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>). The decision is
-<a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>.</p>
+(<a href="../../requirements/logging-audit/#req-60">REQ-60</a>). How to keep it out is
+open (<a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>). The
+decision is <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>.</p>
 <h2 id="level-2-asi-chain">Level 2: <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain<a class="headerlink" href="#level-2-asi-chain" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain implements the Authentic Source Interface of ETSI TS 119 478,
-clause 6.1 (<a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>). The chain
-is demo grade. It uses a stub register, development certificates, and a
-DigiD mock. It has the following components:</p>
+clause 6.1 (<a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>). It has
+the following components:</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td>Offers clause 6.1.1 verify and 6.1.2 retrieve per data service at <code>/&lt;ds&gt;/authsrc-api</code>. It first verifies the <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>-bound token. It takes the <abbr title="Burgerservicenummer">BSN</abbr> only from the token (<a href="../../requirements/asi/#req-87">REQ-87</a>). It derives one GraphQL query per request from the source's <code>asi</code> description and sends it through its own Outway (<a href="../../requirements/asi/#req-92">REQ-92</a>). For each attribute, it answers <code>Match</code>, <code>NoMatch</code>, <code>MatchWithVariation</code>, or <code>Unknown</code>. It never returns a source value (<a href="../../requirements/asi/#req-85">REQ-85</a>). It seals every 200 response with a detached JWS in <code>X-JWS-Signature</code> (<a href="../../requirements/asi/#req-83">REQ-83</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-provider">services/asi-provider</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/seal/seal.go">seal.go</a></td>
 </tr>
 <tr>
 <td>Data services</td>
-<td>One per authentic source, each with its own base URL, contract, discovery records and token audience (<a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>). The demo has one: <code>brp</code>, source <code>rvig</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/config/dataservices.json">config/dataservices.json</a></td>
+<td>One per authentic source, each with its own base URL, contract, discovery records and token audience (<a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>). The examples in this TO use one: <code>brp</code>.</td>
 </tr>
 <tr>
 <td>Source description (<code>asi</code> capability)</td>
-<td>The source maps its fields onto <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> attribute identifiers. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> reads the active release every 5 s with the reader role. If no current description is available, the data service answers 503.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-mapping">services/asi-mapping</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/source-registry">services/source-registry</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json">schemas/asi-attributes.json</a></td>
+<td>The source maps its fields onto <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> attribute identifiers. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> reads the active release with the reader role. If no current description is available, the data service answers 503.</td>
 </tr>
 <tr>
 <td>Authorization server</td>
-<td>Clause 6.1.3. It registers a <abbr title="Qualified Trust Service Provider">QTSP</abbr> with RFC 7591 and a software statement sealed by the <abbr title="Qualified Trust Service Provider">QTSP</abbr> certificate. It verifies the chain and the entitlement <code>QEAA_Provider</code> in the register (<a href="../../requirements/asi/#req-88">REQ-88</a>). It checks the entitlement again every hour (<a href="../../requirements/asi/#req-89">REQ-89</a>). It runs the code flow with PKCE S256 and <code>private_key_jwt</code>. It issues <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>-bound RFC 9068 tokens (10 min) for exactly one <code>resource</code> (<a href="../../requirements/asi/#req-95">REQ-95</a>). The request page shows who asks for which data at which source (<a href="../../requirements/asi/#req-91">REQ-91</a>). The login is the approval (<a href="../../requirements/asi/#req-90">REQ-90</a>). The token carries the <abbr title="Burgerservicenummer">BSN</abbr> and <code>acr</code>/<code>amr</code> (<a href="../../requirements/asi/#req-86">REQ-86</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-authorization-server">services/asi-authorization-server</a></td>
+<td>Clause 6.1.3. It registers a <abbr title="Qualified Trust Service Provider">QTSP</abbr> with RFC 7591 and a software statement sealed by the <abbr title="Qualified Trust Service Provider">QTSP</abbr> certificate. It verifies the chain and the entitlement <code>QEAA_Provider</code> in the register (<a href="../../requirements/asi/#req-88">REQ-88</a>). It checks the entitlement again periodically (<a href="../../requirements/asi/#req-89">REQ-89</a>, <a href="../../traceability/open-questions/#q-34">Q-34</a>). It runs the code flow with PKCE S256 and <code>private_key_jwt</code>. It issues short-lived <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>-bound RFC 9068 tokens for exactly one <code>resource</code> (<a href="../../requirements/asi/#req-95">REQ-95</a>). The request page shows who asks for which data at which source (<a href="../../requirements/asi/#req-91">REQ-91</a>). The login is the approval (<a href="../../requirements/asi/#req-90">REQ-90</a>). The token carries the <abbr title="Burgerservicenummer">BSN</abbr> and <code>acr</code>/<code>amr</code> (<a href="../../requirements/asi/#req-86">REQ-86</a>).</td>
 </tr>
 <tr>
-<td>Register stub</td>
-<td>Stands in for the national register of relying parties. The server reads it at every lookup.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/testdata/register.json">testdata/register.json</a></td>
+<td>Register of relying parties</td>
+<td>External role. The national register that holds the entitlements of QTSPs. It does not exist yet (<a href="../../traceability/findings/#f-85">F-85</a>). The authorization server reads it at every lookup.</td>
 </tr>
 <tr>
 <td>Wallet verifier</td>
-<td>The nl-wallet <code>verification_server</code> (v0.5.0). It runs the <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr> <abbr title="Person Identification Data">PID</abbr> disclosure for the authorization server (use case <code>asi-login</code>, <abbr title="Burgerservicenummer">BSN</abbr> required, <a href="../../requirements/asi/#req-102">REQ-102</a>). As a demo shortcut it also serves the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr> (<code>qtsp-login</code>, no <abbr title="Burgerservicenummer">BSN</abbr>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-wallet-verifier">services/asi-wallet-verifier</a></td>
+<td>The nl-wallet verification server. It runs the <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr> <abbr title="Person Identification Data">PID</abbr> disclosure for the authorization server, with the <abbr title="Burgerservicenummer">BSN</abbr> required (<a href="../../requirements/asi/#req-102">REQ-102</a>).</td>
 </tr>
 <tr>
-<td>DigiD mock (<abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>)</td>
-<td>A stub means of identification. It accepts nine digits and returns only a <abbr title="Burgerservicenummer">BSN</abbr>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-authorization-server/internal/digidmock">internal/digidmock</a></td>
+<td>DigiD</td>
+<td>External means of identification for the authorization server. It gives only the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../traceability/findings/#f-88">F-88</a>).</td>
 </tr>
 <tr>
 <td>Rule ASI0001</td>
 <td>Grants the <abbr title="Authentic Source Interface Provider">ASIP</abbr> peer the BRP fields behind the attributes, on <code>brp</code> only. It does not verify the token or the <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001.rego">asi0001.rego</a></td>
 </tr>
 <tr>
-<td>Discover Interface (stub)</td>
-<td>External role. It answers <code>retrieve</code> from the <abbr title="Authentic Source Interface Provider">ASIP</abbr>'s <code>dataService</code> records (<a href="../../requirements/asi/#req-99">REQ-99</a>). For <code>search</code>, it returns 501.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-discovery-stub">services/asi-discovery-stub</a></td>
-</tr>
-<tr>
-<td>Reference <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
-<td>External role, demo scaffolding. It discovers, registers, gets a token, verifies or retrieves, and accepts a result only with a valid seal. Then it issues a test statement, marked "not qualified", to the wallet.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/qtsp-reference">services/qtsp-reference</a></td>
-</tr>
-<tr>
-<td>Conformance matrix</td>
-<td>Gives each ETSI requirement ID a status and named tests. If an ID or a test is missing, a CI job fails.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/conformance">conformance</a></td>
+<td>Discover Interface</td>
+<td>External role. It answers <code>retrieve</code> from the <abbr title="Authentic Source Interface Provider">ASIP</abbr>'s <code>dataService</code> records (<a href="../../requirements/asi/#req-99">REQ-99</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -5476,7 +5331,8 @@ authorization server. Its certificate and its register entitlement admit
 it. It has no <abbr title="Federated Service Connectivity">FSC</abbr> contract.</p>
 <p>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> is an <abbr title="Federated Service Connectivity">FSC</abbr> consumer peer of its own. For the <abbr title="Policy Decision Point">PDP</abbr>, the actor is the
 <abbr title="Authentic Source Interface Provider">ASIP</abbr>, never the <abbr title="Qualified Trust Service Provider">QTSP</abbr> or the citizen. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> passes nothing about the
-<abbr title="Qualified Trust Service Provider">QTSP</abbr> into the chain. In demo v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr> records.</p>
+<abbr title="Qualified Trust Service Provider">QTSP</abbr> into the chain. <abbr title="Logboek Dataverwerkingen">LDV</abbr> records by the <abbr title="Authentic Source Interface Provider">ASIP</abbr> are open
+(<a href="../../requirements/logging-audit/#req-72">REQ-72</a>).</p>
 <p><a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</a> shows the flow. The
 <a href="../../requirements/asi/#asi-profile"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> requirements</a> give the profile per
 ETSI clause.</p>
@@ -5493,145 +5349,106 @@ chain has the following components:</p>
 <tr>
 <th>Component</th>
 <th>Responsibility</th>
-<th>Implementation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Authorization Decision Log (<abbr title="Authorization Decision Log">ADL</abbr>)</td>
-<td>The authoritative record of each <abbr title="Policy Decision Point">PDP</abbr> decision, contract decisions included. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> writes it to Postgres <code>ftv_adl</code>. Readers get a SELECT-only role. It holds the request and <code>{allow, reason}</code>. It has no policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>) and no consent-status answer (<a href="../../traceability/findings/#f-72">F-72</a>). For decisions behind the Inway, it has no trace ID and no transaction ID (<a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L125">docker-compose.yml</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql">adl-reader.sql</a></td>
+<td>The authoritative record of each <abbr title="Policy Decision Point">PDP</abbr> decision, contract decisions included. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> writes it to its own store. Readers get a read-only role. It holds the request and <code>{allow, reason}</code>. It has no policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>) and no consent-status answer (<a href="../../traceability/findings/#f-72">F-72</a>). For decisions behind the Inway, it has no trace ID and no transaction ID (<a href="../../risks/#r23">R23</a>).</td>
 </tr>
 <tr>
 <td><abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook</td>
-<td>Demo stand-in for the logbook of each controller (Verantwoordelijke), one instance per controller. It accepts one record per processing (<code>POST /logboek/records</code>) and serves the read extension (<code>POST /data-processing-operations</code>). It keeps a versioned stand-in register of processing activities. It refuses any record with a run of nine digits that passes the <abbr title="Burgerservicenummer">BSN</abbr> check digit test (elfproef). It uses SQLite with <code>synchronous = FULL</code>. Write and read take separate tokens.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/ldv-logboek">services/ldv-logboek</a></td>
+<td>The logbook of each controller (Verantwoordelijke). It accepts one record per processing and serves the read extension. It refuses any record with a run of nine digits that passes the <abbr title="Burgerservicenummer">BSN</abbr> check digit test (elfproef). Write and read take separate tokens. The register of processing activities is open (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</td>
 </tr>
 <tr>
 <td><abbr title="Logboek Dataverwerkingen">LDV</abbr> client</td>
-<td>A shared Go module. In production, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships this module to chain participants. It does not ship the logbook. The client takes the trace from <code>traceparent</code>. It writes records and waits for the logbook to acknowledge them. It derives the subject in the controller's own pseudonym space. It sets <code>nextLogbookId</code> on outbound calls. A local durable outbox stores each record before delivery. As a result, a logbook outage delays records but does not fail requests.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/ldv-client">services/ldv-client</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox.go">outbox.go</a></td>
+<td>A shared client library that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships to chain participants. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not ship the logbook. The client takes the trace from <code>traceparent</code>. It writes records and waits for the logbook to acknowledge them. It derives the subject in the controller's own pseudonym space. It sets <code>nextLogbookId</code> on outbound calls. A local durable outbox stores each record before delivery. As a result, a logbook outage delays records but does not fail requests.</td>
 </tr>
 <tr>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> txlog</td>
 <td>Authoritative transport record per peer (see <abbr title="Federated Service Connectivity">FSC</abbr> group).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml">fsc-infra/docker-compose.yml</a></td>
 </tr>
 <tr>
-<td>Observability stack</td>
-<td>OpenTelemetry collector, Jaeger, Promtail, Loki and Grafana. The engine's console decision log goes to Loki. These stores are for debugging only. They have no audit function.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/otel/collector-config.yaml">otel/collector-config.yaml</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/OBSERVABILITY.md">OBSERVABILITY.md</a></td>
+<td>Observability</td>
+<td>Traces and logs for operations. These stores are for debugging only. They have no audit function.</td>
 </tr>
 </tbody>
 </table>
-<p>The demo runs seven logbooks. Each controller logs its own processings
+<p>Each controller logs its own processings in its own logbook
 (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>):</p>
 <table>
 <thead>
 <tr>
-<th>Logbook</th>
 <th>Controller</th>
 <th>Writers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>logboek-bd</code></td>
-<td>Belastingdienst</td>
-<td><code>graphql-server</code>, <code>bron-sidecar</code></td>
+<td>Bronhouder</td>
+<td>The source gateway and the source</td>
 </tr>
 <tr>
-<td><code>logboek-brp</code></td>
-<td>RvIG</td>
-<td><code>brp-graphql-server</code>, <code>brp-sidecar</code></td>
-</tr>
-<tr>
-<td><code>logboek-lvg</code></td>
-<td>LVG</td>
-<td><code>lvg-graphql-server</code>, <code>lvg-sidecar</code></td>
-</tr>
-<tr>
-<td><code>logboek-toestemming</code></td>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility (toestemmingsvoorziening)</td>
-<td><code>consent-register</code>, <code>consent-portal-backend</code></td>
+<td>The consent register and the portal backend</td>
 </tr>
 <tr>
-<td><code>logboek-eudi-adapter</code></td>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility</td>
-<td><code>eudi-adapter</code></td>
+<td>The EUDI adapter</td>
 </tr>
 <tr>
-<td><code>logboek-afnemer</code></td>
-<td>Hypotheek-BV (consumer)</td>
-<td><code>dienstverlener-backend</code>, <code>integrator-backend</code></td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, for the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</td>
+<td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 </tr>
 <tr>
-<td><code>logboek-ir</code></td>
-<td>Installatie Register (consumer)</td>
-<td><code>ir-backend</code></td>
+<td>Consumer</td>
+<td>The consumer application</td>
 </tr>
 </tbody>
 </table>
-<p>The register logs each status lookup with the verified <abbr title="Federated Service Connectivity">FSC</abbr> peer of the <abbr title="Policy Decision Point">PDP</abbr>
-as processor (<a href="../../requirements/consent/#req-76">REQ-76</a>). The <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no
-records. The consumer logbooks follow candidate condition
-<a href="../../requirements/admission/#av-02">AV-02</a>.</p>
-<h2 id="level-2-shared-services-and-mocks">Level 2: shared services and mocks<a class="headerlink" href="#level-2-shared-services-and-mocks" title="Permanent link">&para;</a></h2>
-<p>The demo has the following shared services and mocks:</p>
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not build these logbooks. Each controller runs its own logbook,
+and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the client. The register logs each status lookup with the
+verified <abbr title="Federated Service Connectivity">FSC</abbr> peer of the <abbr title="Policy Decision Point">PDP</abbr> as processor
+(<a href="../../requirements/consent/#req-76">REQ-76</a>). The consumer logbooks
+follow candidate condition <a href="../../requirements/admission/#av-02">AV-02</a>.</p>
+<h2 id="level-2-external-services">Level 2: external services<a class="headerlink" href="#level-2-external-services" title="Permanent link">&para;</a></h2>
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components depend on the following external services:</p>
 <table>
 <thead>
 <tr>
-<th>Component</th>
-<th>Responsibility</th>
-<th>Implementation</th>
+<th>Service</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr> mock</td>
-<td>Follows the BSNk interface as JSON instead of SOAP: <code>/v2/activate</code>, <code>/v2/transform</code>, <code>/v2/provide-dv-keys</code>, <code>/v2/bsn-authorisation-list</code>, and <code>/v2/scheme-keys</code>. It enforces the rules of BSNk. A <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> belongs to its requester. A transformation has at most four parties. Only a party on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list gets an identity. It does not encrypt: anyone who holds a value can read it. Only the portal backend calls it, at consent time.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/bsnk-mock">services/bsnk-mock</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bsnk-mock/README.md">README</a></td>
+<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr></td>
+<td>Activates a citizen, transforms values for the sources, and serves the <abbr title="Burgerservicenummer">BSN</abbr> authorization list. The interface is SOAP. A <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> belongs to its requester. A transformation has at most four parties. Only a party on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list gets an identity. Only the portal backend calls BSNk, at consent time.</td>
 </tr>
 <tr>
-<td>DigiD mocks</td>
-<td>The consent portal has a DigiD login page. The user types a test <abbr title="Burgerservicenummer">BSN</abbr>, and the portal backend signs a portal token with it. The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server has its own stub (see the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain). Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/DigiDAuth.tsx">DigiDAuth.tsx</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/consent-portal-backend/portalhttp">portalhttp</a></td>
+<td>DigiD through MijnOverheid</td>
+<td>Authenticates the citizen for the consent portal (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server uses DigiD as a means of identification (see the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain).</td>
 </tr>
 <tr>
-<td>Consumer backend and frontend</td>
-<td>Mock consumer Hypotheek-BV (peer <code>…0300</code>). It starts the consent flow, receives the proof and sends the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with the placeholder. <code>QUERY_KIND</code> selects the source (<code>bd</code> or <code>lvg</code>) and its placeholder. It writes its own <abbr title="Logboek Dataverwerkingen">LDV</abbr> records. Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/dienstverlener-backend">services/dienstverlener-backend</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/dienstverlener-mock">dienstverlener-mock</a></td>
+<td>Register of relying parties</td>
+<td>Holds the entitlements of QTSPs (see the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain).</td>
 </tr>
 <tr>
-<td>Installatie Register (LVG pilot)</td>
-<td><code>keyper-mock</code> is the IR/Keyper frontend. It has the installer request, the owner approval, and the installer data. <code>ir-backend</code> is the consumer backend with <code>QUERY_KIND=lvg</code> on its own peer <code>…1000</code>. Under one consent, IR calls LVG again at each installer access. IR holds the second consent (citizen to installer). <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not hold it. Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/keyper-mock">keyper-mock</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/lvg-ir.md">docs/lvg-ir.md</a></td>
+<td>Discover Interface</td>
+<td>Finds the data services of the <abbr title="Authentic Source Interface Provider">ASIP</abbr> (see the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain).</td>
 </tr>
 <tr>
-<td>Integrator backend</td>
-<td>Consumer backend on the integrator peer <code>…1100</code>. It calls <code>bri</code> for Hypotheek-BV under a delegated grant. It is opt-in: run <code>make demo-integrator</code>. Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md">docs/integrator.md</a></td>
+<td><abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
+<td>Client of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain. It is not an <abbr title="Federated Service Connectivity">FSC</abbr> participant.</td>
 </tr>
 <tr>
-<td>Developer portal and backend</td>
-<td>A cockpit for engineers. It shows the live flow from the trace event stream and a scenario library. It shows the <abbr title="Authorization Decision Log">ADL</abbr> decision next to the engine detail, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> chain, the <abbr title="Federated Service Connectivity">FSC</abbr> txlogs, and an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> tab. Rule metadata comes from a generated <code>rules.json</code>. Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/developer-portal">developer-portal</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/dev-portal-backend">services/dev-portal-backend</a></td>
-</tr>
-<tr>
-<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager, UI, Keycloak</td>
-<td>Opt-in policy administration point. It keeps the policies in Postgres and makes a tagged bundle that the <abbr title="Policy Decision Point">PDP</abbr> pulls. For more information, see <a href="../../concepts/policy-lifecycle/">policy lifecycle</a>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/openftv-manager">services/openftv-manager</a>, <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/openftv-manager-ui">services/openftv-manager-ui</a></td>
-</tr>
-<tr>
-<td>Landing page</td>
-<td>Public explainer with links to the demo UIs. Demo scaffolding.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/landing-page">landing-page</a></td>
+<td>Consumers and integrators</td>
+<td>Start the consent flow, receive the proof and send the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with the placeholder. An integrator calls for a consumer under a delegated grant. Each consumer logs its own processings.</td>
 </tr>
 </tbody>
 </table>
-<p>The demo removed the old sector <abbr title="Policy Information Point">PIP</abbr>
-(<a href="https://github.com/ICTU/GBO-demo/issues/378">#378</a>). Admission runs
-through the admission register and the contract decision. The decision in
+<p>Admission runs through the admission register and the contract decision.
+The sector <abbr title="Policy Information Point">PIP</abbr> has no role in the design. The decision in
 <a href="../../decisions/0022-sector-grants/">ADR-0022</a> is deferred.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5663,27 +5480,24 @@ through the admission register and the contract decision. The decision in
   <a href="../../requirements/consent/#req-106">REQ-106</a>,
   <a href="../../requirements/eudi-issuance/#req-116">REQ-116</a>,
   <a href="../../requirements/admission/#req-123">REQ-123</a></li>
+<li>Risks: <a href="../../risks/#r5">R5</a>, <a href="../../risks/#r13">R13</a>,
+  <a href="../../risks/#r23">R23</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-47">F-47</a> (open),
   <a href="../../traceability/findings/#f-57">F-57</a> (open),
   <a href="../../traceability/findings/#f-70">F-70</a> (open),
   <a href="../../traceability/findings/#f-71">F-71</a> (open),
   <a href="../../traceability/findings/#f-72">F-72</a> (open),
   <a href="../../traceability/findings/#f-79">F-79</a> (open),
+  <a href="../../traceability/findings/#f-85">F-85</a> (open),
   <a href="../../traceability/findings/#f-87">F-87</a> (open),
-  <a href="../../traceability/findings-closed/#f-90">F-90</a> (resolved in demo)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-34">Q-34</a>,
+  <a href="../../traceability/findings/#f-88">F-88</a> (open),
+  <a href="../../traceability/findings-closed/#f-90">F-90</a> (closed)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-08">Q-08</a>,
+  <a href="../../traceability/open-questions/#q-31">Q-31</a>,
+  <a href="../../traceability/open-questions/#q-34">Q-34</a>,
   <a href="../../traceability/open-questions/#q-38">Q-38</a>,
+  <a href="../../traceability/open-questions/#q-50">Q-50</a>,
   <a href="../../traceability/open-questions/#q-68">Q-68</a></li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-11">SL-11</a>,
-  <a href="../../traceability/increments/#sl-16">SL-16</a>,
-  <a href="../../traceability/increments/#sl-22">SL-22</a>,
-  <a href="../../traceability/increments/#sl-28">SL-28</a>,
-  <a href="../../traceability/increments/#sl-44">SL-44</a>,
-  <a href="../../traceability/increments/#sl-45">SL-45</a>,
-  <a href="../../traceability/increments/#sl-46">SL-46</a>,
-  <a href="../../traceability/increments/#sl-47">SL-47</a>,
-  <a href="../../traceability/increments/#sl-50">SL-50</a>,
-  <a href="../../traceability/increments/#sl-51">SL-51</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

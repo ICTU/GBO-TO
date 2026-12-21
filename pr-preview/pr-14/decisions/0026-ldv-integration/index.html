@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4259,62 +4259,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4609,14 +4553,7 @@
 <li>Status: accepted</li>
 <li>Date: 2026-08-24, proposed as "Logboek Dataverwerkingen integration". Rewritten and accepted on 2026-11-02.</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-12</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-13</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">S09</a></li>
-<li>Deliberation: reference architecture v0.6.2, gap 5 "traceability correlation" (archived and unpublished), <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../traceability/findings-closed/#f-64">F-64</a>, <a href="../../traceability/findings-closed/#f-65">F-65</a>, <a href="../../traceability/findings/#f-68">F-68</a>, <a href="../../traceability/findings-closed/#f-69">F-69</a>, and demo <a href="https://github.com/ICTU/GBO-demo/pull/303">PR #303</a> (<a href="https://github.com/ICTU/GBO-demo/issues/302">#302</a>), <a href="https://github.com/ICTU/GBO-demo/pull/366">PR #366</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ldv/README.md">docs/ldv/README.md</a></li>
-<li>Implemented in:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/README.md">services/ldv-logboek</a>: the logbook stand-in, one instance per controller.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client">services/ldv-client</a>: the shared client (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox.go#L17-L25">outbox.go</a>).</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go">validate.go</a>: the <abbr title="Burgerservicenummer">BSN</abbr> refusal.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L410-L598">docker-compose.yml</a>: the seven logbooks.</li>
-</ul>
-</li>
+<li>Deliberation: reference architecture v0.6.2, gap 5 "traceability correlation" (archived and unpublished), <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../traceability/findings-closed/#f-64">F-64</a>, <a href="../../traceability/findings-closed/#f-65">F-65</a>, <a href="../../traceability/findings/#f-68">F-68</a>, <a href="../../traceability/findings-closed/#f-69">F-69</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>A citizen and an auditor must be able to see which organization
@@ -4665,16 +4602,12 @@ trace metadata crosses an organization boundary.</p>
 <li>OpenTelemetry spans, relabeled as <abbr title="Logboek Dataverwerkingen">LDV</abbr> records. Not chosen: spans are
    sampled, and their delivery is not acknowledged
    (<a href="../../requirements/logging-audit/#req-32">REQ-32</a>).</li>
-<li>A failed request when the logbook is down (the first demo version).
+<li>A failed request when the logbook is down (an earlier prototype).
    The outbox replaced this option, because a withheld response does not
    undo a processing that already happened.</li>
 </ol>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The demo runs one <code>ldv-logboek</code> image as seven logbooks:
-  Belastingdienst, BRP, consent (register and portal), EUDI adapter,
-  consumer (Hypotheek-BV and the integrator), LVG, and Installatie
-  Register. Twelve components write to them.</li>
 <li>The decryption at the source gateway is a processing at the source.
   Each logbook uses its own pseudonym space. As a result, a pseudonym
   does not travel between the logbooks of different controllers
@@ -4689,27 +4622,25 @@ trace metadata crosses an organization boundary.</p>
   ID (<a href="../../traceability/open-questions/#q-27">Q-27</a>).</li>
 <li>Citizen access works per controller, through the read extension of
   each logbook (<a href="../../traceability/findings-closed/#f-65">F-65</a>). A view of the
-  processings per consent is not built in demo v0.9.0.</li>
+  processings per consent has no design.</li>
 </ul>
 <p>These points are open:</p>
 <ul>
-<li>The register of processing activities is a stand-in without legal
-  status. Retention and read access are open
+<li>A register of processing activities with legal status is missing.
+  Retention and read access are open
   (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</li>
 <li>Components write a local <code>dpl.gbo.*</code> extension that nobody ratified
   (<a href="../../traceability/open-questions/#q-72">Q-72</a>).</li>
 <li>No pointer leads from the decision at the source to the logbook of the
   consent register (toestemmingsregister) (<a href="../../traceability/open-questions/#q-25">Q-25</a>).</li>
-<li>In demo v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr> records.</li>
 <li>Production needs WORM storage, hash chaining, or a notary for the
   logbooks (<a href="../../requirements/logging-audit/#req-32">REQ-32</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/logging-audit/#req-32">REQ-32</a>, <a href="../../requirements/logging-audit/#req-55">REQ-55</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/admission/#av-02">AV-02</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-07">F-07</a> (closed), <a href="../../traceability/findings-closed/#f-63">F-63</a> (closed), <a href="../../traceability/findings-closed/#f-64">F-64</a> (resolved in demo), <a href="../../traceability/findings-closed/#f-65">F-65</a> (closed), <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings-closed/#f-69">F-69</a> (resolved in demo)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-07">F-07</a> (closed), <a href="../../traceability/findings-closed/#f-63">F-63</a> (closed), <a href="../../traceability/findings-closed/#f-64">F-64</a> (closed), <a href="../../traceability/findings-closed/#f-65">F-65</a> (closed), <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings-closed/#f-69">F-69</a> (closed)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-08">Q-08</a> (open), <a href="../../traceability/answered-questions/#q-24">Q-24</a> (closed), <a href="../../traceability/open-questions/#q-25">Q-25</a> (open), <a href="../../traceability/open-questions/#q-27">Q-27</a> (open), <a href="../../traceability/open-questions/#q-72">Q-72</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-50">SL-50</a> (exploration done, build delivered)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -3880,10 +3880,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#rule-set-in-the-demo" class="md-nav__link">
+  <a href="#reference-rule-set" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rule set in the demo
+        Reference rule set
       
     </span>
   </a>
@@ -4486,62 +4486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4838,10 +4782,8 @@ apply to <abbr title="Delen van gegevens via Toestemming met Private dienstverle
 <a href="../admission/">Admission</a> covers the admission of a party before any
 request. <a href="./#query-enforcement">Query enforcement</a> covers the decision
 per field of a query.</p>
-<h3 id="rule-set-in-the-demo">Rule set in the demo<a class="headerlink" href="#rule-set-in-the-demo" title="Permanent link">&para;</a></h3>
-<p>The demo (v0.9.0) uses the <abbr title="Federated Service Connectivity">FSC</abbr> Inway as the <abbr title="Policy Enforcement Point">PEP</abbr> and <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> with OPA as
-the <abbr title="Policy Decision Point">PDP</abbr>. The reference policy is plain Rego under
-<a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/policies/gbo"><code>policies/gbo/</code></a>.
+<h3 id="reference-rule-set">Reference rule set<a class="headerlink" href="#reference-rule-set" title="Permanent link">&para;</a></h3>
+<p>The <abbr title="Federated Service Connectivity">FSC</abbr> Inway is the <abbr title="Policy Enforcement Point">PEP</abbr>. The reference policy is plain Rego.
 Each rule declares its regime and the <abbr title="Federated Service Connectivity">FSC</abbr> services that it applies to
 (<a href="#req-74">REQ-74</a>, <a href="#req-97">REQ-97</a>). Each rule also states its own
 reasons to deny (<a href="#req-48">REQ-48</a>). The reference policy has five rules:</p>
@@ -4904,7 +4846,7 @@ the request MUST be denied.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>
@@ -4917,22 +4859,14 @@ the request MUST be denied.</p>
   source that connects through <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.
   <a href="../pseudonymization/#req-81">REQ-81</a> works it out for the source
   gateway that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> delivers.</li>
-<li><strong>Evidence</strong>: every Inway sends every request as an <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> question to
-  the <abbr title="Policy Decision Point">PDP</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L769-L775"><code>fsc-infra/docker-compose.yml#L769-L775</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L957-L959"><code>#L957-L959</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/60">PR #60</a>). The source gateways
-  are only on a network with the Inways
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L829-L836"><code>docker-compose.yml#L829-L836</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>). No test exists.</li>
 <li><strong>Related</strong>: <a href="../pseudonymization/#req-81">REQ-81</a>, <a href="../pseudonymization/#req-21">REQ-21</a>,
   <a href="#req-42">REQ-42</a>, <a href="../../traceability/findings-closed/#f-35">F-35</a>,
   <a href="../../decisions/0002-opa-rego-authzen/">ADR 0002</a>,
   <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR 0033</a>.</li>
 <li><strong>Notes</strong>: design choice: the <abbr title="Federated Service Connectivity">FSC</abbr> Inway is the <abbr title="Policy Enforcement Point">PEP</abbr>, with the <abbr title="Policy Decision Point">PDP</abbr> as
   <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> endpoint. There is no separate <abbr title="Policy Enforcement Point">PEP</abbr> service. The isolation of the
-  gateway exists only in compose. In Kubernetes, the isolation needs a
-  NetworkPolicy or an equivalent control.</li>
+  gateway needs a network control, for example a NetworkPolicy in
+  Kubernetes.</li>
 </ul>
 </details>
 <h3 id="req-06">REQ-06: A denial carries a machine-readable reason: coarse for the consumer, full for the operator<a class="headerlink" href="#req-06" title="Permanent link">&para;</a></h3>
@@ -4942,30 +4876,35 @@ the request MUST be denied.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Field is outside the rule</td>
 <td>consumer: <code>FIELD_NOT_PERMITTED</code>. Operator: per field the rule and the reason, for example <code>YEAR_NOT_COVERED</code>.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Query cannot be verified</td>
 <td>consumer: <code>COVERAGE_UNVERIFIABLE</code> with a subcode. For <code>INVALID_QUERY</code>, the consumer gets <code>FIELD_NOT_PERMITTED</code>.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Register unreachable, rule cannot be evaluated</td>
 <td>consumer: <code>ACCESS_DENIED</code>. Operator: <code>PIP_UNAVAILABLE</code> or <code>CONFIG_ERROR</code> with trace.</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>,
@@ -4979,33 +4918,9 @@ the request MUST be denied.</p>
   ("Decision and Error Transport", "Security Considerations").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference engine of the
   <abbr title="Policy Decision Point">PDP</abbr>. Interface agreement: the consumer codes.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/488">PR #488</a>
-  gives this evidence:<ul>
-<li>The consumer code is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L95-L118"><code>engine.rego#L95-L118</code></a>.</li>
-<li>The detail per field is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L56-L68"><code>#L56-L68</code></a>.</li>
-<li>The order is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L321-L344"><code>#L321-L344</code></a>.</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L11"><code>engine_test.rego#L11</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L29"><code>#L29</code></a>.</li>
-<li>If a rule cannot be evaluated, the field is denied
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L18-L23"><code>engine.rego#L18-L23</code></a>)
-  with <code>CONFIG_ERROR</code> / <code>RULE_NOT_EVALUABLE</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L77-L79"><code>#L77-L79</code></a>).
-  The test is
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L784-L791"><code>engine_test.rego#L784-L791</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-32">REQ-32</a>, <a href="../logging-audit/#req-71">REQ-71</a>,
   <a href="#req-74">REQ-74</a>, <a href="../../traceability/findings/#f-72">F-72</a>.</li>
-<li><strong>Notes</strong>: in demo v0.9.0, the detail per field reaches only the
-  console decision log of the engine (observability). The <abbr title="Authorization Decision Log">ADL</abbr> records
-  only the consumer code
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L42-L51"><code>authz.rego#L42-L51</code></a>).
-  Design choice: the order is first the proof, then the state of the
+<li><strong>Notes</strong>: design choice: the order is first the proof, then the state of the
   consent, then the question, then the caller.</li>
 </ul>
 </details>
@@ -5017,26 +4932,30 @@ the request MUST be denied.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent record sent in the question, no token</td>
 <td>ignored. The <abbr title="Person Identification Data">PID</abbr> regime applies, and the placeholder names nobody: <code>PID_NOT_PRESENT</code>.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Register gives no status</td>
 <td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>,
@@ -5047,29 +4966,15 @@ the request MUST be denied.</p>
   bij ontbrekende of onbetrouwbare beslisinformatie").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference <abbr title="Policy Decision Point">PDP</abbr> (mapper and
   policy).</li>
-<li><strong>Evidence</strong>: the <abbr title="Policy Decision Point">PDP</abbr> ignores a consent that is sent in the question
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper.rego#L6-L9"><code>dvtp_helper.rego#L6-L9</code></a>,
-  test <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L54"><code>engine_test.rego#L54</code></a>).
-  The policy checks the token and the status itself
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L169-L186"><code>consent.rego#L169-L186</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L270-L280"><code>#L270-L280</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a>). The service and
-  the caller come from the token
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L30-L33"><code>ftvgraphql.go#L30-L33</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L55-L72"><code>lib.rego#L55-L72</code></a>).
-  Since <a href="https://github.com/ICTU/GBO-demo/pull/580">PR #580</a>, a declared
-  scope header does not count.</li>
 <li><strong>Related</strong>: <a href="../consent/#req-68">REQ-68</a>, <a href="../admission/#req-61">REQ-61</a>,
   <a href="../pseudonymization/#req-79">REQ-79</a>, <a href="#req-74">REQ-74</a>,
   <a href="../eudi-issuance/#req-45">REQ-45</a>, <a href="../../traceability/findings-closed/#f-32">F-32</a>,
   <a href="../../decisions/0032-consent-proof/">ADR 0032</a>.</li>
-<li><strong>Notes</strong>: in demo v0.9.0, the <abbr title="Burgerservicenummer">BSN</abbr> in the <abbr title="Person Identification Data">PID</abbr> regime is a statement of
-  the adapter. The <abbr title="Person Identification Data">PID</abbr> is not verified
-  (<a href="https://github.com/ICTU/GBO-demo/issues/133">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#133</a>,
-  <a href="../eudi-issuance/#req-45">REQ-45</a>). The fetched consent is not in the
+<li><strong>Notes</strong>: in the <abbr title="Person Identification Data">PID</abbr> regime, the <abbr title="Burgerservicenummer">BSN</abbr> is a statement of the adapter
+  until the <abbr title="Person Identification Data">PID</abbr> is verified
+  (<a href="../eudi-issuance/#req-45">REQ-45</a>). The fetched consent is not in the
   question. For that reason, the <abbr title="Policy Decision Point">PDP</abbr> adds it to its answer, for the
-  decision record
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L25-L29"><code>engine.rego#L25-L29</code></a>).</li>
+  decision record.</li>
 </ul>
 </details>
 <h3 id="req-42">REQ-42: The authorization request follows an open <abbr title="Policy Enforcement Point">PEP</abbr>-<abbr title="Policy Decision Point">PDP</abbr> profile, and the <abbr title="Policy Enforcement Point">PEP</abbr> passes the request on unchanged<a class="headerlink" href="#req-42" title="Permanent link">&para;</a></h3>
@@ -5080,7 +4985,7 @@ the request MUST be denied.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>,
@@ -5091,18 +4996,11 @@ the request MUST be denied.</p>
   context", "de interface en het beleid zijn productonafhankelijk").</li>
 <li><strong>Addressee</strong>: interface agreement: <abbr title="Policy Enforcement Point">PEP</abbr> to <abbr title="Policy Decision Point">PDP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered
   component: the mapper on the <abbr title="Policy Decision Point">PDP</abbr> side.</li>
-<li><strong>Evidence</strong>: the Inway sends the body
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L773-L775"><code>fsc-infra/docker-compose.yml#L773-L775</code></a>).
-  The mapper reads the question and does not change it
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L11-L13"><code>ftvgraphql.go#L11-L13</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L89-L103"><code>#L89-L103</code></a>).
-  The changes are in <a href="https://github.com/ICTU/GBO-demo/pull/482">PR #482</a>
-  and <a href="https://github.com/ICTU/GBO-demo/pull/484">PR #484</a>.</li>
 <li><strong>Related</strong>: <a href="#req-04">REQ-04</a>, <a href="./#req-17">REQ-17</a>,
   <a href="#req-18">REQ-18</a>, <a href="../../traceability/answered-questions/#q-16">Q-16</a>,
   <a href="../../decisions/0002-opa-rego-authzen/">ADR 0002</a>.</li>
-<li><strong>Notes</strong>: design choice: for GraphQL, the demo follows the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL
-  profile for <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>. The profile work continues upstream. The Inway
+<li><strong>Notes</strong>: design choice: for GraphQL, the design follows the <abbr title="Federatieve Toegangsverlening">FTV</abbr>
+  GraphQL profile for <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>. The profile work continues upstream. The Inway
   sends the body only with <code>Content-Type: application/json</code>. Without a
   body, the mapper fails closed.</li>
 </ul>
@@ -5116,7 +5014,7 @@ the request MUST be denied.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a> and
@@ -5129,21 +5027,13 @@ the request MUST be denied.</p>
   Under S07, a bronhouder uses one logical interface for all <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
   interaction patterns ("een bronhouder gebruikt
   voor de <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-interactiepatronen één logisch interface").</li>
-<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: channel adapters (in demo
-  v0.9.0, the EUDI adapter).</li>
-<li><strong>Evidence</strong>: the query and the mapping come from the source metadata,
-  with no source-specific query
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L16-L21"><code>eudi-adapter/main.go#L16-L21</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/219">PR #219</a>). The adapter does
-  not fetch consent. The <abbr title="Policy Decision Point">PDP</abbr> judges
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L10-L14"><code>#L10-L14</code></a>).
-  No test exists.</li>
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: channel adapters, for example
+  the EUDI adapter.</li>
 <li><strong>Related</strong>: <a href="../sources-identity/#req-64">REQ-64</a>,
   <a href="../eudi-issuance/#req-45">REQ-45</a>, <a href="../../traceability/findings-closed/#f-31">F-31</a>,
   <a href="../../traceability/open-questions/#q-17">Q-17</a>.</li>
 <li><strong>Notes</strong>: the adapter takes the <abbr title="Burgerservicenummer">BSN</abbr> from the <abbr title="Person Identification Data">PID</abbr> disclosure and does not
-  check the signature
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L23-L24"><code>#L23-L24</code></a>).
+  check the signature.
   That gap falls under <a href="../eudi-issuance/#req-45">REQ-45</a> and is no
   decision of the adapter. This requirement and
   <a href="../sources-identity/#req-64">REQ-64</a> cover the removed REQ-51.</li>
@@ -5163,46 +5053,55 @@ has its own actor check.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent given to another party</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Year outside the consent, or no year filter</td>
 <td>denied: <code>YEAR_NOT_COVERED</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, caller is not a designated issuer</td>
 <td>denied: <code>ACTOR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, year outside the rule</td>
 <td>denied: <code>YEAR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> rule, caller is not the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td>denied: <code>ACTOR_NOT_ALLOWED</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Integrator without a mandate for this rule</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>One field denied, the rest allowed</td>
 <td>the whole request denied</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>
@@ -5212,37 +5111,6 @@ has its own actor check.</p>
   criteria 2 and 3, and FR-17 criteria 2 and 3.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference engine and the
   rules of the <abbr title="Policy Decision Point">PDP</abbr>.</li>
-<li><strong>Evidence</strong>: the actor-check test is not built:
-  <a href="https://github.com/ICTU/GBO-demo/issues/604">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#604</a>.
-  <a href="https://github.com/ICTU/GBO-demo/pull/507">PR #507</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/464">PR #464</a> built these parts:<ul>
-<li>all fields
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L36-L41"><code>engine.rego#L36-L41</code></a>),
-  the first rule without a reason
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L290-L293"><code>#L290-L293</code></a>),
-  and the mandate
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>#L246-L267</code></a>)</li>
-<li>DVT0001
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L59-L68"><code>dvt0001.rego#L59-L68</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L82-L96"><code>#L82-L96</code></a>)</li>
-<li>EUD0001
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0001.rego#L45-L75"><code>eud0001.rego#L45-L75</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L13-L24"><code>eudi_helper.rego#L13-L24</code></a>)</li>
-<li>the tests <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L84"><code>dvt0001_test.rego#L84</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0001_test.rego#L65"><code>eud0001_test.rego#L65</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L315"><code>engine_test.rego#L315</code></a></li>
-<li>the years, tested with a literal list, a schema default, null, and
-  a variable in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L162-L202"><code>dvt0001_test.rego#L162-L202</code></a></li>
-<li>the denial of a field without a decision, which is not left out
-  (<a href="https://github.com/ICTU/GBO-demo/pull/519">PR #519</a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L18-L23"><code>engine.rego#L18-L23</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L775-L791"><code>engine_test.rego#L775-L791</code></a>)</li>
-<li>a consent without scopes, which covers no year
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L183-L187"><code>dvt0001_test.rego#L183-L187</code></a>)</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-97">REQ-97</a>, <a href="#req-74">REQ-74</a>,
   <a href="../consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-56">F-56</a>,
   <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a>.</li>
@@ -5252,11 +5120,9 @@ has its own actor check.</p>
   requirement is the compensating control. A rule without its own
   actor check, or an actor list derived from the contract, reopens
   that decision.</li>
-<li>In demo v0.9.0, designated issuers and allowed years are fixed in
-  the rules. With more parties or years, they belong in a register
+<li>If designated issuers and allowed years are fixed in the rules,
+  more parties or years need a register
   (<a href="../admission/#req-61">REQ-61</a>).</li>
-<li>The test that checks every rule for its own actor check does not
-  exist (#604).</li>
 </ul>
 </li>
 </ul>
@@ -5275,30 +5141,35 @@ enforce this for every environment in which the policy runs.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent token present, valid or not</td>
 <td>consent regime. Only DVT0001 and LVG0001 judge.</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No consent token</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime. Only EUD0001, EUD0002, and ASI0001 judge.</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Two consent tokens</td>
 <td>denied: <code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a> and
@@ -5307,23 +5178,6 @@ enforce this for every environment in which the policy runs.</p>
   judged on.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference engine and the
   source gateway. Interface agreement: which proof opens which regime.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/363">PR #363</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/486">PR #486</a>, and
-  <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a> give this evidence:<ul>
-<li>The regime and the active rules are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L173-L181"><code>engine.rego#L173-L181</code></a>.</li>
-<li>The check for two tokens is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L44-L62"><code>consent.rego#L44-L62</code></a>.</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L227-L238"><code>engine_test.rego#L227-L238</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L438"><code>consent_test.rego#L438</code></a>.
-  The disjointness test is
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L366-L376"><code>engine_test.rego#L366-L376</code></a>.</li>
-<li>The source gateway acts on the same proof
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main.go#L185-L188"><code>bron-sidecar/main.go#L185-L188</code></a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-18">REQ-18</a>, <a href="#req-48">REQ-48</a>, <a href="#req-06">REQ-06</a>,
   <a href="../pseudonymization/#req-79">REQ-79</a>, <a href="../eudi-issuance/#req-45">REQ-45</a>,
   <a href="../../traceability/findings/#f-70">F-70</a>,
@@ -5331,17 +5185,12 @@ enforce this for every environment in which the policy runs.</p>
   <a href="../../decisions/0031-regime-from-evidence/">ADR 0031</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The <abbr title="Person Identification Data">PID</abbr> regime has no positive proof, only the absence of a consent
-  token (<a href="https://github.com/ICTU/GBO-demo/issues/133">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#133</a>).
+  token.
   For that reason, the last two sentences of the requirement are
   necessary.</li>
-<li>The disjointness test knows only the local consumers. For the
-  simulation, it gives no guarantee.</li>
 <li>With positive <abbr title="Person Identification Data">PID</abbr> evidence (<a href="../eudi-issuance/#req-45">REQ-45</a>),
   these two sentences lapse.</li>
-<li>Grants carry no properties.
-  <a href="https://github.com/ICTU/GBO-demo/pull/363">PR #363</a> removed <code>flow</code>,
-  and <a href="https://github.com/ICTU/GBO-demo/pull/475">PR #475</a> removed
-  <code>subject_id_type</code>.</li>
+<li>Grants carry no properties, such as <code>flow</code> or <code>subject_id_type</code>.</li>
 </ul>
 </li>
 </ul>
@@ -5354,7 +5203,7 @@ enforce this for every environment in which the policy runs.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s07-gegevensontsluiting">PSA S07</a>
@@ -5365,24 +5214,10 @@ enforce this for every environment in which the policy runs.</p>
   binding, a rule for one source gives access to another source.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference engine and the
   rules of the <abbr title="Policy Decision Point">PDP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>
-  and <a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a> give this
-  evidence:<ul>
-<li>The service binding is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L183-L192"><code>engine.rego#L183-L192</code></a>.</li>
-<li>The service comes from the token
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L30-L33"><code>ftvgraphql.go#L30-L33</code></a>).</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L471-L480"><code>engine_test.rego#L471-L480</code></a>
-  tests a root field alone.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L497-L501"><code>#L497-L501</code></a>
-  tests that every rule names its services.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-17">REQ-17</a>, <a href="#req-48">REQ-48</a>,
   <a href="#req-74">REQ-74</a>, <a href="../../traceability/findings-closed/#f-90">F-90</a>.</li>
 <li><strong>Notes</strong>: a <abbr title="Policy Decision Point">PDP</abbr> that serves one source with one schema does not have
-  the collision. The requirement stays for a <abbr title="Policy Decision Point">PDP</abbr> that serves more services,
-  as in the demo.</li>
+  the collision. The requirement stays for a <abbr title="Policy Decision Point">PDP</abbr> that serves more services.</li>
 </ul>
 </details>
 <h3 id="removed-numbers">Removed numbers<a class="headerlink" href="#removed-numbers" title="Permanent link">&para;</a></h3>
@@ -5430,50 +5265,60 @@ if a rule covers its fields.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Query cannot be parsed or is not valid against the schema</td>
 <td>denied: <code>COVERAGE_UNVERIFIABLE</code> / <code>INVALID_QUERY</code>. The consumer sees <code>FIELD_NOT_PERMITTED</code></td>
 </tr>
 <tr>
+<td>2</td>
 <td>Schema differs from the pinned schema of the service</td>
 <td>denied: <code>CONFIG_ERROR</code> / <code>SCHEMA_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>A field without a rule (also introspection)</td>
 <td>denied: <code>NO_APPLICABLE_RULE</code>. The whole request is denied</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Source runs a schema that differs from the schema of the <abbr title="Policy Decision Point">PDP</abbr> (other type, extra argument or default, other member or enum value)</td>
 <td>not taken into use: the check fails and names the element</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Request reaches the source gateway in another form than the <abbr title="Policy Decision Point">PDP</abbr> judges (other path, a method other than POST, query string, other media type, <code>Content-Encoding</code> or <code>Upgrade</code>)</td>
-<td>refused by the gateway, nothing decrypted (code)</td>
+<td>refused by the gateway, nothing decrypted</td>
 </tr>
 <tr>
+<td>6</td>
 <td>Mutation or subscription</td>
-<td>denied: <code>OPERATION_NOT_SUPPORTED</code>. The consumer sees that code (code)</td>
+<td>denied: <code>OPERATION_NOT_SUPPORTED</code>. The consumer sees that code</td>
 </tr>
 <tr>
+<td>7</td>
 <td>Request without a data field (only <code>__typename</code>)</td>
-<td>denied: <code>NO_DATA_FIELDS</code>. The consumer sees that code (code)</td>
+<td>denied: <code>NO_DATA_FIELDS</code>. The consumer sees that code</td>
 </tr>
 <tr>
+<td>8</td>
 <td>Every field allowed by a rule</td>
 <td>allowed</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>.
@@ -5494,32 +5339,6 @@ if a rule covers its fields.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered components: the request mapper and the
   reference policy of the <abbr title="Policy Decision Point">PDP</abbr>, and the source gateway.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/480">PR #480</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/482">PR #482</a>. Code and tests:<ul>
-<li>The deny on an uncertain list is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L129-L138"><code>engine.rego#L129-L138</code></a>.
-  The closed world for each field is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L282-L284"><code>#L282-L284</code></a>.
-  The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L117-L130"><code>engine_test.rego#L117-L130</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L172-L186"><code>#L172-L186</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper_test.go#L181-L182"><code>mapper_test.go#L181-L182</code></a>.</li>
-<li>The subcodes of the mapper for an uncertain list are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L27-L43"><code>mapper.go#L27-L43</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper_test.go#L19"><code>mapper_test.go#L19</code></a>
-  (transport) and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper_test.go#L60"><code>#L60</code></a>
-  (body). Only a query operation passes
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L193-L195"><code>mapper.go#L193-L195</code></a>).</li>
-<li>Schema equality: <a href="https://github.com/ICTU/GBO-demo/pull/495">PR #495</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/496">PR #496</a>. The comparison
-  is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/drift.go#L13-L18"><code>drift.go#L13-L18</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/drift_test.go#L49"><code>drift_test.go#L49</code></a>.
-  CI enforces it
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L184-L195"><code>ci.yml#L184-L195</code></a>).</li>
-<li>Transport form at the source gateway:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport.go#L9-L52"><code>bron-sidecar/transport.go#L9-L52</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-08">REQ-08</a>,
   <a href="./#req-42">REQ-42</a>, <a href="./#req-97">REQ-97</a>,
   <a href="../../traceability/findings-closed/#f-90">F-90</a>,
@@ -5531,8 +5350,6 @@ if a rule covers its fields.</p>
   Thus no <abbr title="Policy Enforcement Point">PEP</abbr> needs to know GraphQL.</li>
 <li>The consumer does not learn which field was denied, or whether an
   unknown field exists. Thus the consumer cannot probe the schema.</li>
-<li>In the demo, policy and sources are in one repository. So one check
-  covers both sides of schema equality.</li>
 <li>The <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile ("Ownership and drift") runs the check in
   two places:<ul>
 <li>In the pipeline of the policy bundle, before the rollout of a
@@ -5568,7 +5385,7 @@ MUST deliver only those fields.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s07-gegevensontsluiting">PSA S07</a>.
@@ -5582,10 +5399,6 @@ MUST deliver only those fields.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: interface agreement: the source access API.</li>
-<li><strong>Evidence</strong>: the sources in the demo offer GraphQL (source mock,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/main.go#L307"><code>graphql-server/main.go#L307</code></a>).
-  The <abbr title="Policy Decision Point">PDP</abbr> decides for each selected field
-  (<a href="./#req-17">REQ-17</a>).</li>
 <li><strong>Related</strong>: <a href="./#req-17">REQ-17</a>, <a href="../asi/#req-92">REQ-92</a>,
   <a href="../../traceability/answered-questions/#q-16">Q-16</a>,
   <a href="../../decisions/0001-graphql-source-access/">ADR 0001</a>.</li>
@@ -5595,7 +5408,7 @@ MUST deliver only those fields.</p>
 <li>Selection alone does not minimize, because the consumer can select
   everything. The limit comes from
   <a href="./#req-17">REQ-17</a>.</li>
-<li>The demo reads "registered in advance" as the fields that a rule
+<li>The design reads "registered in advance" as the fields that a rule
   covers. It does not read it as a list of fixed queries.</li>
 </ul>
 </li>
@@ -5611,7 +5424,7 @@ it handles that request.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-05</a> and
@@ -5620,13 +5433,9 @@ it handles that request.</p>
   structureel gegevensmagazijn").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: channel adapters, <abbr title="Authentic Source Interface Provider">ASIP</abbr>, and
   translation layer.</li>
-<li><strong>Evidence</strong>: the EUDI adapter calls the source through <abbr title="Federated Service Connectivity">FSC</abbr> for every
-  issuance
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L407-L422"><code>eudi-adapter/main.go#L407-L422</code></a>).
-  The <abbr title="Authentic Source Interface Provider">ASIP</abbr> reads the BRP through <abbr title="Federated Service Connectivity">FSC</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a>). No test shows
-  that nothing is stored.</li>
-<li><strong>Related</strong>: <a href="../sources-identity/#req-46">REQ-46</a>, <a href="../asi/#req-92">REQ-92</a>.</li>
+<li><strong>Related</strong>: <a href="../sources-identity/#req-46">REQ-46</a>, <a href="../asi/#req-92">REQ-92</a>,
+  <a href="../../traceability/open-questions/#q-93">Q-93</a> (what the issuance
+  facility keeps for a re-issuance).</li>
 <li><strong>Notes</strong>:<ul>
 <li>The adapter stores source metadata (registration, freshness). It
   does not store source data.</li>
@@ -5653,13 +5462,10 @@ The design is in
 <h3 id="why-the-items-are-guidelines-and-not-requirements">Why the items are guidelines and not requirements<a class="headerlink" href="#why-the-items-are-guidelines-and-not-requirements" title="Permanent link">&para;</a></h3>
 <p>The policy administration point (<abbr title="Policy Administration Point">PAP</abbr>) and the <abbr title="Policy Decision Point">PDP</abbr> are at the source. The
 <abbr title="Policy Decision Point">PDP</abbr> is behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway of the bronhouder. The management function
-(<abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager) serves exactly that <abbr title="Policy Decision Point">PDP</abbr>. The demo runs all of this in
-one compose stack. That is a demo artifact and makes no statement about
-the architecture.</p>
+(<abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager) serves exactly that <abbr title="Policy Decision Point">PDP</abbr>.</p>
 <p>So all policy management is in the domain of the bronhouder:</p>
 <ul>
-<li>The policy engine is a product that the source chooses. The demo uses
-  <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>, but that is a demo choice and is no rule.</li>
+<li>The policy engine is a product that the source chooses.</li>
 <li>The policy itself belongs to the source
   (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>).</li>
 <li>The management and deployment process around the policy is an internal
@@ -5679,7 +5485,7 @@ artifact and moves to a requirements page. In this design, policy
 management stays with each source
 (<a href="../../traceability/answered-questions/#q-21">Q-21</a>, answered,
 <a href="../../decisions/0021-central-pap-signed-bundles/">ADR 0021</a>). Bundle
-signing (<a href="https://github.com/ICTU/GBO-demo/issues/426">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#426</a>)
+signing
 is not planned inside one organization. Each guideline names the extra
 condition that makes it a requirement.</p>
 <p>The requirements on <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components are on other pages:
@@ -5703,7 +5509,7 @@ trace.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s06-beleidsbeheer-distributie">PSA S06</a>.
@@ -5712,19 +5518,11 @@ trace.</p>
   ("beleid is machineleesbaar, versieerbaar",
   "de ontvanger kan de authenticiteit en integriteit van gepubliceerde beleidssets controleren").</li>
 <li><strong>Addressee</strong>: guideline for bronhouders.</li>
-<li><strong>Evidence</strong>: a bundle with a version
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L11-L17"><code>gbo-pdp.yaml#L11-L17</code></a>).
-  If <code>PDP_BUNDLE_MANAGER</code> is set, the <abbr title="Policy Decision Point">PDP</abbr> fetches the bundle
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L145-L149"><code>docker-compose.yml#L145-L149</code></a>),
-  as in <code>make demo-manager</code>.</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-59">REQ-59</a>,
   <a href="../../traceability/findings-closed/#f-09">F-09</a>,
   <a href="../../traceability/answered-questions/#q-21">Q-21</a>,
   <a href="../../decisions/0021-central-pap-signed-bundles/">ADR 0021</a>.</li>
-<li><strong>Notes</strong>: in the default stack, the demo bakes the policy into the <abbr title="Policy Decision Point">PDP</abbr>
-  image. Only <code>make demo-manager</code> delivers a bundle. Signing is missing and
-  not planned (<a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a>).
-  Inside one organization, integrity belongs to the configuration of that
+<li><strong>Notes</strong>: inside one organization, integrity belongs to the configuration of that
   organization.</li>
 <li><strong>Promotion rule</strong>: if bundles come from outside the own organization,
   signing becomes a system requirement.</li>
@@ -5741,7 +5539,7 @@ SHOULD lead to a denial and SHOULD NOT give open access.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The guideline serves
   <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a>. If
@@ -5749,9 +5547,6 @@ SHOULD lead to a denial and SHOULD NOT give open access.</p>
   or the decision policy must open the management API.</li>
 <li><strong>Addressee</strong>: guideline for bronhouders, and a selection criterion for
   an engine choice.</li>
-<li><strong>Evidence</strong>: an own Cedar store that fails closed
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L254-L269"><code>docker-compose.yml#L254-L269</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/admin.cedar"><code>admin.cedar</code></a>).</li>
 <li><strong>Related</strong>: <a href="../../traceability/findings/#f-51">F-51</a>,
   <a href="../../decisions/0021-central-pap-signed-bundles/">ADR 0021</a>.</li>
 <li><strong>Notes</strong>: the engine in use switches authorization off while the policy
@@ -5759,8 +5554,7 @@ SHOULD lead to a denial and SHOULD NOT give open access.</p>
   migration, or with an empty volume. Check this behavior for every engine
   choice. The <abbr title="Policy Decision Point">PDP</abbr> itself does not follow this guideline: the decision
   policy covers its management endpoints. For that reason, the <abbr title="Policy Decision Point">PDP</abbr> fetches
-  bundles and does not receive them
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L18-L32"><code>gbo-pdp.yaml#L18-L32</code></a>).</li>
+  bundles and does not receive them.</li>
 <li><strong>Promotion rule</strong>: the general promotion rule.</li>
 </ul>
 </details>
@@ -5776,7 +5570,7 @@ shared administrator account or a long-lived key.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a> and
@@ -5785,16 +5579,9 @@ shared administrator account or a long-lived key.</p>
   temporary, and granted in a way that can be shown ("beheerrechten zijn
   beperkt, tijdelijk en aantoonbaar toegekend").</li>
 <li><strong>Addressee</strong>: guideline for bronhouders.</li>
-<li><strong>Evidence</strong>: roles
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager-ui/keycloak/realm-gbo.json#L11-L19"><code>realm-gbo.json#L11-L19</code></a>),
-  a deployment identity with a short-lived token
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager-ui/README.md#L20-L31"><code>README.md#L20-L31</code></a>),
-  and enforcement in the API
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/admin.cedar"><code>admin.cedar</code></a>).</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-59">REQ-59</a>,
   <a href="../../traceability/answered-questions/#q-21">Q-21</a>.</li>
-<li><strong>Notes</strong>: the demo keeps the roles in a local realm at the facility,
-  and the roles are not federated. The source decides who fills the roles,
+<li><strong>Notes</strong>: the source decides who fills the roles,
   and through which IdP. The management interface reads rights from a
   top-level <code>roles</code> claim, which is a token form of the supplier.</li>
 <li><strong>Promotion rule</strong>: the general promotion rule.</li>
@@ -5813,15 +5600,13 @@ from the active set.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s06-beleidsbeheer-distributie">PSA S06</a>.
   S06 asks for a change history, an emergency procedure, and a rollback
   procedure ("wijzigingshistorie", "een spoedprocedure en terugrolprocedure zijn beschikbaar").</li>
 <li><strong>Addressee</strong>: guideline for bronhouders.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L116"><code>seed-openftv-manager.py#L116</code></a>
-  (<code>retire_stale</code>).</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-59">REQ-59</a>,
   <a href="../../traceability/findings/#f-52">F-52</a>.</li>
 <li><strong>Notes</strong>: the store is cumulative. Without reconciliation, a renamed
@@ -5844,7 +5629,7 @@ load.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s06-beleidsbeheer-distributie">PSA S06</a>.
@@ -5853,23 +5638,14 @@ load.</p>
   ("tests valideren wijzigingen vóór publicatie",
   "bij storingen vallen zij gecontroleerd terug").</li>
 <li><strong>Addressee</strong>: guideline for bronhouders.</li>
-<li><strong>Evidence</strong>: <code>make policy-check</code> runs before every start
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L92"><code>Makefile#L92</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/372">PR #372</a>, duplicate names in
-  <a href="https://github.com/ICTU/GBO-demo/pull/510">PR #510</a>). CI runs
-  <code>opa check</code> and <code>opa test</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L130"><code>ci.yml#L130</code></a>).
-  Visible fallback: not built.</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-59">REQ-59</a>,
   <a href="../../traceability/findings/#f-52">F-52</a>,
   <a href="../../traceability/answered-questions/#q-21">Q-21</a>.</li>
 <li><strong>Notes</strong>: one bad rule gives no denial. It gives a failure on all
   requests (<a href="../../traceability/findings/#f-52">F-52</a>). The engine in use
   reports a module that does not compile as loaded, and continues to
-  decide on the previous policy
-  (<a href="https://github.com/ICTU/GBO-demo/issues/151">#151</a>). A <abbr title="Policy Decision Point">PDP</abbr> can report
-  healthy without ever receiving a bundle
-  (<a href="https://github.com/ICTU/GBO-demo/pull/337">PR #337</a>).</li>
+  decide on the previous policy. A <abbr title="Policy Decision Point">PDP</abbr> can report
+  healthy without ever receiving a bundle.</li>
 <li><strong>Promotion rule</strong>: if more policy owners share one bundle or one <abbr title="Policy Decision Point">PDP</abbr>,
   an error of one owner must not stop the other. Then this guideline
   becomes a system requirement

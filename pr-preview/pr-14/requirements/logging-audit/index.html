@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4348,62 +4348,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4717,7 +4661,7 @@ ID, but they are no audit source.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>:
@@ -4734,20 +4678,6 @@ ID, but they are no audit source.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the logbook and the components
   that write to it. Interface and audit agreement: the decision record at
   the source.</li>
-<li><strong>Evidence</strong>:<ul>
-<li>The <abbr title="Authorization Decision Log">ADL</abbr> is in Postgres, apart from the console log in Loki
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L125"><code>docker-compose.yml#L117-L125</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/337">PR #337</a>).</li>
-<li>Readers get only SELECT
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql#L17"><code>adl-reader.sql#L17</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/373">PR #373</a>).</li>
-<li>The logbook in the demo has write and read, and no change or delete
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/httpapi/handler.go#L49-L53"><code>handler.go#L49-L53</code></a>).
-  That logbook is a stand-in for the logbook of the controller
-  (Verantwoordelijke). It is no <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component.</li>
-<li>Retention period and tamper resistance at storage level: not built.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-71">REQ-71</a>, <a href="./#req-72">REQ-72</a>,
   <a href="../admission/#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-08">Q-08</a>,
   <a href="../../decisions/0036-adl-decision-record/">ADR 0036</a>.</li>
@@ -4768,7 +4698,7 @@ version (bundle ID with version, commit hash, image version).</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>:
@@ -4782,12 +4712,6 @@ version (bundle ID with version, commit hash, image version).</p>
 </li>
 <li><strong>Addressee</strong>: interface and audit agreement: every <abbr title="Policy Decision Point">PDP</abbr> that decides on
   a data request.</li>
-<li><strong>Evidence</strong>: not built, and there is no demo issue for it. The bundle
-  carries a version
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L17"><code>gbo-pdp.yaml#L17</code></a>),
-  but that version does not reach the <abbr title="Authorization Decision Log">ADL</abbr> record
-  (<a href="https://github.com/ICTU/GBO-demo/pull/373">PR #373</a>). Records carry
-  <code>policies: 0</code>.</li>
 <li><strong>Related</strong>: <a href="#req-71">REQ-71</a>, <a href="../../traceability/findings-closed/#f-53">F-53</a>,
   <a href="../../traceability/open-questions/#q-08">Q-08</a>,
   <a href="../../traceability/answered-questions/#q-21">Q-21</a>,
@@ -4811,34 +4735,40 @@ NOT be the only safeguard.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Operational log or span</td>
 <td>no <abbr title="Burgerservicenummer">BSN</abbr>. A data subject (Betrokkene) only as pseudonym or opaque reference</td>
 </tr>
 <tr>
+<td>2</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> input, <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>no identity: a placeholder, which the source replaces only after the consent</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Decryption or replacement fails</td>
 <td>the request does not reach the source</td>
 </tr>
 <tr>
+<td>4</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> input, EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr></td>
-<td>no <abbr title="Burgerservicenummer">BSN</abbr> (not met in demo v0.9.0, see the notes)</td>
+<td>no <abbr title="Burgerservicenummer">BSN</abbr></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>
@@ -4848,21 +4778,6 @@ NOT be the only safeguard.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components and the
   chain that builds the <abbr title="Policy Decision Point">PDP</abbr> input. It is no requirement on the policy
   engine of the source.</li>
-<li><strong>Evidence</strong>:<ul>
-<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>, tested
-  in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L76"><code>substitution_test.go#L76</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L247"><code>#L247</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L385"><code>ldv_test.go#L385</code></a>.</li>
-<li>Logs and spans in the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> chain:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/qtsp-reference/e2e_test.go#L425"><code>e2e_test.go#L425</code></a>
-  (<a href="https://github.com/ICTU/GBO-demo/pull/535">PR #535</a>) and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/trace_test.go#L110"><code>trace_test.go#L110</code></a>
-  (<a href="https://github.com/ICTU/GBO-demo/pull/530">PR #530</a>).</li>
-<li>For the other components, there is no automatic check.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../pseudonymization/#req-20">REQ-20</a>,
   <a href="../pseudonymization/#req-21">REQ-21</a>, <a href="#req-71">REQ-71</a>,
   <a href="./#req-72">REQ-72</a>,
@@ -4875,13 +4790,11 @@ NOT be the only safeguard.</p>
   of masking it inside the engine. From the outside, a masking rule
   that does not work looks the same as one that works
   (<a href="../../traceability/findings/#f-54">F-54</a>).</li>
-<li>In the EUDI channel and the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route, the <abbr title="Burgerservicenummer">BSN</abbr> is in the <abbr title="Policy Decision Point">PDP</abbr> input,
-  and so in the decision record
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L272-L273"><code>eudi-adapter/source_metadata.go#L272-L273</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94"><code>asi-provider/internal/graphqlsource/source.go#L94</code></a>).</li>
-<li>Demo issue <a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a>
-  decides how the <abbr title="Burgerservicenummer">BSN</abbr> goes out. If the team chooses masking there,
-  this requirement must change.</li>
+<li>How the <abbr title="Burgerservicenummer">BSN</abbr> stays out of the <abbr title="Policy Decision Point">PDP</abbr> input in the EUDI channel and the
+  <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route is open
+  (<a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>,
+  proposed). If that decision chooses masking, this requirement must
+  change.</li>
 </ul>
 </li>
 </ul>
@@ -4904,34 +4817,40 @@ source.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Allowed or denied</td>
 <td>one record, with outcome and reason code</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Evaluation fails</td>
 <td>also one record</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Decision depends on the consent status</td>
 <td>the status answer is in or with the record</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request through <abbr title="Federated Service Connectivity">FSC</abbr></td>
 <td><code>adl.fsc.transaction_id</code> next to <code>trace_id</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>
@@ -4947,17 +4866,6 @@ source.</p>
 <li><strong>Addressee</strong>: interface and audit agreement: the <abbr title="Policy Decision Point">PDP</abbr> of every source,
   whatever the product. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: what <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> delivers to the
   <abbr title="Policy Decision Point">PDP</abbr> (request mapping, policy).</li>
-<li><strong>Evidence</strong>: the <abbr title="Authorization Decision Log">ADL</abbr> in Postgres is mandatory
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L125"><code>docker-compose.yml#L125</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/337">PR #337</a>). The demo reads it
-  as the audit source (<a href="https://github.com/ICTU/GBO-demo/pull/373">PR #373</a>).
-  The demo does not meet these parts:<ul>
-<li>transaction ID and trace behind the Inway
-  (<a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>)</li>
-<li>policy version (<a href="#req-59">REQ-59</a>)</li>
-<li>status answer in the record (<a href="../../traceability/findings/#f-72">F-72</a>)</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-32">REQ-32</a>, <a href="./#req-55">REQ-55</a>,
   <a href="#req-59">REQ-59</a>, <a href="#req-60">REQ-60</a>, <a href="../authorization/#req-06">REQ-06</a>,
   <a href="../../traceability/findings-closed/#f-41">F-41</a>,
@@ -5017,7 +4925,7 @@ party. Only trace metadata crosses an organization boundary.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://logius-standaarden.github.io/logboek-dataverwerkingen/#gedrag-van-applicatie"><abbr title="Logboek Dataverwerkingen">LDV</abbr></a>
@@ -5031,26 +4939,10 @@ party. Only trace metadata crosses an organization boundary.</p>
 <li>FR-31 criterion 1.</li>
 </ul>
 </li>
-<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: source gateway (<code>bron-sidecar</code>),
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: source gateway,
   consent register (toestemmingsregister), consent portal (toestemmingsportaal), EUDI adapter, and <abbr title="Authentic Source Interface Provider">ASIP</abbr>.
   The logbook and the source application of a bronhouder belong to that
   bronhouder (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>).</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/302">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#302</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/366">PR #366</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>. Code and tests:<ul>
-<li>The source gateway logs decryption and forwarding
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L309"><code>bron-sidecar/ldv_test.go#L309</code></a>).</li>
-<li>The EUDI adapter names the holder without a <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L159"><code>eudi-adapter/ldv_test.go#L159</code></a>)
-  and points to the logbook of the source
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L471"><code>#L471</code></a>).</li>
-<li>Child records:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/ldv_query.go#L219"><code>brp-graphql-server/ldv_query.go#L219</code></a>.</li>
-<li>Write side: <a href="https://github.com/ICTU/GBO-demo/pull/303">PR #303</a>. A
-  processing that cannot be logged delivers nothing
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L475-L492"><code>bron-sidecar/ldv_test.go#L475-L492</code></a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-32">REQ-32</a>,
   <a href="./#req-55">REQ-55</a>, <a href="./#req-60">REQ-60</a>,
   <a href="../consent/#req-76">REQ-76</a>, <a href="../admission/#av-02">AV-02</a>,
@@ -5063,28 +4955,16 @@ party. Only trace metadata crosses an organization boundary.</p>
   <a href="../../traceability/open-questions/#q-72">Q-72</a>,
   <a href="../../decisions/0026-ldv-integration/">ADR 0026</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The <code>ldv-logboek</code> in the demo is a stand-in for the logbook of the
-  controller, and is no <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component. It refuses a record with a <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L148"><code>validate.go#L148</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate_test.go#L94"><code>validate_test.go#L94</code></a>)
-  or with an activity that does not resolve
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L119"><code>validate.go#L119</code></a>).
-  That is therefore no evidence for this requirement.</li>
 <li><abbr title="Logboek Dataverwerkingen">LDV</abbr> allows <code>BSN</code> as a type. "Never the <abbr title="Burgerservicenummer">BSN</abbr>" is a stricter rule from
   S09 and P-04.</li>
-<li>The register of processing activities is a stand-in for each logbook
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/register.go#L28"><code>register.go#L28</code></a>).
-  A real register is missing. For <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components it belongs with the
-  management organization (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</li>
+<li>Each logbook needs a register of processing activities. For <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
+  components it belongs with the management organization (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</li>
 <li><code>dpl.core.foreign_operation.processor</code> is a URL made from the <abbr title="Federated Service Connectivity">FSC</abbr>
   peer ID or the grant hash. It identifies the caller, but nothing
   resolves behind it.</li>
-<li>In demo v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no log records.</li>
 <li>Design choice: a processing delivers data only after its log record
   is durable locally (outbox). An outage of the logbook does not stop
-  the chain
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/main.go#L394-L398"><code>graphql-server/main.go#L394-L398</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main.go#L541-L549"><code>bron-sidecar/main.go#L541-L549</code></a>).</li>
+  the chain.</li>
 <li>It is open whether <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components write attributes outside the <abbr title="Logboek Dataverwerkingen">LDV</abbr>
   core: <a href="../../traceability/open-questions/#q-72">Q-72</a>.</li>
 </ul>
@@ -5117,34 +4997,40 @@ transaction ID next to the trace ID.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Request with <code>traceparent</code></td>
 <td>trace ID taken over, and the span of the caller is parent. An <code>Fsc-Transaction-Id</code> that comes with it does not change the trace ID</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Request without <code>traceparent</code>, with <code>Fsc-Transaction-Id</code></td>
 <td>the transaction ID MAY be the trace ID</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Entry component without <code>traceparent</code> that starts a transaction itself</td>
 <td>MAY choose its trace ID equal to that transaction ID</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Processing with more than one <abbr title="Federated Service Connectivity">FSC</abbr> hop</td>
 <td>one trace ID, several transaction IDs. The link runs through the records that carry both, and does not depend on equality</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>
@@ -5158,31 +5044,6 @@ transaction ID next to the trace ID.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/366">PR #366</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/530">PR #530</a>. Code and tests:<ul>
-<li>Order of sources for the trace ID:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L78"><code>tracecontext.go#L78</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L100"><code>tracecontext_test.go#L100</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L86"><code>#L86</code></a>.</li>
-<li>Take-over: source gateway
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L415"><code>bron-sidecar/ldv_test.go#L415</code></a>,
-  EUDI adapter <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/ldv_test.go#L308"><code>eudi-adapter/ldv_test.go#L308</code></a>,
-  and <abbr title="Authentic Source Interface Provider">ASIP</abbr> <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/trace_test.go#L96"><code>graphqlsource/trace_test.go#L96</code></a>.</li>
-<li>Pass-on:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/outway/outway.go#L45-L50"><code>outway.go#L45-L50</code></a>.</li>
-<li>Transaction ID on the span behind the Inway:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/main.go#L385-L387"><code>graphql-server/main.go#L385-L387</code></a>.</li>
-<li>Trace ID in operational logs:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/slogctx.go#L15-L24"><code>slogctx.go#L15-L24</code></a>.</li>
-<li>Parent only within the same trace
-  (<a href="https://github.com/ICTU/GBO-demo/pull/329">PR #329</a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L166-L192"><code>tracecontext.go#L166-L192</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L146-L170"><code>tracecontext_test.go#L146-L170</code></a>).</li>
-<li>The <abbr title="Policy Decision Point">PDP</abbr> passes trace and transaction ID on to the register
-  (<a href="https://github.com/ICTU/GBO-demo/pull/305">PR #305</a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L200"><code>consent.rego#L190-L200</code></a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-71">REQ-71</a>,
   <a href="./#req-72">REQ-72</a>,
   <a href="../admission/#av-01">AV-01</a>,
@@ -5196,11 +5057,8 @@ transaction ID next to the trace ID.</p>
   requirement. The Inway gives the <abbr title="Policy Decision Point">PDP</abbr> no <code>traceparent</code>, and gives the
   transaction ID only as <code>X-Request-Id</code>. So the <abbr title="Authorization Decision Log">ADL</abbr> record gets its own
   trace and no <code>adl.fsc.transaction_id</code>
-  (<a href="../../traceability/findings-closed/#f-41">F-41</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>). That is
+  (<a href="../../traceability/findings-closed/#f-41">F-41</a>). That is
   behavior of <abbr title="Federated Service Connectivity">FSC</abbr> and the policy engine. The fix lies upstream.</li>
-<li>In demo v0.9.0, the operational logs of the source gateway, the EUDI
-  adapter, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> do not carry a trace ID.</li>
 <li>Design choice: logs and traces are joined on identifier equality.
   The join does not use timestamps.</li>
 <li>Consent issuance and the later query are separate units of work, with

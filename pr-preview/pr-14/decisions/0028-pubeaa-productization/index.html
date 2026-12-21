@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4259,62 +4259,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4610,13 +4554,11 @@
 <li>Date: 2026-08-24, rewritten on 2026-11-02. The rewrite made the bronhouder the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> the technical issuance facility, and added the regulatory frame of F-81.</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte">S11</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-06</a>, <a href="https://ictu.github.io/GBO-GO/main/#uitgifte-van-attestaties-voor-de-eudi-wallet-pubeaa-uitgifte">GO: <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuance</a></li>
 <li>Deliberation: reference architecture v0.6.2, gap 7 (archived and unpublished), <a href="../../traceability/findings/#f-81">F-81</a>, <a href="../../traceability/findings/#f-82">F-82</a>, <a href="../../requirements/eudi-issuance/#req-77">REQ-77</a></li>
-<li>Implemented in: demo grade. The issuance chain of <a href="../0018-eudi-disclosure-issuance/">ADR-0018</a> works end to end with development CAs. <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_config.go#L166-L168">issuance_config.go#L166-L168</a> fixes the validity at 365 days.</li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>The government issues no PuB-EAAs. For this reason, the Netherlands
-relies on commercial QTSPs for attestations from government sources. The
-demo proves the issuance chain. Production status needs trust anchoring
-and governance. The demo leaves these out on purpose.</p>
+relies on commercial QTSPs for attestations from government sources.
+Production status needs trust anchoring and governance.</p>
 <p>The first version of this ADR made the shared <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> facility the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr>
 provider that the member state notifies. That choice does not fit the
 regulation or the GO:</p>
@@ -4686,10 +4628,9 @@ regulation or the GO:</p>
   <a href="../../requirements/admission/#av-13">AV-13</a>).</li>
 <li>Notification and registration happen per bronhouder. They do not
   happen once for <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.</li>
-<li>Nobody tested the demo against ETSI TS 119 471, the certificate
-  profile, or the checks of ETSI TS 119 472-3.</li>
-<li>The development CA of the demo stands in for all certificate roles at
-  once. Production separates the roles.</li>
+<li>The issuance must conform to ETSI TS 119 471, the certificate profile,
+  and the checks of ETSI TS 119 472-3.</li>
+<li>Each certificate role has its own CA.</li>
 <li>The central facility holds the private keys of the issuer and
   status-list certificates of every source. That needs a decision on key
   custody (<a href="../../traceability/open-questions/#q-17">Q-17</a>).</li>
@@ -4705,8 +4646,9 @@ regulation or the GO:</p>
   (<a href="../../traceability/open-questions/#q-28">Q-28</a>)?</li>
 <li>On which trust list do <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> providers appear: a List of Trusted
   Entities or the trusted lists
-  (<a href="../../traceability/open-questions/#q-30">Q-30</a>)? This point is open,
-  and no fact settles it.</li>
+  (<a href="../../traceability/open-questions/#q-30">Q-30</a>)? The working assumption
+  is a List of Trusted Entities, as in the ARF and TS2. The point stays
+  open for one conflicting sentence in TS11.</li>
 <li>Does every source answer get one seal, regardless of the channel
   (<a href="../../traceability/open-questions/#q-75">Q-75</a>)?</li>
 <li>The governance of the attestation schema per attestation type.</li>
@@ -4725,7 +4667,6 @@ regulation or the GO:</p>
   <a href="../../traceability/open-questions/#q-28">Q-28</a>,
   <a href="../../traceability/open-questions/#q-30">Q-30</a>,
   <a href="../../traceability/open-questions/#q-75">Q-75</a></li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-26">SL-26</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
