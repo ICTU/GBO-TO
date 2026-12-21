@@ -113,9 +113,11 @@ These points are open:
   [REQ-67](../requirements/sources-identity.md#req-67)
 - Findings: [F-60](../traceability/findings-closed.md#f-60) (closed),
   [F-66](../traceability/findings-closed.md#f-66) (closed),
-  [F-81](../traceability/findings.md#f-81) (open)
+  [F-81](../traceability/findings.md#f-81) (open),
+  [F-107](../traceability/findings.md#f-107) (open)
 - Open questions: [Q-06](../traceability/answered-questions.md#q-06),
   [Q-07](../traceability/answered-questions.md#q-07),
   [Q-17](../traceability/open-questions.md#q-17),
   [Q-30](../traceability/open-questions.md#q-30),
-  [Q-68](../traceability/open-questions.md#q-68)
+  [Q-68](../traceability/open-questions.md#q-68),
+  [Q-96](../traceability/open-questions.md#q-96)
