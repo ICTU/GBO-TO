@@ -1861,7 +1861,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4275,62 +4275,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4637,23 +4581,23 @@ every hop and the links to the code.</p>
   burger(["Citizen"])
   subgraph outer["External roles"]
     direction TB
-    qtsp["QTSP&lt;br/&gt;&lt;i&gt;reference QTSP&lt;/i&gt;"]
-    dip["Discover Interface&lt;br/&gt;&lt;i&gt;stub&lt;/i&gt;"]
-    reg[("Register of&lt;br/&gt;relying parties&lt;br/&gt;&lt;i&gt;stub&lt;/i&gt;")]
+    qtsp["QTSP"]
+    dip["Discover Interface"]
+    reg[("Register of&lt;br/&gt;relying parties")]
     wallet["NL Wallet"]
   end
   subgraph asi["ASI provider"]
     direction TB
     as("Authorization server&lt;br/&gt;registration, login, tokens")
     wv("Wallet verifier&lt;br/&gt;nl-wallet")
-    dg["DigiD mock"]
+    dg["DigiD"]
     asip("ASIP&lt;br/&gt;data service brp")
   end
   rel[("Source registry&lt;br/&gt;asi description")]
   subgraph basis["GBO Basis at the source"]
     direction TB
     pdp("PEP + PDP&lt;br/&gt;rule ASI0001")
-    src[("BRP mock")]
+    src[("BRP")]
   end
 
   qtsp -- "① find the data service" --&gt; dip
@@ -4681,8 +4625,7 @@ every hop and the links to the code.</p>
   classDef zoom stroke-width:3px
 
   class burger,src source
-  class qtsp,dip,reg,dg mock
-  class wallet ext
+  class qtsp,dip,reg,dg,wallet ext
   class as,wv,asip eudi
   class rel store
   class pdp basis
@@ -4694,52 +4637,44 @@ every hop and the links to the code.</p>
   click asip "#the-verify-and-retrieve-flow" "Verify and retrieve"
   click rel "../../../concepts/source-onboarding/#the-asi-capability-schema-11" "The asi capability"
   click pdp "../../gbo-basis/authorization/#the-rules" "The rules"</div>
-<p class="caption"><em>Figure 1: The components of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider and their interfaces. Grey
-dashed: stubs and the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr>. Thick border: click to zoom in.</em></p>
+<p class="caption"><em>Figure 1: The components of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider and their interfaces. Thick
+border: click to zoom in.</em></p>
 <p>Each component has one job:</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
 <th>Job</th>
-<th>In demo v0.9.0</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td>Offers verify and retrieve per data service at <code>/&lt;ds&gt;/authsrc-api</code>. Checks the <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>-bound token first and takes the <abbr title="Burgerservicenummer">BSN</abbr> only from the token (<a href="../../../requirements/asi/#req-87">REQ-87</a>). Seals every 200 response.</td>
-<td>Real</td>
 </tr>
 <tr>
 <td>Authorization server</td>
 <td>Registers a <abbr title="Qualified Trust Service Provider">QTSP</abbr>, shows the request page, runs the login, and issues a <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>-bound token of 10 minutes for one data service.</td>
-<td>Real. It keeps the registered clients in memory.</td>
 </tr>
 <tr>
 <td>Wallet verifier</td>
 <td>The nl-wallet verification server. It runs the <abbr title="Person Identification Data">PID</abbr> disclosure for the login and asks for the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../../requirements/asi/#req-102">REQ-102</a>).</td>
-<td>Real. It also serves the login of the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr>, as a demo shortcut.</td>
 </tr>
 <tr>
-<td>DigiD mock</td>
+<td>DigiD</td>
 <td>A second means to log in.</td>
-<td>Stub. It checks for nine digits and gives only a <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../../traceability/findings/#f-88">F-88</a>).</td>
 </tr>
 <tr>
 <td>Register of relying parties</td>
 <td>Holds the entitlement <code>QEAA_Provider</code> of each <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</td>
-<td>Stub: a file</td>
 </tr>
 <tr>
 <td>Discover Interface</td>
 <td>An external role. Tells a <abbr title="Qualified Trust Service Provider">QTSP</abbr> which data service offers an attribute, from the records of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</td>
-<td>Stub</td>
 </tr>
 <tr>
-<td>Reference <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
+<td><abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
 <td>An external role. Discovers, registers, gets a token, verifies, and checks the seal.</td>
-<td>Real client behavior. It is not a real <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</td>
 </tr>
 </tbody>
 </table>
@@ -4758,7 +4693,7 @@ part that acts in both:</p>
   subgraph fsc["FSC trust, inside the GBO chain"]
     direction TB
     inw("PEP + PDP&lt;br/&gt;rule ASI0001")
-    src[("BRP mock")]
+    src[("BRP")]
   end
   qtsp -- "software statement" --&gt; as
   as -. "chain to a trust anchor" .-&gt; cert
@@ -4777,8 +4712,7 @@ part that acts in both:</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class qtsp,ent mock
-  class cert ext
+  class qtsp,ent,cert ext
   class as,asip eudi
   class inw basis
   class src source
@@ -4790,8 +4724,8 @@ part that acts in both:</p>
 (<a href="../../../traceability/findings/#f-87">F-87</a>).</em></p>
 <p>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> is an OAuth client of the authorization server. It has no <abbr title="Federated Service Connectivity">FSC</abbr>
 peer, no <abbr title="Organisatie-identificatienummer">OIN</abbr> and no PKIoverheid certificate. The reference architecture
-placed the interface in front of the <abbr title="Federated Service Connectivity">FSC</abbr> chain. The demo showed that this
-placement does not fit a <abbr title="Qualified Trust Service Provider">QTSP</abbr>, so the <abbr title="Qualified Trust Service Provider">QTSP</abbr> trust ends before <abbr title="Federated Service Connectivity">FSC</abbr>
+placed the interface in front of the <abbr title="Federated Service Connectivity">FSC</abbr> chain. A prototype showed that
+this placement does not fit a <abbr title="Qualified Trust Service Provider">QTSP</abbr>, so the <abbr title="Qualified Trust Service Provider">QTSP</abbr> trust ends before <abbr title="Federated Service Connectivity">FSC</abbr>
 (<a href="../../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>).</p>
 <p>The admission of a <abbr title="Qualified Trust Service Provider">QTSP</abbr> has two parts
 (<a href="../../../requirements/asi/#req-88">REQ-88</a>):</p>
@@ -4831,7 +4765,7 @@ login, the token, the query through <abbr title="Gemeenschappelijke Bronontsluit
     participant PDP as PEP + PDP
   end
   box rgb(221,235,247) Source
-    participant S as BRP mock
+    participant S as BRP
   end
   rect rgb(255,250,245)
   Note over Q,AS: Once per QTSP
@@ -4845,7 +4779,7 @@ login, the token, the query through <abbr title="Gemeenschappelijke Bronontsluit
   B-&gt;&gt;Q: ask for a statement, with values to check
   Q--&gt;&gt;B: redirect with resource, scope, attributes
   B-&gt;&gt;AS: request page, who asks what at which source
-  W-&gt;&gt;AS: PID with the BSN (or the DigiD mock)
+  W-&gt;&gt;AS: PID with the BSN (or DigiD)
   AS--&gt;&gt;Q: code, through the browser
   Q-&gt;&gt;AS: token request with PKCE, client assertion, DPoP
   AS--&gt;&gt;Q: access token for one data service, with the BSN
@@ -4868,10 +4802,6 @@ login takes place and the source gets no request.</p>
 attribute identifiers without values, and the sealed answer carries the
 values. If the source holds no value for one attribute, the answer is 404,
 without a partial result (<a href="../../../requirements/asi/#req-101">REQ-101</a>).</p>
-<p>After an accepted result, the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues a test statement to
-the wallet. It uses the issuance server of the
-<a href="../pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>. The statement has a test marking and is not
-a <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>.</p>
 <h2 id="one-data-service-per-source">One data service per source<a class="headerlink" href="#one-data-service-per-source" title="Permanent link">&para;</a></h2>
 <p>An <abbr title="Authentic Source Interface Provider">ASIP</abbr> that serves several sources offers one data service per source
 (<a href="../../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>). Each
@@ -4882,9 +4812,9 @@ audience:</p>
   subgraph asip["ASIP"]
     direction TB
     ds1("Data service brp&lt;br/&gt;/brp/authsrc-api")
-    ds2("Data service of&lt;br/&gt;a second source&lt;br/&gt;&lt;i&gt;unit tests only&lt;/i&gt;")
+    ds2("Data service of&lt;br/&gt;a second source")
   end
-  s1[("RvIG&lt;br/&gt;BRP mock")]
+  s1[("RvIG&lt;br/&gt;BRP")]
   s2[("Second source")]
   qtsp -- "token 1, audience brp" --&gt; ds1
   qtsp -. "token 2, second login" .-&gt; ds2
@@ -4901,13 +4831,11 @@ audience:</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class qtsp mock
-  class ds1 eudi
-  class ds2,s2 planned
-  class s1 source
+  class qtsp ext
+  class ds1,ds2 eudi
+  class s1,s2 source
   style asip fill:#F4F5F7,stroke:#EA580C</div>
-<p class="caption"><em>Figure 4: One data service and one token per source. Dashed: only in unit
-tests in demo v0.9.0.</em></p>
+<p class="caption"><em>Figure 4: One data service and one token per source.</em></p>
 <p>ETSI lets a response name one authentic source. Article 9(4) requires that
 the result names the responsible body
 (<a href="../../../traceability/findings/#f-89">F-89</a>,
@@ -4973,9 +4901,8 @@ requested attributes only (<a href="../../../requirements/asi/#req-92">REQ-92</a
 catalog of attributes exists
 (<a href="../../../traceability/open-questions/#q-31">Q-31</a>). If the <code>asi</code> part has
 an error, the reconciler refuses the whole source, with its EUDI issuance.
-In demo v0.9.0, the authorization server takes its list of data services
-from configuration (<code>AZSP_RESOURCES</code>). The source descriptions do not feed
-that list (<a href="../../../traceability/open-questions/#q-38">Q-38</a>).</p>
+The authorization server takes its list of data services from the source
+descriptions (<a href="../../../requirements/sources-identity/#req-64">REQ-64</a>).</p>
 <h2 id="results-and-the-seal">Results and the seal<a class="headerlink" href="#results-and-the-seal" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> builds each value from the source fields and compares it with the
 value that the <abbr title="Qualified Trust Service Provider">QTSP</abbr> sent. Each attribute gets one of four results:</p>
@@ -5037,17 +4964,16 @@ body of every 200 response with a detached JWS in <code>X-JWS-Signature</code>
 (<a href="../../../decisions/0041-asi-seal-format/">ADR-0041</a>, proposed). It does
 not seal errors. The <abbr title="Qualified Trust Service Provider">QTSP</abbr> refuses a result without a valid seal. ETSI
 defines no seal format, so the format waits for a decision
-(<a href="../../../traceability/open-questions/#q-32">Q-32</a>). The demo seals with a
-development certificate, and it is open who holds the qualified seal
-certificate in production (<a href="../../../traceability/open-questions/#q-28">Q-28</a>).</p>
+(<a href="../../../traceability/open-questions/#q-32">Q-32</a>). It is open who holds
+the qualified seal certificate (<a href="../../../traceability/open-questions/#q-28">Q-28</a>).</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows flow B of pattern A. It differs in four steps:</p>
+<p>The TO follows flow B of pattern A. It differs in four steps:</p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5059,7 +4985,7 @@ certificate in production (<a href="../../../traceability/open-questions/#q-28">
 <tr>
 <td>Approval</td>
 <td>The wallet shows the request and asks for consent.</td>
-<td>The citizen logs in with the NL Wallet or the DigiD mock. The demo stores no approval (<a href="../../../requirements/asi/#req-90">REQ-90</a>).</td>
+<td>The citizen logs in with the NL Wallet or DigiD. The approval is not stored (<a href="../../../requirements/asi/#req-90">REQ-90</a>).</td>
 </tr>
 <tr>
 <td>ISO 15000</td>
@@ -5069,7 +4995,7 @@ certificate in production (<a href="../../../traceability/open-questions/#q-28">
 <tr>
 <td>After an accepted result</td>
 <td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues a <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>.</td>
-<td>The reference <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues a test statement that is not qualified.</td>
+<td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> supplies the attributes.</td>
 </tr>
 </tbody>
 </table>
@@ -5077,15 +5003,14 @@ certificate in production (<a href="../../../traceability/open-questions/#q-28">
 <p>The main open points in the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider are these:</p>
 <ul>
 <li>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> can read the <abbr title="Burgerservicenummer">BSN</abbr> in the access token
-  (<a href="../../../traceability/findings/#f-86">F-86</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/595">#595</a>).</li>
+  (<a href="../../../traceability/findings/#f-86">F-86</a>).</li>
 <li>The register of relying parties and the certificate profile for QTSPs do
   not exist (<a href="../../../traceability/findings/#f-85">F-85</a>).</li>
 <li>Nothing links the citizen who logs in at the <abbr title="Qualified Trust Service Provider">QTSP</abbr> to the citizen who
   logs in at the authorization server
   (<a href="../../../traceability/findings/#f-93">F-93</a>,
   <a href="../../../traceability/open-questions/#q-40">Q-40</a>).</li>
-<li>The NL <abbr title="Person Identification Data">PID</abbr> has no place of birth, and the DigiD mock gives only the <abbr title="Burgerservicenummer">BSN</abbr>
+<li>The NL <abbr title="Person Identification Data">PID</abbr> has no place of birth, and DigiD gives only the <abbr title="Burgerservicenummer">BSN</abbr>
   (<a href="../../../traceability/findings/#f-94">F-94</a>,
   <a href="../../../traceability/findings/#f-88">F-88</a>).</li>
 <li>Who decides the seal format for all Dutch ASIPs
@@ -5125,7 +5050,6 @@ certificate in production (<a href="../../../traceability/open-questions/#q-28">
   <a href="../../../traceability/open-questions/#q-34">Q-34</a> (open),
   <a href="../../../traceability/open-questions/#q-38">Q-38</a> (partly answered),
   <a href="../../../traceability/open-questions/#q-40">Q-40</a> (open)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-28">SL-28</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
