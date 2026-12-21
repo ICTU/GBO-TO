@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://ictu.github.io/GBO-TO/latest/traceability/findings/">
       
       
-        <link rel="prev" href="../increments/">
+        <link rel="prev" href="../coverage/">
       
       
         <link rel="next" href="../findings-closed/">
@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4120,62 +4120,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -4996,8 +4940,8 @@
 
 
 <h1 id="findings">Findings<a class="headerlink" href="#findings" title="Permanent link">&para;</a></h1>
-<p>A finding records what the demo build showed about the design. A finding
-is one of these four types:</p>
+<p>A finding records what building a prototype, or a review, showed about
+the design. A finding is one of these four types:</p>
 <ul>
 <li>An implicit requirement.</li>
 <li>An assumption that the build made visible.</li>
@@ -5006,7 +4950,7 @@ is one of these four types:</p>
 </ul>
 <p>Each finding records four items:</p>
 <ul>
-<li>Its trigger: a <a href="../increments/">demo increment</a> or a demo PR.</li>
+<li>Its trigger: a prototype, a review, or a source text.</li>
 <li>The observation.</li>
 <li>Why the observation matters for the GO, the PSA, or the FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>.</li>
 <li>Where it landed: a <a href="../../requirements/">requirement</a>, an
@@ -5017,7 +4961,6 @@ is one of these four types:</p>
 <ul>
 <li>open: the design has no answer to the finding.</li>
 <li>closed: the design or a review answered the finding.</li>
-<li>resolved in demo: the demo changed, and the finding no longer applies.</li>
 <li>superseded.</li>
 <li>premise lapsed.</li>
 </ul>
@@ -5039,12 +4982,13 @@ the design answers a finding, the entry moves to the
 </ul>
 <p>The consent detail page shows when the citizen gave a consent, when a
 service provider (dienstverlener) first used it, and when it ended. The
-consent register (toestemmingsregister) keeps only the start and end dates, so the demo
-cannot show the first use. FR-11 and FR-22 require that the register
-itself records whether and when data was first retrieved. The open point
-is how the register learns of a successful delivery at the source. Three
-options exist: the first status lookup by a <abbr title="Policy Decision Point">PDP</abbr>, a report from the
-source after delivery, or derivation from the <abbr title="Logboek Dataverwerkingen">LDV</abbr> chain.</p>
+consent register (toestemmingsregister) keeps only the start and end
+dates, so the portal cannot show the first use. FR-11 and FR-22 require
+that the register itself records whether and when data was first
+retrieved. The open point is how the register learns of a successful
+delivery at the source. Three options exist: the first status lookup by
+a <abbr title="Policy Decision Point">PDP</abbr>, a report from the source after delivery, or derivation from the
+<abbr title="Logboek Dataverwerkingen">LDV</abbr> chain.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/89">issue #89</a>.</p>
 <h3 id="f-47">F-47: Wallet credential where the subject of the claim differs from the discloser<a class="headerlink" href="#f-47" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5067,8 +5011,8 @@ description.</p>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> protects its own management endpoints with the policy that
 decides on requests for citizen data. That policy refuses everything
 except <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> data requests, so a push of policy bundles from the <abbr title="Policy Administration Point">PAP</abbr>
-fails. The demo therefore lets the <abbr title="Policy Decision Point">PDP</abbr> pull its bundles at start-up,
-which meets the PSA. The weak point is in the implementation: every rule
+fails. A prototype therefore let the <abbr title="Policy Decision Point">PDP</abbr> pull its bundles at start-up,
+which meets the PSA. The weak point stays: every rule
 that allows management sits in the policy for citizen data. The proposal
 is a separate authorization path for management, as a guideline for
 bronhouders, because each source keeps its own <abbr title="Policy Administration Point">PAP</abbr> and <abbr title="Policy Decision Point">PDP</abbr>.</p>
@@ -5077,7 +5021,7 @@ bronhouders, because each source keeps its own <abbr title="Policy Administratio
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> compiles all its policies as one set. In the demo, one stale
+<p>The <abbr title="Policy Decision Point">PDP</abbr> compiles all its policies as one set. In a prototype, one stale
 policy with a duplicate package name made every request fail with a
 server error instead of a deny. The policy store also cannot delete a
 policy, so an operator can only retire it. Faults of the same class came
@@ -5090,10 +5034,10 @@ and to fall back visibly to the last valid set, as the PSA asks.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>The policy engine loads a masking rule for its decision log but never
-applies it, so <abbr title="Burgerservicenummer">BSN</abbr> values reached the log in clear text. The demo then
+applies it, so <abbr title="Burgerservicenummer">BSN</abbr> values reached the log in clear text. A prototype then
 replaced the <abbr title="Burgerservicenummer">BSN</abbr> with a pseudonym in the <abbr title="Policy Decision Point">PDP</abbr> input, until it removed
-that step on purpose. In demo v0.9.0, the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes put the
-plain <abbr title="Burgerservicenummer">BSN</abbr> in the <abbr title="Policy Decision Point">PDP</abbr> input and in the logs. The proposal keeps
+that step on purpose. In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, the plain <abbr title="Burgerservicenummer">BSN</abbr> is then
+in the <abbr title="Policy Decision Point">PDP</abbr> input and in the logs. The proposal keeps
 identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input when the input is built. Masking stays
 allowed only as a second line, with a continuous test on real log
 output.</p>
@@ -5143,13 +5087,13 @@ verified <abbr title="Person Identification Data">PID</abbr> as positive evidenc
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>Some sources publish only their data service and no service description
-of their own. For such a source, the demo lets the operator keep the
-description in a directory. The operator then decides the query, the
+of their own. For such a source, the operator can keep the
+description on its behalf. The operator then decides the query, the
 mapping, and the wallet claims for the product of another party. Four
 bounds stay in place, among them the pinned contract and the check of
 the <abbr title="Organisatie-identificatienummer">OIN</abbr> against the certificate. The design allows this only as an
 exception, with the recorded agreement of the bronhouder as first
-condition, and that condition is not built.</p>
+condition (<a href="../../requirements/admission/#av-08">AV-08</a>).</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/96">issue #96</a>.</p>
 <h3 id="f-72">F-72: The decision record can carry only what the consumer also gets to see<a class="headerlink" href="#f-72" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5170,8 +5114,8 @@ from the record.</p>
 activates it. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, FR-32 describes a statutory service catalogue
 that sets a legal ceiling per use case, from the demand side. What a
 <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consumer can request is the intersection of the source offer and
-that ceiling, and no GO, PSA, or FR text names it. In the demo, the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
-scopes are spread over policy, portal, and field map. The proposal is
+that ceiling, and no GO, PSA, or FR text names it. In a prototype, the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+scopes were spread over policy, portal, and field map. The proposal is
 one <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> catalogue as the single source for scopes, fields, and portal
 text, with a check of the intersection at activation.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/98">issue #98</a>.</p>
@@ -5225,14 +5169,14 @@ the service catalogue, and gives the proof a version.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/102">issue #102</a>.</p>
 <h3 id="f-79">F-79: "After the decision" holds only if nothing but the Inway reaches the source gateway<a class="headerlink" href="#f-79" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open (the demo fixes it for Docker Compose. The roll-out outside Compose and the nonce are open.)</li>
+<li><strong>Status</strong>: open (the isolation in each deployment and the nonce are open)</li>
 </ul>
 <p>The source gateway decrypts the citizen from the consent proof and does
 not check the proof again. That is safe only when every request at the
-gateway has passed the <abbr title="Policy Decision Point">PDP</abbr> first. In an early demo version a consumer
-was able to reach the gateway directly and skip the <abbr title="Policy Decision Point">PDP</abbr>. The demo now isolates
-the gateway on its own networks. Every production deployment needs the
-same isolation, and a nonce can bind a value to one consent as a second
+gateway has passed the <abbr title="Policy Decision Point">PDP</abbr> first. In an early prototype, a consumer
+was able to reach the gateway directly and skip the <abbr title="Policy Decision Point">PDP</abbr>. Isolating the
+gateway on its own networks closes that path. Every deployment needs
+that isolation, and a nonce can bind a value to one consent as a second
 guard.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/103">issue #103</a>.</p>
 <h3 id="f-80">F-80: Since 2026 the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> has a statutory interface and a seal obligation, but the authorization part stays a free choice<a class="headerlink" href="#f-80" title="Permanent link">&para;</a></h3>
@@ -5246,12 +5190,11 @@ must seal every result. The ETSI part on authorization is not
 designated, so the member state chooses how the citizen is identified
 and how the request is authorized. The GO and the PSA do not say that
 verification is a legal obligation or that every result needs a seal.
-The demo seals results with a development certificate, and who seals, in
-which format, and who is the intermediary stay open.</p>
+Who seals, in which format, and who is the intermediary stay open.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/104">issue #104</a>.</p>
 <h3 id="f-81">F-81: Since August 2026 <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuance falls under the same standard as <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr> issuance, with designation, registration, and its own certificate profile<a class="headerlink" href="#f-81" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open (the demo is not checked against it)</li>
+<li><strong>Status</strong>: open</li>
 </ul>
 <p>Since August 2026, EU law puts <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuance under the same standard
 as <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr> issuance. The issuer is the bronhouder itself or a public sector
@@ -5259,8 +5202,8 @@ body that the member state designates. The issuer needs a qualified seal
 certificate with a fixed profile, a notification by the member state,
 and a registration as relying party. For <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, this probably means one
 notification per bronhouder, with <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> as the party that issues on its
-behalf. The demo is not checked against the standard, and none of the acts in this reading says
-who designates the issuer or who supervises.</p>
+behalf. None of the acts in this reading says who designates the
+issuer or who supervises.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/105">issue #105</a>.</p>
 <h3 id="f-82">F-82: An issuer must track changes in the source, but <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> only supports queries<a class="headerlink" href="#f-82" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5273,7 +5216,7 @@ providers. The ARF adds that the provider must make sure that the source
 notifies it. An attestation that is valid for less than 24 hours can go
 without revocation information.</p>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> supports only
-queries, and in the demo the source sends no change notifications. A
+queries, and the source sends no change notifications. A
 provider of long-lived attestations therefore needs a notification
 stream from the source. The proposal is a choice per attestation type:
 short-lived attestations that the provider issues again often, or
@@ -5309,14 +5252,13 @@ each authorization server. The proposal is one fixed profile for Dutch
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>ETSI recommends that an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server checks the right of a
-<abbr title="Qualified Trust Service Provider">QTSP</abbr> in the national register of relying parties. That clause is not binding, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> chose to require the check
-(<a href="../../requirements/asi/#req-88">REQ-88</a>). That register
-and its API do not exist. No text says which identifier links the <abbr title="Qualified Trust Service Provider">QTSP</abbr>
-certificate to its register entry, and ETSI does not say what happens
-when the register is unreachable. The demo uses a stub register and test
-certificates, and it keeps a client active when the register is
-unreachable. The proposal fixes the link between certificate and entry
-and the behavior during an outage.</p>
+<abbr title="Qualified Trust Service Provider">QTSP</abbr> in the national register of relying parties. That clause is not
+binding, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> chose to require the check
+(<a href="../../requirements/asi/#req-88">REQ-88</a>). That register and its API do
+not exist. No text says which identifier links the <abbr title="Qualified Trust Service Provider">QTSP</abbr> certificate to
+its register entry, and ETSI does not say what happens when the register
+is unreachable. The proposal fixes the link between certificate and
+entry and the behavior during an outage.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/109">issue #109</a>.</p>
 <h3 id="f-86">F-86: ETSI requires the identification data in the token, and without encryption the <abbr title="Qualified Trust Service Provider">QTSP</abbr> reads the <abbr title="Burgerservicenummer">BSN</abbr><a class="headerlink" href="#f-86" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5324,9 +5266,9 @@ and the behavior during an outage.</p>
 </ul>
 <p>ETSI requires that the access token of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> carries the
 identification data of the citizen, and it rejects token introspection.
-The <abbr title="Qualified Trust Service Provider">QTSP</abbr> holds that token. In the demo, the token carries the <abbr title="Burgerservicenummer">BSN</abbr> in
-readable form, together with the name, birth date, and nationality.
-Without encryption, the <abbr title="Qualified Trust Service Provider">QTSP</abbr> therefore processes the <abbr title="Burgerservicenummer">BSN</abbr>, while the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+The <abbr title="Qualified Trust Service Provider">QTSP</abbr> holds that token. The token can carry the <abbr title="Burgerservicenummer">BSN</abbr> in readable
+form, together with the name, birth date, and nationality. The <abbr title="Qualified Trust Service Provider">QTSP</abbr> then
+processes the <abbr title="Burgerservicenummer">BSN</abbr>, while the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
 route never sends a readable <abbr title="Burgerservicenummer">BSN</abbr> as a field. The proposal is that only
 the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider can read the identification data, for example through a
 claim that is encrypted for the provider.</p>
@@ -5363,7 +5305,7 @@ the server accepts and which data the token carries for each means.</p>
 </ul>
 <p>In ETSI, a response of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> can name only one authentic source. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
 builds one <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider for several sources, so one verify request with
-attributes from two sources does not fit one response. The demo
+attributes from two sources does not fit one response. The design
 therefore offers one data service per source, each with its own
 contract, catalogue entry, and token audience. A token is valid for one
 data service, so attributes from two sources need two authorizations and
@@ -5377,11 +5319,11 @@ and reports the gap to ETSI.</p>
 <p>ETSI requires that the contract of an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> data service names the
 metadata of its OAuth authorization server. The OpenAPI format has no
 field for that metadata: its OAuth fields hold single URLs, and its
-OpenID field points to another kind of server. The demo uses its own
+OpenID field points to another kind of server. A prototype used its own
 extension field with the standard metadata URL. Without a fixed field,
 each <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider picks its own way, and a <abbr title="Qualified Trust Service Provider">QTSP</abbr> in several member states
 must learn each way. The proposal is to ask ETSI and, until ETSI
-answers, to describe the demo extension in the PSA as the Dutch choice.</p>
+answers, to describe that extension in the PSA as the Dutch choice.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/113">issue #113</a>.</p>
 <h3 id="f-92">F-92: Annex IV of CIR 2026/1735 makes the value optional, but keeps the requirement for fuzzy matching<a class="headerlink" href="#f-92" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5389,9 +5331,9 @@ answers, to describe the demo extension in the PSA as the Dutch choice.</p>
 </ul>
 <p>An EU implementing act makes the attribute value optional in a positive
 <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> result. It keeps an ETSI rule that an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider with fuzzy
-matching must return the stored value. The demo does fuzzy matching and
-returns no value, so a literal reading says that the demo does not meet
-that rule. If the rule stays, a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider must choose: return
+matching must return the stored value. An <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider that does fuzzy
+matching and returns no value does not meet that rule in a literal
+reading. If the rule stays, a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider must choose: return
 the stored value on a fuzzy match, or do no fuzzy matching. The proposal
 adds this choice to the open question whether the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> returns the value,
 and reports the point to ETSI.</p>
@@ -5430,8 +5372,9 @@ data in the token.</p>
 <p>ETSI defines only the scopes verify and retrieve for an <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> token, so a
 token covers an operation and names no attributes. The citizen then
 approves an operation, and the approval does not name the requested
-data. The demo binds the token to attributes with an extension type of
-its own, and makes this binding optional. Only parties that know the
+data. A token can be bound to attributes with an extension type of
+its own, as an optional binding
+(<a href="../../requirements/asi/#req-103">REQ-103</a>). Only parties that know the
 type can use the binding, and a <abbr title="Qualified Trust Service Provider">QTSP</abbr> from another member state does not
 know it. If the open question decides so, the PSA records the binding as
 the Dutch choice, and the type goes to ETSI.</p>
@@ -5443,11 +5386,11 @@ the Dutch choice, and the type goes to ETSI.</p>
 <p>An OAuth client that talks to more than one authorization server needs a
 defense against mix-up attacks. RFC 9700 prefers the issuer parameter in
 the authorization response, and FAPI 2.0 requires the server to return
-it. ETSI only asks to take both into account, and the demo does not
-return the parameter. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> talks to one authorization server per <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
-provider, which is exactly the case where RFC 9700 makes the defense
-mandatory. The proposal is that a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> authorization server returns
-the issuer parameter and that the <abbr title="Qualified Trust Service Provider">QTSP</abbr> checks it.</p>
+it. ETSI only asks to take both into account. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> talks to one
+authorization server per <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider, which is exactly the case where
+RFC 9700 makes the defense mandatory. The proposal is that a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
+authorization server returns the issuer parameter and that the <abbr title="Qualified Trust Service Provider">QTSP</abbr>
+checks it.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/118">issue #118</a>.</p>
 <h3 id="f-97">F-97: FR-22 to FR-24 name the same statuses with different words, and the rationale of FR-23 contradicts its criteria<a class="headerlink" href="#f-97" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5477,9 +5420,16 @@ make four changes and the PSA authors must fix the meaning, so that
 builders do not get two conflicting sources.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/120">issue #120</a>.</p>
 <h2 id="summary-for-the-psa">Summary for the PSA<a class="headerlink" href="#summary-for-the-psa" title="Permanent link">&para;</a></h2>
-<p>The demo shows that the generic chain works end to end for three routes: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, EUDI issuance, and the Authentic Source Interface (<abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>). The following sections group the open findings per theme (state of November 2, 2026) and name what the PSA must decide.</p>
+<p>A prototype showed that the generic chain works end to end for three
+routes: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, EUDI issuance, and the Authentic Source Interface (<abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>).
+The following sections group the open findings per theme (state of
+November 2, 2026) and name what the PSA must decide.</p>
 <p>An earlier version of this summary named six open design knots. All six are closed: <a href="../findings-closed/#f-02">F-02</a>, <a href="../findings-closed/#f-03">F-03</a>, <a href="../findings-closed/#f-04">F-04</a>, <a href="../findings-closed/#f-06">F-06</a>, <a href="../findings-closed/#f-07">F-07</a>, and <a href="../findings-closed/#f-08">F-08</a>. The requirements and ADRs cover <abbr title="Policy Decision Point">PDP</abbr> placement, consent atomicity, the consent lifecycle, the fourth validation point, <abbr title="Logboek Dataverwerkingen">LDV</abbr>, and mTLS on <abbr title="Federated Service Connectivity">FSC</abbr>.</p>
-<p>In total, 34 findings are open. The review of September 21, 2026 closed 28 of 39 findings and kept 11 open. After that review, 24 findings were added, and the demo resolves one of them. <a href="#f-54">F-54</a> is open again, and <a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a> closed <a href="../findings-closed/#f-09">F-09</a>.</p>
+<p>In total, 34 findings are open. The review of September 21, 2026 closed
+28 of 39 findings and kept 11 open. After that review, 24 findings were
+added, and one of them is closed. <a href="#f-54">F-54</a> is open again, and
+<a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a> closed
+<a href="../findings-closed/#f-09">F-09</a>.</p>
 <h3 id="policy-management">Policy management<a class="headerlink" href="#policy-management" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Closed</strong>: <a href="../findings-closed/#f-09">F-09</a> (signing only across an organization boundary, <a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>).</li>
@@ -5502,7 +5452,7 @@ builders do not get two conflicting sources.</p>
 <h3 id="authorization-regime">Authorization regime<a class="headerlink" href="#authorization-regime" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Open</strong>: <a href="#f-70">F-70</a>. The regime follows from the proof (<a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>), but only consent is positive proof. The <abbr title="Person Identification Data">PID</abbr> regime rests on an actor list and an unverified <abbr title="Burgerservicenummer">BSN</abbr>.</li>
-<li><strong>PSA to decide</strong>: what the evidence for the EUDI legal basis is (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../open-questions/#q-18">Q-18</a>). The demo resolves the binding of rules to services (<a href="../findings-closed/#f-90">F-90</a>), and this binding is a proposal for S05.</li>
+<li><strong>PSA to decide</strong>: what the evidence for the EUDI legal basis is (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../open-questions/#q-18">Q-18</a>). The binding of rules to services (<a href="../findings-closed/#f-90">F-90</a>) is a proposal for S05.</li>
 </ul>
 <h3 id="pseudonymization-and-bsnk">Pseudonymization and BSNk<a class="headerlink" href="#pseudonymization-and-bsnk" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5517,7 +5467,7 @@ builders do not get two conflicting sources.</p>
 </ul>
 <h3 id="admission-and-service-descriptions">Admission and service descriptions<a class="headerlink" href="#admission-and-service-descriptions" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Open</strong>: <a href="#f-57">F-57</a> (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and <a href="#f-71">F-71</a> (an operator takes over a description, and the recorded agreement of the bronhouder is not built).</li>
+<li><strong>Open</strong>: <a href="#f-57">F-57</a> (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and <a href="#f-71">F-71</a> (an operator takes over a description, and the agreement of the bronhouder is not recorded).</li>
 <li><strong>Decided</strong>: admission is a register entry instead of a policy rule (<a href="../findings-closed/#f-55">F-55</a>).</li>
 <li><strong>PSA to decide</strong>: accept or reject the role split "the source publishes, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates and activates" (S10), and decide where central findability lives.</li>
 </ul>

@@ -1184,17 +1184,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gaps-in-demo-v090" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gaps in demo v0.9.0
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#compared-with-the-globaal-ontwerp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1861,7 +1850,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4275,62 +4264,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4654,8 +4587,8 @@ has the detail and the links to the code.</p>
   subgraph obs["Observability, not audit"]
     direction TB
     all("All services")
-    jg[("Traces&lt;br/&gt;Jaeger, 7 days")]
-    lk[("Logs&lt;br/&gt;Loki, 7 days")]
+    jg[("Traces")]
+    lk[("Logs")]
     all --&gt; jg
     all --&gt; lk
   end
@@ -4673,8 +4606,7 @@ has the detail and the links to the code.</p>
 
   class pdp,comp,fsc basis
   class adl,ldv,tx store
-  class all ext
-  class jg,lk mock
+  class all,jg,lk ext
   class adl,ldv,tx zoom
   style dec fill:#F5F3FF,stroke:#7C3AED
   style proc fill:#F5F3FF,stroke:#7C3AED
@@ -4693,7 +4625,7 @@ Thick border: click to zoom in.</em></p>
 <th>Standard</th>
 <th>Question it answers</th>
 <th>Writer</th>
-<th>Store in the demo</th>
+<th>Store</th>
 </tr>
 </thead>
 <tbody>
@@ -4702,7 +4634,7 @@ Thick border: click to zoom in.</em></p>
 <td>Authorization Decision Log (<abbr title="Authorization Decision Log">ADL</abbr>)</td>
 <td>Which decision did the <abbr title="Policy Decision Point">PDP</abbr> take on this request or contract?</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>Postgres database <code>ftv_adl</code></td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> database of the <abbr title="Policy Decision Point">PDP</abbr></td>
 </tr>
 <tr>
 <td>Processing</td>
@@ -4813,68 +4745,50 @@ the record of the register lands in the trace of the request.</p>
 <h2 id="decision-records-adl">Decision records (<abbr title="Authorization Decision Log">ADL</abbr>)<a class="headerlink" href="#decision-records-adl" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> writes one <abbr title="Authorization Decision Log">ADL</abbr> record for each evaluation, contract decisions
 included (<a href="../../../requirements/logging-audit/#req-71">REQ-71</a>). The <abbr title="Policy Decision Point">PDP</abbr>
-does not start without the database <code>ftv_adl</code>, so the <abbr title="Authorization Decision Log">ADL</abbr> runs in every
-deployment profile. A reader gets the SELECT-only role <code>adl_reader</code>.</p>
+does not start without its <abbr title="Authorization Decision Log">ADL</abbr> database. A reader gets a SELECT-only role.</p>
 <p>The record holds the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> request and the answer <code>{allow, reason}</code>.
 By design, the Inway returns that reason to the consumer, so per-field
 detail cannot go into the answer. The record therefore holds only what
-the consumer can also see. The <abbr title="Federated Service Connectivity">FSC</abbr> Inway of demo v0.9.0 drops the reason
-on the way back (<a href="../../../traceability/findings/#f-72">F-72</a>).</p>
+the consumer can also see (<a href="../../../traceability/findings/#f-72">F-72</a>).</p>
 <h2 id="records-per-controller-ldv">Records per controller (<abbr title="Logboek Dataverwerkingen">LDV</abbr>)<a class="headerlink" href="#records-per-controller-ldv" title="Permanent link">&para;</a></h2>
 <p>Every <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component that processes personal data writes one <abbr title="Logboek Dataverwerkingen">LDV</abbr>
 record per processing and per data subject. It writes to the logbook of
 its own controller
 (<a href="../../../requirements/logging-audit/#req-72">REQ-72</a>,
 <a href="../../../decisions/0026-ldv-integration/">ADR-0026</a>). Only trace metadata
-crosses an organization boundary, so the demo runs one logbook image as
-seven logbooks:</p>
+crosses an organization boundary, so each controller runs its own
+logbook:</p>
 <table>
 <thead>
 <tr>
-<th>Logbook</th>
 <th>Controller</th>
 <th>Writers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>logboek-bd</code></td>
-<td>Belastingdienst</td>
-<td><code>bron-sidecar</code>, <code>graphql-server</code></td>
+<td>Bronhouder</td>
+<td>The source gateway and the source</td>
 </tr>
 <tr>
-<td><code>logboek-brp</code></td>
-<td>RvIG</td>
-<td><code>brp-sidecar</code>, <code>brp-graphql-server</code></td>
-</tr>
-<tr>
-<td><code>logboek-lvg</code></td>
-<td>LVG</td>
-<td><code>lvg-sidecar</code>, <code>lvg-graphql-server</code></td>
-</tr>
-<tr>
-<td><code>logboek-toestemming</code></td>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility (toestemmingsvoorziening)</td>
-<td><code>consent-register</code>, <code>consent-portal-backend</code></td>
+<td>The consent register and the portal backend</td>
 </tr>
 <tr>
-<td><code>logboek-eudi-adapter</code></td>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility</td>
-<td><code>eudi-adapter</code></td>
+<td>The EUDI adapter</td>
 </tr>
 <tr>
-<td><code>logboek-afnemer</code></td>
-<td>Hypotheek-BV (demo consumer)</td>
-<td><code>dienstverlener-backend</code>, <code>integrator-backend</code></td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, for the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</td>
+<td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 </tr>
 <tr>
-<td><code>logboek-ir</code></td>
-<td>Installatie Register (demo consumer)</td>
-<td><code>ir-backend</code></td>
+<td>Consumer</td>
+<td>The consumer application</td>
 </tr>
 </tbody>
 </table>
-<p>In production, each controller runs its own logbook, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the
+<p>Each controller runs its own logbook, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the
 <abbr title="Logboek Dataverwerkingen">LDV</abbr> client. Each record carries the trace context, a versioned processing
 activity, and the data subject in the own pseudonym space of the
 controller. If the component calls another party, the record also points
@@ -4891,8 +4805,6 @@ to the read API of that party in <code>dpl.read.nextLogbookId</code>.</p>
   20-digit <abbr title="Organisatie-identificatienummer">OIN</abbr> passes.</li>
 <li>Separate tokens. A component that can write cannot read with that token.</li>
 </ul>
-<p>In demo v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr> records, although it processes
-personal data.</p>
 <h2 id="how-to-read-a-chain">How to read a chain<a class="headerlink" href="#how-to-read-a-chain" title="Permanent link">&para;</a></h2>
 <p>A read starts at the application that started the processing. From there,
 a reader follows <code>nextLogbookId</code>. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> read extension selects records by
@@ -4930,63 +4842,22 @@ trace ID, processing activity, or data subject:</p>
   because it has no citizen identifier
   (<a href="../../../traceability/open-questions/#q-27">Q-27</a>).</li>
 <li>No pointer leads from the decision to the consent logbook. The <abbr title="Authorization Decision Log">ADL</abbr> has
-  no field like <code>nextLogbookId</code>. The demo applies option 3 of
-  <a href="../../../traceability/open-questions/#q-25">Q-25</a>: a reader calls the
-  consent logbook by trace ID.</li>
+  no field like <code>nextLogbookId</code>. The working assumption of
+  <a href="../../../traceability/open-questions/#q-25">Q-25</a> is that a reader calls
+  the consent logbook by trace ID.</li>
 </ul>
 <p>The register records form a second index over the chain. Every source
 call leads to a status lookup, and the register logs it with trace ID and
 consent ID.</p>
-<h2 id="gaps-in-demo-v090">Gaps in demo v0.9.0<a class="headerlink" href="#gaps-in-demo-v090" title="Permanent link">&para;</a></h2>
-<p>The records have these known gaps:</p>
-<table>
-<thead>
-<tr>
-<th>Gap</th>
-<th>Effect</th>
-<th>Link</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><abbr title="Authorization Decision Log">ADL</abbr> behind the Inway is not correlated</td>
-<td>The Inway sends neither <code>traceparent</code> nor <code>Fsc-Transaction-Id</code> to the <abbr title="Policy Decision Point">PDP</abbr>. The record gets a random trace and no transaction ID. A reader finds it through the stored request headers. The fix is upstream in open-fsc</td>
-<td><a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a></td>
-</tr>
-<tr>
-<td>No policy version</td>
-<td>The records carry <code>policies: 0</code>. A reader cannot see which policy decided</td>
-<td><a href="../../../requirements/logging-audit/#req-59">REQ-59</a></td>
-</tr>
-<tr>
-<td>Only <code>{allow, reason}</code></td>
-<td>The record lacks the consent status answer and the configuration. Nobody can replay a decision from it</td>
-<td><a href="../../../traceability/findings/#f-72">F-72</a></td>
-</tr>
-<tr>
-<td><abbr title="Burgerservicenummer">BSN</abbr> in the decision logs</td>
-<td>In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, the <abbr title="Authorization Decision Log">ADL</abbr> and the console log hold the plain <abbr title="Burgerservicenummer">BSN</abbr>. Neither masks it</td>
-<td><a href="../../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a> (proposed)</td>
-</tr>
-<tr>
-<td>A chain reads forward only</td>
-<td>The read starts at the consumer, and no pointer leads to the consent logbook</td>
-<td><a href="../../../traceability/findings/#f-68">F-68</a></td>
-</tr>
-</tbody>
-</table>
-<p>No record type has tamper evidence or a retention period in demo v0.9.0.
-Who can read which records, and how long they are kept, is open
-(<a href="../../../traceability/open-questions/#q-08">Q-08</a>).</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
 <p>The Globaal Ontwerp names the three standards and leaves their use in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
-open. The demo fills it in as follows:</p>
+open. The TO fills it in as follows:</p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5003,7 +4874,7 @@ open. The demo fills it in as follows:</p>
 <tr>
 <td>Link with the authorization chain</td>
 <td>Still to make</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> writes the <abbr title="Authorization Decision Log">ADL</abbr>. The record is not correlated behind the Inway, and it has no pointer to the consent logbook</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> writes the <abbr title="Authorization Decision Log">ADL</abbr>. The link to the consent logbook is open (<a href="../../../traceability/open-questions/#q-25">Q-25</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -5019,7 +4890,13 @@ open. The demo fills it in as follows:</p>
   (<a href="../../../traceability/findings/#f-54">F-54</a>).</li>
 <li>How a reader finds the step from the decision to the consent logbook
   (<a href="../../../traceability/open-questions/#q-25">Q-25</a>).</li>
-<li>Read access and retention of the records
+<li>The decision record must name the policy version that decided
+  (<a href="../../../requirements/logging-audit/#req-59">REQ-59</a>).</li>
+<li>Behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway, the <abbr title="Authorization Decision Log">ADL</abbr> record has its own trace and no
+  transaction ID. The fix depends on open-fsc
+  (<a href="../../../decisions/0036-adl-decision-record/">ADR-0036</a>,
+  <a href="../../../risks/#r23">R23</a>).</li>
+<li>Read access, retention and tamper evidence of the records
   (<a href="../../../traceability/open-questions/#q-08">Q-08</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
@@ -5031,15 +4908,12 @@ open. The demo fills it in as follows:</p>
   <a href="../../../requirements/logging-audit/#req-71">REQ-71</a>,
   <a href="../../../requirements/logging-audit/#req-72">REQ-72</a></li>
 <li>Findings: <a href="../../../traceability/findings/#f-54">F-54</a> (open),
-  <a href="../../../traceability/findings-closed/#f-67">F-67</a> (resolved in demo),
+  <a href="../../../traceability/findings-closed/#f-67">F-67</a> (closed),
   <a href="../../../traceability/findings/#f-68">F-68</a> (open),
   <a href="../../../traceability/findings/#f-72">F-72</a> (open)</li>
 <li>Open questions: <a href="../../../traceability/open-questions/#q-08">Q-08</a> (open),
   <a href="../../../traceability/open-questions/#q-25">Q-25</a> (open),
   <a href="../../../traceability/open-questions/#q-27">Q-27</a> (open)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-38">SL-38</a> (done),
-  <a href="../../../traceability/increments/#sl-50">SL-50</a> (done),
-  <a href="../../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

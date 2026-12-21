@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4220,62 +4220,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4570,8 +4514,7 @@
 <li>Status: accepted</li>
 <li>Date: 2026-08-24 (updated 2026-11-02: BSNk only at consent time)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister">PSA open decisions: choice of BSNk <abbr title="Polymorphic pseudonym">PP</abbr></a></li>
-<li>Deliberation: Reference architecture v0.6.2, decision 4 (archived and unpublished), <a href="../../requirements/pseudonymization/#bsnk-preconditions">BSNk preconditions</a>, <a href="../../traceability/findings/#f-75">F-75</a>, demo <a href="https://github.com/ICTU/GBO-demo/issues/364">#364</a>, <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>, <a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a></li>
-<li>Implemented in: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go">consent-portal-backend/bsnk</a> (activate, transform, <abbr title="Burgerservicenummer">BSN</abbr> authorization list), <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L194-L202">consent/portal.go</a> (values per party), <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bsnk-mock/README.md">services/bsnk-mock</a> (mock of the BSNk interface, also the sources' decryption component)</li>
+<li>Deliberation: Reference architecture v0.6.2, decision 4 (archived and unpublished), <a href="../../requirements/pseudonymization/#bsnk-preconditions">BSNk preconditions</a>, <a href="../../traceability/findings/#f-75">F-75</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>Private parties are not allowed to process the <abbr title="Burgerservicenummer">BSN</abbr>. But <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> lets them
@@ -4615,17 +4558,8 @@ only at consent time. The decision has these parts:</p>
   become fixed for the whole validity period
   (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
 <li>Every recipient needs its keys in advance, as a step of admission
-  (<a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/467">#467</a>).</li>
-<li>A pseudonym for the consumer itself is optional. The demo does not
-  build it (<a href="https://github.com/ICTU/GBO-demo/issues/478">#478</a>,
-  <a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
-<li>The demo mock follows the BSNk interface, but uses JSON instead of SOAP
-  (<a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a>). The mock
-  enforces the requester-only <abbr title="Polymorphic identity">PI</abbr>, the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, and the
-  four-party limit. The mock does not encrypt, so anyone can read the
-  values. The three demo sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decryption
-  component.</li>
+  (<a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>).</li>
+<li>A pseudonym for the consumer itself is optional (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
 <li>For the identifier flow at each boundary, see
   <a href="../../concepts/pseudonymization/">Pseudonymization</a>.</li>
 </ul>
@@ -4634,7 +4568,6 @@ only at consent time. The decision has these parts:</p>
 <li>Requirements: <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-15">F-15</a> (closed), <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-02">SL-02</a> (done), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

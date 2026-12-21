@@ -1134,10 +1134,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#two-distribution-modes" class="md-nav__link">
+  <a href="#distribution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Two distribution modes
+        Distribution
       
     </span>
   </a>
@@ -1850,7 +1850,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4264,62 +4264,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4670,7 +4614,7 @@ runtime page have the detail and the links to the code.</p>
   click auto "../authorization/#admission-of-parties" "Admission"
   click con "../../dvtp/consent-service/#the-consent-proof" "Consent proof"
   click pins "../source-access/#the-pdp-copy-of-the-schema" "Schema copy"</div>
-<p class="caption"><em>Figure 1: The policy set of demo v0.9.0. Thick border: click to zoom in.</em></p>
+<p class="caption"><em>Figure 1: The reference policy set. Thick border: click to zoom in.</em></p>
 <p>All policy is Rego in version control, with tests next to the rules. The
 set has four parts:</p>
 <table>
@@ -4759,15 +4703,14 @@ uses it:</p>
 <div class="mermaid">flowchart LR
   a(["Author edits&lt;br/&gt;a .rego file"])
   g[("policies/&lt;br/&gt;with tests")]
-  c["make policy-check&lt;br/&gt;Rego only, unique names,&lt;br/&gt;opa check"]
-  t["make policy-test&lt;br/&gt;opa fmt, opa test"]
-  ci["CI&lt;br/&gt;same checks, generated&lt;br/&gt;files up to date"]
-  d["Distribution&lt;br/&gt;mount or bundle"]
+  c["Check&lt;br/&gt;Rego only, unique names,&lt;br/&gt;opa check"]
+  t["Test&lt;br/&gt;opa fmt, opa test"]
+  d["Distribution&lt;br/&gt;as a bundle"]
   p("PDP compiles&lt;br/&gt;the whole set")
   ok(["Decides,&lt;br/&gt;writes ADL records"])
   stop(["PDP does not start"])
   br(["Every decision fails&lt;br/&gt;no visible fallback"])
-  a --&gt; g --&gt; c --&gt; t --&gt; ci --&gt; d --&gt; p
+  a --&gt; g --&gt; c --&gt; t --&gt; d --&gt; p
   p -- "compiles" --&gt; ok
   c -- "fails" --&gt; stop
   p -- "one bad module" --&gt; br
@@ -4784,16 +4727,15 @@ uses it:</p>
 
   class a ext
   class g store
-  class c,t,ci ext
+  class c,t ext
   class d,p,ok basis
   class stop,br dvtp
   class d zoom
-  click d "#two-distribution-modes" "Distribution modes"</div>
+  click d "#distribution" "Distribution"</div>
 <p class="caption"><em>Figure 2: From version control to the <abbr title="Policy Decision Point">PDP</abbr>. Red: failure.</em></p>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> compiles the policy set as a whole. One bad module does not give a
 deny. It breaks every decision
-(<a href="../../../traceability/findings/#f-52">F-52</a>). The demo had this fault
-several times:</p>
+(<a href="../../../traceability/findings/#f-52">F-52</a>). These faults show this:</p>
 <ul>
 <li>A stale policy declared the same package as an existing rule. Every
   request got HTTP 500.</li>
@@ -4802,43 +4744,32 @@ several times:</p>
 <li>A second file with the same name replaced the first, because the loader
   keys policies by file name.</li>
 <li>At hot reload, the <abbr title="Policy Decision Point">PDP</abbr> reports a module that does not compile as loaded,
-  while the old policy keeps deciding
-  (<a href="https://github.com/ICTU/GBO-demo/issues/151">#151</a>).</li>
+  while the old policy keeps deciding.</li>
 </ul>
-<p><code>make policy-check</code> is the local safety net. It refuses non-Rego files and
-duplicate file names, and then it runs <code>opa check</code>. Every make target that
-starts the <abbr title="Policy Decision Point">PDP</abbr> depends on it. <code>make policy-test</code> adds <code>opa fmt --diff</code> and
-<code>opa test</code>. CI repeats these steps. CI also checks that two generated
-files are up to date: the schema pins and the rule list of the developer
-portal.</p>
+<p>The check step refuses non-Rego files and duplicate file names, and then
+it runs <code>opa check</code>. The test step adds <code>opa fmt --diff</code> and <code>opa test</code>.
+Both steps run before distribution
+(<a href="../../../requirements/authorization/#rl-05">RL-05</a>).</p>
 <p>The contract policy is in the same set. One broken module therefore also
 stops the admission of new parties. Its package name is fixed
 (<code>doelbinding.auto_sign_contract</code>). If someone renames it, every contract
 stays pending without a signal.</p>
-<h2 id="two-distribution-modes">Two distribution modes<a class="headerlink" href="#two-distribution-modes" title="Permanent link">&para;</a></h2>
-<p>The demo gets the policy set to the <abbr title="Policy Decision Point">PDP</abbr> in one of two modes:</p>
+<h2 id="distribution">Distribution<a class="headerlink" href="#distribution" title="Permanent link">&para;</a></h2>
+<p>The bronhouder delivers its policy set to its <abbr title="Policy Decision Point">PDP</abbr> as a versioned bundle
+(<a href="../../../requirements/authorization/#rl-01">RL-01</a>,
+<a href="../../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>):</p>
 <div class="mermaid">flowchart LR
   git[("policies/&lt;br/&gt;version control")]
-  subgraph mount["Mount mode: default"]
-    direction TB
-    bm["Bind mount&lt;br/&gt;./policies"]
-    pdp1("PDP&lt;br/&gt;hot reload")
-    bm --&gt; pdp1
-  end
-  subgraph bundle["Bundle mode: opt-in"]
-    direction TB
-    seed["seed-openftv-manager.py&lt;br/&gt;deployment identity"]
-    kc["Keycloak&lt;br/&gt;realm gbo"]
-    mgr("OpenFTV Manager&lt;br/&gt;PAP, Cedar on its API")
-    pg[("postgres-ftv&lt;br/&gt;policy + audit trail")]
-    pdp2("PDP&lt;br/&gt;pulls at start")
-    seed -- "short-lived token" --&gt; kc
-    seed -- "write, retire" --&gt; mgr
-    mgr --&gt; pg
-    pdp2 -- "GET /v1/bundle/gbo-pdp" --&gt; mgr
-  end
-  git --&gt; bm
-  git --&gt; seed
+  pub["Publication&lt;br/&gt;deployment identity"]
+  idp["Identity provider"]
+  mgr("OpenFTV Manager&lt;br/&gt;PAP, Cedar on its API")
+  pg[("Policy store&lt;br/&gt;and audit trail")]
+  pdp("PDP&lt;br/&gt;pulls at start")
+  git --&gt; pub
+  pub -- "short-lived token" --&gt; idp
+  pub -- "write, retire" --&gt; mgr
+  mgr --&gt; pg
+  pdp -- "GET /v1/bundle/gbo-pdp" --&gt; mgr
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
   classDef dvtp fill:#FEDCD8,stroke:#E28F80,color:#1E293B
@@ -4850,57 +4781,20 @@ stays pending without a signal.</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class git store
-  class bm,seed mock
-  class kc ext
-  class mgr,pdp1,pdp2 basis
-  class pg store
-  class pdp1,mgr zoom
-  style mount fill:#F4F5F7,stroke:#16A34A
-  style bundle fill:#F4F5F7,stroke:#16A34A
-  click pdp1 "../../../runtime/policy-distribution/#mount-mode" "Mount mode"
+  class git,pg store
+  class pub,idp ext
+  class mgr,pdp basis
+  class mgr zoom
   click mgr "../../../runtime/policy-distribution/#bundle-mode" "Bundle mode"</div>
-<p class="caption"><em>Figure 3: The two distribution modes. Version control is the source of
-the content in both.</em></p>
-<p>The two modes differ as follows:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Mount mode</th>
-<th>Bundle mode</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>How the <abbr title="Policy Decision Point">PDP</abbr> gets the policy</td>
-<td>The image carries <code>policies/</code>, and compose bind-mounts <code>./policies</code> over it</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> pulls bundle <code>gbo-pdp</code> from the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager, because <code>PDP_BUNDLE_MANAGER</code> is set</td>
-</tr>
-<tr>
-<td>When a change takes effect</td>
-<td>At each edit, by hot reload</td>
-<td>At the next <abbr title="Policy Decision Point">PDP</abbr> start. <code>make manager-seed</code> restarts the <abbr title="Policy Decision Point">PDP</abbr></td>
-</tr>
-<tr>
-<td>Started by</td>
-<td>Every <code>make demo*</code> target</td>
-<td><code>make demo-manager</code>, then <code>make manager-seed</code></td>
-</tr>
-<tr>
-<td>Version</td>
-<td>None</td>
-<td>The bundle has an ID and a version</td>
-</tr>
-</tbody>
-</table>
-<p>Bundle mode has these properties:</p>
+<p class="caption"><em>Figure 3: Distribution as a bundle. Version control is the source of the
+content.</em></p>
+<p>The bundle route has these properties:</p>
 <ul>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> pulls, and nothing pushes. The <abbr title="Policy Decision Point">PDP</abbr> guards its own management
   endpoints with the decision policy, which denies every request that is
   not a data request. A push therefore gets HTTP 403
   (<a href="../../../traceability/findings/#f-51">F-51</a>).</li>
-<li>The seed script retires policy and does not delete it. It gives every
+<li>Publication retires policy and does not delete it. It gives every
   policy that left version control the tag <code>gbo-retired</code>. A delete fails
   upstream on a foreign key to the audit trail.</li>
 <li>Cedar policies authorize the API of the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager, apart from the
@@ -4909,11 +4803,9 @@ the content in both.</em></p>
 <li>The Manager seeds its Cedar policies only into an empty store. An
   existing volume does not pick up a changed Cedar file.</li>
 <li>The realm has the roles <code>admin</code>, <code>author</code> and <code>auditor</code>. Publication
-  uses a non-personal deployment identity with a token of 30 minutes. In
-  demo v0.9.0, no Cedar policy grants <code>author</code> an action, so only <code>admin</code>
-  writes and publishes.</li>
+  uses a non-personal deployment identity with a token of 30 minutes.</li>
 <li>The bundle has no signature. Inside one organization, signing is not
-  planned (<a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a>). If a
+  planned. If a
   bronhouder lets another organization build or host its bundles,
   signing and verification become a requirement
   (<a href="../../../traceability/findings-closed/#f-09">F-09</a>).</li>
@@ -4921,52 +4813,28 @@ the content in both.</em></p>
 <p>Two components have the name Manager. The <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager manages policy.
 The <abbr title="Federated Service Connectivity">FSC</abbr> Manager manages contracts and issues access tokens.</p>
 <h2 id="guidelines-for-bronhouders">Guidelines for bronhouders<a class="headerlink" href="#guidelines-for-bronhouders" title="Permanent link">&para;</a></h2>
-<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> gives five guidelines for policy management. Each guideline has a
-status in demo v0.9.0:</p>
-<table>
-<thead>
-<tr>
-<th>Guideline</th>
-<th>Demo status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="../../../requirements/authorization/#rl-01">RL-01</a> Deliver policy as a versioned bundle. Do not bake it into the <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>Opt-in only. The default mounts the policies. No signature</td>
-</tr>
-<tr>
-<td><a href="../../../requirements/authorization/#rl-02">RL-02</a> Authorize the management API with its own policy set. Deny on an empty store</td>
-<td>Built for the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager (Cedar). The <abbr title="Policy Decision Point">PDP</abbr> itself does not follow it (<a href="../../../traceability/findings/#f-51">F-51</a>)</td>
-</tr>
-<tr>
-<td><a href="../../../requirements/authorization/#rl-03">RL-03</a> Separate writing from publishing. Publish with a non-personal, short-lived identity</td>
-<td>Deployment identity built. The <code>author</code> role grants no action</td>
-</tr>
-<tr>
-<td><a href="../../../requirements/authorization/#rl-04">RL-04</a> Withdraw policy, and do not delete it. Reconcile with version control</td>
-<td>Built: <code>retire_stale</code> at every seed</td>
-</tr>
-<tr>
-<td><a href="../../../requirements/authorization/#rl-05">RL-05</a> Validate a bundle before activation. Fall back visibly to the last valid set</td>
-<td>Local check built (<code>make policy-check</code>). Visible fallback not built</td>
-</tr>
-</tbody>
-</table>
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> gives five guidelines for policy management:</p>
+<ul>
+<li><a href="../../../requirements/authorization/#rl-01">RL-01</a>: Deliver policy as a versioned bundle. Do not bake it into the <abbr title="Policy Decision Point">PDP</abbr>.</li>
+<li><a href="../../../requirements/authorization/#rl-02">RL-02</a>: Authorize the management API with its own policy set. Deny on an empty store.</li>
+<li><a href="../../../requirements/authorization/#rl-03">RL-03</a>: Separate writing from publishing. Publish with a non-personal, short-lived identity.</li>
+<li><a href="../../../requirements/authorization/#rl-04">RL-04</a>: Withdraw policy, and do not delete it. Reconcile with version control.</li>
+<li><a href="../../../requirements/authorization/#rl-05">RL-05</a>: Validate a bundle before activation. Fall back visibly to the last valid set.</li>
+</ul>
 <p>Source metadata has the lifecycle that RL-05 asks for: validation before
 activation, atomic promotion, and rollback
 (<a href="../../../traceability/findings-closed/#f-59">F-59</a>,
 <a href="../source-configuration/">Source configuration</a>). For policy, this
-lifecycle is a backlog item.</p>
+lifecycle is open (<a href="../../../traceability/findings/#f-52">F-52</a>).</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows the Globaal Ontwerp in the <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr> and <abbr title="Policy Information Point">PIP</abbr> chain with
+<p>The TO follows the Globaal Ontwerp in the <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr> and <abbr title="Policy Information Point">PIP</abbr> chain with
 <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> and Rego. It differs in the management of the policy:</p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5020,9 +4888,6 @@ lifecycle is a backlog item.</p>
   <a href="../../../traceability/findings/#f-70">F-70</a> (open)</li>
 <li>Open questions: <a href="../../../traceability/answered-questions/#q-21">Q-21</a> (answered),
   <a href="../../../traceability/open-questions/#q-78">Q-78</a> (open)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-13">SL-13</a> (done),
-  <a href="../../../traceability/increments/#sl-44">SL-44</a> (done),
-  <a href="../../../traceability/increments/#sl-45">SL-45</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

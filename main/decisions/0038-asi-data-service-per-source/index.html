@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4231,62 +4231,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4581,14 +4525,7 @@
 <li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
 <li>Satisfies: Implementing Regulation (EU) <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a> article 9(4), as replaced by Implementing Regulation (EU) <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj">2026/1735</a> (the result names the body that is responsible for the authentic source), <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte">S11</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-13</a></li>
-<li>Deliberation: <a href="../../traceability/findings/#f-89">F-89</a>, and demo <a href="https://github.com/ICTU/GBO-demo/pull/529">PR #529</a>, <a href="https://github.com/ICTU/GBO-demo/pull/534">PR #534</a>, <a href="https://github.com/ICTU/GBO-demo/pull/535">PR #535</a></li>
-<li>Implemented in:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/config/dataservices.json">config/dataservices.json</a>: the data services.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L99-L105">handler.go#L99-L105</a>: the routes per data service.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L115-L125">main.go#L115-L125</a> and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/accesstoken.go#L148">accesstoken.go#L148</a>: the token audience per data service.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L201-L204">service.go#L201-L204</a>: one <code>resource</code> at the authorization server.</li>
-</ul>
-</li>
+<li>Deliberation: <a href="../../traceability/findings/#f-89">F-89</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>ETSI TS 119 478 lets a verify or retrieve response name one authentic
@@ -4612,8 +4549,7 @@ service.</p>
    (<a href="../../requirements/asi/#req-94">REQ-94</a>,
    <a href="../../requirements/asi/#req-99">REQ-99</a>).</li>
 <li>Every response names the <abbr title="Authentic Source Interface Provider">ASIP</abbr> (<code>provider</code>) and the one authentic
-   source of the data service (<code>authenticSource</code>). Since step 5 of
-   <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a>, the
+   source of the data service (<code>authenticSource</code>). The
    legal name comes from the description of the source
    (<a href="../0039-asi-source-described-attributes/">ADR-0039</a>). A data service
    without an authentic source is not possible.</li>
@@ -4638,12 +4574,9 @@ service.</p>
 <li>Every data service needs its own records in the Data Service
   Directory. It is open who registers them
   (<a href="../../traceability/open-questions/#q-67">Q-67</a>).</li>
-<li>The demo has one data service: <code>brp</code>, with source <code>rvig</code>. A second data
-  service exists only in unit tests.</li>
 <li>The authorization server takes its list of data services from the
-  configuration (<code>AZSP_RESOURCES</code>). It does not take the list from the
-  source descriptions (<a href="../0039-asi-source-described-attributes/">ADR-0039</a>,
-  an open part of #592).</li>
+  source descriptions (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>,
+  <a href="../0039-asi-source-described-attributes/">ADR-0039</a>).</li>
 <li>It is open whether an <abbr title="Authentic Source Interface Provider">ASIP</abbr> for several sources makes <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> an
   intermediary in the sense of article 9(4)
   (<a href="../../traceability/open-questions/#q-37">Q-37</a>).</li>
@@ -4671,7 +4604,6 @@ service.</p>
 <li>Open questions: <a href="../../traceability/open-questions/#q-37">Q-37</a>,
   <a href="../../traceability/open-questions/#q-67">Q-67</a></li>
 <li>Standards feedback: <a href="../../traceability/standards-feedback/#e3">E3</a></li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-28">SL-28</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
