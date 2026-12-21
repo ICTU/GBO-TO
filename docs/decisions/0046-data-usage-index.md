@@ -128,9 +128,13 @@ This decision does not settle four points:
 - GBO ships a logbook for the deliveries. This is an exception to the
   rule in [ADR-0026](0026-ldv-integration.md) that GBO ships only the
   client. Each controller still owns its logbooks.
+- The PDP of the source checks only the peer of the register and a
+  single trace ID. The source cannot tell which consent a trace belongs
+  to. It relies on the register and on the ownership check of the
+  consent portal ([Q-97](../traceability/open-questions.md#q-97)).
 
 ## Traceability
 
 - Requirements: [REQ-40](../requirements/consent.md#req-40), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [AV-17](../requirements/admission.md#av-17)
 - Findings: [F-19](../traceability/findings.md#f-19) (open), [F-68](../traceability/findings.md#f-68) (open), [F-103](../traceability/findings.md#f-103) (open)
-- Open questions: [Q-08](../traceability/open-questions.md#q-08) (open), [Q-25](../traceability/open-questions.md#q-25) (open), [Q-42](../traceability/answered-questions.md#q-42) (answered), [Q-72](../traceability/open-questions.md#q-72) (open), [Q-86](../traceability/open-questions.md#q-86) (open), [Q-87](../traceability/open-questions.md#q-87) (open), [Q-88](../traceability/open-questions.md#q-88) (open)
+- Open questions: [Q-08](../traceability/open-questions.md#q-08) (open), [Q-25](../traceability/open-questions.md#q-25) (open), [Q-42](../traceability/answered-questions.md#q-42) (answered), [Q-72](../traceability/open-questions.md#q-72) (open), [Q-86](../traceability/open-questions.md#q-86) (open), [Q-87](../traceability/open-questions.md#q-87) (open), [Q-88](../traceability/open-questions.md#q-88) (open), [Q-97](../traceability/open-questions.md#q-97) (open)

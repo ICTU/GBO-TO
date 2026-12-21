@@ -1004,3 +1004,16 @@ set that leaves the registration. The working assumption is that the
 consent facility no longer renews the proof of such a consent.
 
 Forum, options, working assumption and links: [issue #179](https://github.com/ICTU/GBO-TO/issues/179).
+
+### Q-97: Must the PDP of a source check that a read of its delivery logbook belongs to the consent that the citizen opened? {#q-97}
+
+- **Status**: open
+
+The consent register reads each registered trace back from the delivery
+logbook of a source. The PDP of the source checks only the peer of the
+register and a single trace ID. It does not check that the trace belongs
+to the consent that the citizen opened. The choice is between trust in
+the register and a check of trace against consent at each source. The
+working assumption is trust in the register.
+
+Forum, options, working assumption and links: [issue #163](https://github.com/ICTU/GBO-TO/issues/163).

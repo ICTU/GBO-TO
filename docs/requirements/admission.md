@@ -614,7 +614,12 @@ on one of these groups:
     - **Notes**:
         - GBO offers a reference component
           ([Data usage](../runtime/data-usage.md#the-reference-component)).
-          A bronhouder can also build the same behavior itself.
+          The source gateway already has the decryption component read the
+          subject after the allow decision
+          ([ADR-0033](../decisions/0033-gateway-decrypts-after-allow.md)).
+          For this requirement, the reference component also registers each
+          delivery and writes the delivery record. A bronhouder can also
+          build the same behavior itself.
         - What a bronhouder does when it cannot register or record a
           delivery is open ([Q-86](../traceability/open-questions.md#q-86)).
           What counts as a delivery is open
