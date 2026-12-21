@@ -105,5 +105,5 @@ replaces it.
 ## Traceability
 
 - Requirements: [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-23](../requirements/consent.md#req-23), [REQ-24](../requirements/consent.md#req-24), [REQ-40](../requirements/consent.md#req-40), [REQ-69](../requirements/pseudonymization.md#req-69), [BSNK-01](../requirements/pseudonymization.md#bsnk-01), [BSNK-02](../requirements/pseudonymization.md#bsnk-02), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-10](../requirements/pseudonymization.md#bsnk-10)
-- Findings: [F-75](../traceability/findings.md#f-75) (open), [F-98](../traceability/findings.md#f-98) (open)
+- Findings: [F-75](../traceability/findings.md#f-75) (open), [F-98](../traceability/findings.md#f-98) (open), [F-104](../traceability/findings.md#f-104) (open)
 - Open questions: [Q-26](../traceability/open-questions.md#q-26) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-57](../traceability/open-questions.md#q-57) (open), [Q-58](../traceability/open-questions.md#q-58) (open), [Q-63](../traceability/open-questions.md#q-63) (open)
