@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -4953,6 +4953,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#q-96" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-96: Who accepts connection contracts for a source that another organization hosts?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-98: Which organization operates each GBO facility, under which governance model?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-99" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-99: Does automatic promotion of source metadata stay in the design?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-100: How do calls between organizations that do not use FSC fit ADR-0003?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6027,6 +6071,54 @@ the data and leaves the consent unchanged. Nothing says the same for a data
 set that leaves the registration. The working assumption is that the
 consent facility no longer renews the proof of such a consent.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/179">issue #179</a>.</p>
+<h3 id="q-96">Q-96: Who accepts connection contracts for a source that another organization hosts?<a class="headerlink" href="#q-96" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>An organization can host the service of a bronhouder under a delegated
+publication in <abbr title="Federated Service Connectivity">FSC</abbr>. The hosting peer, the Directory, and the bronhouder
+sign that publication. For a connection contract, <abbr title="Federated Service Connectivity">FSC</abbr> Core then requires
+only the signatures of the consumer and the hosting peer. The bronhouder
+can sign, but it does not have to.
+<a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a> lets policy
+decide contract acceptance, so the question is where the policy of the
+bronhouder applies. There is no working assumption.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/193">issue #193</a>.</p>
+<h3 id="q-98">Q-98: Which organization operates each <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> facility, under which governance model?<a class="headerlink" href="#q-98" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> designs and delivers the consent facility, the issuance facility,
+the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> facilities, and the admission register. It does not operate them.
+The programme looks for an organization to operate each facility, and the
+governance models are not decided. The operator decides the controller of
+the <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbooks, the <code>EEAIssuer</code> in the notification, and the <abbr title="Federated Service Connectivity">FSC</abbr> peer
+of each facility. The working assumption is that one designated
+organization operates each facility.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/194">issue #194</a>.</p>
+<h3 id="q-99">Q-99: Does automatic promotion of source metadata stay in the design?<a class="headerlink" href="#q-99" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p><a href="../../requirements/sources-identity/#req-65">REQ-65</a> says that a
+component must not discover and activate a source by itself. The design
+keeps automatic promotion as an option, off by default. When it is on,
+the reconciler activates new content of a source without an operator. The
+question is whether that option stays, and with which limits. The working
+assumption is that no deployment turns it on until the team decides.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/195">issue #195</a>.</p>
+<h3 id="q-100">Q-100: How do calls between organizations that do not use <abbr title="Federated Service Connectivity">FSC</abbr> fit ADR-0003?<a class="headerlink" href="#q-100" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p><a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a> says that <abbr title="Federated Service Connectivity">FSC</abbr> carries
+all domestic traffic. The deployment view has three calls between
+organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> pulls from the admission register over
+a network zone, and it fetches the JWKS of the consent register directly.
+The portal backend in MijnOverheid calls the portal API of the register.
+The question is whether these calls go over <abbr title="Federated Service Connectivity">FSC</abbr> or get an exception. The working assumption is <abbr title="Federated Service Connectivity">FSC</abbr>,
+unless an ADR records an exception.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/196">issue #196</a>.</p>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
 
@@ -6083,10 +6175,10 @@ consent facility no longer renews the proof of such a consent.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "content.code.copy", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Let op: er wordt alleen gezocht binnen dit documentatie-onderdeel. Om in andere onderdelen te zoeken: ga via het hoofdmenu eerst naar het onderdeel en voer dan de zoekterm in.", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": {"alias": true, "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "content.code.copy", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Let op: er wordt alleen gezocht binnen dit documentatie-onderdeel. Om in andere onderdelen te zoeken: ga via het hoofdmenu eerst naar het onderdeel en voer dan de zoekterm in.", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": {"alias": true, "provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../js/print-site.js"></script>
       
