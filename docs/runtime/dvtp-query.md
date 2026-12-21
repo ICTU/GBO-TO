@@ -123,6 +123,8 @@ numbers refer to the steps of the sequence:
 An integrator is a software party that calls the source for a consumer
 under FSC delegation ([ADR-0034](../decisions/0034-integrator-delegation.md)).
 The consent stays a consent to the consumer (Hypotheek-BV).
+[Q-94](../traceability/open-questions.md#q-94) leaves the scope of the
+mandate open.
 
 ```mermaid
 sequenceDiagram
@@ -146,7 +148,7 @@ sequenceDiagram
     BDM-->>IO: Access token, sub = integrator, act.sub = Hypotheek-BV
     IO->>BDI: Body, headers and token
     BDI->>PDP: AuthZEN, subject.id = integrator,<br/>outway_delegator_peer_id = Hypotheek-BV
-    PDP->>PDP: Proof names Hypotheek-BV?<br/>Integrator active and mandated for Hypotheek-BV in DVT0001?
+    PDP->>PDP: Proof names Hypotheek-BV?<br/>Integrator active and mandated for Hypotheek-BV?
     PDP-->>BDI: Allow or deny
     Note over BDI: After an allow, hops 16 to 25 of the main sequence follow
 ```
@@ -159,7 +161,7 @@ The integrator variant differs from the direct call in these hops:
 | 2 | The integrator backend is behind the own Outway of the integrator. The proof is the proof that the portal gave to Hypotheek-BV |
 | 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager puts the delegator in `act.sub`. This is the reverse of RFC 8693 |
 | 6 | The Inway maps the delegator to `subject.attributes.outway_delegator_peer_id`. The policy reads that field and does not read the claim |
-| 7 | The consent binds the represented party. This is the delegator, or else `subject.id`. Every delegated call also needs a mandate for that party and the granting rule |
+| 7 | The consent binds the represented party. This is the delegator, or else `subject.id`. Every delegated call also needs a mandate for that party |
 
 At the source, the source gateway and the source log the integrator as
 `foreignOperation.processor`. The LDV record has no field for "on behalf
@@ -270,7 +272,7 @@ The error paths have these triggers and codes:
 | The consumer omits the proof | `FIELD_NOT_PERMITTED` | PID regime: `PID_NOT_PRESENT` (placeholder) or `ACTOR_NOT_ALLOWED` (literal BSN) |
 | The mapper cannot build a complete field list | `COVERAGE_UNVERIFIABLE <subcode>` (`INVALID_QUERY` gives `FIELD_NOT_PERMITTED`) | The same code and subcode |
 | A mutation or a subscription | `OPERATION_NOT_SUPPORTED` | `OPERATION_NOT_SUPPORTED` |
-| A delegated call without a mandate for this party and rule, or from a suspended integrator | `FIELD_NOT_PERMITTED` | `INTEGRATOR_NOT_REGISTERED` |
+| A delegated call without a mandate for this party, or from a suspended integrator | `FIELD_NOT_PERMITTED` | `INTEGRATOR_NOT_REGISTERED` |
 | A delegated call while the admission register is not available | `ACCESS_DENIED` | `PIP_UNAVAILABLE`, trace `INTEGRATOR_REGISTER_UNAVAILABLE` |
 | After the allow: the proof has no value of the asked form for this source (a source not on the BSN authorization list has no VI) | Refused by the source gateway | No value of the asked form. LDV decryption record with an error status |
 | After the allow: BSNk made the value for a different party | Refused by the source gateway | Value for another recipient |
