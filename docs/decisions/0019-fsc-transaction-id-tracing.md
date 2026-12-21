@@ -4,8 +4,7 @@
 - Date: 2026-08-24 (superseded 2026-11-02)
 - Satisfies: [P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)
 - Superseded by: [ADR-0035](0035-w3c-trace-context.md)
-- Deliberation: [OBSERVABILITY.md](https://github.com/ICTU/GBO-demo/blob/v0.9.0/OBSERVABILITY.md), FSC txlog observability ([SL-38](../traceability/increments.md#sl-38))
-- Implemented in: changed in gbo-demo ([PR #366](https://github.com/ICTU/GBO-demo/pull/366)). If no `traceparent` arrives, entry components still tie the trace to the transaction ID: [consumerhttp.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumerhttp/consumerhttp.go#L166-L182), [eudi-adapter/main.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L363-L368). Txlog viewer: [fsctxlog.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/fsctxlog.go)
+- Deliberation: FSC txlog observability
 
 ## Why superseded
 
@@ -53,6 +52,5 @@ log line. The FSC transaction logs of every hop carry it natively.
 ## Traceability
 
 - Requirements: [REQ-55](../requirements/logging-audit.md#req-55)
-- Findings: [F-39](../traceability/findings-closed.md#f-39) (resolved in demo), [F-41](../traceability/findings-closed.md#f-41) (resolved in demo), [F-67](../traceability/findings-closed.md#f-67) (resolved in demo)
+- Findings: [F-39](../traceability/findings-closed.md#f-39) (closed), [F-41](../traceability/findings-closed.md#f-41) (closed), [F-67](../traceability/findings-closed.md#f-67) (closed)
 - Open questions: none
-- Demo increments: [SL-07](../traceability/increments.md#sl-07) (done), [SL-38](../traceability/increments.md#sl-38) (done)

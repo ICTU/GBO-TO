@@ -3,12 +3,7 @@
 - Status: proposed (waits for [Q-32](../traceability/open-questions.md#q-32))
 - Date: 2026-11-02
 - Satisfies: Implementing Regulation (EU) [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj) article 9(4), as replaced by Implementing Regulation (EU) [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj), from January 1, 2027, and [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
-- Deliberation: [REQ-83](../requirements/asi.md#req-83), [F-80](../traceability/findings.md#f-80), and demo [ICTU/GBO-demo#498](https://github.com/ICTU/GBO-demo/issues/498), [PR #499](https://github.com/ICTU/GBO-demo/pull/499)
-- Implemented in: demo grade, with a development certificate:
-    - The seal in [seal.go#L18-L57](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/seal/seal.go#L18-L57).
-    - The seal on successful responses only, in [handler.go#L402-L417](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L402-L417).
-    - The header in the contract, in [completions.json#L25-L33](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/openapi/completions.json#L25-L33).
-    - The validation by the reference QTSP, in [qtsp-reference/internal/seal/seal.go](https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/qtsp-reference/internal/seal/seal.go).
+- Deliberation: [REQ-83](../requirements/asi.md#req-83), [F-80](../traceability/findings.md#f-80)
 
 ## Context and problem statement
 
@@ -49,7 +44,7 @@ The proposal has five parts:
   that the response comes unchanged from this ASIP.
 - The format works with any HTTP client. It leaves the ETSI response
   schema unchanged.
-- The demo seals with a development certificate. Production needs a
+- The seal needs a
   qualified certificate for electronic seals (Implementing Regulation
   (EU) 2025/1943, Annex II). The certificate has the registration number
   of the organization as `organizationIdentifier`.
@@ -88,4 +83,3 @@ These points are open:
   [Q-32](../traceability/open-questions.md#q-32),
   [Q-75](../traceability/open-questions.md#q-75)
 - Standards feedback: [E4](../traceability/standards-feedback.md#e4)
-- Demo increments: [SL-28](../traceability/increments.md#sl-28)
