@@ -1052,3 +1052,19 @@ The question is whether these calls go over FSC or get an exception. The working
 unless an ADR records an exception.
 
 Forum, options, working assumption and links: [issue #196](https://github.com/ICTU/GBO-TO/issues/196).
+
+### Q-102: How does a consumer renew its consent proof without the citizen, and how does it register as an OAuth client? {#q-102}
+
+- **Status**: open
+
+A consumer authenticates to the consent facility with its FSC identity,
+so a refresh token adds no client authentication. The refresh token
+points to the consent and names the peer that can renew it. Under the NL
+GOV OAuth profile, only a refresh token gives a new proof without the
+citizen, and the profile limits it to 24 hours. The question is which
+renewal and which client registration the consumer uses. The working
+assumption is a refresh token that is bound to the FSC peer and valid
+until `valid_until`. The consumer registers dynamically, with a statement
+that the admission register signs.
+
+Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).
