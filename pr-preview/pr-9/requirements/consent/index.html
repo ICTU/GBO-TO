@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4613,62 +4613,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4983,8 +4927,6 @@ connects, the consent binds the represented party
 <a href="./#consent-initiation">initiation and return</a>,
 <a href="./#citizen-access">citizen access and revocation</a>, and
 <a href="../pseudonymization/">pseudonymization</a>.</p>
-<p>Evidence links to gbo-demo point at tag <code>v0.9.0</code>. The linked files did not
-change between the review commit <code>819f3eb</code> and <code>v0.9.0</code>.</p>
 <h3 id="req-10">REQ-10: Consent covers a whole data set, and the citizen does not pick fields within a set<a class="headerlink" href="#req-10" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>A consent MUST apply to one or more indivisible data sets (scopes). It
@@ -4999,34 +4941,40 @@ deny it.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent for the set, and the request asks fields of that set</td>
-<td>allowed (code)</td>
+<td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The request also asks a field that is not part of the set</td>
-<td>that field denied: <code>NO_APPLICABLE_RULE</code> (code)</td>
+<td>that field denied: <code>NO_APPLICABLE_RULE</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consent only for another set</td>
-<td>denied: <code>SCOPE_NOT_ALLOWED</code>, or <code>YEAR_NOT_COVERED</code> for another tax year (code)</td>
+<td>denied: <code>SCOPE_NOT_ALLOWED</code>, or <code>YEAR_NOT_COVERED</code> for another tax year</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The citizen switches a set off</td>
-<td>no consent for that set. The citizen cannot switch off a part of a set (code)</td>
+<td>no consent for that set. The citizen cannot switch off a part of a set</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-10 criteria 1 and 2, and FR-38 criteria 4 and 5.</li>
@@ -5038,39 +4986,15 @@ deny it.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI, the
   consent register, and the reference policy.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/511">PR #511</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/580">PR #580</a>. Code and tests:<ul>
-<li>The proof carries only scopes
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L70-L80"><code>consent_token.go#L70-L80</code></a>).</li>
-<li>The fields of the set are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L27-L45"><code>dvt0001.rego#L27-L45</code></a>.
-  The set check is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L61-L96"><code>#L61-L96</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L210-L220"><code>engine_test.rego#L210-L220</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L265-L270"><code>#L265-L270</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L288-L294"><code>#L288-L294</code></a>.</li>
-<li>The UI has one toggle per set in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/components/consent/ScopeToggle.tsx#L9-L25"><code>ScopeToggle.tsx#L9-L25</code></a>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/pull/509">PR #509</a>: a consent for
-  another question does not open the root field either
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L91-L102"><code>dvt0001_test.rego#L91-L102</code></a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../authorization/#req-08">REQ-08</a>, <a href="#req-12">REQ-12</a>,
   <a href="#req-121">REQ-121</a>, <a href="../../traceability/findings-closed/#f-03">F-03</a>,
   <a href="../../traceability/findings-closed/#f-17">F-17</a>,
   <a href="../../traceability/answered-questions/#q-03">Q-03</a>,
   <a href="../../traceability/open-questions/#q-45">Q-45</a>.</li>
-<li><strong>Notes</strong>: in the demo, the rule fixes which fields belong to a set. The
-  portal UI fixes this again, separately. This information belongs in the
-  service catalog (dienstencatalogus)
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>).
+<li><strong>Notes</strong>: the service catalog (dienstencatalogus) holds which fields
+  belong to a set.
   Whether the design enforces a minimal mandatory set is open:
-  <a href="../../traceability/open-questions/#q-45">Q-45</a>. In demo v0.9.0, the
-  register and the proof accept a field list per scope
-  (<code>consented_fields</code>) that no component reads.</li>
+  <a href="../../traceability/open-questions/#q-45">Q-45</a>.</li>
 </ul>
 </details>
 <h3 id="req-12">REQ-12: A consent is bound to one consumer, one service, and a named data scope<a class="headerlink" href="#req-12" title="Permanent link">&para;</a></h3>
@@ -5086,38 +5010,45 @@ UI then offers no button.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consumer, purpose, and at least one known set</td>
-<td>recorded (code)</td>
+<td>recorded</td>
 </tr>
 <tr>
+<td>2</td>
 <td>No consumer</td>
-<td>not recorded. The register refuses (code: HTTP 400 <code>dienstverlener_oin is required</code>)</td>
+<td>not recorded. The register refuses</td>
 </tr>
 <tr>
+<td>3</td>
 <td>No set chosen</td>
-<td>button disabled. The backend refuses: <code>CONSENT_SCOPE_MISSING</code> (not built in the backend in demo v0.9.0)</td>
+<td>button disabled. The backend refuses: <code>CONSENT_SCOPE_MISSING</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>No purpose</td>
-<td>refused: <code>CONSENT_SCOPE_MISSING</code> (the demo fills in <code>hypotheek</code> (mortgage), which deviates)</td>
+<td>refused: <code>CONSENT_SCOPE_MISSING</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>A set that the portal does not know</td>
-<td>no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek") (code)</td>
+<td>no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek")</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-09 criteria 1 and 2.</li>
@@ -5136,18 +5067,6 @@ UI then offers no button.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI, the consent portal
   backend, and the consent register.</li>
-<li><strong>Evidence</strong>: the work to build is
-  <a href="https://github.com/ICTU/GBO-demo/issues/601">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#601</a>. Code and tests:<ul>
-<li>The consumer is mandatory in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L417-L420"><code>main.go#L417-L420</code></a>.</li>
-<li>The UI shows no button without a set in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L164-L171"><code>PortaalConsent.tsx#L164-L171</code></a>.</li>
-<li>The unknown set is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L63-L75"><code>#L63-L75</code></a>.</li>
-<li>A part is not built: the backend and the register do not check the
-  set and the purpose.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-10">REQ-10</a>, <a href="./#req-37">REQ-37</a>,
   <a href="#req-68">REQ-68</a>, <a href="#req-106">REQ-106</a>,
   <a href="./#req-111">REQ-111</a>,
@@ -5157,9 +5076,8 @@ UI then offers no button.</p>
 <li><strong>Notes</strong>:<ul>
 <li>The purpose is in the record but not in the proof, so the <abbr title="Policy Decision Point">PDP</abbr> does
   not check it.</li>
-<li>In the demo, the service follows only from the set. The service
-  catalog adds a service identifier
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>).</li>
+<li>The service catalog adds a service identifier, so the service does
+  not follow only from the set.</li>
 <li>FR-09 criterion 2 also names the integrator in the record. This
   point is open in <a href="../../traceability/open-questions/#q-46">Q-46</a>.</li>
 <li><a href="../../traceability/open-questions/#q-69">Q-69</a> asks whether the proof
@@ -5178,26 +5096,30 @@ by the consumer and without a message to the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent revoked, and a request with the proof</td>
-<td>denied: <code>CONSENT_WITHDRAWN</code> (code)</td>
+<td>denied: <code>CONSENT_WITHDRAWN</code></td>
 </tr>
 <tr>
+<td>2</td>
 <td>The same proof before and after the revocation</td>
-<td>first allowed, then denied. The proof itself does not change (code)</td>
+<td>first allowed, then denied. The proof itself does not change</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-23 criterion 3, FR-24, FR-17 criterion 4, and FR-11 criterion 3.</li>
@@ -5216,18 +5138,6 @@ by the consumer and without a message to the consumer.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register and the
   reference policy.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>. Code and tests:<ul>
-<li>The revocation is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L585-L610"><code>main.go#L585-L610</code></a>.</li>
-<li>The status check in the policy is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L270-L280"><code>consent.rego#L270-L280</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L197-L205"><code>consent_test.rego#L197-L205</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status_test.go#L23-L48"><code>status_test.go#L23-L48</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-38">REQ-38</a>, <a href="#req-68">REQ-68</a>,
   <a href="#req-75">REQ-75</a>, <a href="./#req-109">REQ-109</a>,
   <a href="../../traceability/open-questions/#q-42">Q-42</a>,
@@ -5269,46 +5179,55 @@ established proof.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Valid proof, consent active, consumer matches</td>
-<td>allowed (code)</td>
+<td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Signature does not verify, unknown key, or another algorithm</td>
-<td>denied: <code>CONSENT_SIGNATURE_INVALID</code> (code)</td>
+<td>denied: <code>CONSENT_SIGNATURE_INVALID</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> cannot get the verification keys</td>
-<td>denied: <code>CONSENT_KEYS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code> (code)</td>
+<td>denied: <code>CONSENT_KEYS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Another issuer, another audience, another type, or a mandatory claim is missing</td>
-<td>denied: <code>CONSENT_CONTEXT_INVALID</code> (code)</td>
+<td>denied: <code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Consent given to another consumer</td>
-<td>denied: <code>CONSENT_ACTOR_MISMATCH</code> (code)</td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>6</td>
 <td>The register does not know the consent</td>
-<td>denied: <code>CONSENT_NOT_FOUND</code> (code)</td>
+<td>denied: <code>CONSENT_NOT_FOUND</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> cannot establish the status (time-out, error, unexpected answer)</td>
-<td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code> (code)</td>
+<td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>
@@ -5329,27 +5248,6 @@ established proof.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register
   (issuer) and the reference policy (verifier). Interface agreement: the
   form of the proof between consumer and source.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/238">PR #238</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a>. Code and tests:<ul>
-<li>The issuance is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L130-L152"><code>consent_token.go#L130-L152</code></a>.</li>
-<li>The verification is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L109-L186"><code>consent.rego#L109-L186</code></a>.</li>
-<li>The status check is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L270-L280"><code>#L270-L280</code></a>.</li>
-<li>The other checks are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L49-L59"><code>dvt0001.rego#L49-L59</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L172-L193"><code>consent_test.rego#L172-L193</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L291-L343"><code>#L291-L343</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L380-L424"><code>#L380-L424</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L84-L87"><code>dvt0001_test.rego#L84-L87</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-14">REQ-14</a>, <a href="../authorization/#req-18">REQ-18</a>,
   <a href="./#req-19">REQ-19</a>,
   <a href="../authorization/#req-74">REQ-74</a>, <a href="#req-75">REQ-75</a>,
@@ -5366,7 +5264,7 @@ established proof.</p>
 <li><strong>Notes</strong>: <a href="../../decisions/0032-consent-proof/">ADR 0032</a> records the
   design choice. The proof is a token that the register signs
   (<code>gbo-consent+jwt</code>, ES256). The consumer sends it with each request. The
-  demo handles the token as follows:<ul>
+  token works as follows:<ul>
 <li>The Rego policy verifies the token itself. The request mapper only
   maps GraphQL.</li>
 <li>The claims are <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>,
@@ -5388,8 +5286,8 @@ established proof.</p>
   (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
 <li><a href="../../traceability/open-questions/#q-55">Q-55</a> covers the key
   location and rotation.</li>
-<li>A pseudonym for the service provider itself is not built
-  (<a href="https://github.com/ICTU/GBO-demo/issues/478">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#478</a>).</li>
+<li>A pseudonym for the service provider itself is outside this
+  requirement.</li>
 </ul>
 </li>
 </ul>
@@ -5410,7 +5308,7 @@ time.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -5429,19 +5327,6 @@ time.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register and the
   status check in the reference policy.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>. Code and tests:<ul>
-<li>The query per request is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L200"><code>consent.rego#L190-L200</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L268-L280"><code>#L268-L280</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L202-L214"><code>consent_test.rego#L202-L214</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L303-L314"><code>#L303-L314</code></a>.</li>
-<li>The values are not set.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-14">REQ-14</a>, <a href="#req-68">REQ-68</a>, <a href="#req-76">REQ-76</a>,
   <a href="../../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../../traceability/findings/#f-68">F-68</a>,
@@ -5452,10 +5337,6 @@ time.</p>
 <li>The management organization sets the values with the owner of the
   register. The volumes are unknown
   (<a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
-<li>The demo asks per request, so the propagation time is zero in
-  practice. The demo queries with a 2 s time-out.</li>
-<li>PR #390 measured the query over <abbr title="Federated Service Connectivity">FSC</abbr> once: p50 14.5 ms, maximum 82 ms,
-  and about 290 ms for the first query after a start.</li>
 <li>The mechanism also affects the audit. With a status call per request, the
   <abbr title="Logboek Dataverwerkingen">LDV</abbr> records of the register show which sources one processing
   touched (FR-31, <a href="../../traceability/findings/#f-68">F-68</a>). A status
@@ -5477,34 +5358,40 @@ path, only the status of the register MUST be reachable.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> peer with a contract asks the status</td>
-<td>status delivered. The peer is the processor in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record (code)</td>
+<td>status delivered. The peer is the processor in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Query without an <abbr title="Federated Service Connectivity">FSC</abbr> peer</td>
-<td>denied: HTTP 401 (code)</td>
+<td>denied: HTTP 401</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Another path than the status through the status service (detail, list, revoke)</td>
-<td>denied (code)</td>
+<td>denied</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Peer with a contract, but not the <abbr title="Policy Decision Point">PDP</abbr> of a source of that service</td>
-<td>denied. Not built in demo v0.9.0: the demo delivers the status (code)</td>
+<td>denied</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -5521,20 +5408,6 @@ path, only the status of the register MUST be reachable.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register.
   Interface agreement: the status service over <abbr title="Federated Service Connectivity">FSC</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>. Code and tests:<ul>
-<li>The status service is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go#L43-L99"><code>status.go#L43-L99</code></a>.</li>
-<li>The query through the Outway is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L39"><code>consent.rego#L39</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status_test.go#L13-L96"><code>status_test.go#L13-L96</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/ldv_test.go#L204-L207"><code>ldv_test.go#L204-L207</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L216-L219"><code>consent_test.rego#L216-L219</code></a>.</li>
-<li>The limit to the <abbr title="Policy Decision Point">PDP</abbr> of a source of the service is not built
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-39">REQ-39</a>,
   <a href="../sources-identity/#req-46">REQ-46</a>, <a href="#req-68">REQ-68</a>,
   <a href="../logging-audit/#req-72">REQ-72</a>, <a href="#req-75">REQ-75</a>,
@@ -5542,21 +5415,19 @@ path, only the status of the register MUST be reachable.</p>
   <a href="../../traceability/answered-questions/#q-23">Q-23</a>,
   <a href="../../traceability/open-questions/#q-58">Q-58</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>In the demo, the <abbr title="Policy Decision Point">PDP</abbr> queries through its own Outway (peer <code>…0800</code>)
-  and the Inway of the register (peer <code>…0700</code>, service
-  <code>consent-status</code>).</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> queries through its own Outway and the Inway of the
+  register (service <code>consent-status</code>).</li>
 <li>The register serves the status on its own listener, which serves
-  nothing else. In demo v0.9.0, the portal-facing listener does not
-  answer status calls.</li>
+  nothing else. The portal-facing listener does not answer status
+  calls.</li>
 <li>The Manager of the register signs a contract only for peers admitted
-  in the admission register (toelatingsregister): the <abbr title="Policy Decision Point">PDP</abbr> peer. Thus in the demo, the <abbr title="Federated Service Connectivity">FSC</abbr>
+  in the admission register (toelatingsregister): the <abbr title="Policy Decision Point">PDP</abbr> peer. Thus the <abbr title="Federated Service Connectivity">FSC</abbr>
   contract is the authorization.</li>
 <li>The register can check which source belongs to which service only
   with the catalog.</li>
 <li>The status service trusts the <code>Fsc-Authorization</code> header that the
   Inway passes on. For this reason, the status service must be
-  reachable only through that Inway. In the demo, a component can also
-  reach it directly on the compose network.</li>
+  reachable only through that Inway.</li>
 <li>Every query over <abbr title="Federated Service Connectivity">FSC</abbr> is a separate transaction. This counts in the
   choice of mechanism under <a href="#req-75">REQ-75</a>.</li>
 </ul>
@@ -5578,58 +5449,70 @@ into force only if that representation is registered.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent for service provider X, and integrator registered for X and this rule</td>
 <td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Consent given to another service provider</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Integrator registered only for another rule</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Integrator suspended</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Mandate not in force at that time, or expired</td>
-<td>denied: <code>INTEGRATOR_NOT_REGISTERED</code> <em>(proposal: not built)</em></td>
+<td>denied: <code>INTEGRATOR_NOT_REGISTERED</code> <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>The admission register delivers no data</td>
 <td>denied: <code>INTEGRATOR_REGISTER_UNAVAILABLE</code></td>
 </tr>
 <tr>
+<td>7</td>
 <td>Consent given to the integrator itself instead of the service provider</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 <tr>
+<td>8</td>
 <td>No registration of the representation</td>
 <td>contract stays proposed: <code>DELEGATION_NOT_REGISTERED</code></td>
 </tr>
 <tr>
+<td>9</td>
 <td>Service provider suspended, for a delegated contract</td>
 <td>contract stays proposed: <code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
+<td>10</td>
 <td>The service provider calls itself, with or without an integrator in the chain</td>
 <td>allowed, unchanged</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-18, and FR-37 criteria 3 and 4.</li>
@@ -5659,24 +5542,6 @@ into force only if that representation is registered.</p>
   (<code>DelegatedServiceConnectionGrant</code>). Nothing changes for the consent
   components, because the proof already binds the service provider
   (<a href="#req-68">REQ-68</a>).</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/379">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#379</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/464">PR #464</a>. The demo builds
-  this as an opt-in path (<code>make demo-integrator</code>, documented in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/integrator.md"><code>integrator.md</code></a>).
-  Code and tests:<ul>
-<li>The represented party is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L55-L72"><code>lib.rego#L55-L72</code></a>.</li>
-<li>The mandate is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>.</li>
-<li>The contract is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L119-L139"><code>autosign.rego#L119-L139</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L613-L721"><code>engine_test.rego#L613-L721</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L113-L126"><code>dvt0001_test.rego#L113-L126</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L171-L203"><code>autosign_test.rego#L171-L203</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../admission/#req-61">REQ-61</a>, <a href="#req-68">REQ-68</a>,
   <a href="../admission/#req-110">REQ-110</a>, <a href="../admission/#av-06">AV-06</a>,
   <a href="../../traceability/findings-closed/#f-56">F-56</a>,
@@ -5684,6 +5549,7 @@ into force only if that representation is registered.</p>
   <a href="../../traceability/answered-questions/#q-12">Q-12</a>,
   <a href="../../traceability/open-questions/#q-46">Q-46</a>,
   <a href="../../traceability/open-questions/#q-68">Q-68</a>,
+  <a href="../../traceability/open-questions/#q-94">Q-94</a>,
   <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The represented party is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. If there is no
@@ -5717,38 +5583,45 @@ backend MUST refuse it, before any processing.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Not confirmed</td>
 <td>button disabled</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Confirmed, and at least one scope chosen</td>
 <td>button active, consent recorded</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Confirmation undone again</td>
 <td>button disabled again</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Request to the backend without confirmation, for example directly on the API</td>
 <td>refused: <code>CONFIRMATION_MISSING</code>. No record, and no activation or transformation at BSNk</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Keyboard or screen reader only</td>
 <td>confirming and giving work</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-08 criteria 1 to 3.</li>
@@ -5766,11 +5639,6 @@ backend MUST refuse it, before any processing.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside MijnOverheid
   and the consent portal backend.</li>
-<li><strong>Evidence</strong>: not built:
-  <a href="https://github.com/ICTU/GBO-demo/issues/598">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#598</a>. The
-  demo has no confirmation. When the citizen chooses one scope, the button
-  becomes active
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L164-L171"><code>PortaalConsent.tsx#L164-L171</code></a>).</li>
 <li><strong>Related</strong>: <a href="#req-12">REQ-12</a>, <a href="./#req-24">REQ-24</a>,
   <a href="../../traceability/open-questions/#q-49">Q-49</a>,
   <a href="../../traceability/open-questions/#q-51">Q-51</a>.</li>
@@ -5815,46 +5683,55 @@ request of the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Request for known sets</td>
-<td>consumer, purpose, valid until, and per set the title and description in B1 (code)</td>
+<td>consumer, purpose, valid until, and per set the title and description in B1</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Data elements per set</td>
-<td>per set the elements, without values <em>(proposal: the demo shows only title and description)</em></td>
+<td>per set the elements, without values <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>A set with elements of more than one bronhouder</td>
-<td>per element the bronhouder <em>(proposal: not built)</em></td>
+<td>per element the bronhouder <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Admitted, active consumer</td>
-<td>the screen states that the consumer is admitted <em>(proposal: not built)</em></td>
+<td>the screen states that the consumer is admitted <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Mandatory and optional sets</td>
 <td>the screen shows a mandatory set as mandatory, and the citizen cannot switch it off <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Voluntariness and alternative</td>
-<td>stated on the screen <em>(proposal: not built)</em></td>
+<td>stated on the screen <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>7</td>
 <td>The citizen refuses</td>
-<td>back to the consumer with <code>status=denied</code>, and no consent (code)</td>
+<td>back to the consumer with <code>status=denied</code>, and no consent</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-05 criteria 1 to 5, FR-07 criteria 1 and 2, FR-30 criterion 3,
@@ -5877,20 +5754,6 @@ request of the consumer.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside
   MijnOverheid. The consent portal backend delivers name and purpose from
   the registration (<a href="./#req-111">REQ-111</a>).</li>
-<li><strong>Evidence</strong>: partly built. Code and tests:<ul>
-<li>The screen is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L115-L149"><code>PortaalConsent.tsx#L115-L149</code></a>.
-  The refusal is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L100-L106"><code>#L100-L106</code></a>.</li>
-<li>The UI shows one set per card in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/components/consent/ScopeToggle.tsx#L9-L25"><code>ScopeToggle.tsx#L9-L25</code></a>.</li>
-<li>The descriptions are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/data/scopeGroups.ts#L8-L30"><code>scopeGroups.ts#L8-L30</code></a>.</li>
-<li>No test covers what the screen shows.</li>
-<li>Not built: the elements per set, mandatory or optional, and the
-  voluntariness and alternative.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-10">REQ-10</a>, <a href="#req-12">REQ-12</a>,
   <a href="./#req-19">REQ-19</a>,
   <a href="./#req-37">REQ-37</a>,
@@ -5901,10 +5764,6 @@ request of the consumer.</p>
   <a href="../../traceability/open-questions/#q-45">Q-45</a>,
   <a href="../../traceability/open-questions/#q-76">Q-76</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>Design choice in the demo: the UI fixes the sets and descriptions.
-  The elements are in the data (<code>fields</code>), but the UI does not show
-  them.</li>
-<li>In the demo, the validity period comes from the request.</li>
 <li>Who sets the period, and whether the citizen must be able to change
   it (FR-05 criterion 5, FR-11 criterion 1), is open:
   <a href="../../traceability/open-questions/#q-13">Q-13</a>.</li>
@@ -5945,42 +5804,50 @@ description does not state whether the service excludes delegation.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Service excludes delegation, and login on behalf of another person</td>
 <td>no consent screen, and a message to the representative. The backend refuses: <code>DELEGATION_NOT_ALLOWED</code>. No consent, and no activation or transformation at BSNk</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Service excludes delegation, and the citizen logs in for themselves</td>
 <td>consent screen</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Service allows delegation, and login with a valid authorization</td>
 <td>consent screen. <a href="../../traceability/open-questions/#q-73">Q-73</a> asks whose consent it then is</td>
 </tr>
 <tr>
+<td>4</td>
 <td>The consent facility cannot establish whether the login is on behalf of another person</td>
 <td>refused: <code>DELEGATION_NOT_ALLOWED</code>, and no consent screen</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The service does not state whether it excludes delegation, and login on behalf of another person</td>
 <td>refused: <code>DELEGATION_NOT_ALLOWED</code>, and no consent screen</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The service does not state whether it excludes delegation, and the citizen logs in for themselves</td>
 <td>consent screen</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-02 criteria 2, 3, and 5, with the dependency on FR-32. The
@@ -6001,7 +5868,6 @@ description does not state whether the service excludes delegation.</p>
   whether the login is on behalf of another person
   (<a href="../../traceability/open-questions/#q-61">Q-61</a> sub-question 7). The
   management organization records the setting per service in the catalog.</li>
-<li><strong>Evidence</strong>: not built. The demo has no authorization (machtiging).</li>
 <li><strong>Related</strong>: <a href="./#req-24">REQ-24</a>,
   <a href="./#req-40">REQ-40</a>,
   <a href="./#req-119">REQ-119</a>, <a href="#req-121">REQ-121</a>,
@@ -6029,30 +5895,35 @@ in the portal UI or the consent portal backend.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>An administrator adds a set to a service</td>
 <td>set usable in initiation and screen, without a new release of UI or backend <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>The reference policy allows under a set a field that the description does not name, or misses one</td>
 <td>a test of the policy set fails <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>The screen shows for a set an element that the description does not name</td>
 <td>a test fails <em>(proposal)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-32 description and criterion 1, and FR-38 criterion 1.</li>
@@ -6064,8 +5935,6 @@ in the portal UI or the consent portal backend.</p>
   backend, and the reference policy. The content of the description
   is a task of the management organization
   (<a href="../../traceability/open-questions/#q-62">Q-62</a>).</li>
-<li><strong>Evidence</strong>: not built:
-  <a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>.</li>
 <li><strong>Related</strong>: <a href="#req-10">REQ-10</a>, <a href="./#req-37">REQ-37</a>,
   <a href="./#req-38">REQ-38</a>, <a href="../sources-identity/#req-64">REQ-64</a>,
   <a href="#req-117">REQ-117</a>, <a href="../../traceability/findings/#f-74">F-74</a>,
@@ -6075,9 +5944,6 @@ in the portal UI or the consent portal backend.</p>
   <a href="../../traceability/open-questions/#q-62">Q-62</a>,
   <a href="../../traceability/open-questions/#q-69">Q-69</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>In the demo, the sets are in the UI
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/data/scopeGroups.ts#L35-L43"><code>scopeGroups.ts#L35-L43</code></a>),
-  and the fields are separately in the rule.</li>
 <li>A source with its own policy
   (<a href="../../traceability/answered-questions/#q-21">Q-21</a>) is bound to
   <a href="#req-10">REQ-10</a>. This requirement does not bind it.</li>
@@ -6105,34 +5971,40 @@ fails, the citizen MUST be told so and see no confirmation.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Consent given and recorded</td>
 <td>confirmation with consumer, service, purpose, sets, and valid until. Then the return (<a href="./#req-119">REQ-119</a>)</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen refuses</td>
 <td>confirmation that no consent was given. Return with the outcome refusal</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consent revoked</td>
 <td>confirmation of the revocation (FR-23, step C-10a)</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Recording or revoking fails</td>
 <td>error message. No confirmation, and no return as successful</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">PSA S02</a>
@@ -6143,7 +6015,6 @@ fails, the citizen MUST be told so and see no confirmation.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside
   MijnOverheid and the consent portal backend.</li>
-<li><strong>Evidence</strong>: not checked.</li>
 <li><strong>Related</strong>: <a href="#req-107">REQ-107</a>, <a href="./#req-109">REQ-109</a>,
   <a href="#req-117">REQ-117</a>, <a href="./#req-119">REQ-119</a>,
   <a href="./#req-120">REQ-120</a>,
@@ -6180,13 +6051,11 @@ statuses that a citizen sees and revocation are in
 <a href="./#citizen-access">citizen access and revocation</a> and
 <a href="./#req-14">REQ-14</a>. These statuses are active (shown as
 "Actief"), expired (shown as "Verlopen"), and revoked.</p>
-<p>In the demo, the consent register sets an absolute valid-until moment
-when it records the consent. It writes that moment into the consent proof
-as both <code>valid_until</code> and the expiry time <code>exp</code>. The <abbr title="Policy Decision Point">PDP</abbr> checks it at
-every request. A consumer can use a consent again and again within its
-validity. Single use is not built
-(<a href="../../traceability/increments/#sl-01b">SL-01b</a> is blocked). Who sets the
-validity period is open again
+<p>The consent register sets an absolute valid-until moment when it records
+the consent. It writes that moment into the consent proof as both
+<code>valid_until</code> and the expiry time <code>exp</code>. The <abbr title="Policy Decision Point">PDP</abbr> checks it at every
+request. A consumer can use a consent again and again within its
+validity. Who sets the validity period is open
 (<a href="../../traceability/open-questions/#q-13">Q-13</a>).</p>
 <h3 id="req-19">REQ-19: A consent has a finite validity, and after that the <abbr title="Policy Decision Point">PDP</abbr> denies<a class="headerlink" href="#req-19" title="Permanent link">&para;</a></h3>
 <blockquote>
@@ -6198,38 +6067,45 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Within the validity</td>
-<td>allowed (code)</td>
+<td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Second request within the validity</td>
-<td>allowed (design FR-11 criterion 2, code: no reuse check)</td>
+<td>allowed (design FR-11 criterion 2)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>After the valid-until moment, within 30 s clock skew</td>
-<td>denied: <code>CONSENT_EXPIRED</code> (code)</td>
+<td>denied: <code>CONSENT_EXPIRED</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>More than 30 s after the valid-until moment</td>
-<td>denied: <code>CONSENT_TOKEN_EXPIRED</code> (code)</td>
+<td>denied: <code>CONSENT_TOKEN_EXPIRED</code></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Valid-until missing, or different from the expiry time of the proof</td>
-<td>denied: <code>CONSENT_CONTEXT_INVALID</code> (code)</td>
+<td>denied: <code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. FR-11 criteria 2 and 3, FR-17 criteria 1 and 4, and
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -6237,23 +6113,6 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
       "geldigheidsduur", "de registratie ondersteunt … verloop").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register (sets
   the moment) and the reference policy (checks it).</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/238">PR #238</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a>. Code and tests:<ul>
-<li>The moment is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L421-L424"><code>main.go#L421-L424</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L142"><code>consent_token.go#L142</code></a>.</li>
-<li>The check is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper.rego#L46-L48"><code>dvtp_helper.rego#L46-L48</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L124"><code>consent.rego#L124</code></a>.</li>
-<li>The tests are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L347-L358"><code>consent_test.rego#L347-L358</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L400-L402"><code>#L400-L402</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L76-L78"><code>dvt0001_test.rego#L76-L78</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-68">REQ-68</a>,
   <a href="./#req-117">REQ-117</a>,
   <a href="../../traceability/findings-closed/#f-04">F-04</a>,
@@ -6270,11 +6129,6 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
   does not demand it.</li>
 <li><a href="../../traceability/open-questions/#q-76">Q-76</a> asks whether the
   validity can differ for each source.</li>
-<li>In the demo, the consumer chooses the period with
-  <code>validity_seconds</code>. The default is one year, with no upper bound
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>
-  point 5,
-  <a href="https://github.com/ICTU/GBO-demo/issues/380">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#380</a>).</li>
 <li>Design choice: the expiry time of the proof is the valid-until
   moment, with 30 s clock skew. So expiry gives two reason codes,
   depending on the moment: <code>CONSENT_EXPIRED</code> within the skew, and
@@ -6291,13 +6145,6 @@ consent portal with a request that names who asks what. After the
 choice, the portal sends the citizen back to the consumer with the
 outcome. The requirements cover that request, the data that the portal
 takes from the registration instead of the request, and the return.</p>
-<p>In the demo, the consumer sends the context as query parameters: consumer
-<abbr title="Organisatie-identificatienummer">OIN</abbr>, scopes, purpose, and return address. The portal keeps the context in
-the browser session during the mock login. It refuses a scope that it
-cannot describe, and shows only the requested scopes. On success, the
-proof goes back in the URL fragment. On refusal, the return carries
-<code>status=denied</code>. In demo v0.9.0, the consent portal backend does not check
-the request (<a href="https://github.com/ICTU/GBO-demo/issues/427">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#427</a>).</p>
 <h3 id="req-37">REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address<a class="headerlink" href="#req-37" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>A request of a consumer for consent MUST name at least the consumer, the
@@ -6320,38 +6167,45 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Complete request, known data sets</td>
-<td>after the login, the consent screen with this context at once <em>(from code)</em></td>
+<td>after the login, the consent screen with this context at once</td>
 </tr>
 <tr>
+<td>2</td>
 <td>One of the mandatory items is missing</td>
-<td>refused: <code>INITIATION_INCOMPLETE</code>, no consent screen (demo: only the UI, the message no session, shown as "Geen sessie")</td>
+<td>refused: <code>INITIATION_INCOMPLETE</code>, no consent screen</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Unknown data set</td>
-<td>refused: <code>UNKNOWN_SCOPE</code>, no consent screen (demo: only the UI, the message unknown request, <a href="https://github.com/ICTU/GBO-demo/pull/435">PR #435</a>)</td>
+<td>refused: <code>UNKNOWN_SCOPE</code>, no consent screen</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Known data set that does not belong to the requested service, or is not recorded for this consumer</td>
-<td>refused: <code>SCOPE_NOT_REGISTERED</code>, no consent screen <em>(not built)</em></td>
+<td>refused: <code>SCOPE_NOT_REGISTERED</code>, no consent screen</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Request on behalf of a consumer through an integrator</td>
-<td>the request also names the integrator <em>(proposal from FR-12 criterion 2: not built)</em></td>
+<td>the request also names the integrator <em>(proposal from FR-12 criterion 2)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-12 criterion 2.</li>
@@ -6365,20 +6219,6 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <li><strong>Addressee</strong>: interface agreement: the initiation interface (koppelvlak) between
   consumer and consent facility. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI
   inside MijnOverheid, which shows no consent screen.</li>
-<li><strong>Evidence</strong>: partly, only in the UI. Code and tests:<ul>
-<li>The mandatory fields are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/hooks/useRedirectContext.ts#L29-L41"><code>useRedirectContext.ts#L29-L41</code></a>.</li>
-<li>The refusal is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L49-L75"><code>PortaalConsent.tsx#L49-L75</code></a>.</li>
-<li>A test of the unknown data set is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/tests/scopeGroups.test.mjs#L16"><code>scopeGroups.test.mjs#L16</code></a>.</li>
-<li>The consumer mocks build the request in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/dienstverlener-mock/src/lib/buildPortalUrl.ts#L69-L80"><code>buildPortalUrl.ts#L69-L80</code></a>.</li>
-<li>The backend checks nothing.
-  <a href="https://github.com/ICTU/GBO-demo/issues/427">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#427</a>
-  adds that check.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-10">REQ-10</a>, <a href="./#req-106">REQ-106</a>,
   <a href="#req-111">REQ-111</a>, <a href="./#req-121">REQ-121</a>,
   <a href="../../traceability/open-questions/#q-44">Q-44</a>,
@@ -6391,14 +6231,7 @@ registration (<a href="#req-111">REQ-111</a>).</p>
   survives the login at MijnOverheid is also open:
   <a href="../../traceability/open-questions/#q-60">Q-60</a>,
   <a href="../../traceability/open-questions/#q-61">Q-61</a> sub-questions 2 and 4.</li>
-<li>Name and purpose come from the registration (<a href="#req-111">REQ-111</a>).
-  The demo also demands them in the request.</li>
-<li>The demo knows the data sets from a fixed list in the UI
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/data/scopeGroups.ts#L35-L43"><code>scopeGroups.ts#L35-L43</code></a>)
-  and does not take them from the service catalog.</li>
-<li>In the demo, the service does not get into the consent. The register
-  receives the purpose as <code>use_case</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L82-L87"><code>PortaalConsent.tsx#L82-L87</code></a>).</li>
+<li>Name and purpose come from the registration (<a href="#req-111">REQ-111</a>).</li>
 <li><code>SCOPE_NOT_REGISTERED</code> is a reason of its own next to
   <code>UNKNOWN_SCOPE</code>. With it, the consumer can tell "this set does not
   exist" from "you are not allowed to ask this set for this service".</li>
@@ -6423,38 +6256,45 @@ differs from the registration.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Active consumer, registered return address</td>
 <td>consent screen, with name and purpose from the registration</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Name or purpose in the request differs from the registration</td>
 <td>refused: <code>INITIATION_MISMATCH</code></td>
 </tr>
 <tr>
+<td>3</td>
 <td>Consumer suspended or not admitted</td>
 <td>refused: <code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Consumer active, but not admitted for this service</td>
-<td>refused (no decision on the reason), no consent screen <em>(not built)</em></td>
+<td>refused (no decision on the reason), no consent screen</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Return address not registered for that consumer</td>
 <td>refused: <code>RETURN_URL_NOT_REGISTERED</code>, no return to that address</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-14 criterion 1, with its rationale (protection against open
@@ -6471,18 +6311,14 @@ differs from the registration.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.
   Management organization: the return addresses in the admission
   register.</li>
-<li><strong>Evidence</strong>: not built:
-  <a href="https://github.com/ICTU/GBO-demo/issues/427">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#427</a>. The
-  portal reads consumer, name, scope, and return address from the URL
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/hooks/useRedirectContext.ts#L29-L38"><code>useRedirectContext.ts#L29-L38</code></a>).
-  Only the frontend checks the address, against a fixed list of origins.</li>
 <li><strong>Related</strong>: <a href="#req-37">REQ-37</a>, <a href="../admission/#req-61">REQ-61</a>,
   <a href="../admission/#req-110">REQ-110</a>, <a href="./#req-117">REQ-117</a>,
   <a href="#req-119">REQ-119</a>, <a href="../../traceability/open-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-53">Q-53</a>,
   <a href="../../traceability/open-questions/#q-59">Q-59</a>,
   <a href="../../traceability/open-questions/#q-60">Q-60</a>,
-  <a href="../../traceability/open-questions/#q-69">Q-69</a>.</li>
+  <a href="../../traceability/open-questions/#q-69">Q-69</a>,
+  <a href="../../traceability/open-questions/#q-95">Q-95</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>With these checks, a forged request can lead only to a consent to
   the real consumer, with the right name. The return also goes only to
@@ -6516,54 +6352,56 @@ MUST NOT return the citizen.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The citizen gives consent</td>
 <td>back with the outcome success. The proof reaches the consumer as <a href="../../traceability/open-questions/#q-44">Q-44</a> decides</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen refuses</td>
-<td>back with the outcome refusal (demo: <code>status=denied</code>, code)</td>
+<td>back with the outcome refusal</td>
 </tr>
 <tr>
+<td>3</td>
 <td>The consent cannot be recorded (for example no value for a source, <a href="../pseudonymization/#req-82">REQ-82</a>, or the register does not answer)</td>
 <td>back with the outcome error, no consent</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Refused by <a href="./#req-118">REQ-118</a> (delegation)</td>
 <td>back with an outcome. Refusal or error: <a href="../../traceability/open-questions/#q-44">Q-44</a></td>
 </tr>
 <tr>
+<td>5</td>
 <td>Consumer or return address cannot be established (<a href="#req-111">REQ-111</a>)</td>
 <td>no return. What the citizen sees: no decision</td>
 </tr>
 <tr>
+<td>6</td>
 <td>The citizen closes the window or the session expires</td>
 <td>no return (<a href="../../traceability/open-questions/#q-43">Q-43</a>, <a href="../../traceability/open-questions/#q-44">Q-44</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. FR-14 criteria 2 and 3. Criterion 2 applies
   whatever the outcome is, success, refusal, or error ("ongeacht de uitkomst (succes, weigering of fout)").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside
   MijnOverheid and the consent portal backend. Interface agreement: the
   outcome values in the return.</li>
-<li><strong>Evidence</strong>: partly. A refusal returns with <code>status=denied</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L100-L106"><code>PortaalConsent.tsx#L100-L106</code></a>).
-  A success returns with the proof in the URL fragment
-  (<code>PortaalBevestiging.tsx</code>). The cancel button (shown as "Annuleren") does not return
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/PortaalConsent.tsx#L108"><code>PortaalConsent.tsx#L108</code></a>).
-  The return after an error is not checked.</li>
 <li><strong>Related</strong>: <a href="#req-37">REQ-37</a>, <a href="../pseudonymization/#req-82">REQ-82</a>,
   <a href="#req-111">REQ-111</a>, <a href="./#req-117">REQ-117</a>,
   <a href="./#req-118">REQ-118</a>, <a href="./#req-122">REQ-122</a>,
@@ -6592,12 +6430,14 @@ MUST NOT return the citizen.</p>
 (the consent portal: the portal UI inside MijnOverheid and the consent portal
 backend). The requirements for this split keep the <abbr title="Burgerservicenummer">BSN</abbr> out of the
 register, and fix where the citizen identity comes from.</p>
-<p>In the demo, the consent portal backend receives the <abbr title="Burgerservicenummer">BSN</abbr> from the
-validated portal token. It derives a reference to the citizen (an HMAC of
-the <abbr title="Burgerservicenummer">BSN</abbr>). On the first consent, it asks BSNk for values. It sends only the
-reference and the encrypted values to the register. The register stores
-the polymorphic values under the reference. It is open whether register
-and backend stay two systems, and which of them is the BSNk participant
+<p>The consent portal backend receives the <abbr title="Burgerservicenummer">BSN</abbr> from the validated portal
+token. The register knows the citizen under a reference (an HMAC of the
+<abbr title="Burgerservicenummer">BSN</abbr>) and stores the polymorphic values under it. It is open who derives
+that reference and who asks BSNk for values: the backend or the register.
+In one option, the backend does both and sends only the reference and the
+encrypted values to the register. The working assumption
+(<a href="../pseudonymization/#route-d">route D</a>) puts both in the register. It is
+also open whether register and backend stay two systems
 (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
 <a href="../../decisions/0040-route-d-citizen-recognition/">ADR 0040</a>, proposed).</p>
 <h3 id="req-23">REQ-23: The consent register gets no <abbr title="Burgerservicenummer">BSN</abbr>, not even temporarily<a class="headerlink" href="#req-23" title="Permanent link">&para;</a></h3>
@@ -6610,7 +6450,7 @@ stores, also temporarily while it handles a request.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -6626,20 +6466,6 @@ stores, also temporarily while it handles a request.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register, and
   the consent portal backend that calls it.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/148">PR #148</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>. Code and tests:<ul>
-<li>A test of the creation of a consent and of keeping the polymorphic
-  values is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L348"><code>portal_test.go#L348</code></a>.</li>
-<li>The adapter to the register has no method that takes a <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/register/register.go#L1-L10"><code>register.go#L1-L10</code></a>).</li>
-<li>The stored model has no <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L33-L46"><code>main.go#L33-L46</code></a>).</li>
-<li>Overview and revocation send only the reference or the consent ID
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/register/register.go#L60-L63"><code>register.go#L60-L63</code></a>).
-  There is no test of its own for that.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../pseudonymization/#req-20">REQ-20</a>,
   <a href="./#req-39">REQ-39</a>,
   <a href="../pseudonymization/#req-69">REQ-69</a>,
@@ -6651,8 +6477,8 @@ stores, also temporarily while it handles a request.</p>
   register keeps the polymorphic values of the first activation
   (<a href="../pseudonymization/#req-69">REQ-69</a>). It receives the encrypted
   values for each party only to sign the proof.</li>
-<li>It is open who makes the reference from the <abbr title="Burgerservicenummer">BSN</abbr>. The demo does it in
-  the backend. The working assumption
+<li>It is open who makes the reference from the <abbr title="Burgerservicenummer">BSN</abbr>: the backend or the
+  register. The working assumption
   (<a href="../pseudonymization/#route-d">route D</a>) puts it in the register.</li>
 <li>If the design follows the working assumption, or if register and
   backend become one system, this requirement does not apply in this
@@ -6675,26 +6501,30 @@ data and no consent options. It MUST also record or revoke nothing.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Assertion at the minimum level or higher</td>
 <td>identity accepted</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Assertion at a level lower than the minimum, or without a level</td>
-<td>refused (no decision on the reason). Nothing shown, recorded, or revoked <em>(proposal: not built)</em></td>
+<td>refused (no decision on the reason). Nothing shown, recorded, or revoked <em>(proposal)</em></td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-01 criterion 2 (at the minimum assurance level that the
@@ -6706,15 +6536,6 @@ data and no consent options. It MUST also record or revoke nothing.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/148">PR #148</a>. Code and tests:<ul>
-<li>The backend takes the <abbr title="Burgerservicenummer">BSN</abbr> from the validated token, and refuses a
-  request without one
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L138-L147"><code>portalhttp.go#L138-L147</code></a>).</li>
-<li>The creation of a consent sends a token and no <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/api/portalClient.ts#L20-L25"><code>portalClient.ts#L20-L25</code></a>).</li>
-<li>No automated test covers the refusal.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-38">REQ-38</a>,
   <a href="./#req-40">REQ-40</a>,
   <a href="./#req-107">REQ-107</a>, <a href="./#req-118">REQ-118</a>,
@@ -6722,10 +6543,6 @@ data and no consent options. It MUST also record or revoke nothing.</p>
   <a href="../../traceability/open-questions/#q-50">Q-50</a>,
   <a href="../../traceability/open-questions/#q-59">Q-59</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The demo simulates the login. With a mock login, the backend signs a
-  token with the <abbr title="Burgerservicenummer">BSN</abbr> itself and also validates it
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/auth.go#L12-L24"><code>auth.go#L12-L24</code></a>).
-  That says nothing about the assurance level.</li>
 <li>It is not known whether a token of the authentication service is
   available inside MijnOverheid. So the requirement prescribes no
   token. It prescribes only that the identity comes from the validated
@@ -6760,9 +6577,9 @@ requirements for this function cover these topics:</p>
 <li>revocation</li>
 <li>the notice about the rights of the citizen at the consumer</li>
 </ul>
-<p>In the demo, the consent portal backend derives the reference to the
-citizen (an HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>) from the validated portal token. The backend
-asks the register for the consents under that reference. It shows them as
+<p>The backend asks the register for the consents under the reference to
+the citizen (an HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>). Who derives that reference is open
+(<a href="../../traceability/open-questions/#q-49">Q-49</a>). It shows them as
 active, expired, or revoked. On a
 revocation, the backend checks ownership and asks the register to set the
 status to revoked. The record stays.</p>
@@ -6789,42 +6606,50 @@ denies.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Logged in, overview</td>
-<td>the own consents, each with the status active, expired, or revoked <em>(from code)</em></td>
+<td>the own consents, each with the status active, expired, or revoked</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Validity passed</td>
-<td>expired <em>(from code)</em></td>
+<td>expired</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Revoked, also if the validity passed later</td>
-<td>revoked <em>(from code)</em></td>
+<td>revoked</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Logged in, revoke an own active consent</td>
-<td>revoked <em>(from code)</em></td>
+<td>revoked</td>
 </tr>
 <tr>
+<td>5</td>
 <td>Detail of a consent</td>
-<td>for each set, the same data elements as on the consent screen, without values <em>(proposal: not built)</em></td>
+<td>for each set, the same data elements as on the consent screen, without values <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>6</td>
 <td>Not logged in, or invalid assertion</td>
-<td>refused, nothing shown or changed <em>(from code: HTTP 401)</em></td>
+<td>refused, nothing shown or changed</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>FR-20: the description (a chronological overview:
@@ -6841,19 +6666,6 @@ denies.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend. The
   portal UI inside MijnOverheid shows the result.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/148">PR #148</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>. Code and tests:<ul>
-<li>The routes are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L322-L357"><code>portalhttp.go#L322-L357</code></a>.</li>
-<li>The refusal without an assertion is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L138-L147"><code>#L138-L147</code></a>.
-  No test covers this refusal.</li>
-<li>The status is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/consent.go#L135-L146"><code>consent.go#L135-L146</code></a>,
-  tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L276"><code>portal_test.go#L276</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-24">REQ-24</a>, <a href="#req-40">REQ-40</a>,
   <a href="#req-108">REQ-108</a>, <a href="#req-109">REQ-109</a>,
   <a href="./#req-111">REQ-111</a>,
@@ -6875,12 +6687,8 @@ denies.</p>
 <li>The form of the link between the UI inside MijnOverheid and the
   backend is open:
   <a href="../../traceability/open-questions/#q-61">Q-61</a> sub-question 1.</li>
-<li>Design choice: the demo has no separate route for one consent. The UI
-  filters the overview.</li>
-<li>In the demo, the name of the consumer comes from a fixed list in the
-  UI
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/data/onderwerpMap.ts#L14-L21"><code>onderwerpMap.ts#L14-L21</code></a>).
-  As on the consent screen, the name must come from the registration.</li>
+<li>As on the consent screen, the name of the consumer comes from the
+  registration.</li>
 <li><a href="../../traceability/open-questions/#q-53">Q-53</a> asks whether the
   overview shows a consent of a suspended consumer differently from
   active.</li>
@@ -6900,30 +6708,35 @@ directly.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The consent portal backend creates, queries, or revokes</td>
 <td>allowed</td>
 </tr>
 <tr>
+<td>2</td>
 <td>The portal UI or the browser calls the register directly</td>
-<td>not reachable <em>(proposal, reachable in the demo)</em></td>
+<td>not reachable <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> of a source asks for the status</td>
-<td>only through the entry for the status (<a href="./#req-76">REQ-76</a>), no other actions <em>(from code)</em></td>
+<td>only through the entry for the status (<a href="./#req-76">REQ-76</a>), no other actions</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -6935,19 +6748,6 @@ directly.</p>
   (<a href="#req-40">REQ-40</a>).</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register and the
   deployment that it runs in.</li>
-<li><strong>Evidence</strong>: partly. Code and tests:<ul>
-<li>The UI talks only to the backend
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/nginx.conf#L7-L8"><code>nginx.conf#L7-L8</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/vite.config.ts#L12-L17"><code>vite.config.ts#L12-L17</code></a>).</li>
-<li>The status query has its own entry that serves nothing else
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go#L13-L26"><code>status.go#L13-L26</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>).</li>
-<li>Not enforced: the register publishes a host port, allows every
-  origin, and does not authenticate
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L718-L719"><code>docker-compose.yml#L718-L719</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L301-L305"><code>main.go#L301-L305</code></a>).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-23">REQ-23</a>, <a href="#req-40">REQ-40</a>,
   <a href="./#req-76">REQ-76</a>,
   <a href="../../traceability/open-questions/#q-49">Q-49</a>,
@@ -6961,8 +6761,7 @@ directly.</p>
   (<a href="../../traceability/open-questions/#q-49">Q-49</a>), this limit becomes
   a boundary inside that system.</li>
 <li>The public keys for the proof are public and are out of scope here.</li>
-<li>The register refuses an overview without a citizen reference
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L486-L502"><code>main.go#L486-L502</code></a>).
+<li>The register refuses an overview without a citizen reference.
   This limits an overview to one citizen, but the register does not
   check who asks.</li>
 </ul>
@@ -6984,34 +6783,40 @@ whether a consent exists.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Overview</td>
-<td>only the consents of this citizen <em>(from code)</em></td>
+<td>only the consents of this citizen</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Revoke an own consent</td>
-<td>revoked <em>(from code)</em></td>
+<td>revoked</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Revoke the consent of another citizen</td>
-<td>refused: <code>CONSENT_NOT_FOUND</code> (HTTP 404), consent unchanged (demo: 403 <code>consent_not_owned_by_caller</code>)</td>
+<td>refused: <code>CONSENT_NOT_FOUND</code> (HTTP 404), consent unchanged</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Revoke an unknown consent</td>
 <td>refused: <code>CONSENT_NOT_FOUND</code> (HTTP 404)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -7020,26 +6825,6 @@ whether a consent exists.</p>
   tightened: the citizen has access only to their own consents. Also
   FR-20 criterion 1 and FR-23.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.</li>
-<li><strong>Evidence</strong>: to build:
-  <a href="https://github.com/ICTU/GBO-demo/issues/602">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#602</a>. The
-  demo has this evidence:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/pull/238">PR #238</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>.</li>
-<li>The overview is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L249-L266"><code>portal.go#L249-L266</code></a>,
-  tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L327"><code>portal_test.go#L327</code></a>.</li>
-<li>The revocation is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L268-L293"><code>portal.go#L268-L293</code></a>,
-  tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L232"><code>portal_test.go#L232</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L250"><code>#L250</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L266"><code>#L266</code></a>.</li>
-<li>The refusal reason is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L167-L169"><code>portalhttp.go#L167-L169</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="./#req-24">REQ-24</a>, <a href="#req-38">REQ-38</a>,
   <a href="#req-39">REQ-39</a>, <a href="#req-109">REQ-109</a>,
   <a href="../../traceability/open-questions/#q-49">Q-49</a>,
@@ -7056,8 +6841,7 @@ whether a consent exists.</p>
 <li>The ownership check is in the backend, because the register does not
   see who calls. So the register must accept calls only from the
   backend (<a href="#req-39">REQ-39</a>).</li>
-<li>The demo has no route for one consent. If such a route comes, the
-  same check applies.</li>
+<li>A route for one consent needs the same check.</li>
 </ul>
 </li>
 </ul>
@@ -7071,34 +6855,40 @@ overview, and MUST NOT contain the <abbr title="Burgerservicenummer">BSN</abbr> 
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>A logged-in citizen exports</td>
 <td>a file with all consents of the overview (active, and recently expired or revoked): consumer, service, sets, valid until, and status</td>
 </tr>
 <tr>
+<td>2</td>
 <td>A citizen without consents</td>
 <td>empty export, no error</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Not logged in</td>
 <td>no export</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Content</td>
 <td>only consents of this citizen, no <abbr title="Burgerservicenummer">BSN</abbr>, and no name</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. FR-20 criterion 3, FR-01,
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">PSA S02</a>
@@ -7108,8 +6898,6 @@ overview, and MUST NOT contain the <abbr title="Burgerservicenummer">BSN</abbr> 
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside
   MijnOverheid, and the consent portal backend if it makes the export. The
   requirement does not fix where the export happens.</li>
-<li><strong>Evidence</strong>: not built. The demo has no export. The demo issue follows
-  after <a href="../../traceability/open-questions/#q-52">Q-52</a>.</li>
 <li><strong>Related</strong>: <a href="#req-40">REQ-40</a>,
   <a href="../../traceability/open-questions/#q-25">Q-25</a>,
   <a href="../../traceability/open-questions/#q-27">Q-27</a>,
@@ -7133,38 +6921,45 @@ the status or make a new registration then.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>Active</td>
 <td>button visible, revoked after the citizen approves</td>
 </tr>
 <tr>
+<td>2</td>
 <td>Retrieved (still valid)</td>
-<td>button visible, revoked after the citizen approves (to build after <a href="../../traceability/open-questions/#q-42">Q-42</a>)</td>
+<td>button visible, revoked after the citizen approves (waits for <a href="../../traceability/open-questions/#q-42">Q-42</a>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td>Expired</td>
 <td>no button. The backend refuses a direct request: <code>CONSENT_NOT_REVOCABLE</code>. The status stays expired</td>
 </tr>
 <tr>
+<td>4</td>
 <td>Already revoked</td>
 <td>no button. The backend refuses a direct request: <code>CONSENT_NOT_REVOCABLE</code>. No new registration</td>
 </tr>
 <tr>
+<td>5</td>
 <td>The consent of another citizen</td>
-<td>refused, as in demo v0.9.0 (<a href="#req-40">REQ-40</a>)</td>
+<td>refused (<a href="#req-40">REQ-40</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. FR-23 criterion 1, FR-24 criterion 1,
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -7174,14 +6969,6 @@ the status or make a new registration then.</p>
   the backend enforce the rule.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside MijnOverheid
   and the consent portal backend.</li>
-<li><strong>Evidence</strong>: partly. The backend check is in
-  <a href="https://github.com/ICTU/GBO-demo/issues/600">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#600</a>. The UI
-  shows the button only for the status <code>active</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/MijnToestemmingenDetail.tsx#L127"><code>MijnToestemmingenDetail.tsx#L127</code></a>).
-  The backend checks only ownership. It sets an expired or revoked consent
-  to <code>REVOKED</code> again, with a new <abbr title="Logboek Dataverwerkingen">LDV</abbr> record
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L269"><code>portal.go#L269</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282"><code>main.go#L282</code></a>).</li>
 <li><strong>Related</strong>: <a href="./#req-14">REQ-14</a>, <a href="#req-40">REQ-40</a>,
   <a href="../../traceability/findings/#f-97">F-97</a>,
   <a href="../../traceability/open-questions/#q-42">Q-42</a>.</li>
@@ -7205,34 +6992,40 @@ request of the consumer.</p>
 <table>
 <thead>
 <tr>
+<th>#</th>
 <th>Case</th>
 <th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1</td>
 <td>The citizen opens the detail view of a consent</td>
-<td>text about GDPR rights, with the contact details from the registration <em>(proposal: not built)</em></td>
+<td>text about GDPR rights, with the contact details from the registration <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>2</td>
 <td>The citizen revokes a consent</td>
-<td>the message after the revocation states that data already given stays with the consumer, with the contact details <em>(proposal: not built)</em></td>
+<td>the message after the revocation states that data already given stays with the consumer, with the contact details <em>(proposal)</em></td>
 </tr>
 <tr>
+<td>3</td>
 <td>No data fetched yet under the consent</td>
 <td>the notice still shows. The requirement does not depend on <a href="../../traceability/open-questions/#q-42">Q-42</a></td>
 </tr>
 <tr>
+<td>4</td>
 <td>Consumer without registered contact details</td>
 <td>does not occur for an admitted consumer: no admission without these details (<a href="../admission/#av-14">AV-14</a>)</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Verification</strong>: test</li>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. FR-25 criteria 1 and 2, FR-23, and FR-24
   (description: data already delivered falls under the GDPR responsibility
@@ -7243,7 +7036,6 @@ request of the consumer.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI inside
   MijnOverheid and the consent portal backend. The management organization
   records the contact details at admission.</li>
-<li><strong>Evidence</strong>: not built.</li>
 <li><strong>Related</strong>: <a href="./#req-14">REQ-14</a>, <a href="#req-38">REQ-38</a>,
   <a href="#req-109">REQ-109</a>, <a href="./#req-111">REQ-111</a>,
   <a href="./#req-122">REQ-122</a>, <a href="../admission/#av-14">AV-14</a>,
@@ -7268,15 +7060,6 @@ model, the table marks an open place.</p>
 which product. It is open whether the register and the consent portal
 backend (S01 and S02) are one system or two:
 <a href="../../traceability/open-questions/#q-49">Q-49</a>.</p>
-<p>State: November 2, 2026. Demo: the schema of the demo
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/postgres_store.go#L15-L60"><code>postgres_store.go#L15-L60</code></a>)
-covers the core. Where the schema deviates, the item says so. The compose
-default runs the register in memory.</p>
-<p>The PostgreSQL store is optional
-(<a href="../../traceability/increments/#sl-12">SL-12</a> is planned). With a
-persistent store, the register needs a fixed signing key
-(<code>CONSENT_SIGNING_KEY_PATH</code>), so that proofs stay valid after a restart
-(<a href="../../traceability/open-questions/#q-55">Q-55</a>).</p>
 <h3 id="citizen">Citizen<a class="headerlink" href="#citizen" title="Permanent link">&para;</a></h3>
 <p>The register keeps two data items about the citizen:</p>
 <table>
@@ -7358,22 +7141,9 @@ It signs those into the proof and forgets them
 </tr>
 </tbody>
 </table>
-<p>The demo deviates from this model in three places:</p>
-<ul>
-<li>Scopes are in the schema twice: as a flat list and as scope per source.
-  Production needs only the scope per source.</li>
-<li>The consumer chooses the validity period (<code>validity_seconds</code>). The
-  default is one year, and the citizen cannot change anything:
-  <a href="https://github.com/ICTU/GBO-demo/issues/380">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#380</a>.</li>
-<li>The purpose comes from the redirect of the consumer. The register
-  stores it as <code>use_case</code>, default <code>hypotheek</code>.</li>
-</ul>
 <h3 id="log-of-processings">Log of processings<a class="headerlink" href="#log-of-processings" title="Permanent link">&para;</a></h3>
 <p>Every change produces an <abbr title="Logboek Dataverwerkingen">LDV</abbr> record
-(<a href="../logging-audit/#req-72">REQ-72</a>). The demo writes that record
-through an outbox in the same transaction as the change. So there is no
-consent without a log record. That is a choice of the demo and is no
-requirement.</p>
+(<a href="../logging-audit/#req-72">REQ-72</a>).</p>
 <h3 id="open-places">Open places<a class="headerlink" href="#open-places" title="Permanent link">&para;</a></h3>
 <p>Open questions decide these places in the model:</p>
 <table>
@@ -7397,7 +7167,7 @@ requirement.</p>
 </tr>
 <tr>
 <td>Validity per source</td>
-<td>One valid-until for each consent, as in demo v0.9.0, or a valid-until for each source within the consent.</td>
+<td>One valid-until for each consent, or a valid-until for each source within the consent.</td>
 <td><a href="../../traceability/open-questions/#q-76">Q-76</a></td>
 </tr>
 <tr>

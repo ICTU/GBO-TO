@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -2046,10 +2046,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#demo-mock-and-production-bsnk" class="md-nav__link">
+  <a href="#bsnk-properties" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Demo mock and production BSNk
+        BSNk properties
       
     </span>
   </a>
@@ -4301,62 +4301,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4682,13 +4626,13 @@ proof that carries the values, see <a href="../consent/">Consent</a>.</p>
 <tr>
 <td>Placeholder</td>
 <td><code>consent:identity</code> or <code>consent:pseudonym</code>: the name of the subject in a consent-based query</td>
-<td>Fixed values (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L43-L53"><code>lib.rego#L43-L53</code></a>)</td>
+<td>Fixed values</td>
 <td>The consumer query and the <abbr title="Policy Decision Point">PDP</abbr> input. The source gateway replaces it</td>
 </tr>
 <tr>
 <td><code>subject_ref</code></td>
 <td>HMAC of the <abbr title="Burgerservicenummer">BSN</abbr> with the secret, versioned key of the portal</td>
-<td>Portal backend (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go#L38-L42"><code>subjectref.go#L38-L42</code></a>)</td>
+<td>Portal backend</td>
 <td>Portal backend and register: the key to the consents of the citizen</td>
 </tr>
 <tr>
@@ -4700,9 +4644,8 @@ proof that carries the values, see <a href="../consent/">Consent</a>.</p>
 </tbody>
 </table>
 <p><abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> belong to the portal. <abbr title="Encrypted identity">VI</abbr> and <abbr title="Encrypted pseudonym">VP</abbr> belong to their recipient. No
-other party can read them. In the demo, every party can read them because
-the mock does not encrypt. For more information, see
-<a href="#demo-mock-and-production-bsnk">Demo mock and production BSNk</a>.</p>
+other party can read them. For more information, see
+<a href="#bsnk-properties">BSNk properties</a>.</p>
 <h2 id="where-each-identifier-lives">Where each identifier lives<a class="headerlink" href="#where-each-identifier-lives" title="Permanent link">&para;</a></h2>
 <div class="mermaid">flowchart LR
     subgraph PORTAL[Consent portal backend]
@@ -4761,32 +4704,26 @@ the mock does not encrypt. For more information, see
 <p>BSNk transforms values only while the citizen is logged in
 (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). A query comes
 later. As a result, the portal makes every value that a source needs while
-the citizen gives consent
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L119-L192"><code>portal.go#L119-L192</code></a>).
+the citizen gives consent.
 The portal does these steps:</p>
 <ol>
 <li>It derives <code>subject_ref</code> from the <abbr title="Burgerservicenummer">BSN</abbr>.</li>
 <li>It looks up <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> under <code>subject_ref</code> in the register. At the first
    consent of this citizen, it activates the <abbr title="Burgerservicenummer">BSN</abbr> once at BSNk and stores <abbr title="Polymorphic identity">PI</abbr>
-   and <abbr title="Polymorphic pseudonym">PP</abbr> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L296-L314"><code>portal.go#L296-L314</code></a>).</li>
+   and <abbr title="Polymorphic pseudonym">PP</abbr>.</li>
 <li>It reads the <abbr title="Burgerservicenummer">BSN</abbr> authorization list from a copy. The copy is at most
    <code>BSN_AUTHORISATION_LIST_MAX_AGE</code> old (default 1 hour).</li>
 <li>It transforms <abbr title="Polymorphic pseudonym">PP</abbr> to a <abbr title="Encrypted pseudonym">VP</abbr> for every source. It transforms <abbr title="Polymorphic identity">PI</abbr> to a <abbr title="Encrypted identity">VI</abbr> for
-   every source on the list
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L197-L224"><code>portal.go#L197-L224</code></a>).
+   every source on the list.
    Each BSNk request names at most four parties
-   (<a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>,
-   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go#L102-L115"><code>bsnk.go#L102-L115</code></a>).</li>
+   (<a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>).</li>
 <li>It sends the values to the register. The register signs them into the
    proof and does not store them.</li>
 </ol>
 <p>For each source, the portal must know the <abbr title="Organisatie-identificatienummer">OIN</abbr>, the key version, and the <abbr title="Burgerservicenummer">BSN</abbr>
-authorization (<a href="../../requirements/pseudonymization/#req-82">REQ-82</a>). In
-the demo, this is configuration: <code>CONSENT_SOURCES=&lt;OIN&gt;@&lt;key set version&gt;</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L1005"><code>docker-compose.yml#L1005</code></a>).
-If no source is configured, the portal gives no consent. A service
-catalogue that carries these facts is not built
-(<a href="https://github.com/ICTU/GBO-demo/issues/382">#382</a>).</p>
+authorization (<a href="../../requirements/pseudonymization/#req-82">REQ-82</a>).
+If no source is known, the portal gives no consent. Which catalogue
+carries these facts is open.</p>
 <p>The portal makes all
 values at consent, so the proof freezes. For more information, see
 <a href="../consent/#the-proof-freezes-at-consent">Consent</a>
@@ -4812,11 +4749,10 @@ For the other routes, see
 <p>Route D has these open points:</p>
 <ul>
 <li>Are the register and the portal backend one BSNk participant
-  (<a href="../../traceability/open-questions/#q-49">Q-49</a>)? In the demo, the
-  backend activates and the register stores.</li>
+  (<a href="../../traceability/open-questions/#q-49">Q-49</a>)?</li>
 <li>A changed HMAC key gives every citizen a different reference. Then the
-  service does not show older consents. Migration is not built
-  (<a href="../../traceability/open-questions/#q-56">Q-56</a>).</li>
+  service does not show older consents. How existing records migrate is
+  open (<a href="../../traceability/open-questions/#q-56">Q-56</a>).</li>
 <li>The protection of the stored <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> is open
   (<a href="../../traceability/open-questions/#q-57">Q-57</a>). Retention is also open
   (<a href="../../traceability/open-questions/#q-63">Q-63</a>).</li>
@@ -4827,8 +4763,7 @@ government:</p>
 <ol>
 <li>Portal backend, at login: the backend derives <code>subject_ref</code>. At the
    first consent, it sends the <abbr title="Burgerservicenummer">BSN</abbr> to BSNk. After that step, no component
-   holds a <abbr title="Burgerservicenummer">BSN</abbr>, because the draft consent has no field for one
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L116-L118"><code>portal.go#L116-L118</code></a>).
+   holds a <abbr title="Burgerservicenummer">BSN</abbr>, because the draft consent has no field for one.
    It is open how the backend inside MijnOverheid gets the verified
    identity (<a href="../../traceability/open-questions/#q-50">Q-50</a>).</li>
 <li>BSNk, at activation: BSNk records every activation in its
@@ -4837,8 +4772,7 @@ government:</p>
    own <abbr title="Organisatie-identificatienummer">OIN</abbr> from the proof. The decryption component of the source reads the
    value with the keys of the source. The gateway accepts the result only
    if the value names the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source as recipient
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L213-L251"><code>substitution.go#L213-L251</code></a>,
-   <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>). Then the gateway
+   (<a href="../../requirements/pseudonymization/#req-80">REQ-80</a>). Then the gateway
    replaces the placeholder. BSNk is not in the query path
    (<a href="../../requirements/pseudonymization/#req-21">REQ-21</a>).</li>
 </ol>
@@ -4852,24 +4786,17 @@ The gateway reads no grant property. The value for the requested form can
 be missing, for example no <abbr title="Encrypted identity">VI</abbr> for a source that is not on the list. In that
 case, the gateway does not forward the request.</p>
 <h3 id="network-isolation-is-the-control">Network isolation is the control<a class="headerlink" href="#network-isolation-is-the-control" title="Permanent link">&para;</a></h3>
-<p>The gateway does not verify the proof again
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L105-L107"><code>substitution.go#L105-L107</code></a>).
+<p>The gateway does not verify the proof again.
 A second check adds nothing, because a consumer holds real proofs. The
 rule "after the decision" holds only while the Inway is the only component
 that reaches the gateway
 (<a href="../../requirements/pseudonymization/#req-81">REQ-81</a>,
 <a href="../../traceability/findings/#f-79">F-79</a>).</p>
-<p>In the demo, the gateways publish no port. They are on two networks only:</p>
-<ul>
-<li><code>source-gateways</code>, shared with the source Inways.</li>
-<li><code>sources</code>, shared with the source services, the decryption component,
-  and the logbooks
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L829-L836"><code>docker-compose.yml#L829-L836</code></a>).</li>
-</ul>
-<p>No consumer is on either network. Outside Docker Compose, this isolation
-needs a Kubernetes NetworkPolicy or an equivalent control. The Helm chart
-in demo v0.9.0 has no NetworkPolicy. A nonce that binds a value to one
-consent, as a second line, is not built. For the zones, see
+<p>The gateways publish no port. Only the source Inways share a zone with
+them. The source services, the decryption component, and the logbooks
+share a second zone. No consumer is in either zone.</p>
+<p>A Kubernetes deployment needs a NetworkPolicy or an equivalent. A nonce that binds a
+value to one consent is open. For the zones, see
 <a href="../../deployment/">Deployment</a>.</p>
 <h2 id="subject-binding">Subject binding<a class="headerlink" href="#subject-binding" title="Permanent link">&para;</a></h2>
 <p>Under a consent, the <abbr title="Policy Decision Point">PDP</abbr> does not compare identifiers. The query names the
@@ -4895,8 +4822,7 @@ Subject binding has these consequences:</p>
 This has three effects:</p>
 <ul>
 <li>Logging: the consumer logbook names the data subject by the consent ID,
-  with subject type <code>consent-id</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/logbook/logbook.go#L20-L22"><code>logbook.go#L20-L22</code></a>).
+  with subject type <code>consent-id</code>.
   In the logbook, one citizen with two consents is two data subjects. It is
   open whether this fits <abbr title="Logboek Dataverwerkingen">LDV</abbr> (<a href="../../traceability/open-questions/#q-27">Q-27</a>).</li>
 <li>Access requests: a citizen can ask the consumer what it processed. The
@@ -4904,106 +4830,74 @@ This has three effects:</p>
 <li>Recognition: through <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, the consumer cannot tell that two consents are
   from the same person. This is data minimization, and a design choice.</li>
 </ul>
-<p>With its own <abbr title="Encrypted pseudonym">VP</abbr>, the consumer has a pseudonym to log under. This option is
-in the design and not built
-(<a href="https://github.com/ICTU/GBO-demo/issues/478">#478</a>,
-<a href="../../traceability/open-questions/#q-01">Q-01</a>). A source API that answers
-on a pseudonym is also not built. No demo rule accepts
-<code>consent:pseudonym</code> (<a href="https://github.com/ICTU/GBO-demo/issues/474">#474</a>).</p>
+<p>With its own <abbr title="Encrypted pseudonym">VP</abbr>, the consumer has a pseudonym to log under. Whether the
+consumer gets its own <abbr title="Encrypted pseudonym">VP</abbr> is open
+(<a href="../../traceability/open-questions/#q-01">Q-01</a>). Until a decision, the
+consumer gets none. A source API that answers on a pseudonym is open too.</p>
 <h2 id="exception-the-bsn-in-the-eudi-and-asi-routes">Exception: the <abbr title="Burgerservicenummer">BSN</abbr> in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes<a class="headerlink" href="#exception-the-bsn-in-the-eudi-and-asi-routes" title="Permanent link">&para;</a></h2>
 <p>The EUDI adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> put the plain <abbr title="Burgerservicenummer">BSN</abbr> from the <abbr title="Person Identification Data">PID</abbr> or the token
 into the query variables. As a result, the <abbr title="Burgerservicenummer">BSN</abbr> is in the <abbr title="Policy Decision Point">PDP</abbr> input and in
-both decision logs: the <abbr title="Authorization Decision Log">ADL</abbr> and the console log
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L273"><code>source_metadata.go#L273</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94"><code>source.go#L94</code></a>).
+both decision logs: the <abbr title="Authorization Decision Log">ADL</abbr> and the console log.
 The <abbr title="Policy Decision Point">PDP</abbr> does not call BSNk. This is a known violation of
-<a href="../../requirements/logging-audit/#req-60">REQ-60</a>. The demo accepts it
-until <a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a> decides between
-masking and "transform first"
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L588-L602">CHANGELOG</a>).</p>
+<a href="../../requirements/logging-audit/#req-60">REQ-60</a>. The choice between
+masking and keeping identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input is open.</p>
 <p>The proposed decision keeps identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input and uses
 masking only as a second line
 (<a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, proposed).
 Earlier, masking in the policy engine had no effect
 (<a href="../../traceability/findings/#f-54">F-54</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> records never hold a <abbr title="Burgerservicenummer">BSN</abbr>,
 because the logbook refuses one (<a href="../logging/">Logging</a>).</p>
-<h2 id="demo-mock-and-production-bsnk">Demo mock and production BSNk<a class="headerlink" href="#demo-mock-and-production-bsnk" title="Permanent link">&para;</a></h2>
-<p>The demo uses <code>bsnk-mock</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bsnk-mock/README.md">README</a>).
-The mock follows the BSNk interface (<code>/v2/activate</code>, <code>/v2/transform</code>,
-<code>/v2/bsn-authorisation-list</code>, and more), but as JSON instead of SOAP. The
-mock enforces these rules:</p>
-<ul>
-<li>Only the requester can use the <abbr title="Polymorphic identity">PI</abbr>.</li>
-<li>The <abbr title="Burgerservicenummer">BSN</abbr> authorization list applies.</li>
-<li>A request names at most four parties.</li>
-<li>The mock reads values per key version.</li>
-</ul>
-<p>The mock and production BSNk differ in these properties:</p>
+<h2 id="bsnk-properties">BSNk properties<a class="headerlink" href="#bsnk-properties" title="Permanent link">&para;</a></h2>
+<p>BSNk has these properties:</p>
 <table>
 <thead>
 <tr>
 <th>Property</th>
-<th>Demo</th>
-<th>Production</th>
+<th>BSNk</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Encryption</td>
-<td>None: any party that holds a <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Encrypted identity">VI</abbr> can read the <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td>Encrypted values, unlinkable between parties</td>
 </tr>
 <tr>
 <td>Values</td>
-<td>Stable by default. Random with <code>RANDOMIZE_VALUES=true</code>, as real BSNk</td>
 <td>Different at every request</td>
 </tr>
 <tr>
 <td>Interface</td>
-<td>JSON over HTTP</td>
 <td>SOAP with PKIoverheid (<a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a>)</td>
 </tr>
 <tr>
 <td>Who can activate</td>
-<td>Not checked: the mock takes the requester from the request</td>
 <td>Only a recognized participant (<a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../traceability/findings/#f-75">F-75</a>, <a href="../../traceability/open-questions/#q-26">Q-26</a>)</td>
 </tr>
 <tr>
 <td>Activation input</td>
-<td>The <abbr title="Burgerservicenummer">BSN</abbr>. The mock does not check it against a population register</td>
 <td>The <abbr title="Burgerservicenummer">BSN</abbr> and check data (<a href="../../requirements/pseudonymization/#bsnk-02">BSNK-02</a>)</td>
 </tr>
 <tr>
 <td>Recipient keys</td>
-<td>Demo keys in the gateway image</td>
-<td>Per recipient through an Access Service or Key Requester (<a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="https://github.com/ICTU/GBO-demo/issues/467">#467</a>)</td>
+<td>Per recipient through an Access Service or Key Requester (<a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>)</td>
 </tr>
 <tr>
 <td>Key versions</td>
-<td>The mock accepts any key set version</td>
 <td>A value belongs to one key version. The source keeps older keys while proofs for them are valid (<a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/admission/#av-09">AV-09</a>)</td>
 </tr>
 <tr>
 <td>Decryption component</td>
-<td>One, shared by the three demo sources, which also share one <abbr title="Organisatie-identificatienummer">OIN</abbr></td>
 <td>One per source, each with its own <abbr title="Organisatie-identificatienummer">OIN</abbr> (<a href="../../requirements/pseudonymization/#bsnk-07">BSNK-07</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>The same image, started with <code>DECRYPTION_COMPONENT_ONLY=true</code>, is the
-decryption component of the sources
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L773-L786"><code>docker-compose.yml#L773-L786</code></a>).
-The mock does not encrypt and the sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr>. As a result, the
-demo does not show unlinkability between parties. For the certificates and
-keys per party at onboarding, see
+<p>For the certificates and keys per party at onboarding, see
 <a href="../../requirements/pseudonymization/#onboarding-keys">BSNk preconditions</a>.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-81">REQ-81</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-02">BSNK-02</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-07">BSNK-07</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/pseudonymization/#bsnk-10">BSNK-10</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-30">F-30</a> (resolved in demo), <a href="../../traceability/findings/#f-54">F-54</a> (open), <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-79">F-79</a> (open), <a href="../../traceability/findings/#f-98">F-98</a> (open)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-30">F-30</a> (closed), <a href="../../traceability/findings/#f-54">F-54</a> (open), <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-79">F-79</a> (open), <a href="../../traceability/findings/#f-98">F-98</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-27">Q-27</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-57">Q-57</a> (open), <a href="../../traceability/open-questions/#q-63">Q-63</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-02">SL-02</a> (done), <a href="../../traceability/increments/#sl-22">SL-22</a> (done), <a href="../../traceability/increments/#sl-29">SL-29</a> (done), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

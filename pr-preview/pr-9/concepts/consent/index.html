@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4351,62 +4351,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4708,34 +4652,28 @@ defines the consent proof in five points:</p>
 <thead>
 <tr>
 <th>Role</th>
-<th>Component in the demo</th>
 <th>Does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Consent portal (S02)</td>
-<td><code>toestemmingsportaal-frontend</code>, consent portal backend</td>
 <td>Shows the request, logs the citizen in, makes the values per source at BSNk, and lets the citizen view and revoke consents</td>
 </tr>
 <tr>
 <td>Consent register (S01)</td>
-<td><code>consent-register</code></td>
 <td>Stores the consent record, signs the proof, and answers the status over <abbr title="Federated Service Connectivity">FSC</abbr></td>
 </tr>
 <tr>
 <td>Consumer</td>
-<td><code>dienstverlener-backend</code></td>
 <td>Starts the request, receives the proof, and sends it unchanged with every query</td>
 </tr>
 <tr>
 <td><abbr title="Policy Decision Point">PDP</abbr> of the source</td>
-<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr>, <code>consent.rego</code></td>
 <td>Verifies the proof and gets the status at every request</td>
 </tr>
 <tr>
 <td>Source gateway</td>
-<td><code>bron-sidecar</code></td>
 <td>After the allow, decrypts its own value from the proof</td>
 </tr>
 </tbody>
@@ -4758,7 +4696,7 @@ requirements on the roles, see
     class Revoked,Expired stop</div>
 <p>The register stores the status <code>ACTIVE</code> or <code>REVOKED</code>. The status Expired
 follows from <code>valid_until</code>. The citizen overview shows Active, Expired,
-and Revoked. Demo v0.9.0 does not build a "retrieved" status. Two points
+and Revoked. Two points
 are open: when a consent counts as retrieved, and how the register learns
 this (<a href="../../traceability/open-questions/#q-42">Q-42</a>). The FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> texts
 name the statuses with different words
@@ -4772,8 +4710,7 @@ cannot describe. For the record model, see
 <a href="../../requirements/consent/#consent-register">consent register</a>.</p>
 <h2 id="the-consent-proof">The consent proof<a class="headerlink" href="#the-consent-proof" title="Permanent link">&para;</a></h2>
 <p>When the citizen gives consent, the consent register signs a JWT with
-these parts
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L130-L152"><code>consent_token.go#L130-L152</code></a>):</p>
+these parts:</p>
 <table>
 <thead>
 <tr>
@@ -4796,7 +4733,7 @@ these parts
 </tr>
 <tr>
 <td><code>dienstverlener_oin</code></td>
-<td>The represented party. In the demo, this field holds the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>)</td>
+<td>The represented party. Whether this field can hold the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID is open (<a href="../../traceability/open-questions/#q-68">Q-68</a>)</td>
 </tr>
 <tr>
 <td><code>valid_until</code>, <code>exp</code></td>
@@ -4816,14 +4753,12 @@ these parts
 (<a href="../../requirements/pseudonymization/#req-20">REQ-20</a>). Only the source
 that a value in <code>encrypted_subject</code> was made for can read that value
 (<a href="../../requirements/pseudonymization/#req-80">REQ-80</a>). The register
-refuses a proof without a pseudonym for every party
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L45-L64"><code>consent_token.go#L45-L64</code></a>).
+refuses a proof without a pseudonym for every party.
 The <abbr title="Policy Decision Point">PDP</abbr> denies such a proof too, with <code>CONSENT_CONTEXT_INVALID</code>. For how
 the values are made, see <a href="../pseudonymization/">Pseudonymization</a>.</p>
 <p>The portal returns the proof to the consumer in the URL fragment of the
 return redirect. The consumer frontend removes the proof from the visible
-URL at once
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/consent-flow.md#L130-L133"><code>consent-flow.md#L130-L133</code></a>).
+URL at once.
 The question of what the return redirect gives back is partly answered
 (<a href="../../traceability/open-questions/#q-44">Q-44</a>).</p>
 <p>The consumer sends the proof unchanged in <code>X-GBO-Consent-Token</code>
@@ -4848,21 +4783,18 @@ in the proof, every registered integrator of that consumer can use the
 proof.</p>
 <h3 id="bearer-token">Bearer token<a class="headerlink" href="#bearer-token" title="Permanent link">&para;</a></h3>
 <p>The proof is a bearer token. The actor binding stops use by another
-consumer. It does not stop replay by the same consumer
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/consent-flow.md#L268-L273"><code>consent-flow.md#L268-L273</code></a>).
+consumer. It does not stop replay by the same consumer.
 Production needs a shorter validity and proof-of-possession binding to the
 <abbr title="Federated Service Connectivity">FSC</abbr> identity (<a href="../../risks/">Risks</a>).</p>
 <p>The location and the rotation of the signing key are open
 (<a href="../../traceability/open-questions/#q-55">Q-55</a>). If the register uses a
 persistent store, it needs a fixed signing key
-(<code>CONSENT_SIGNING_KEY_PATH</code>). Then proofs stay valid after a restart
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L84-L86"><code>main.go#L84-L86</code></a>).</p>
+(<code>CONSENT_SIGNING_KEY_PATH</code>). Then proofs stay valid after a restart.</p>
 <h2 id="verification-and-status">Verification and status<a class="headerlink" href="#verification-and-status" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> of the source decides only on a consent that it checked itself
 (<a href="../../requirements/consent/#req-68">REQ-68</a>). It establishes the origin,
 the binding, and the status at evaluation time. The policy does this work.
-The request mapper has no part in it
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego"><code>consent.rego</code></a>).
+The request mapper has no part in it.
 The policy verifies the proof and gets the status in this sequence:</p>
 <div class="mermaid">sequenceDiagram
     box rgb(220,252,231) GBO Basis
@@ -4890,30 +4822,26 @@ The policy verifies the proof and gets the status in this sequence:</p>
 <li>Keys: the policy gets the JWKS directly from the register. It caches
   the JWKS for 300 seconds and fetches it again on an unknown <code>kid</code>, so a
   new key works at once. No stale-key fallback exists, because the
-  register that serves the keys also answers the status
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L70-L90"><code>consent.rego#L70-L90</code></a>).</li>
+  register that serves the keys also answers the status.</li>
 <li>Claims: the policy verifies type, issuer, audience, required claims,
   <code>nbf</code>, <code>iat</code>, and <code>valid_until == exp</code>, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
-  forged token never reaches the register
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L169-L186"><code>consent.rego#L169-L186</code></a>).</li>
+  forged token never reaches the register.</li>
 <li>Status: the policy gets the status for each evaluation, with no cache,
   a 2-second timeout, and <code>raise_error: false</code>. The call carries
-  <code>traceparent</code> and <code>Fsc-Transaction-Id</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L200"><code>consent.rego#L190-L200</code></a>).
+  <code>traceparent</code> and <code>Fsc-Transaction-Id</code>.
   It goes over <abbr title="Federated Service Connectivity">FSC</abbr>, from the Outway of the <abbr title="Policy Decision Point">PDP</abbr> (peer <code>…0800</code>) to the
   Inway of the register (peer <code>…0700</code>, <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>).</li>
 </ul>
 <p>The register serves the status on its own listener. This listener serves
-nothing else
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go#L13-L26"><code>status.go#L13-L26</code></a>).
+nothing else.
 A lookup without an <abbr title="Federated Service Connectivity">FSC</abbr> peer gets 401. The register logs each lookup as a
 processing, with the calling peer as processor
 (<a href="../../requirements/consent/#req-76">REQ-76</a>).</p>
 <p>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the register signs a contract only for the peer of the
 <abbr title="Policy Decision Point">PDP</abbr>. Still, any connected peer can get the status of a consent if it holds
-the consent ID. Demo v0.9.0 does not restrict lookups to the <abbr title="Policy Decision Point">PDP</abbr> of the
-source that the consent is for.</p>
+the consent ID. Only the <abbr title="Policy Decision Point">PDP</abbr> of a source of that service gets the
+status (<a href="../../decisions/0032-consent-proof/">ADR-0032</a>).</p>
 <p>Each failure has its own reason code. For the table of codes, see
 <a href="../authorization/#consent-verification-in-policy">Authorization</a>.</p>
 <h3 id="freshness-is-asymmetric-on-purpose">Freshness is asymmetric on purpose<a class="headerlink" href="#freshness-is-asymmetric-on-purpose" title="Permanent link">&para;</a></h3>
@@ -4966,13 +4894,6 @@ the validity:</p>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> checks both values. Within 30 seconds after <code>valid_until</code>, it
   denies with <code>CONSENT_EXPIRED</code>. After that, the token check denies first,
   with <code>CONSENT_TOKEN_EXPIRED</code>.</li>
-<li>In the demo, the consumer chooses the period with <code>validity_seconds</code>.
-  The default is one year, with no upper bound
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L48-L51"><code>main.go#L48-L51</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L421-L424"><code>main.go#L421-L424</code></a>).
-  The citizen cannot change the period
-  (<a href="../../traceability/findings-closed/#f-11">F-11</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/380">#380</a>).</li>
 </ul>
 <p>Since November 2, 2026, the question of who sets the validity period is
 open again (<a href="../../traceability/open-questions/#q-13">Q-13</a>). Under FR-11,
@@ -4987,12 +4908,10 @@ is one validity per consent.</p>
 (<a href="../../requirements/consent/#req-38">REQ-38</a>). Before it revokes a
 consent, the portal backend derives the reference of the citizen. It then
 checks that the consent belongs to that citizen
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L268-L293"><code>portal.go#L268-L293</code></a>,
-<a href="../../requirements/consent/#req-40">REQ-40</a>). Viewing and revoking
+(<a href="../../requirements/consent/#req-40">REQ-40</a>). Viewing and revoking
 need no BSNk call.</p>
 <p>The register sets the status to <code>REVOKED</code> and keeps the record. It writes
-the processing record in the same transaction
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L585-L596"><code>main.go#L585-L596</code></a>).
+the processing record in the same transaction.
 For the next request on that proof, the status is <code>REVOKED</code>, and the <abbr title="Policy Decision Point">PDP</abbr>
 denies with <code>CONSENT_WITHDRAWN</code>
 (<a href="../../requirements/consent/#req-14">REQ-14</a>). Another active consent of
@@ -5011,13 +4930,11 @@ the same citizen cannot take its place, because the <abbr title="Policy Decision
 <p>Within its validity, a consumer can use a consent again
 (<a href="../../requirements/consent/#req-19">REQ-19</a>). The design
 removed single use (<a href="../../traceability/answered-questions/#q-04">Q-04</a>,
-answered, after FR-11). The demo has no reuse check. The status machine
-of <a href="../../traceability/increments/#sl-01b">SL-01b</a> waits for the
+answered, after FR-11). A reuse check waits for the
 "retrieved" status (<a href="../../traceability/open-questions/#q-42">Q-42</a>).</p>
 <p>The LVG pilot uses repeated use. The Installatie Register keeps the proof.
 It sends a new request at every installer access, under one consent.
-Revocation stops this use
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/lvg-ir.md#L59-L61"><code>lvg-ir.md#L59-L61</code></a>).</p>
+Revocation stops this use.</p>
 <h2 id="the-proof-freezes-at-consent">The proof freezes at consent<a class="headerlink" href="#the-proof-freezes-at-consent" title="Permanent link">&para;</a></h2>
 <p>BSNk transforms only while the citizen is logged in
 (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). So all values
@@ -5098,14 +5015,14 @@ the same tags. The tags are in order of sensitivity:</p>
 <tr>
 <td><abbr title="Encrypted identity">VI</abbr> (encrypted identity)</td>
 <td>Value that BSNk makes for one party and key version. That party decrypts it to the <abbr title="Burgerservicenummer">BSN</abbr>. Only for a party on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list</td>
-<td>high at the recipient, unreadable for others (readable in the demo: the mock does not encrypt)</td>
+<td>high at the recipient, unreadable for others</td>
 <td>Only inside the proof. The source gateway takes its own value after the allow</td>
 </tr>
 <tr>
 <td><abbr title="Encrypted pseudonym">VP</abbr> (encrypted pseudonym)</td>
 <td>Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one</td>
-<td>medium at the recipient, unreadable for others (readable in the demo)</td>
-<td>Only inside the proof. Demo v0.9.0 does not build a <abbr title="Encrypted pseudonym">VP</abbr> for the consumer (<a href="https://github.com/ICTU/GBO-demo/issues/478">#478</a>)</td>
+<td>medium at the recipient, unreadable for others</td>
+<td>Only inside the proof. A <abbr title="Encrypted pseudonym">VP</abbr> for the consumer is open (<a href="../../traceability/open-questions/#q-01">Q-01</a>). Until a decision, the consumer gets none</td>
 </tr>
 <tr>
 <td>placeholder</td>
@@ -5159,8 +5076,7 @@ the same tags. The tags are in order of sensitivity:</p>
 <ul>
 <li>Requirements: <a href="../../requirements/consent/#req-10">REQ-10</a>, <a href="../../requirements/consent/#req-12">REQ-12</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-38">REQ-38</a>, <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/consent/#req-107">REQ-107</a>, <a href="../../requirements/consent/#req-109">REQ-109</a>, <a href="../../requirements/consent/#req-117">REQ-117</a>, <a href="../../requirements/consent/#req-118">REQ-118</a>, <a href="../../requirements/consent/#req-120">REQ-120</a>, <a href="../../requirements/admission/#av-05">AV-05</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-11">F-11</a> (closed), <a href="../../traceability/findings/#f-19">F-19</a> (open), <a href="../../traceability/findings-closed/#f-61">F-61</a> (closed), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings/#f-97">F-97</a> (open)</li>
-<li>Open questions: <a href="../../traceability/answered-questions/#q-04">Q-04</a> (answered), <a href="../../traceability/answered-questions/#q-05">Q-05</a> (answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-42">Q-42</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/open-questions/#q-44">Q-44</a> (partly answered), <a href="../../traceability/open-questions/#q-45">Q-45</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-48">Q-48</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-54">Q-54</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-59">Q-59</a> (open), <a href="../../traceability/open-questions/#q-61">Q-61</a> (open), <a href="../../traceability/open-questions/#q-62">Q-62</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-73">Q-73</a> (open), <a href="../../traceability/open-questions/#q-76">Q-76</a> (open), <a href="../../traceability/open-questions/#q-77">Q-77</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-01a">SL-01a</a> (done), <a href="../../traceability/increments/#sl-01b">SL-01b</a> (blocked), <a href="../../traceability/increments/#sl-11">SL-11</a> (done), <a href="../../traceability/increments/#sl-47">SL-47</a> (done), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
+<li>Open questions: <a href="../../traceability/answered-questions/#q-04">Q-04</a> (answered), <a href="../../traceability/answered-questions/#q-05">Q-05</a> (answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-42">Q-42</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/open-questions/#q-44">Q-44</a> (partly answered), <a href="../../traceability/open-questions/#q-45">Q-45</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-48">Q-48</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-54">Q-54</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-59">Q-59</a> (open), <a href="../../traceability/open-questions/#q-61">Q-61</a> (open), <a href="../../traceability/open-questions/#q-62">Q-62</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-73">Q-73</a> (open), <a href="../../traceability/open-questions/#q-76">Q-76</a> (open), <a href="../../traceability/open-questions/#q-77">Q-77</a> (open), <a href="../../traceability/open-questions/#q-95">Q-95</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

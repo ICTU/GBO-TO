@@ -1467,10 +1467,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-demo-v090-does" class="md-nav__link">
+  <a href="#an-oots-request-without-evidence-of-its-own" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What demo v0.9.0 does
+        An OOTS request without evidence of its own
       
     </span>
   </a>
@@ -1848,7 +1848,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4262,62 +4262,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4596,8 +4540,7 @@ procedure under the Single Digital Gateway Regulation. The Basisinrichting <abbr
 transport and the interaction with the citizen. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> adds an <abbr title="Once-Only Technical System">OOTS</abbr> adapter
 in front of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis, so the bronhouder sees a normal <abbr title="Federated Service Connectivity">FSC</abbr> request. This
 is interaction pattern B of the
-<a href="https://ictu.github.io/GBO-GO/main/#patroon-b-grensoverschrijdend-verzoek-via-oots">Globaal Ontwerp</a>.
-The channel is design only: it is not built in demo v0.9.0.</p>
+<a href="https://ictu.github.io/GBO-GO/main/#patroon-b-grensoverschrijdend-verzoek-via-oots">Globaal Ontwerp</a>.</p>
 <p><a href="../">Overview</a> › <abbr title="Once-Only Technical System">OOTS</abbr> channel</p>
 <h2 id="inside-the-channel">Inside the channel<a class="headerlink" href="#inside-the-channel" title="Permanent link">&para;</a></h2>
 <div class="mermaid">flowchart LR
@@ -4614,8 +4557,8 @@ The channel is design only: it is not built in demo v0.9.0.</p>
   end
   subgraph oa["GBO OOTS adapter"]
     direction TB
-    pa("Protocol adapter&lt;br/&gt;&lt;i&gt;design only&lt;/i&gt;")
-    map("Semantic mapping&lt;br/&gt;to SDG-EDM, optional&lt;br/&gt;&lt;i&gt;design only&lt;/i&gt;")
+    pa("Protocol adapter")
+    map("Semantic mapping&lt;br/&gt;to SDG-EDM, optional&lt;br/&gt;&lt;i&gt;undecided&lt;/i&gt;")
   end
   subgraph basis["GBO Basis, at each source"]
     direction LR
@@ -4642,19 +4585,20 @@ The channel is design only: it is not built in demo v0.9.0.</p>
 
   class burger,api source
   class ca,cs,ap,oov ext
-  class pa,map planned
+  class pa eudi
+  class map planned
   class pdp,gw basis
   class pa,map,pdp,gw zoom
   style eu fill:#F4F5F7,stroke:#D1D5DB
   style bi fill:#F4F5F7,stroke:#D1D5DB
-  style oa fill:#FFFFFF,stroke:#EA580C,stroke-dasharray:6 4
+  style oa fill:#F4F5F7,stroke:#EA580C
   style basis fill:#F4F5F7,stroke:#16A34A
   click pa "../../runtime/design-level/#sdg-oots" "SDG-OOTS scenario"
   click map "../../decisions/0024-canonical-semantic-models/" "Canonical semantic models"
   click pdp "../gbo-basis/authorization/" "Authorization"
-  click gw "../gbo-basis/source-access/" "Generic source access"</div>
-<p class="caption"><em>Figure 1: The <abbr title="Once-Only Technical System">OOTS</abbr> channel. Dashed: design only (not built in demo
-v0.9.0). Grey: parties outside <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.</em></p>
+  click gw "../gbo-basis/source-access/" "Source access"</div>
+<p class="caption"><em>Figure 1: The <abbr title="Once-Only Technical System">OOTS</abbr> channel. Dashed: no accepted decision. Grey: parties
+outside <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.</em></p>
 <p>The channel has these parts:</p>
 <table>
 <thead>
@@ -4697,7 +4641,7 @@ steps stay with the Basisinrichting <abbr title="Once-Only Technical System">OOT
     participant EU as EU authority
     participant OV as Basisinrichting OOTS
   end
-  box rgb(255,237,213) GBO OOTS adapter (design only)
+  box rgb(255,237,213) GBO OOTS adapter
     participant OA as OOTS adapter
   end
   box rgb(220,252,231) GBO Basis at the source
@@ -4722,7 +4666,7 @@ steps stay with the Basisinrichting <abbr title="Once-Only Technical System">OOT
   B-&gt;&gt;OV: choose what to share
   OV-&gt;&gt;EU: evidence response (eDelivery AS4)</div>
 <p class="caption"><em>Figure 2: One <abbr title="Once-Only Technical System">OOTS</abbr> evidence request, after GO pattern B. The runtime
-page <a href="../../runtime/design-level/#sdg-oots">Design-level scenarios</a> has
+page <a href="../../runtime/design-level/#sdg-oots">Outline scenarios</a> has
 every hop.</em></p>
 <p><abbr title="Once-Only Technical System">OOTS</abbr>-V sends the data only after the citizen agrees. The member states
 use eDelivery, AS4, ebMS and RegRep. <abbr title="Once-Only Technical System">OOTS</abbr>-EDM specifies the request and
@@ -4760,7 +4704,7 @@ in different places:</p>
   classDef zoom stroke-width:3px
 
   class as4,g1 ext
-  class g2,a1 planned
+  class g2,a1 eudi
   class g3,a3 basis
   style go fill:#F4F5F7,stroke:#D1D5DB
   style adr fill:#F4F5F7,stroke:#D1D5DB</div>
@@ -4796,7 +4740,7 @@ part of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis and ad
 <tr>
 <td>Source gateway</td>
 <td>Without a consent proof, the gateway passes the query on unchanged</td>
-<td>Built for other channels</td>
+<td>Design, shared with the other channels</td>
 </tr>
 <tr>
 <td>Source configuration</td>
@@ -4806,7 +4750,7 @@ part of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis and ad
 <tr>
 <td>Records</td>
 <td><abbr title="Authorization Decision Log">ADL</abbr>, <abbr title="Logboek Dataverwerkingen">LDV</abbr> and the <abbr title="Federated Service Connectivity">FSC</abbr> txlog record the request like any other request</td>
-<td>Built for other channels</td>
+<td>Design, shared with the other channels</td>
 </tr>
 </tbody>
 </table>
@@ -4822,10 +4766,9 @@ decision makes the GraphQL schema of the source profile that canonical model
 <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> then derives the <abbr title="Once-Only Technical System">OOTS</abbr>-EDM evidence-type mappings from it. No central
 canonical model exists. Bronhouders and domains own their models
 (<a href="../../traceability/answered-questions/#q-11">Q-11</a>).</p>
-<h2 id="what-demo-v090-does">What demo v0.9.0 does<a class="headerlink" href="#what-demo-v090-does" title="Permanent link">&para;</a></h2>
-<p>The demo does not touch <abbr title="Once-Only Technical System">OOTS</abbr>. It has no adapter, no access point and no
-rule for <abbr title="Once-Only Technical System">OOTS</abbr>. The following figure shows what happens if a peer sends an
-<abbr title="Once-Only Technical System">OOTS</abbr>-like request today:</p>
+<h2 id="an-oots-request-without-evidence-of-its-own">An <abbr title="Once-Only Technical System">OOTS</abbr> request without evidence of its own<a class="headerlink" href="#an-oots-request-without-evidence-of-its-own" title="Permanent link">&para;</a></h2>
+<p>No rule covers <abbr title="Once-Only Technical System">OOTS</abbr>. The following figure shows what happens if a peer
+sends an <abbr title="Once-Only Technical System">OOTS</abbr>-like request under the current rules:</p>
 <div class="mermaid">flowchart LR
   r(["Request from an&lt;br/&gt;adapter peer"])
   q{"Consent proof&lt;br/&gt;in the request?"}
@@ -4846,13 +4789,13 @@ rule for <abbr title="Once-Only Technical System">OOTS</abbr>. The following fig
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class r planned
+  class r ext
   class q,a basis
   class p eudi
   class d dvtp
   class a zoom
   click a "../gbo-basis/authorization/#regime-from-evidence" "Regime from evidence"</div>
-<p class="caption"><em>Figure 4: An <abbr title="Once-Only Technical System">OOTS</abbr> request in demo v0.9.0 ends in a deny.</em></p>
+<p class="caption"><em>Figure 4: Without evidence of its own, an <abbr title="Once-Only Technical System">OOTS</abbr> request ends in a deny.</em></p>
 <p>The request carries no consent proof, so it enters the <abbr title="Person Identification Data">PID</abbr> regime. The
 <abbr title="Person Identification Data">PID</abbr> rules admit only named callers, and an <abbr title="Once-Only Technical System">OOTS</abbr> adapter is not one of
 them. The regime follows from the evidence in the request
@@ -4861,14 +4804,13 @@ its own, an <abbr title="Once-Only Technical System">OOTS</abbr> request cannot 
 <a href="../../risks/#r2">R2</a> tracks the missing bridge.</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
 <p>The TO design follows pattern B in the main line. It differs in the
-edge, and the demo has no part of it:</p>
+edge:</p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Globaal Ontwerp</th>
 <th>TO design</th>
-<th>Demo v0.9.0</th>
 </tr>
 </thead>
 <tbody>
@@ -4876,25 +4818,21 @@ edge, and the demo has no part of it:</p>
 <td>AS4 access point</td>
 <td>In the Basisinrichting <abbr title="Once-Only Technical System">OOTS</abbr></td>
 <td>Domibus at the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> edge (<a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>)</td>
-<td>None</td>
 </tr>
 <tr>
 <td>Protocol translation to GraphQL</td>
 <td>A translator in the Basisinrichting <abbr title="Once-Only Technical System">OOTS</abbr>. <abbr title="Once-Only Technical System">OOTS</abbr>-V must also support GraphQL</td>
 <td>The <abbr title="Federated Service Connectivity">FSC</abbr> translator of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> adapter</td>
-<td>None</td>
 </tr>
 <tr>
 <td>Semantic mapping</td>
 <td>An optional <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> facility, configured by the bronhouder</td>
 <td>An <abbr title="Once-Only Technical System">OOTS</abbr>-EDM adapter, based on the canonical model per source (<a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a>)</td>
-<td>None</td>
 </tr>
 <tr>
 <td>Basis for the request</td>
 <td>Policy checks a basis other than consent</td>
-<td>A legal-basis path in the <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> style, needed and not built</td>
-<td>No rule: the <abbr title="Policy Decision Point">PDP</abbr> denies</td>
+<td>A legal-basis path in the <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> style, needed and open (<a href="../../risks/#r2">R2</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -4923,7 +4861,6 @@ edge, and the demo has no part of it:</p>
 <li>Findings: <a href="../../traceability/findings/#f-70">F-70</a> (open)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-11">Q-11</a> (answered),
   <a href="../../traceability/open-questions/#q-79">Q-79</a> (open)</li>
-<li>Demo increments: none</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

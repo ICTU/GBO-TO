@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4281,62 +4281,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4628,21 +4572,11 @@
 
 <h1 id="adr-0037-authentic-source-interface-as-an-oauth-front-door-per-etsi-ts-119-478-clause-61">ADR-0037: Authentic Source Interface as an OAuth front door per ETSI TS 119 478 clause 6.1<a class="headerlink" href="#adr-0037-authentic-source-interface-as-an-oauth-front-door-per-etsi-ts-119-478-clause-61" title="Permanent link">&para;</a></h1>
 <ul>
-<li>Status: accepted (demo grade)</li>
+<li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
 <li>Satisfies: eIDAS <a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">article 45e</a>, Implementing Regulation (EU) <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a> article 9, Implementing Regulation (EU) <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj">2026/1735</a> Annex IV, <a href="https://ictu.github.io/GBO-GO/main/#verificatie-en-retrievedienst-voor-qtsps-asi-provider">GO: verification and retrieval service for QTSPs</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte">S11</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a></li>
 <li>Supersedes: <a href="../0029-authentic-source-interface/">ADR-0029</a></li>
-<li>Deliberation: <a href="../../traceability/increments/#sl-28">SL-28</a>, <a href="../../traceability/findings/#f-80">F-80</a>, <a href="../../traceability/findings/#f-87">F-87</a>, and demo epic <a href="https://github.com/ICTU/GBO-demo/issues/336">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#336</a></li>
-<li>Implemented in:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-provider">services/asi-provider</a>: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-authorization-server">services/asi-authorization-server</a> and <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-wallet-verifier">services/asi-wallet-verifier</a>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/asi-discovery-stub">services/asi-discovery-stub</a>: a stub.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/qtsp-reference">services/qtsp-reference</a>: the reference client.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001.rego">asi0001.rego</a>: the rule.</li>
-<li>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> <abbr title="Federated Service Connectivity">FSC</abbr> peer in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1664-L1669">fsc-infra/docker-compose.yml#L1664-L1669</a>.</li>
-<li>The <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml">conformance matrix</a> and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/asi-route.md">docs/asi-route.md</a>.</li>
-</ul>
-</li>
+<li>Deliberation: <a href="../../traceability/findings/#f-80">F-80</a>, <a href="../../traceability/findings/#f-87">F-87</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>Article 45e of eIDAS lets a qualified trust service provider (<abbr title="Qualified Trust Service Provider">QTSP</abbr>)
@@ -4657,8 +4591,8 @@ must be sealed (article 9(4)). The regulations do not designate clause
 design of the authorization part is a national choice
 (<a href="../../traceability/findings/#f-80">F-80</a>).</p>
 <p>The reference architecture placed the interface "in front of" the <abbr title="Federated Service Connectivity">FSC</abbr>
-and <abbr title="Policy Enforcement Point">PEP</abbr>-<abbr title="Policy Decision Point">PDP</abbr> chain (<a href="../0029-authentic-source-interface/">ADR-0029</a>). The
-demo showed that this placement is not correct. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> is an EU party
+and <abbr title="Policy Enforcement Point">PEP</abbr>-<abbr title="Policy Decision Point">PDP</abbr> chain (<a href="../0029-authentic-source-interface/">ADR-0029</a>). A
+prototype showed that this placement is not correct. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> is an EU party
 with an access certificate and a register entitlement. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> has no <abbr title="Federated Service Connectivity">FSC</abbr>
 peer, no <abbr title="Organisatie-identificatienummer">OIN</abbr>, and no PKIoverheid certificate
 (<a href="../../traceability/findings/#f-87">F-87</a>). <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> needs two parts:</p>
@@ -4767,19 +4701,14 @@ works as follows:</p>
 <li>EUDI issuance does not replace retrieve, because the <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the
   <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not.</li>
 <li><abbr title="Qualified Trust Service Provider">QTSP</abbr> admission depends on a register and on access certificates that
-  do not exist on November 2, 2026. The demo uses a register file and
-  test certificates (<a href="../../traceability/findings/#f-85">F-85</a>).</li>
+  do not exist on November 2, 2026
+  (<a href="../../traceability/findings/#f-85">F-85</a>).</li>
 <li>If a <abbr title="Qualified Trust Service Provider">QTSP</abbr> needs attributes of two sources, it authorizes twice
   (<a href="../0038-asi-data-service-per-source/">ADR-0038</a>).</li>
-<li>The conformance matrix of v0.9.0 has 55 passed, 4 stub, 21 not
-  applicable, and 1 failing. The failing item is
-  REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-10-01: fuzzy matching asks for the value, and the
-  <abbr title="Authentic Source Interface Provider">ASIP</abbr> returns none (<a href="../../traceability/findings/#f-92">F-92</a>,
+<li>REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-10-01 conflicts with the design: fuzzy matching asks
+  for the value, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> returns none
+  (<a href="../../traceability/findings/#f-92">F-92</a>,
   <a href="../../traceability/open-questions/#q-29">Q-29</a>).</li>
-<li>The route runs locally only.
-  <a href="https://github.com/ICTU/GBO-demo/issues/594">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#594</a>
-  tracks a deployment to the simulation environment with an external
-  <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</li>
 </ul>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <p>The decision considered four other options:</p>
@@ -4793,7 +4722,7 @@ works as follows:</p>
 <li>Admit the <abbr title="Qualified Trust Service Provider">QTSP</abbr> in the <abbr title="Policy Decision Point">PDP</abbr> of the source (a Trusted List check as a
   rule). Not chosen. The <abbr title="Policy Decision Point">PDP</abbr> sees only the <abbr title="Federated Service Connectivity">FSC</abbr> actor. Admission belongs
   where the token is issued.</li>
-<li>Offer clause 6.2 (ISO 15000) as well. Not in demo v0.9.0:
+<li>Offer clause 6.2 (ISO 15000) as well.
   <a href="../../traceability/open-questions/#q-64">Q-64</a> holds this point open.</li>
 </ul>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
@@ -4803,12 +4732,9 @@ works as follows:</p>
 profile open and conflicts with FAPI 2.0 on PAR and RS256
 (<a href="../../traceability/findings/#f-84">F-84</a>,
 <a href="../../traceability/standards-feedback/#e8">E8</a>).</p>
-<p>The demo uses
-<code>private_key_jwt</code> and <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>. It has no mTLS client authentication, no
-PAR, and no refresh tokens. The authorization server signs with ES256.
-The <abbr title="Authentic Source Interface Provider">ASIP</abbr> also accepts RS256, because RFC 9068 requires it.
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md">security-considerations.md</a>
-lists the demo choices.</p>
+<p>A prototype used <code>private_key_jwt</code> and <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>, without mTLS client
+authentication, PAR, or refresh tokens. The authorization server signed
+with ES256. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> also accepts RS256, because RFC 9068 requires it.</p>
 <p>These points of the profile are open:</p>
 <ul>
 <li>The authorization response has no <code>iss</code> (RFC 9207). A <abbr title="Qualified Trust Service Provider">QTSP</abbr> that uses
@@ -4825,8 +4751,8 @@ lists the demo choices.</p>
 </ul>
 <h3 id="citizen-identification-at-the-authorization-server">Citizen identification at the authorization server<a class="headerlink" href="#citizen-identification-at-the-authorization-server" title="Permanent link">&para;</a></h3>
 <p>Citizen identification is open
-(<a href="../../traceability/open-questions/#q-36">Q-36</a>). The demo accepts two
-means:</p>
+(<a href="../../traceability/open-questions/#q-36">Q-36</a>). A prototype accepted
+two means:</p>
 <ul>
 <li>The NL Wallet over <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr>, through the nl-wallet
   <code>verification_server</code>. It asks only the <abbr title="Person Identification Data">PID</abbr> attributes of its
@@ -4834,7 +4760,7 @@ means:</p>
   (<a href="../../requirements/asi/#req-102">REQ-102</a>). The trusted <abbr title="Person Identification Data">PID</abbr> issuers
   are a fixed list, and not a trusted list. The verifier accepts a <abbr title="Person Identification Data">PID</abbr>
   with an undetermined revocation status.</li>
-<li>A DigiD mock (stub). DigiD supplies only the <abbr title="Burgerservicenummer">BSN</abbr>
+<li>DigiD. DigiD supplies only the <abbr title="Burgerservicenummer">BSN</abbr>
   (<a href="../../traceability/findings/#f-88">F-88</a>).</li>
 </ul>
 <p>These related points are open:</p>
@@ -4843,15 +4769,12 @@ means:</p>
   makes it mandatory (<a href="../../traceability/findings/#f-94">F-94</a>).</li>
 <li>The <abbr title="Burgerservicenummer">BSN</abbr> is in plain text in the token, so the <abbr title="Qualified Trust Service Provider">QTSP</abbr> can read it
   (<a href="../../traceability/findings/#f-86">F-86</a>,
-  <a href="../../traceability/standards-feedback/#e7">E7</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/595">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#595</a>).</li>
+  <a href="../../traceability/standards-feedback/#e7">E7</a>).</li>
 <li>Nothing links the citizen who logs in at the <abbr title="Qualified Trust Service Provider">QTSP</abbr> to the citizen who
   logs in at the authorization server
   (<a href="../../traceability/findings/#f-93">F-93</a>,
   <a href="../../traceability/open-questions/#q-40">Q-40</a>,
   <a href="../../traceability/standards-feedback/#e6">E6</a>).</li>
-<li>The same-device wallet login did not run on a phone in demo v0.9.0
-  (<a href="https://github.com/ICTU/GBO-demo/issues/596">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#596</a>).</li>
 <li><a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-05</a>
   decides which means are recognized at the correct assurance level.</li>
 </ul>
@@ -4929,7 +4852,6 @@ means:</p>
   <a href="../../traceability/standards-feedback/#e8">E8</a>,
   <a href="../../traceability/standards-feedback/#e9">E9</a>,
   <a href="../../traceability/standards-feedback/#e10">E10</a></li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-28">SL-28</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
