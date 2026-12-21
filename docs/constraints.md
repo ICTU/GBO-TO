@@ -179,7 +179,9 @@ policy language ([R16](risks.md#r16)).
   [F-81](traceability/findings.md#f-81) (open),
   [F-86](traceability/findings.md#f-86) (open),
   [F-97](traceability/findings.md#f-97) (open),
-  [F-98](traceability/findings.md#f-98) (open)
+  [F-98](traceability/findings.md#f-98) (open),
+  [F-111](traceability/findings.md#f-111) (open),
+  [F-112](traceability/findings.md#f-112) (open)
 - Open questions: [Q-26](traceability/open-questions.md#q-26) (open),
   [Q-28](traceability/open-questions.md#q-28) (open),
   [Q-49](traceability/open-questions.md#q-49) (open)

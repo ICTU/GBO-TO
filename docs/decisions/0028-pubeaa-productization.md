@@ -113,8 +113,10 @@ These points are open:
   [AV-13](../requirements/admission.md#av-13)
 - Findings: [F-66](../traceability/findings-closed.md#f-66) (closed),
   [F-81](../traceability/findings.md#f-81) (open),
-  [F-82](../traceability/findings.md#f-82) (open)
+  [F-82](../traceability/findings.md#f-82) (open),
+  [F-108](../traceability/findings.md#f-108) (open)
 - Open questions: [Q-17](../traceability/open-questions.md#q-17),
   [Q-28](../traceability/open-questions.md#q-28),
   [Q-30](../traceability/open-questions.md#q-30),
-  [Q-75](../traceability/open-questions.md#q-75)
+  [Q-75](../traceability/open-questions.md#q-75),
+  [Q-98](../traceability/open-questions.md#q-98)

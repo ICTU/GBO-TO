@@ -199,7 +199,10 @@ The following points are open:
   [F-59](../traceability/findings-closed.md#f-59) (closed),
   [F-68](../traceability/findings.md#f-68) (open),
   [F-71](../traceability/findings.md#f-71) (open),
-  [F-74](../traceability/findings.md#f-74) (open)
+  [F-74](../traceability/findings.md#f-74) (open),
+  [F-105](../traceability/findings.md#f-105) (open),
+  [F-106](../traceability/findings.md#f-106) (open)
 - Open questions: [Q-17](../traceability/open-questions.md#q-17),
   [Q-19](../traceability/answered-questions.md#q-19),
-  [Q-38](../traceability/open-questions.md#q-38)
+  [Q-38](../traceability/open-questions.md#q-38),
+  [Q-99](../traceability/open-questions.md#q-99)
