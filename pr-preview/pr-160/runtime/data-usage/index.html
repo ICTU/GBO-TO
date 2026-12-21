@@ -4687,8 +4687,11 @@ portal (toestemmingsportaal). In production, the portal runs inside
 MijnOverheid (<a href="../../traceability/open-questions/#q-59">Q-59</a>).</p>
 <p>The component has four parts:</p>
 <ul>
-<li>The source gateway, which registers each delivery and writes the
-  delivery record.</li>
+<li>The source gateway. It already has the decryption component read the
+  subject after the allow decision
+  (<a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>). In this
+  component, it also registers each delivery and writes the delivery
+  record.</li>
 <li>A delivery logbook, with the <abbr title="Logboek Dataverwerkingen">LDV</abbr> write interface and the <abbr title="Logboek Dataverwerkingen">LDV</abbr> read
   extension. The source does not have to connect its own logbook to the
   gateway.</li>

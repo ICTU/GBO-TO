@@ -5674,7 +5674,12 @@ trace ID.</p>
 <li><strong>Notes</strong>:<ul>
 <li><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> offers the source gateway as a reference implementation
   (<a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/bron-sidecar/main.go#L170-L240"><code>bron-sidecar/main.go#L170-L240</code></a>).
-  A bronhouder can also build the same behavior itself.</li>
+  The gateway already has the decryption component read the
+  subject after the allow decision
+  (<a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>).
+  For this requirement, it also registers each delivery and writes
+  the delivery record. A bronhouder can also build the same
+  behavior itself.</li>
 <li>What a bronhouder does when it cannot register or record a
   delivery is open (<a href="../../traceability/open-questions/#q-86">Q-86</a>).
   What counts as a delivery is open
