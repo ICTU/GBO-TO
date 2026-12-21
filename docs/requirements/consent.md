@@ -446,6 +446,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-12](../traceability/answered-questions.md#q-12),
       [Q-46](../traceability/open-questions.md#q-46),
       [Q-68](../traceability/open-questions.md#q-68),
+      [Q-94](../traceability/open-questions.md#q-94),
       [ADR 0034](../decisions/0034-integrator-delegation.md).
     - **Notes**:
         - The represented party is the FSC delegator. If there is no
@@ -960,7 +961,8 @@ error, the return carries `error=access_denied` or `error=server_error`.
       [Q-53](../traceability/open-questions.md#q-53),
       [Q-59](../traceability/open-questions.md#q-59),
       [Q-60](../traceability/answered-questions.md#q-60),
-      [Q-69](../traceability/open-questions.md#q-69).
+      [Q-69](../traceability/open-questions.md#q-69),
+      [Q-95](../traceability/open-questions.md#q-95).
     - **Notes**:
         - With these checks, a forged request can lead only to a consent to
           the real consumer, with the right name. The return also goes only to
