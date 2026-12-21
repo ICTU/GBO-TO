@@ -5863,7 +5863,8 @@ name any.</p>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.</li>
 <li><strong>Related</strong>: <a href="#req-88">REQ-88</a>, <a href="#req-89">REQ-89</a>, <a href="#req-90">REQ-90</a>,
   <a href="#req-95">REQ-95</a>, <a href="#req-102">REQ-102</a>, <a href="#req-103">REQ-103</a>,
-  <a href="../../traceability/open-questions/#q-36">Q-36</a>.</li>
+  <a href="../../traceability/open-questions/#q-36">Q-36</a>,
+  <a href="../../traceability/findings/#f-99">F-99</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The page has other texts: why, what the <abbr title="Qualified Trust Service Provider">QTSP</abbr> learns, only this
   request, and where the citizen logs in. These texts are not a
@@ -5871,7 +5872,10 @@ name any.</p>
 <li>The NL Wallet shows the authorization server and not the <abbr title="Qualified Trust Service Provider">QTSP</abbr>,
   because a fixed reader certificate cannot carry a name for each
   <abbr title="Qualified Trust Service Provider">QTSP</abbr>. The page and the purpose in that certificate explain the
-  relation (<a href="#req-102">REQ-102</a>).</li>
+  relation (<a href="#req-102">REQ-102</a>). Wallets validate the registration
+  certificate only from August 11, 2028. Until then, the citizen does
+  not always see that purpose, and the page explains the relation on
+  its own (<a href="../../traceability/findings/#f-99">F-99</a>).</li>
 <li>The chosen safeguard is that the server does not start without a
   source name. The data services and source names come from the
   source descriptions.</li>
@@ -6834,8 +6838,6 @@ fragment.</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
