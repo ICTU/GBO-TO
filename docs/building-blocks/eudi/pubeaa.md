@@ -279,9 +279,9 @@ error path:
 - A missing or incomplete certificate set blocks only that source
   ([REQ-58](../../requirements/eudi-issuance.md#req-58)).
 
-The offer list is an exception to the isolation per source. If one source
-is past its grace period, `/eudi-offers.json` answers 503 for every source. For all
-triggers, see [Error paths](../../runtime/eudi-issuance.md#error-paths).
+The offer list leaves out a source past its grace period. The other sources
+stay in the list ([REQ-66](../../requirements/sources-identity.md#req-66)). For
+all triggers, see [Error paths](../../runtime/eudi-issuance.md#error-paths).
 
 ## The callback gap
 
@@ -480,6 +480,10 @@ The main open points in the PuB-EAA provider are these:
 - A wallet can offer more holder keys than the batch size. It is open
   whether the issuer then refuses, caps, or issues one copy per key
   ([Q-89](../../traceability/open-questions.md#q-89)).
+- To re-issue without the citizen, the facility keeps only the sealed
+  source request. A legal assessment of the kept identifier and its
+  retention period is still open
+  ([Q-93](../../traceability/open-questions.md#q-93)).
 
 ## Traceability
 
@@ -505,4 +509,5 @@ The main open points in the PuB-EAA provider are these:
   [Q-30](../../traceability/open-questions.md#q-30) (open),
   [Q-83](../../traceability/open-questions.md#q-83) (open),
   [Q-84](../../traceability/open-questions.md#q-84) (open),
-  [Q-89](../../traceability/open-questions.md#q-89) (open)
+  [Q-89](../../traceability/open-questions.md#q-89) (open),
+  [Q-93](../../traceability/open-questions.md#q-93) (partly answered)
