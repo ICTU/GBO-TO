@@ -442,6 +442,10 @@ Seven points are open:
   ([Q-17](../traceability/open-questions.md#q-17)).
 - Scale: how many sources the ASIP must connect, and how fast, is open
   ([Q-38](../traceability/open-questions.md#q-38), sub-question 1).
+- Owner: the EUDI adapter onboards sources, also for the ASIP. Which
+  component onboards sources for all channels, and who manages their
+  lifecycle, is open
+  ([Q-80](../traceability/open-questions.md#q-80)).
 
 ## Traceability
 
@@ -473,6 +477,7 @@ Seven points are open:
   [Q-19](../traceability/answered-questions.md#q-19) (answered),
   [Q-31](../traceability/open-questions.md#q-31) (open),
   [Q-38](../traceability/open-questions.md#q-38) (partly answered),
+  [Q-80](../traceability/open-questions.md#q-80) (open),
   [Q-99](../traceability/open-questions.md#q-99) (open)
 - Decisions: [ADR-0016](../decisions/0016-source-owned-metadata.md),
   [ADR-0017](../decisions/0017-gbo-simple-v1.md),
