@@ -3,8 +3,7 @@
 - Status: superseded by [ADR-0030](0030-grant-properties.md), which [ADR-0031](0031-regime-from-evidence.md) supersedes in turn
 - Date: 2026-08-24
 - Satisfies: [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
-- Deliberation: [gbo-demo CHANGELOG, v0.6.11](https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L839), [F-62](../traceability/findings-closed.md#f-62)
-- Implemented in: removed from gbo-demo in v0.6.11 (September 2026)
+- Deliberation: [F-62](../traceability/findings-closed.md#f-62)
 
 ## Context and problem statement
 
@@ -40,6 +39,5 @@ itself, as FSC-normative grant properties. For this design, see
 ## Traceability
 
 - Requirements: [REQ-74](../requirements/authorization.md#req-74)
-- Findings: [F-32](../traceability/findings-closed.md#f-32) (resolved in demo), [F-45](../traceability/findings-closed.md#f-45) (closed), [F-62](../traceability/findings-closed.md#f-62) (resolved in demo)
+- Findings: [F-32](../traceability/findings-closed.md#f-32) (closed), [F-45](../traceability/findings-closed.md#f-45) (closed), [F-62](../traceability/findings-closed.md#f-62) (closed)
 - Open questions: [Q-15](../traceability/answered-questions.md#q-15) (answered)
-- Demo increments: [SL-48](../traceability/increments.md#sl-48) (done)
