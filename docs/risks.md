@@ -1,11 +1,10 @@
 # Risks and technical debt
 
-The design and gbo-demo
-[v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0) have known risks
-and technical debt. The risk list carries forward the gap analysis of the
-archived reference architecture v0.6.2, with updates from the demo
-findings. Every entry names its follow-up: a decision, a hardening action,
-a demo issue, or an open question. Each entry links the findings (F), open
+The design has known risks and technical debt. The risk list carries
+forward the gap analysis of the archived reference architecture v0.6.2,
+with updates from the findings. Every entry names its follow-up: a
+decision, a hardening action, or an open question. A withdrawn entry keeps
+its ID, so links to it stay valid. Each entry links the findings (F), open
 questions (Q), requirements (REQ), and decisions (ADR) that it rests on.
 
 ## Overview
@@ -14,68 +13,66 @@ Each risk belongs to one group:
 
 | ID | Risk | Group |
 |---|---|---|
-| [R1](#r1) | The ASI exists at demo grade only | Routes |
-| [R2](#r2) | The SDG-OOTS bridge is design-level only | Routes |
+| [R1](#r1) | The ASI obligation applies before its dependencies exist | Routes |
+| [R2](#r2) | The SDG-OOTS bridge is an outline only | Routes |
 | [R3](#r3) | No Gov-to-Gov regime and no positive evidence for it | Routes |
 | [R4](#r4) | The consent proof is a bearer token | Security |
-| [R5](#r5) | The EUDI adapter accepts unauthenticated issuance callbacks | Security |
+| [R5](#r5) | The issuance callback is not bound to the verified disclosure | Security |
 | [R6](#r6) | No rate limiting or quota | Security |
 | [R7](#r7) | Data-chain responses are not sealed | Security |
 | [R8](#r8) | Contract acceptance sees the parties but not the service | Security |
-| [R9](#r9) | Demo-grade shared services | Production readiness |
+| [R9](#r9) | Withdrawn | Production readiness |
 | [R10](#r10) | The consent register (toestemmingsregister) is a dependency of every DvTP decision | Production readiness |
-| [R11](#r11) | The demo runs one PDP for all providers | Production readiness |
+| [R11](#r11) | Withdrawn | Production readiness |
 | [R12](#r12) | Policy distribution has no integrity chain and no visible fallback | Production readiness |
-| [R13](#r13) | The PDP mapper is a patch on OpenFTV | Production readiness |
+| [R13](#r13) | The PDP mapper is not part of OpenFTV | Production readiness |
 | [R14](#r14) | New sources need a restart of the issuance server | Production readiness |
 | [R15](#r15) | The legal ceiling of the service catalog (dienstencatalogus) has no technical counterpart | Governance |
 | [R16](#r16) | Rego instead of ODRL | Governance |
 | [R17](#r17) | GraphQL is not a recognized data service (datadienst) type of the Federatief Datastelsel (FDS) | Governance |
-| [R18](#r18) | Integrator mandates have no validity and no governance | Governance |
+| [R18](#r18) | Integrator admission has no governance | Governance |
 | [R19](#r19) | LDV gaps: citizen view, activity register, ASIP | Governance |
 | [R20](#r20) | Onboarding cost for small bronhouders | Governance |
 | [R21](#r21) | The absence of a consent proof selects the PID regime | Security |
 | [R22](#r22) | BSN in the decision logs of the EUDI and ASI routes | Privacy |
 | [R23](#r23) | The ADL record is incomplete behind the FSC Inway | Audit |
 | [R24](#r24) | The consent proof freezes at consent | DvTP |
-| [R25](#r25) | Source isolation is incomplete | Security |
+| [R25](#r25) | Source isolation depends on the network | Security |
 | [R26](#r26) | The QTSP can read the BSN in the ASI token | Privacy |
 | [R27](#r27) | No national register for QTSP admission | ASI |
 | [R28](#r28) | No link between the QTSP login and the source login | ASI |
 | [R29](#r29) | The NL PID has no place of birth | ASI |
 | [R30](#r30) | Fuzzy matching without returning a value | ASI |
-| [R31](#r31) | The backend revokes a revoked consent again | DvTP |
+| [R31](#r31) | Withdrawn | DvTP |
 | [R32](#r32) | Only the network protects the register listener | Security |
 | [R33](#r33) | A suspended consumer keeps access | DvTP |
 | [R34](#r34) | Any connected peer can read any consent status | Security |
 | [R35](#r35) | The consumer sets the consent validity | DvTP |
-| [R36](#r36) | Attestations are valid 365 days without a change feed | EUDI |
+| [R36](#r36) | Attestations have no change feed | EUDI |
 | [R37](#r37) | BSNk recognition of the consent facility (toestemmingsvoorziening) is not settled | DvTP |
 
 ## Routes {#trajectories}
 
-### R1: The ASI exists at demo grade only {#r1}
+### R1: The ASI obligation applies before its dependencies exist {#r1}
 
-- **Risk**: The Authentic Source Interface is built
-  ([ADR-0037](decisions/0037-asi-oauth-front-door.md)), but only as a
-  local demo stack. From January 1, 2027, the interface of CIR 2026/1735
-  Annex IV and the seal obligation apply
-  ([F-80](traceability/findings.md#f-80)).
-- **Impact**: Production needs these parts, which the demo does not have:
+- **Risk**: From January 1, 2027, the interface of CIR 2026/1735 Annex IV
+  and the seal obligation apply
+  ([F-80](traceability/findings.md#f-80)). The design of the Authentic
+  Source Interface ([ADR-0037](decisions/0037-asi-oauth-front-door.md))
+  depends on parts that do not exist.
+- **Impact**: Production needs these parts:
     - a qualified seal certificate and its holder
       ([Q-17](traceability/open-questions.md#q-17),
       [Q-28](traceability/open-questions.md#q-28),
       [Q-32](traceability/open-questions.md#q-32))
     - the national register of relying parties and access certificates
       ([R27](#r27))
-    - real identification means: the DigiD route is a mock, and the wallet
-      verifier also trusts the development issuer CA
+    - identification means with a trusted list for the wallet verifier
       ([Q-36](traceability/open-questions.md#q-36))
     - a decision on the role of GBO
       ([Q-37](traceability/open-questions.md#q-37)) and on catalog
       registration ([Q-31](traceability/open-questions.md#q-31),
       [Q-67](traceability/open-questions.md#q-67))
-    - a simulation deployment
 - **Follow-up**: Three items track this risk:
     - the proposed ADRs [0041](decisions/0041-asi-seal-format.md) and
       [0042](decisions/0042-asi-attribute-token-binding.md)
@@ -87,7 +84,7 @@ Each risk belongs to one group:
   [F-87](traceability/findings.md#f-87),
   [REQ-112](requirements/asi.md#req-112).
 
-### R2: The SDG-OOTS bridge is design-level only {#r2}
+### R2: The SDG-OOTS bridge is an outline only {#r2}
 
 - **Risk**: The AS4 bridge for SDG-OOTS has no implementation.
 - **Impact**: Until the bridge is built, the EU obligation is not met.
@@ -125,36 +122,28 @@ Each risk belongs to one group:
 - **Related**: [REQ-68](requirements/consent.md#req-68),
   [Bearer token](concepts/consent.md#bearer-token).
 
-### R5: The EUDI adapter accepts unauthenticated issuance callbacks {#r5}
+### R5: The issuance callback is not bound to the verified disclosure {#r5}
 
-- **Risk**: The issuance server verifies the PID disclosure. The gap is
-  behind it: the adapter route `POST /attestations/{source}/{type}` has
-  no caller authentication
-  (plain `ListenAndServe`).
-  The developer portal shows the gap: its playground posts a typed BSN
-  straight to the adapter through `/eudi-api/`.
-- **Impact**: Any caller that reaches the adapter can post an arbitrary
-  BSN. The adapter calls the source over FSC as the designated issuer. As
-  a result, the PDP allows the request, and the adapter returns the claims
-  without any wallet. Two more gaps add to this risk:
-    - nothing binds the BSN in the source query to the verified
-      disclosure
-    - the PID trust list of the issuance server also holds non-PID
-      anchors, including the GBO development issuer CA.
+- **Risk**: The issuance server verifies the PID disclosure. The adapter
+  callback that carries the BSN must be authenticated, and the disclosure
+  must be bound to the source query
+  ([REQ-45](requirements/eudi-issuance.md#req-45)). The choice between
+  the two fixes that REQ-45 names is open.
+- **Impact**: Without that binding, the source query rests on a BSN that
+  no one in the chain verified. The PDP checks only that the caller is a
+  designated issuer ([F-70](traceability/findings.md#f-70)).
 - **Follow-up**: Authenticate the callback (mTLS or a signed request from
   the issuance server), or let the adapter verify the SD-JWT itself. Bind
-  the disclosure to the request. Restrict the PID trust list to PID
-  issuers ([REQ-45](requirements/eudi-issuance.md#req-45)). The QTSP callback
-  already uses a secret path and CA-pinned TLS.
+  the disclosure to the request. The PID trust list holds PID providers
+  only ([ADR-0018](decisions/0018-eudi-disclosure-issuance.md)).
 - **Related**: [F-70](traceability/findings.md#f-70),
   [Q-18](traceability/open-questions.md#q-18),
-  [ADR-0018](decisions/0018-eudi-disclosure-issuance.md),
   [the callback gap](runtime/eudi-issuance.md#the-callback-gap).
 
 ### R6: No rate limiting or quota {#r6}
 
 - **Risk**: Authorization concern ⑤ exists only as structural checks:
-  parse, depth, size, and coverage. Rate limiting and quota are not built.
+  parse, depth, size, and coverage. Rate limiting and quota are open.
 - **Impact**: Only the FSC contracts limit enumeration and abuse.
 - **Follow-up**: Define limits per grant. Enforce them at the Inway or
   the PDP ([ADR-0004](decisions/0004-federated-authorization.md)).
@@ -164,9 +153,9 @@ Each risk belongs to one group:
 
 - **Risk**: DvTP and EUDI source responses carry no qualified electronic
   seal. ASI verification results carry a seal: a detached JWS (ES256,
-  `x5c`) over the exact body. The ASI certificate is a development
-  certificate and is not qualified
-  ([REQ-83](requirements/asi.md#req-83)).
+  `x5c`) over the exact body. A qualified seal certificate for the ASIP is
+  open ([REQ-83](requirements/asi.md#req-83),
+  [Q-28](traceability/open-questions.md#q-28)).
 - **Impact**: Non-repudiation of a data-chain response rests on the FSC
   transaction log and the ADL. No seal supports it.
 - **Follow-up**: Decide whether every source response gets one seal,
@@ -195,9 +184,8 @@ Each risk belongs to one group:
   consumer on that list can skip consent: it leaves out the consent
   proof.
 - **Impact**: The PID regime rests on an identifier whose origin no one
-  in the chain checks. A test keeps the issuer list disjoint from the
-  DvTP consumers, but the test knows only the local consumers. For the
-  simulation consumer, only an inspection shows that it is disjoint.
+  in the chain checks. The issuer list must stay disjoint from the DvTP
+  consumers in every environment.
 - **Follow-up**: Make positive PID evidence at the point where the wallet
   presentation is verified. Bind this evidence to the subject of the
   query ([REQ-45](requirements/eudi-issuance.md#req-45)). Until then, test
@@ -208,23 +196,18 @@ Each risk belongs to one group:
   [Q-22](traceability/answered-questions.md#q-22),
   [ADR-0031](decisions/0031-regime-from-evidence.md).
 
-### R25: Source isolation is incomplete {#r25}
+### R25: Source isolation depends on the network {#r25}
 
 - **Risk**: The rule "Decrypt only after the allow" depends on one
   condition: only the FSC Inway reaches the source gateway
-  ([REQ-81](requirements/pseudonymization.md#req-81)). In Docker Compose,
-  the gateways publish no port and are only on `source-gateways` and
-  `sources`. However, the source APIs (`graphql-server`,
-  `brp-graphql-server`, `lvg-graphql-server`) are also on `backend` and
-  `fsc-infra`,
-  together with the consumer backend.
-- **Impact**: A party on those networks can reach a source API without
-  the Inway, the PDP, and the gateway. The Helm chart has no
-  NetworkPolicy. The decrypted value is not bound to one consent (no
-  nonce).
-- **Follow-up**: Take the source APIs off the shared networks. Outside
-  Compose, add a NetworkPolicy or an equal control. Add the nonce as a
-  second safeguard
+  ([REQ-81](requirements/pseudonymization.md#req-81)). A source API that
+  other parties can reach is also outside the Inway, the PDP, and the
+  gateway.
+- **Impact**: Network placement is the only control. The decrypted value
+  is not bound to one consent (no nonce).
+- **Follow-up**: Limit a source API to its gateway and its metadata path.
+  In Kubernetes, add a NetworkPolicy or an equal control. Add the nonce as
+  a second safeguard
   ([BSNk preconditions](requirements/pseudonymization.md#spec-extras)).
 - **Related**: [F-79](traceability/findings.md#f-79),
   [REQ-21](requirements/pseudonymization.md#req-21),
@@ -235,8 +218,7 @@ Each risk belongs to one group:
 
 - **Risk**: The register listener for create, list, read, and revoke has
   no caller authentication. The consent portal (toestemmingsportaal) backend is its only
-  intended caller ([REQ-39](requirements/consent.md#req-39)). In
-  Compose, the register is on `backend`.
+  intended caller ([REQ-39](requirements/consent.md#req-39)).
 - **Impact**: Any party that reaches the register directly can create or
   revoke consents for every citizen.
 - **Follow-up**: Decide between authentication of the backend and network
@@ -262,13 +244,11 @@ Each risk belongs to one group:
 
 - **Risk**: In the EUDI and ASI routes, the query names the citizen with
   the plain BSN. The PDP input, the ADL, and the console decision log hold
-  it. Nothing masks the BSN, and the mapper stopped pseudonymizing it.
+  it.
 - **Impact**: [REQ-60](requirements/logging-audit.md#req-60) is not met
   for these routes. Masking alone also does not meet the requirement.
 - **Follow-up**: Keep identifiers out of the PDP input
   ([ADR-0043](decisions/0043-identifiers-out-of-pdp-input.md), proposed).
-  The decision is made in
-  [#368](https://github.com/ICTU/GBO-demo/issues/368).
 - **Related**: [F-54](traceability/findings.md#f-54),
   [the BSN exception](concepts/pseudonymization.md#exception-the-bsn-in-the-eudi-and-asi-routes).
 
@@ -295,7 +275,7 @@ Each risk belongs to one group:
 ### R26: The QTSP can read the BSN in the ASI token {#r26}
 
 - **Risk**: ETSI requires the identification data in the access token.
-  In the demo, a token claim holds the BSN in readable form.
+  A token claim holds the BSN in readable form.
 - **Impact**: The QTSP holds the token. It can read a BSN that it is not
   allowed to process
   ([P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)).
@@ -312,12 +292,10 @@ Each risk belongs to one group:
 - **Risk**: The authorization server admits a QTSP on the entitlement
   `QEAA_Provider` in the national register of relying parties. That
   register and its API do not exist. It is not fixed which identifier
-  links the QTSP certificate to its entry. The demo uses a stub register
-  file.
-- **Impact**: QTSPs cannot be admitted in production. If the register is
-  unreachable during a re-check, the demo keeps the client active
-  (fail-open). Issued tokens stay valid up to 10 minutes after a
-  withdrawal.
+  links the QTSP certificate to its entry.
+- **Impact**: QTSPs cannot be admitted in production. The behavior when
+  the register is unreachable during a re-check is open. Issued tokens
+  stay valid up to 10 minutes after a withdrawal.
 - **Follow-up**: [Q-34](traceability/open-questions.md#q-34) (outage
   behavior), [Q-35](traceability/open-questions.md#q-35) (identifier),
   [Q-41](traceability/open-questions.md#q-41) (tokens after withdrawal).
@@ -360,8 +338,7 @@ Each risk belongs to one group:
 
 - **Risk**: The ASIP gives `MatchWithVariation` and never returns the
   stored value. Annex IV of CIR 2026/1735 makes the value optional but
-  keeps the fuzzy-matching requirement. The conformance matrix marks
-  that requirement `failing`.
+  keeps the fuzzy-matching requirement.
 - **Impact**: In a literal reading of the annex, the ASIP does not
   conform.
 - **Follow-up**: Decide whether the ASIP returns the value on a match
@@ -392,14 +369,12 @@ Each risk belongs to one group:
   [ADR-0032](decisions/0032-consent-proof.md),
   [the proof freezes at consent](concepts/consent.md#the-proof-freezes-at-consent).
 
-### R31: The backend revokes a revoked consent again {#r31}
+### R31: Withdrawn {#r31}
 
-- **Risk**: A direct revoke of an expired or already revoked consent
-  returns HTTP 200, sets `REVOKED` again, and writes a new LDV record.
-- **Impact**: The status history and the logbook get false entries.
-- **Follow-up**: Refuse the revoke with `CONSENT_NOT_REVOCABLE`
-  ([REQ-109](requirements/consent.md#req-109)).
-- **Related**: [F-97](traceability/findings.md#f-97).
+This entry described a prototype that accepted a second revocation.
+REQ-109 requires a refusal with `CONSENT_NOT_REVOCABLE`
+([REQ-109](requirements/consent.md#req-109),
+[F-97](traceability/findings.md#f-97)).
 
 ### R33: A suspended consumer keeps access {#r33}
 
@@ -415,8 +390,8 @@ Each risk belongs to one group:
 
 ### R35: The consumer sets the consent validity {#r35}
 
-- **Risk**: The consumer sends the validity period. The default is one
-  year, with no upper limit. The citizen cannot change it.
+- **Risk**: The consumer sends the validity period, with no upper limit.
+  The citizen cannot change it.
 - **Impact**: A proof can live longer than the purpose needs. This makes
   [R4](#r4) and [R24](#r24) worse.
 - **Follow-up**: Decide who sets the validity period
@@ -430,8 +405,8 @@ Each risk belongs to one group:
 - **Risk**: Only a recognized party can activate and transform
   ([BSNK-01](requirements/pseudonymization.md#bsnk-01)). It is open
   whether the consent facility can be that party, and in which role. The
-  demo assumes route D: the backend derives and activates, and the
-  register stores PI and PP.
+  working assumption is route D: the backend derives and activates, and
+  the register stores PI and PP.
 - **Impact**: Route D works only under one condition: the backend and the
   register are one BSNk participant. The rotation of the reference key
   ([Q-56](traceability/open-questions.md#q-56)) and the protection of
@@ -444,12 +419,14 @@ Each risk belongs to one group:
 
 ## EUDI issuance
 
-### R36: Attestations are valid 365 days without a change feed {#r36}
+### R36: Attestations have no change feed {#r36}
 
-- **Risk**: Every attestation type gets a fixed validity of 365 days. GBO
-  only queries sources and has no change feed.
+- **Risk**: GBO only queries sources and has no change feed. Validity and
+  revocation per type are open
+  ([REQ-77](requirements/eudi-issuance.md#req-77)).
 - **Impact**: If the source data changes, an issuer must revoke an
-  attestation that is valid for 24 hours or more. GBO cannot do that.
+  attestation that is valid for 24 hours or more. Without a change feed,
+  GBO cannot do that.
 - **Follow-up**: Per type, choose short-lived attestations or a change
   feed with revocation
   ([REQ-77](requirements/eudi-issuance.md#req-77)).
@@ -460,20 +437,13 @@ Each risk belongs to one group:
 
 ## Production readiness
 
-### R9: Demo-grade shared services {#r9}
+### R9: Withdrawn {#r9}
 
-- **Risk**: The shared services are demo grade: the consent register runs
-  in memory by default, DigiD is a mock, and the PKI is self-generated.
-  The BSNk mock follows the BSNk interface (as JSON), but it encrypts
-  nothing. The three demo sources share one OIN and one decryption
-  component.
-- **Impact**: None of these services carries production trust or
-  availability. The demo does not demonstrate unlinkability per source.
-- **Follow-up**: [ADR-0023](decisions/0023-identity-convergence.md),
-  [ADR-0005](decisions/0005-bsnk-pp.md), a replicated register store,
-  and a DigiD connection.
-- **Related**: [Q-54](traceability/open-questions.md#q-54),
-  [BSNk properties](concepts/pseudonymization.md#bsnk-properties).
+This entry described the shared services of a prototype. The production
+dependencies are BSNk ([ADR-0005](decisions/0005-bsnk-pp.md)), DigiD, and
+PKIoverheid ([ADR-0023](decisions/0023-identity-convergence.md)). For the
+properties of BSNk, see
+[BSNk properties](concepts/pseudonymization.md#bsnk-properties).
 
 ### R10: The consent register is a dependency of every DvTP decision {#r10}
 
@@ -487,23 +457,18 @@ Each risk belongs to one group:
 - **Related**: [F-61](traceability/findings-closed.md#f-61),
   [ADR-0032](decisions/0032-consent-proof.md).
 
-### R11: The demo runs one PDP for all providers {#r11}
+### R11: Withdrawn {#r11}
 
-- **Risk**: The target model has a PAP and a PDP at each bronhouder
-  ([ADR-0021](decisions/0021-central-pap-signed-bundles.md)). The demo
-  runs one shared PDP.
-- **Impact**: The demo does not show policy separation between bronhouders.
-- **Follow-up**: Run a PDP per provider in the simulation deployment.
-- **Related**: [Q-21](traceability/answered-questions.md#q-21) (answered).
+This entry described a prototype with one PDP. The design has a PAP and a
+PDP at each bronhouder
+([ADR-0021](decisions/0021-central-pap-signed-bundles.md),
+[Q-21](traceability/answered-questions.md#q-21)).
 
 ### R12: Policy distribution has no integrity chain and no visible fallback {#r12}
 
-- **Risk**: By default, the PDP loads policies from a bind mount. Bundle
-  distribution through the OpenFTV Manager is opt-in. Bundles are not
-  signed. Signing is not planned while bundles stay inside one
-  organization.
-  The policy store is cumulative, and one broken module stops every
-  decision.
+- **Risk**: Bundles are not signed. Signing is not planned while bundles
+  stay inside one organization. The policy store is cumulative, and one
+  broken module stops every decision.
 - **Impact**: There is no integrity chain from author to runtime. There
   is no visible fallback to the last valid policy set.
 - **Follow-up**: Guidelines [RL-01](requirements/authorization.md#rl-01)
@@ -514,12 +479,13 @@ Each risk belongs to one group:
   [F-52](traceability/findings.md#f-52),
   [Q-21](traceability/answered-questions.md#q-21).
 
-### R13: The PDP mapper is a patch on OpenFTV {#r13}
+### R13: The PDP mapper is not part of OpenFTV {#r13}
 
-- **Risk**: The PDP is built from OpenFTV tag v0.1.0, with the FTV GraphQL
-  mapper patched in.
-- **Impact**: Upstream changes can break the build. The patch steps fail
-  loudly, but the maintenance cost stays.
+- **Risk**: The design needs the FTV GraphQL mapper in the PDP. OpenFTV
+  v0.1.0 has no extension point for it, so the mapper is a patch on an
+  OpenFTV release.
+- **Impact**: Upstream changes can break the build, and the maintenance
+  cost stays.
 - **Follow-up**: Contribute the mapper extension point to OpenFTV
   upstream ([ADR-0013](decisions/0013-pdp-request-mapper.md)).
 - **Related**: [REQ-42](requirements/authorization.md#req-42).
@@ -528,7 +494,7 @@ Each risk belongs to one group:
 
 - **Risk**: The issuance server reads its configuration at startup.
 - **Impact**: Source activation needs a controlled restart.
-- **Follow-up**: Accepted in demo v0.9.0
+- **Follow-up**: Accepted
   ([ADR-0016](decisions/0016-source-owned-metadata.md)). If the issuance
   server supports reload, revisit this decision.
 - **Related**: [REQ-64](requirements/sources-identity.md#req-64).
@@ -564,40 +530,39 @@ Each risk belongs to one group:
   covers.
 - **Follow-up**: [ADR-0025](decisions/0025-graphql-fds-datadienst.md).
 
-### R18: Integrator mandates have no validity and no governance {#r18}
+### R18: Integrator admission has no governance {#r18}
 
-- **Risk**: Three points of the integrator route are open. A mandate has
-  no validity period, and the integrator is not in the proof
-  ([Q-46](traceability/open-questions.md#q-46)). The upstream `act.sub`
-  deviates from RFC 8693. The route itself is built (opt-in) and has three
-  parts ([ADR-0034](decisions/0034-integrator-delegation.md)):
+- **Risk**: The integrator route has three parts
+  ([ADR-0034](decisions/0034-integrator-delegation.md)):
     - an FSC delegated grant
     - a mandate per integrator, provider, and rule in the admission
-      register
+      register, with a validity
+      ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
-- **Impact**: A mandate stays valid until someone removes it. It is not
-  set who admits integrators and on which terms
+
+    Two points are open: whether the integrator is in the proof
+    ([Q-46](traceability/open-questions.md#q-46)), and the upstream
+    `act.sub`, which deviates from RFC 8693.
+- **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
-- **Follow-up**: Three items are open: mandate validity, the governance
-  of admission ([Q-74](traceability/open-questions.md#q-74)), and a
-  change log for admissions
-  ([REQ-123](requirements/admission.md#req-123)).
+- **Follow-up**: Two items are open: the governance of admission
+  ([Q-74](traceability/open-questions.md#q-74)), and a change log for
+  admissions ([REQ-123](requirements/admission.md#req-123)).
 - **Related**: [F-73](traceability/findings-closed.md#f-73) (closed),
   [REQ-106](requirements/consent.md#req-106),
   [Q-12](traceability/answered-questions.md#q-12).
 
 ### R19: LDV gaps: citizen view, activity register, ASIP {#r19}
 
-- **Risk**: LDV is built: each controller logs its own processings in its
-  own logbook ([ADR-0026](decisions/0026-ldv-integration.md)). These
-  gaps remain:
-    - the citizen view of processings per consent is not built
+- **Risk**: Each controller logs its own processings in its own logbook
+  ([ADR-0026](decisions/0026-ldv-integration.md)). These gaps remain:
+    - the citizen view of processings per consent is open
       ([P-13](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/))
-    - the register of processing activities is a stand-in
+    - the register of processing activities is open
       ([Q-08](traceability/open-questions.md#q-08))
     - the local `dpl.gbo.*` extension is not agreed
       ([Q-72](traceability/open-questions.md#q-72))
-    - the ASIP writes no LDV records
+    - LDV records by the ASIP are open
     - no pointer leads from the ADL to the consent logbook
       ([Q-25](traceability/open-questions.md#q-25))
     - no retention, access model, or tamper evidence exists for the ADL
@@ -628,12 +593,10 @@ The design accepts the following technical debt on purpose:
   ([ADR-0017](decisions/0017-gbo-simple-v1.md)).
 - Attestations have no nested claims
   ([REQ-78](requirements/eudi-issuance.md#req-78)).
-- The `unsecured` source transport exists for local development. The
-  mount policy excludes it from deployments. The code does not exclude
-  it.
-- The demo works around OpenFTV upstream quirks and documents them: the
-  policy language flag, the missing policy-data APIs, and the broken
-  policy DELETE (the demo retires a policy instead).
+- The design works around three behaviors of OpenFTV v0.1.0: the policy
+  language flag, the missing policy-data APIs, and the policy DELETE. A
+  DELETE fails on a foreign key to the audit trail, so publication retires
+  a policy instead.
 
 ## Traceability
 

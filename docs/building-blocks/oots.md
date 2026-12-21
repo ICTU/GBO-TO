@@ -112,7 +112,7 @@ sequenceDiagram
 ```
 
 *Figure 2: One OOTS evidence request, after GO pattern B. The runtime
-page [Design-level scenarios](../runtime/design-level.md#sdg-oots) has
+page [Outline scenarios](../runtime/design-level.md#sdg-oots) has
 every hop.*
 {: .caption }
 
