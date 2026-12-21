@@ -100,8 +100,9 @@ These points are open:
   ([Q-28](../traceability/open-questions.md#q-28))?
 - On which trust list do PuB-EAA providers appear: a List of Trusted
   Entities or the trusted lists
-  ([Q-30](../traceability/open-questions.md#q-30))? This point is open,
-  and no fact settles it.
+  ([Q-30](../traceability/open-questions.md#q-30))? The working assumption
+  is a List of Trusted Entities, as in the ARF and TS2. The point stays
+  open for one conflicting sentence in TS11.
 - Does every source answer get one seal, regardless of the channel
   ([Q-75](../traceability/open-questions.md#q-75))?
 - The governance of the attestation schema per attestation type.
