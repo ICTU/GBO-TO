@@ -175,6 +175,10 @@ sequenceDiagram
     PF-->>B: List of uses, or a notice that the list is incomplete
 ```
 
+The rule in step 11 checks the peer of the register and a single trace
+ID. It does not check that the trace belongs to the consent that the
+citizen opened ([Q-97](../traceability/open-questions.md#q-97)).
+
 ### Error paths
 
 The register tells the citizen when it cannot give the full list:
@@ -393,6 +397,7 @@ The three known routes for a person key differ as follows
 | Key at registration without login | yes | no, consent variant only | not applicable |
 | Key at lookup | yes | yes, through the login | not applicable |
 | New central facility | key service and index | index only | none |
+| Central key holder | the key service holds `k`. Only the key service and the index together link a BSN to registrations | the key management of BSNk holds the master keys. The transformation is blind | none |
 | Point that links all registrations of one person | the index | the index | none |
 | Overview for the citizen | all legal bases | consent only | per consent (ADR-0046) |
 | Status | possible with the VWS proof of concept | needs a new use case at BSNk | decided (ADR-0046) |
@@ -401,5 +406,5 @@ The three known routes for a person key differ as follows
 
 - Requirements: [AV-17](../requirements/admission.md#av-17), [BSNK-01](../requirements/pseudonymization.md#bsnk-01), [BSNK-02](../requirements/pseudonymization.md#bsnk-02), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-05](../requirements/pseudonymization.md#bsnk-05), [BSNK-10](../requirements/pseudonymization.md#bsnk-10), [REQ-40](../requirements/consent.md#req-40), [REQ-72](../requirements/logging-audit.md#req-72)
 - Findings: [F-103](../traceability/findings.md#f-103) (open)
-- Open questions: [Q-26](../traceability/open-questions.md#q-26) (open), [Q-72](../traceability/open-questions.md#q-72) (open), [Q-86](../traceability/open-questions.md#q-86) (open), [Q-88](../traceability/open-questions.md#q-88) (open)
+- Open questions: [Q-26](../traceability/open-questions.md#q-26) (open), [Q-72](../traceability/open-questions.md#q-72) (open), [Q-86](../traceability/open-questions.md#q-86) (open), [Q-88](../traceability/open-questions.md#q-88) (open), [Q-97](../traceability/open-questions.md#q-97) (open)
 - Decisions: [ADR-0026](../decisions/0026-ldv-integration.md), [ADR-0046](../decisions/0046-data-usage-index.md)
