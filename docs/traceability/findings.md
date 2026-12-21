@@ -1,7 +1,7 @@
 # Findings
 
-A finding records what the demo build showed about the design. A finding
-is one of these four types:
+A finding records what building a prototype, or a review, showed about
+the design. A finding is one of these four types:
 
 - An implicit requirement.
 - An assumption that the build made visible.
@@ -10,7 +10,7 @@ is one of these four types:
 
 Each finding records four items:
 
-- Its trigger: a [demo increment](increments.md) or a demo PR.
+- Its trigger: a prototype, a review, or a source text.
 - The observation.
 - Why the observation matters for the GO, the PSA, or the FR-DvTP.
 - Where it landed: a [requirement](../requirements/index.md), an
@@ -21,7 +21,6 @@ A finding has one of these status values:
 
 - open: the design has no answer to the finding.
 - closed: the design or a review answered the finding.
-- resolved in demo: the demo changed, and the finding no longer applies.
 - superseded.
 - premise lapsed.
 
@@ -46,12 +45,13 @@ For the open findings per PSA theme, see
 
 The consent detail page shows when the citizen gave a consent, when a
 service provider (dienstverlener) first used it, and when it ended. The
-consent register (toestemmingsregister) keeps only the start and end dates, so the demo
-cannot show the first use. FR-11 and FR-22 require that the register
-itself records whether and when data was first retrieved. The open point
-is how the register learns of a successful delivery at the source. Three
-options exist: the first status lookup by a PDP, a report from the
-source after delivery, or derivation from the LDV chain.
+consent register (toestemmingsregister) keeps only the start and end
+dates, so the portal cannot show the first use. FR-11 and FR-22 require
+that the register itself records whether and when data was first
+retrieved. The open point is how the register learns of a successful
+delivery at the source. Three options exist: the first status lookup by
+a PDP, a report from the source after delivery, or derivation from the
+LDV chain.
 
 Evidence, impact, proposal and links: [issue #89](https://github.com/ICTU/GBO-TO/issues/89).
 
@@ -78,8 +78,8 @@ Evidence, impact, proposal and links: [issue #90](https://github.com/ICTU/GBO-TO
 The PDP protects its own management endpoints with the policy that
 decides on requests for citizen data. That policy refuses everything
 except GBO data requests, so a push of policy bundles from the PAP
-fails. The demo therefore lets the PDP pull its bundles at start-up,
-which meets the PSA. The weak point is in the implementation: every rule
+fails. A prototype therefore let the PDP pull its bundles at start-up,
+which meets the PSA. The weak point stays: every rule
 that allows management sits in the policy for citizen data. The proposal
 is a separate authorization path for management, as a guideline for
 bronhouders, because each source keeps its own PAP and PDP.
@@ -90,7 +90,7 @@ Evidence, impact, proposal and links: [issue #91](https://github.com/ICTU/GBO-TO
 
 - **Status**: open
 
-The PDP compiles all its policies as one set. In the demo, one stale
+The PDP compiles all its policies as one set. In a prototype, one stale
 policy with a duplicate package name made every request fail with a
 server error instead of a deny. The policy store also cannot delete a
 policy, so an operator can only retire it. Faults of the same class came
@@ -105,10 +105,10 @@ Evidence, impact, proposal and links: [issue #92](https://github.com/ICTU/GBO-TO
 - **Status**: open
 
 The policy engine loads a masking rule for its decision log but never
-applies it, so BSN values reached the log in clear text. The demo then
+applies it, so BSN values reached the log in clear text. A prototype then
 replaced the BSN with a pseudonym in the PDP input, until it removed
-that step on purpose. In demo v0.9.0, the EUDI and ASI routes put the
-plain BSN in the PDP input and in the logs. The proposal keeps
+that step on purpose. In the EUDI and ASI routes, the plain BSN is then
+in the PDP input and in the logs. The proposal keeps
 identifiers out of the PDP input when the input is built. Masking stays
 allowed only as a second line, with a continuous test on real log
 output.
@@ -166,13 +166,13 @@ Evidence, impact, proposal and links: [issue #95](https://github.com/ICTU/GBO-TO
 - **Status**: open
 
 Some sources publish only their data service and no service description
-of their own. For such a source, the demo lets the operator keep the
-description in a directory. The operator then decides the query, the
+of their own. For such a source, the operator can keep the
+description on its behalf. The operator then decides the query, the
 mapping, and the wallet claims for the product of another party. Four
 bounds stay in place, among them the pinned contract and the check of
 the OIN against the certificate. The design allows this only as an
 exception, with the recorded agreement of the bronhouder as first
-condition, and that condition is not built.
+condition ([AV-08](../requirements/admission.md#av-08)).
 
 Evidence, impact, proposal and links: [issue #96](https://github.com/ICTU/GBO-TO/issues/96).
 
@@ -197,8 +197,8 @@ For EUDI, the source publishes its offer, and GBO validates and
 activates it. For DvTP, FR-32 describes a statutory service catalogue
 that sets a legal ceiling per use case, from the demand side. What a
 DvTP consumer can request is the intersection of the source offer and
-that ceiling, and no GO, PSA, or FR text names it. In the demo, the DvTP
-scopes are spread over policy, portal, and field map. The proposal is
+that ceiling, and no GO, PSA, or FR text names it. In a prototype, the DvTP
+scopes were spread over policy, portal, and field map. The proposal is
 one DvTP catalogue as the single source for scopes, fields, and portal
 text, with a check of the intersection at activation.
 
@@ -262,14 +262,14 @@ Evidence, impact, proposal and links: [issue #102](https://github.com/ICTU/GBO-T
 
 ### F-79: "After the decision" holds only if nothing but the Inway reaches the source gateway {#f-79}
 
-- **Status**: open (the demo fixes it for Docker Compose. The roll-out outside Compose and the nonce are open.)
+- **Status**: open (the isolation in each deployment and the nonce are open)
 
 The source gateway decrypts the citizen from the consent proof and does
 not check the proof again. That is safe only when every request at the
-gateway has passed the PDP first. In an early demo version a consumer
-was able to reach the gateway directly and skip the PDP. The demo now isolates
-the gateway on its own networks. Every production deployment needs the
-same isolation, and a nonce can bind a value to one consent as a second
+gateway has passed the PDP first. In an early prototype, a consumer
+was able to reach the gateway directly and skip the PDP. Isolating the
+gateway on its own networks closes that path. Every deployment needs
+that isolation, and a nonce can bind a value to one consent as a second
 guard.
 
 Evidence, impact, proposal and links: [issue #103](https://github.com/ICTU/GBO-TO/issues/103).
@@ -285,14 +285,13 @@ must seal every result. The ETSI part on authorization is not
 designated, so the member state chooses how the citizen is identified
 and how the request is authorized. The GO and the PSA do not say that
 verification is a legal obligation or that every result needs a seal.
-The demo seals results with a development certificate, and who seals, in
-which format, and who is the intermediary stay open.
+Who seals, in which format, and who is the intermediary stay open.
 
 Evidence, impact, proposal and links: [issue #104](https://github.com/ICTU/GBO-TO/issues/104).
 
 ### F-81: Since August 2026 PuB-EAA issuance falls under the same standard as QEAA issuance, with designation, registration, and its own certificate profile {#f-81}
 
-- **Status**: open (the demo is not checked against it)
+- **Status**: open
 
 Since August 2026, EU law puts PuB-EAA issuance under the same standard
 as QEAA issuance. The issuer is the bronhouder itself or a public sector
@@ -300,8 +299,8 @@ body that the member state designates. The issuer needs a qualified seal
 certificate with a fixed profile, a notification by the member state,
 and a registration as relying party. For GBO, this probably means one
 notification per bronhouder, with GBO as the party that issues on its
-behalf. The demo is not checked against the standard, and none of the acts in this reading says
-who designates the issuer or who supervises.
+behalf. None of the acts in this reading says who designates the
+issuer or who supervises.
 
 Evidence, impact, proposal and links: [issue #105](https://github.com/ICTU/GBO-TO/issues/105).
 
@@ -317,7 +316,7 @@ notifies it. An attestation that is valid for less than 24 hours can go
 without revocation information.
 
 GBO supports only
-queries, and in the demo the source sends no change notifications. A
+queries, and the source sends no change notifications. A
 provider of long-lived attestations therefore needs a notification
 stream from the source. The proposal is a choice per attestation type:
 short-lived attestations that the provider issues again often, or
@@ -359,14 +358,13 @@ Evidence, impact, proposal and links: [issue #108](https://github.com/ICTU/GBO-T
 - **Status**: open
 
 ETSI recommends that an ASI authorization server checks the right of a
-QTSP in the national register of relying parties. That clause is not binding, and GBO chose to require the check
-([REQ-88](../requirements/asi.md#req-88)). That register
-and its API do not exist. No text says which identifier links the QTSP
-certificate to its register entry, and ETSI does not say what happens
-when the register is unreachable. The demo uses a stub register and test
-certificates, and it keeps a client active when the register is
-unreachable. The proposal fixes the link between certificate and entry
-and the behavior during an outage.
+QTSP in the national register of relying parties. That clause is not
+binding, and GBO chose to require the check
+([REQ-88](../requirements/asi.md#req-88)). That register and its API do
+not exist. No text says which identifier links the QTSP certificate to
+its register entry, and ETSI does not say what happens when the register
+is unreachable. The proposal fixes the link between certificate and
+entry and the behavior during an outage.
 
 Evidence, impact, proposal and links: [issue #109](https://github.com/ICTU/GBO-TO/issues/109).
 
@@ -376,9 +374,9 @@ Evidence, impact, proposal and links: [issue #109](https://github.com/ICTU/GBO-T
 
 ETSI requires that the access token of the ASI carries the
 identification data of the citizen, and it rejects token introspection.
-The QTSP holds that token. In the demo, the token carries the BSN in
-readable form, together with the name, birth date, and nationality.
-Without encryption, the QTSP therefore processes the BSN, while the DvTP
+The QTSP holds that token. The token can carry the BSN in readable
+form, together with the name, birth date, and nationality. The QTSP then
+processes the BSN, while the DvTP
 route never sends a readable BSN as a field. The proposal is that only
 the ASI provider can read the identification data, for example through a
 claim that is encrypted for the provider.
@@ -421,7 +419,7 @@ Evidence, impact, proposal and links: [issue #111](https://github.com/ICTU/GBO-T
 
 In ETSI, a response of the ASI can name only one authentic source. GBO
 builds one ASI provider for several sources, so one verify request with
-attributes from two sources does not fit one response. The demo
+attributes from two sources does not fit one response. The design
 therefore offers one data service per source, each with its own
 contract, catalogue entry, and token audience. A token is valid for one
 data service, so attributes from two sources need two authorizations and
@@ -437,11 +435,11 @@ Evidence, impact, proposal and links: [issue #112](https://github.com/ICTU/GBO-T
 ETSI requires that the contract of an ASI data service names the
 metadata of its OAuth authorization server. The OpenAPI format has no
 field for that metadata: its OAuth fields hold single URLs, and its
-OpenID field points to another kind of server. The demo uses its own
+OpenID field points to another kind of server. A prototype used its own
 extension field with the standard metadata URL. Without a fixed field,
 each ASI provider picks its own way, and a QTSP in several member states
 must learn each way. The proposal is to ask ETSI and, until ETSI
-answers, to describe the demo extension in the PSA as the Dutch choice.
+answers, to describe that extension in the PSA as the Dutch choice.
 
 Evidence, impact, proposal and links: [issue #113](https://github.com/ICTU/GBO-TO/issues/113).
 
@@ -451,9 +449,9 @@ Evidence, impact, proposal and links: [issue #113](https://github.com/ICTU/GBO-T
 
 An EU implementing act makes the attribute value optional in a positive
 ASI result. It keeps an ETSI rule that an ASI provider with fuzzy
-matching must return the stored value. The demo does fuzzy matching and
-returns no value, so a literal reading says that the demo does not meet
-that rule. If the rule stays, a Dutch ASI provider must choose: return
+matching must return the stored value. An ASI provider that does fuzzy
+matching and returns no value does not meet that rule in a literal
+reading. If the rule stays, a Dutch ASI provider must choose: return
 the stored value on a fuzzy match, or do no fuzzy matching. The proposal
 adds this choice to the open question whether the ASI returns the value,
 and reports the point to ETSI.
@@ -498,8 +496,9 @@ Evidence, impact, proposal and links: [issue #116](https://github.com/ICTU/GBO-T
 ETSI defines only the scopes verify and retrieve for an ASI token, so a
 token covers an operation and names no attributes. The citizen then
 approves an operation, and the approval does not name the requested
-data. The demo binds the token to attributes with an extension type of
-its own, and makes this binding optional. Only parties that know the
+data. A token can be bound to attributes with an extension type of
+its own, as an optional binding
+([REQ-103](../requirements/asi.md#req-103)). Only parties that know the
 type can use the binding, and a QTSP from another member state does not
 know it. If the open question decides so, the PSA records the binding as
 the Dutch choice, and the type goes to ETSI.
@@ -513,11 +512,11 @@ Evidence, impact, proposal and links: [issue #117](https://github.com/ICTU/GBO-T
 An OAuth client that talks to more than one authorization server needs a
 defense against mix-up attacks. RFC 9700 prefers the issuer parameter in
 the authorization response, and FAPI 2.0 requires the server to return
-it. ETSI only asks to take both into account, and the demo does not
-return the parameter. A QTSP talks to one authorization server per ASI
-provider, which is exactly the case where RFC 9700 makes the defense
-mandatory. The proposal is that a Dutch ASI authorization server returns
-the issuer parameter and that the QTSP checks it.
+it. ETSI only asks to take both into account. A QTSP talks to one
+authorization server per ASI provider, which is exactly the case where
+RFC 9700 makes the defense mandatory. The proposal is that a Dutch ASI
+authorization server returns the issuer parameter and that the QTSP
+checks it.
 
 Evidence, impact, proposal and links: [issue #118](https://github.com/ICTU/GBO-TO/issues/118).
 
@@ -554,11 +553,18 @@ Evidence, impact, proposal and links: [issue #120](https://github.com/ICTU/GBO-T
 
 ## Summary for the PSA
 
-The demo shows that the generic chain works end to end for three routes: DvTP, EUDI issuance, and the Authentic Source Interface (ASI). The following sections group the open findings per theme (state of November 2, 2026) and name what the PSA must decide.
+A prototype showed that the generic chain works end to end for three
+routes: DvTP, EUDI issuance, and the Authentic Source Interface (ASI).
+The following sections group the open findings per theme (state of
+November 2, 2026) and name what the PSA must decide.
 
 An earlier version of this summary named six open design knots. All six are closed: [F-02](findings-closed.md#f-02), [F-03](findings-closed.md#f-03), [F-04](findings-closed.md#f-04), [F-06](findings-closed.md#f-06), [F-07](findings-closed.md#f-07), and [F-08](findings-closed.md#f-08). The requirements and ADRs cover PDP placement, consent atomicity, the consent lifecycle, the fourth validation point, LDV, and mTLS on FSC.
 
-In total, 34 findings are open. The review of September 21, 2026 closed 28 of 39 findings and kept 11 open. After that review, 24 findings were added, and the demo resolves one of them. [F-54](#f-54) is open again, and [ADR-0021](../decisions/0021-central-pap-signed-bundles.md) closed [F-09](findings-closed.md#f-09).
+In total, 34 findings are open. The review of September 21, 2026 closed
+28 of 39 findings and kept 11 open. After that review, 24 findings were
+added, and one of them is closed. [F-54](#f-54) is open again, and
+[ADR-0021](../decisions/0021-central-pap-signed-bundles.md) closed
+[F-09](findings-closed.md#f-09).
 
 ### Policy management
 
@@ -580,7 +586,7 @@ In total, 34 findings are open. The review of September 21, 2026 closed 28 of 39
 ### Authorization regime
 
 - **Open**: [F-70](#f-70). The regime follows from the proof ([ADR-0031](../decisions/0031-regime-from-evidence.md)), but only consent is positive proof. The PID regime rests on an actor list and an unverified BSN.
-- **PSA to decide**: what the evidence for the EUDI legal basis is ([REQ-45](../requirements/eudi-issuance.md#req-45), [Q-18](open-questions.md#q-18)). The demo resolves the binding of rules to services ([F-90](findings-closed.md#f-90)), and this binding is a proposal for S05.
+- **PSA to decide**: what the evidence for the EUDI legal basis is ([REQ-45](../requirements/eudi-issuance.md#req-45), [Q-18](open-questions.md#q-18)). The binding of rules to services ([F-90](findings-closed.md#f-90)) is a proposal for S05.
 
 ### Pseudonymization and BSNk
 
@@ -593,7 +599,7 @@ In total, 34 findings are open. The review of September 21, 2026 closed 28 of 39
 
 ### Admission and service descriptions
 
-- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the recorded agreement of the bronhouder is not built).
+- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded).
 - **Decided**: admission is a register entry instead of a policy rule ([F-55](findings-closed.md#f-55)).
 - **PSA to decide**: accept or reject the role split "the source publishes, GBO validates and activates" (S10), and decide where central findability lives.
 
