@@ -144,5 +144,5 @@ The citizen-access flow has these properties and open points:
 ## Traceability
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-24](../requirements/consent.md#req-24), [REQ-38](../requirements/consent.md#req-38), [REQ-39](../requirements/consent.md#req-39), [REQ-40](../requirements/consent.md#req-40), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-108](../requirements/consent.md#req-108), [REQ-109](../requirements/consent.md#req-109), [REQ-120](../requirements/consent.md#req-120)
-- Findings: [F-97](../traceability/findings.md#f-97) (open)
+- Findings: [F-97](../traceability/findings.md#f-97) (open), [F-110](../traceability/findings.md#f-110) (open)
 - Open questions: [Q-87](../traceability/open-questions.md#q-87) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-52](../traceability/open-questions.md#q-52) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-58](../traceability/open-questions.md#q-58) (open)

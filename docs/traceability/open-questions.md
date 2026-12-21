@@ -1005,6 +1005,21 @@ consent facility no longer renews the proof of such a consent.
 
 Forum, options, working assumption and links: [issue #179](https://github.com/ICTU/GBO-TO/issues/179).
 
+### Q-96: Who accepts connection contracts for a source that another organization hosts? {#q-96}
+
+- **Status**: open
+
+An organization can host the service of a bronhouder under a delegated
+publication in FSC. The hosting peer, the Directory, and the bronhouder
+sign that publication. For a connection contract, FSC Core then requires
+only the signatures of the consumer and the hosting peer. The bronhouder
+can sign, but it does not have to.
+[ADR-0015](../decisions/0015-contract-acceptance-by-policy.md) lets policy
+decide contract acceptance, so the question is where the policy of the
+bronhouder applies. There is no working assumption.
+
+Forum, options, working assumption and links: [issue #193](https://github.com/ICTU/GBO-TO/issues/193).
+
 ### Q-97: Must the PDP of a source check that a read of its delivery logbook belongs to the consent that the citizen opened? {#q-97}
 
 - **Status**: open
@@ -1017,3 +1032,44 @@ the register and a check of trace against consent at each source. The
 working assumption is trust in the register.
 
 Forum, options, working assumption and links: [issue #163](https://github.com/ICTU/GBO-TO/issues/163).
+
+### Q-98: Which organization operates each GBO facility, under which governance model? {#q-98}
+
+- **Status**: open
+
+GBO designs and delivers the consent facility, the issuance facility,
+the ASI facilities, and the admission register. It does not operate them.
+The programme looks for an organization to operate each facility, and the
+governance models are not decided. The operator decides the controller of
+the LDV logbooks, the `EEAIssuer` in the notification, and the FSC peer
+of each facility. The working assumption is that one designated
+organization operates each facility.
+
+Forum, options, working assumption and links: [issue #194](https://github.com/ICTU/GBO-TO/issues/194).
+
+### Q-99: Does automatic promotion of source metadata stay in the design? {#q-99}
+
+- **Status**: open
+
+[REQ-65](../requirements/sources-identity.md#req-65) says that a
+component must not discover and activate a source by itself. The design
+keeps automatic promotion as an option, off by default. When it is on,
+the reconciler activates new content of a source without an operator. The
+question is whether that option stays, and with which limits. The working
+assumption is that no deployment turns it on until the team decides.
+
+Forum, options, working assumption and links: [issue #195](https://github.com/ICTU/GBO-TO/issues/195).
+
+### Q-100: How do calls between organizations that do not use FSC fit ADR-0003? {#q-100}
+
+- **Status**: open
+
+[ADR-0003](../decisions/0003-fsc-connectivity.md) says that FSC carries
+all domestic traffic. The deployment view has three calls between
+organizations outside FSC. The PDP pulls from the admission register over
+a network zone, and it fetches the JWKS of the consent register directly.
+The portal backend in MijnOverheid calls the portal API of the register.
+The question is whether these calls go over FSC or get an exception. The working assumption is FSC,
+unless an ADR records an exception.
+
+Forum, options, working assumption and links: [issue #196](https://github.com/ICTU/GBO-TO/issues/196).

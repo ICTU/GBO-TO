@@ -565,6 +565,145 @@ for a cut-off answer.
 
 Evidence, impact, proposal and links: [issue #135](https://github.com/ICTU/GBO-TO/issues/135).
 
+### F-104: Two requirement pages say the consent portal backend asks BSNk, while route D puts that step in the register {#f-104}
+
+- **Status**: open
+
+Route D ([ADR-0040](../decisions/0040-route-d-citizen-recognition.md))
+and the working assumption of [Q-49](open-questions.md#q-49) put the
+citizen reference and the BSNk calls in the consent register. Two
+requirement pages still name the consent portal backend as the party
+that activates, transforms, and derives the key. [Q-56](open-questions.md#q-56)
+also names the backend. Builders get two answers to one question. The
+proposal is to write these places with the register as actor, or to mark
+them as the backend option of Q-49.
+
+Evidence, impact, proposal and links: [issue #184](https://github.com/ICTU/GBO-TO/issues/184).
+
+### F-105: A blocked source stays in the active release until the next promotion, and REQ-66 has no case that refuses issuance on it {#f-105}
+
+- **Status**: open
+
+[REQ-66](../requirements/sources-identity.md#req-66) says that source
+metadata fails closed per source. Case 13 removes a blocked source only
+from the next release, and promotion is manual by default. Until an
+operator promotes, the active release still holds the blocked source, and
+no case refuses issuance on it. Case 14 keeps an active release that can
+hold only blocked sources. Three pages and ADR-0016 also still say that a
+release takes "the complete candidate set", the wording of the removed
+deviation. The proposal is a runtime refusal for a blocked source, and
+one wording: a release holds the valid candidates.
+
+Evidence, impact, proposal and links: [issue #185](https://github.com/ICTU/GBO-TO/issues/185).
+
+### F-106: ADR-0016 still allows the unsecured transport and keeps implementation details {#f-106}
+
+- **Status**: open
+
+[ADR-0016](../decisions/0016-source-owned-metadata.md) lists `unsecured`
+as a valid transport for both legs, without a limit. The source
+configuration and source onboarding pages say that `unsecured` is not
+admissible in a deployment, and no REQ case enforces that. The ADR also
+keeps implementation details, such as a CLI command, a code path, and a
+database product. The proposal is to align the ADR with the pages, and to add a
+REQ-64 case for `unsecured` or remove the transport from the design.
+
+Evidence, impact, proposal and links: [issue #186](https://github.com/ICTU/GBO-TO/issues/186).
+
+### F-107: The deployment view adds a peer rule that contradicts ADR-0023, and it disagrees with the component catalog {#f-107}
+
+- **Status**: open
+
+The deployment view says that a peer never hosts a service of another
+organization. [ADR-0023](../decisions/0023-identity-convergence.md) says
+that one peer can offer services of more than one bronhouder, and FSC
+supports that with a delegated publication. In the deployment view, the
+PDP gets the consent status through the Outway of the bronhouder. The
+component catalog gives the PDP its own peer. The OpenFTV Manager
+(PAP), its management interface and identity provider, the offer page,
+and the portal session store are in no unit. The proposal is to replace
+the peer rule with delegated publication, choose one status path, and
+place the missing units.
+
+Evidence, impact, proposal and links: [issue #187](https://github.com/ICTU/GBO-TO/issues/187).
+
+### F-108: Pages name GBO as the operator of the facilities, but no operator is designated {#f-108}
+
+- **Status**: open
+
+The deployment view says that GBO runs the consent, issuance and ASI
+facilities. Its tables, and the LDV logbook table of the component
+catalog, name "GBO" facilities as peers and as controllers.
+[ADR-0028](../decisions/0028-pubeaa-productization.md) and about seven
+other pages say that GBO operates the issuance facility. The requirements
+index says that GBO running something is almost never certain. GBO
+designs and delivers the facilities, and the operator of each one is open
+([Q-98](open-questions.md#q-98)). The proposal is to name roles instead
+of organizations, each with its operator to be designated.
+
+Evidence, impact, proposal and links: [issue #188](https://github.com/ICTU/GBO-TO/issues/188).
+
+### F-109: Q-17, Q-44 and Q-50 say that there is no working assumption, while other pages use one {#f-109}
+
+- **Status**: open
+
+[Q-44](open-questions.md#q-44) says that there is no working assumption
+for the return of the proof, but four pages return it in the URL
+fragment. [Q-50](open-questions.md#q-50) says the same for the login,
+but the REQ-24 note assumes that MijnOverheid passes the BSN after the
+login. [Q-17](open-questions.md#q-17) says that key custody has no
+working assumption, but several pages put the private keys on the
+issuance server. A reader cannot tell which text is the design. The
+proposal is to write the working assumption that the pages use into each
+question, or to mark the page text as open.
+
+Evidence, impact, proposal and links: [issue #189](https://github.com/ICTU/GBO-TO/issues/189).
+
+### F-110: The portal session after the login through MijnOverheid has no requirement {#f-110}
+
+- **Status**: open
+
+The consent and citizen-access flows give the citizen a portal session
+after the DigiD login through MijnOverheid. Later calls carry the session
+instead of the BSN. No REQ or Q says what the session holds, where it is
+stored, how long it lives, or how it is bound. The flows do not say that
+the BSN stays out of the browser. They also have no error path for a
+login that does not reach the minimum level of
+[REQ-24](../requirements/consent.md#req-24). The proposal is a
+requirement for the session, the rule on the BSN, and the REQ-24 error
+path.
+
+Evidence, impact, proposal and links: [issue #190](https://github.com/ICTU/GBO-TO/issues/190).
+
+### F-111: Removing the design-to-demo matrix left four PSA gaps without an entry {#f-111}
+
+- **Status**: open
+
+The design-to-demo matrix also showed where the design covered a PSA
+element only in part. Four of those gaps now have no REQ, F, Q or risk.
+D-12 (demonstrable security) has no penetration test or audit in the
+design. D-13 (standardize) has an ad hoc scope convention `bd:ib:<year>`.
+F5 (data quality and validation) has no validation function. B-15 (start
+of attestation issuance) has one start route, where the PSA expects
+several. The proposal is to record each gap as a requirement, a finding,
+or an open question.
+
+Evidence, impact, proposal and links: [issue #191](https://github.com/ICTU/GBO-TO/issues/191).
+
+### F-112: The demo decoupling left small contradictions and leftovers in the TO {#f-112}
+
+- **Status**: open
+
+The cleanup of the demo references left small contradictions. A
+Gov-to-Gov gap links R2 instead of R3. The EUDI overview still shows a
+test statement of the reference QTSP. ADR-0018 keeps 365 days of
+validity, while [REQ-77](../requirements/eudi-issuance.md#req-77) lets
+the bronhouder set it. The runtime says that the Inway passes the reason
+code, while the PuB-EAA page says that it removes it. The issue lists all
+places, and each fix is small.
+
+Evidence, impact, proposal and links: [issue #192](https://github.com/ICTU/GBO-TO/issues/192).
+
 ## Summary for the PSA
 
 A prototype showed that the generic chain works end to end for three
