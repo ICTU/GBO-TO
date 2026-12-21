@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4262,62 +4262,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4596,8 +4540,7 @@ which personal data
 (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-12</a>,
 capability
 <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">S09</a>).
-The record and correlation model on this page is the model that gbo-demo
-v0.9.0 implements. The decisions behind the model are
+The decisions behind the record and correlation model are
 <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a> (correlation),
 <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a> (decision records),
 and <a href="../../decisions/0026-ldv-integration/">ADR-0026</a> (processing records).</p>
@@ -4615,7 +4558,7 @@ different thing. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> use
 <th>Standard</th>
 <th>What it records</th>
 <th>Writer</th>
-<th>Store in the demo</th>
+<th>Store</th>
 <th>Role</th>
 </tr>
 </thead>
@@ -4625,7 +4568,7 @@ different thing. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> use
 <td>Authorization Decision Log (<abbr title="Authorization Decision Log">ADL</abbr>)</td>
 <td>each <abbr title="Policy Decision Point">PDP</abbr> evaluation</td>
 <td>the <abbr title="Policy Decision Point">PDP</abbr> (<abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>)</td>
-<td>Postgres database <code>ftv_adl</code></td>
+<td>the <abbr title="Authorization Decision Log">ADL</abbr> database of the <abbr title="Policy Decision Point">PDP</abbr></td>
 <td>authoritative</td>
 </tr>
 <tr>
@@ -4649,7 +4592,7 @@ different thing. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> use
 <td>OpenTelemetry (OTLP)</td>
 <td>technical operations</td>
 <td>all services</td>
-<td>Jaeger, 7 days</td>
+<td>a trace store</td>
 <td>observability</td>
 </tr>
 <tr>
@@ -4657,7 +4600,7 @@ different thing. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> use
 <td>none</td>
 <td>operational log lines, including the console decision log of the policy engine</td>
 <td>all services</td>
-<td>Loki, 7 days</td>
+<td>a log store</td>
 <td>observability</td>
 </tr>
 </tbody>
@@ -4673,8 +4616,7 @@ records are at three processings
 <p>Traces and logs are for debugging. They are sampled or best-effort, and
 nobody cites them as evidence. The audit records are in separate stores
 with their own guarantees
-(<a href="../../requirements/logging-audit/#req-32">REQ-32</a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/OBSERVABILITY.md#L61-L64">OBSERVABILITY.md</a>).
+(<a href="../../requirements/logging-audit/#req-32">REQ-32</a>).
 The components write their records to these stores:</p>
 <div class="mermaid">flowchart LR
     C[Consumer backend] --&gt;|traceparent T&lt;br/&gt;Fsc-Transaction-Id X1| OW[Consumer Outway]
@@ -4745,15 +4687,12 @@ The components write their records to these stores:</p>
   on every outbound call.</li>
 <li>The component looks for the trace ID in a fixed order: <code>traceparent</code>,
   then <code>Fsc-Transaction-Id</code>, then <code>X-Request-Id</code>, then the ambient span.
-  If none of these is present, it starts a new trace
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L78"><code>tracecontext.go#L78</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext.go#L181"><code>#L181</code></a>).</li>
+  If none of these is present, it starts a new trace.</li>
 <li>The transaction ID never replaces an incoming trace. A component that
   starts or receives an <abbr title="Federated Service Connectivity">FSC</abbr> transaction records the transaction ID next to
   the trace ID.</li>
 <li>If an entry component receives no <code>traceparent</code>, it can tie its new
-  trace to the UUIDv7 transaction ID that it mints
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumerhttp/consumerhttp.go#L166-L182"><code>consumerhttp.go#L166-L182</code></a>).
+  trace to the UUIDv7 transaction ID that it mints.
   If a request crosses <abbr title="Federated Service Connectivity">FSC</abbr> once, the trace ID and the transaction ID then
   have the same value. After a second <abbr title="Federated Service Connectivity">FSC</abbr> hop, they differ.</li>
 </ul>
@@ -4772,8 +4711,7 @@ the Inway calls the <abbr title="Policy Decision Point">PDP</abbr> over <abbr ti
 <p>The Inway copies the headers of the original request into the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>
 context. When the policy calls the consent register (toestemmingsregister) for a status, it
 reads the trace from this context. The status request carries the trace
-ID of the request with a new span. It also carries the transaction ID
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L190-L245"><code>consent.rego#L190-L245</code></a>).
+ID of the request with a new span. It also carries the transaction ID.
 As a result, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record of the register lands in the trace of the
 request.</p>
 <p>The status lookup goes through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>. It is a second
@@ -4784,22 +4722,17 @@ the client.</p>
 <p>Separate units of work keep separate traces. The <code>consent_id</code> joins
 consent issuance and the later query. The two do not share a trace
 (<a href="../../traceability/findings-closed/#f-16">F-16</a>).</p>
-<p>In most services, operational logs carry the trace ID through structured
-logging
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/graphql-server/slogctx.go#L15-L24"><code>graphql-server/slogctx.go#L15-L24</code></a>).
+<p>Operational logs carry the trace ID through structured logging
+(<a href="../../requirements/logging-audit/#req-55">REQ-55</a>).
 Logs and traces join on equal identifiers. Time stamps play no part in
-the join. In demo v0.9.0, the operational logs of <code>bron-sidecar</code>,
-<code>eudi-adapter</code>, and <code>asi-provider</code> carry no trace ID.</p>
+the join.</p>
 <h2 id="decision-records-adl">Decision records (<abbr title="Authorization Decision Log">ADL</abbr>)<a class="headerlink" href="#decision-records-adl" title="Permanent link">&para;</a></h2>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> writes one <abbr title="Authorization Decision Log">ADL</abbr> record for each evaluation, to the Postgres
-database <code>ftv_adl</code>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> writes one <abbr title="Authorization Decision Log">ADL</abbr> record for each evaluation, to its <abbr title="Authorization Decision Log">ADL</abbr> database
 (<a href="../../requirements/logging-audit/#req-71">REQ-71</a>,
 <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>). The <abbr title="Policy Decision Point">PDP</abbr> does not
-start without this database, so the <abbr title="Authorization Decision Log">ADL</abbr> runs in every deployment profile
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L126"><code>docker-compose.yml#L117-L126</code></a>).
+start without this database.
 Contract-acceptance decisions are <abbr title="Authorization Decision Log">ADL</abbr> records too. A reader gets a
-SELECT-only role, <code>adl_reader</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/adl/adl-reader.sql"><code>adl-reader.sql</code></a>).</p>
+SELECT-only role, <code>adl_reader</code>.</p>
 <p>The embedded OPA also writes a console decision log line for each
 evaluation. This line goes to Loki. It holds the full policy result: for
 each field, the rule that granted or denied it, and the step trace. The
@@ -4808,8 +4741,7 @@ to the <abbr title="Authorization Decision Log">ADL</abbr> record. The portal se
 record alone (<a href="../../traceability/findings-closed/#f-53">F-53</a>).</p>
 <p>The <abbr title="Authorization Decision Log">ADL</abbr> record holds the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> request and answer. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> takes only
 <code>allow</code> and <code>reason</code> from the policy. On a deny, <code>reason</code> becomes
-<code>reason_user.en</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L42-L51"><code>authz.rego#L42-L51</code></a>).
+<code>reason_user.en</code>.
 Per-field detail cannot go in the answer, because the <abbr title="Federated Service Connectivity">FSC</abbr> Inway returns
 the reason to the consumer. So the record can hold only what the consumer
 can also see (<a href="../../traceability/findings/#f-72">F-72</a>).</p>
@@ -4818,9 +4750,7 @@ can also see (<a href="../../traceability/findings/#f-72">F-72</a>).</p>
 <li>No correlation behind the Inway: the Inway sends neither <code>traceparent</code>
   nor <code>Fsc-Transaction-Id</code> to the <abbr title="Policy Decision Point">PDP</abbr>. The record gets a random trace and
   no <code>adl.fsc.transaction_id</code>. A reader finds the record through the
-  request headers stored in it
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/adl.go#L48-L66"><code>adl.go#L48-L66</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>). The fix is
+  request headers stored in it. The fix is
   upstream in open-fsc.</li>
 <li>No policy version: the records carry <code>policies: 0</code>
   (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>). A reader cannot
@@ -4843,60 +4773,40 @@ record per processing and per data subject. It writes to the logbook of
 its own controller
 (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>,
 <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>). Only trace metadata
-crosses an organization boundary. A shared logbook breaks this rule,
-so the demo runs one
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/README.md"><code>ldv-logboek</code></a>
-image as seven logbooks
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L410-L598"><code>docker-compose.yml#L410-L598</code></a>):</p>
+crosses an organization boundary. A shared logbook breaks this rule, so
+each controller runs its own logbook:</p>
 <table>
 <thead>
 <tr>
-<th>Logbook</th>
 <th>Controller</th>
 <th>Writers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>logboek-afnemer</code></td>
-<td>Hypotheek-BV (demo consumer)</td>
-<td><code>dienstverlener-backend</code>, <code>integrator-backend</code></td>
+<td>Bronhouder</td>
+<td>The source gateway and the source</td>
 </tr>
 <tr>
-<td><code>logboek-ir</code></td>
-<td>Installatie Register (demo consumer)</td>
-<td><code>ir-backend</code></td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility (toestemmingsvoorziening)</td>
+<td>The consent register and the portal backend</td>
 </tr>
 <tr>
-<td><code>logboek-bd</code></td>
-<td>Belastingdienst</td>
-<td><code>bron-sidecar</code>, <code>graphql-server</code></td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility</td>
+<td>The EUDI adapter</td>
 </tr>
 <tr>
-<td><code>logboek-brp</code></td>
-<td>RvIG</td>
-<td><code>brp-sidecar</code>, <code>brp-graphql-server</code></td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, for the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</td>
+<td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 </tr>
 <tr>
-<td><code>logboek-lvg</code></td>
-<td>LVG</td>
-<td><code>lvg-sidecar</code>, <code>lvg-graphql-server</code></td>
-</tr>
-<tr>
-<td><code>logboek-toestemming</code></td>
-<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr></td>
-<td><code>consent-register</code>, <code>consent-portal-backend</code></td>
-</tr>
-<tr>
-<td><code>logboek-eudi-adapter</code></td>
-<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr></td>
-<td><code>eudi-adapter</code></td>
+<td>Consumer</td>
+<td>The consumer application</td>
 </tr>
 </tbody>
 </table>
-<p>In production, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not build these logbooks. Each controller runs
-its own logbook, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the client
-(<a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/ldv-client"><code>services/ldv-client</code></a>).
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not build these logbooks. Each controller runs
+its own logbook, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the client.
 The client holds the parts that are the same everywhere: configuration,
 the acknowledged write, trace and span IDs, and the attribute map. It
 also decodes <abbr title="Federated Service Connectivity">FSC</abbr> claims and derives the data subject.</p>
@@ -4942,49 +4852,42 @@ also decodes <abbr title="Federated Service Connectivity">FSC</abbr> claims and 
 </li>
 <li>
 <p>A processing activity: <code>processing_activity_id</code> refers to a versioned,
-  resolvable activity, for example <code>bd-ib-2025@v1</code>. Each logbook serves a
-  stand-in register of processing activities
-  (<code>GET /verwerkingsactiviteiten</code>). The logbook validates writes against
-  this register. The stand-in has no legal status
+  resolvable activity, for example <code>bd-ib-2025@v1</code>. The logbook validates
+  writes against the register of processing activities of its controller.
+  Where that register lives is open
   (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</p>
 </li>
 <li>A pointer to the next logbook: if a component calls another party, it
   sets <code>dpl.read.nextLogbookId</code> to the read API of that party. The
   consumer does this for each source call. The EUDI adapter does it on the
-  attestation record. The portal points to BSNk. That value is a demo
-  placeholder, because the BSNk mock has no read API.</li>
+  attestation record.</li>
 <li>The calling party: on a lookup over <abbr title="Federated Service Connectivity">FSC</abbr>,
   <code>dpl.core.foreign_operation.processor</code> names the <abbr title="Federated Service Connectivity">FSC</abbr> peer of the caller.
   At the consent register, this is the peer verified from
   <code>Fsc-Authorization</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/client.go#L441-L452"><code>client.go#L441-L452</code></a>,
-  <a href="../../requirements/consent/#req-76">REQ-76</a>).</li>
+  (<a href="../../requirements/consent/#req-76">REQ-76</a>).</li>
 </ul>
 <p>The <abbr title="Logboek Dataverwerkingen">LDV</abbr> integration rests on six design choices:</p>
 <ul>
 <li>One record per data subject: a further data subject of the same
   processing gets a child record under the first record. In the
   death-certificate flow, every further person that the certificate names
-  gets a child record
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/brp-graphql-server/ldv_query.go#L218-L285"><code>ldv_query.go#L218-L285</code></a>).
+  gets a child record.
   A query over several tax years gives one record per activity.</li>
 <li>Each logbook has its own pseudonym space: the pseudonym key is per
   controller. The same citizen is not recognizable across the logbooks of
   different controllers. A source logs under its own pseudonym, never
   under a value that the caller sends
-  (<a href="../../traceability/findings-closed/#f-69">F-69</a>). Since
-  <a href="../../traceability/increments/#sl-51">SL-51</a>, no pseudonym travels in
-  the chain at all.</li>
+  (<a href="../../traceability/findings-closed/#f-69">F-69</a>). No pseudonym
+  travels in the chain at all.</li>
 <li>The logbook refuses a <abbr title="Burgerservicenummer">BSN</abbr>: it scans every write for a nine-digit run
   that passes the <abbr title="Burgerservicenummer">BSN</abbr> checksum (elfproef). The scan covers all values, the record name,
   and the resource. The logbook refuses a match. The check is
-  word-bounded, so a 20-digit <abbr title="Organisatie-identificatienummer">OIN</abbr> passes
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate.go#L141-L157"><code>validate.go#L141-L157</code></a>).</li>
+  word-bounded, so a 20-digit <abbr title="Organisatie-identificatienummer">OIN</abbr> passes.</li>
 <li>
 <p>Durable first, delivered after: a component stores the record in a
   local outbox, with an fsync, before its response leaves. It delivers
-  the record afterwards with retries
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox.go#L17-L38"><code>outbox.go#L17-L38</code></a>).
+  the record afterwards with retries.
   A logbook outage delays records. It does not fail requests and does not
   lose records.</p>
 <p>If a component cannot store the record locally, it refuses the
@@ -5004,14 +4907,11 @@ transaction.</p>
   from Logius. The honest claim is "<abbr title="Logboek Dataverwerkingen">LDV</abbr> core with a local extension"
   (<a href="../../traceability/open-questions/#q-72">Q-72</a>).</li>
 </ul>
-<p>In demo v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr> records, although it is a
-<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component that processes personal data.</p>
 <h2 id="reading-a-chain">How to read a chain<a class="headerlink" href="#reading-a-chain" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Logboek Dataverwerkingen">LDV</abbr> read extension is <code>POST /data-processing-operations</code>. It selects
 records by <code>traceId</code>, <code>processingActivityId</code>, or <code>dataSubjectId</code>. A read
 starts at the application that started the processing. From there, a
-reader follows <code>nextLogbookId</code>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ldv/README.md">docs/ldv/README.md</a>).
+reader follows <code>nextLogbookId</code>.
 For one <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query, a reader does these steps:</p>
 <ol>
 <li>Call the consumer logbook with trace ID <code>T</code>.</li>
@@ -5020,8 +4920,7 @@ For one <abbr title="Delen van gegevens via Toestemming met Private dienstverlen
 <li>Call the source logbook with <code>T</code>. It returns the records of the source
    gateway and of the source.</li>
 <li>Use the transaction ID for the <abbr title="Federated Service Connectivity">FSC</abbr> transaction logs. Find the <abbr title="Authorization Decision Log">ADL</abbr>
-   record through the transaction ID in the stored request headers
-   (<a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>).</li>
+   record through the transaction ID in the stored request headers.</li>
 <li>Call the consent logbook with <code>T</code>. No record points there.</li>
 </ol>
 <div class="mermaid">sequenceDiagram
@@ -5054,7 +4953,7 @@ For one <abbr title="Delen van gegevens via Toestemming met Private dienstverlen
 <p>The minimum for a consumer is trace context and the transaction ID
 (<a href="../../requirements/admission/#av-01">AV-01</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> for the
 consumer is a candidate condition
-(<a href="../../requirements/admission/#av-02">AV-02</a>). The demo
+(<a href="../../requirements/admission/#av-02">AV-02</a>). A
 consumer logs under the consent ID, because it has no citizen
 identifier (<a href="../../traceability/open-questions/#q-27">Q-27</a>).</p>
 <p>The register records form a second index over the whole chain. Every
@@ -5064,22 +4963,19 @@ lookup with trace and consent ID.</p>
 <li>
 <p>The step from the decision to the consent logbook. The <abbr title="Policy Decision Point">PDP</abbr> writes only
   an <abbr title="Authorization Decision Log">ADL</abbr> record and no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. The <abbr title="Authorization Decision Log">ADL</abbr> has no field like
-  <code>nextLogbookId</code>. The demo applies option 3 of
-  <a href="../../traceability/open-questions/#q-25">Q-25</a>: a reader calls the
-  consent logbook by trace ID. The chain view in the developer portal
-  shows that logbook as "reached without pointer"
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/ldv.go"><code>dev-portal-backend/ldv.go</code></a>).</p>
+  <code>nextLogbookId</code>. The working assumption of
+  <a href="../../traceability/open-questions/#q-25">Q-25</a> is that a reader calls
+  the consent logbook by trace ID.</p>
 </li>
 </ul>
 <p>A caller can fill <code>nextLogbookId</code> only if the source publishes the read
-API of its logbook. In demo v0.9.0, the source metadata does not carry
-this API. The consumer and the EUDI adapter get it from configuration
+API of its logbook. The source description names that API
 (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>,
 <a href="../source-onboarding/">Source onboarding</a>).</p>
 <p>Citizen access works per controller, through the read extension of each
 logbook, by data subject. Each controller answers for its own processings
-(GDPR article 15) (<a href="../../traceability/findings-closed/#f-65">F-65</a>). Demo v0.9.0
-does not build a view of the processings per consent.</p>
+(GDPR article 15) (<a href="../../traceability/findings-closed/#f-65">F-65</a>). A view
+of the processings per consent is open.</p>
 <h2 id="data-handling">Data handling<a class="headerlink" href="#data-handling" title="Permanent link">&para;</a></h2>
 <p>Logging holds no <abbr title="Burgerservicenummer">BSN</abbr> that the processing does not need. Masking in the
 decision log is never the only safeguard
@@ -5101,7 +4997,7 @@ handles the <abbr title="Burgerservicenummer">BSN</abbr> as follows, per route:<
 </tr>
 <tr>
 <td><abbr title="Authorization Decision Log">ADL</abbr> and console decision log</td>
-<td>a placeholder, no identity (<a href="../../traceability/increments/#sl-51">SL-51</a>)</td>
+<td>a placeholder, no identity</td>
 <td>the plain <abbr title="Burgerservicenummer">BSN</abbr>, from the <abbr title="Person Identification Data">PID</abbr> or the token</td>
 </tr>
 <tr>
@@ -5115,24 +5011,20 @@ handles the <abbr title="Burgerservicenummer">BSN</abbr> as follows, per route:<
 The source gateway replaces the placeholder after the allow
 (<a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>,
 <a href="../pseudonymization/">Pseudonymization</a>).</p>
-<p>In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, the query variables hold the plain <abbr title="Burgerservicenummer">BSN</abbr>
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_metadata.go#L273"><code>eudi-adapter/source_metadata.go#L273</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94"><code>asi-provider/internal/graphqlsource/source.go#L94</code></a>).
+<p>In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, the query variables hold the plain <abbr title="Burgerservicenummer">BSN</abbr>.
 Neither decision log masks anything. The <abbr title="Authorization Decision Log">ADL</abbr> has no masking option, and
 the console log ignores the OPA mask policy
 (<a href="../../traceability/findings/#f-54">F-54</a>).</p>
 <p>Earlier, the request mapper pseudonymized the <abbr title="Burgerservicenummer">BSN</abbr> before evaluation.
-<a href="https://github.com/ICTU/GBO-demo/pull/370">PR #370</a> removed this step
-when the mapper became a pure mapper. Until
-<a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a> decides, the demo
-accepts the <abbr title="Burgerservicenummer">BSN</abbr> in both decision logs. The proposal is to keep
+That step left when the mapper became a pure mapper. The choice between
+masking and keeping identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input is open. The proposal is to keep
 identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input
 (<a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>).</p>
 <h2 id="protection-and-retention">Protection and retention<a class="headerlink" href="#protection-and-retention" title="Permanent link">&para;</a></h2>
 <p><a href="../../requirements/logging-audit/#req-32">REQ-32</a> requires three things
 of audit records: protection against change and deletion, no sampling,
-and separation from operational logs. Demo v0.9.0 has this status for
-each property:</p>
+and separation from operational logs. Each record type has these
+properties:</p>
 <table>
 <thead>
 <tr>
@@ -5146,7 +5038,7 @@ each property:</p>
 <tr>
 <td>Separate store</td>
 <td>yes</td>
-<td>yes, SQLite per logbook, <code>synchronous = FULL</code></td>
+<td>yes, per logbook</td>
 <td>yes, per peer</td>
 </tr>
 <tr>
@@ -5161,22 +5053,10 @@ each property:</p>
 <td>read token</td>
 <td>intra-organization API or the remote Manager (<a href="../../traceability/findings-closed/#f-42">F-42</a>)</td>
 </tr>
-<tr>
-<td>Tamper evidence (WORM, hash chain, notary)</td>
-<td>no</td>
-<td>no</td>
-<td>no</td>
-</tr>
-<tr>
-<td>Retention period</td>
-<td>not set</td>
-<td>not set</td>
-<td>not set</td>
-</tr>
 </tbody>
 </table>
-<p>Two points are open: who can read which records, and how long the
-records are kept (<a href="../../traceability/open-questions/#q-08">Q-08</a>). The
+<p>Three points are open: tamper evidence, who can read which records, and
+how long the records are kept (<a href="../../traceability/open-questions/#q-08">Q-08</a>). The
 <abbr title="Authorization Decision Log">ADL</abbr> source-reference model adds a constraint: a source that a record
 points to must stay available as long as the record exists.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
@@ -5191,25 +5071,22 @@ points to must stay available as long as the record exists.</p>
   <a href="../../requirements/admission/#av-01">AV-01</a>,
   <a href="../../requirements/admission/#av-02">AV-02</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-16">F-16</a> (closed),
-  <a href="../../traceability/findings-closed/#f-39">F-39</a> (resolved in demo),
-  <a href="../../traceability/findings-closed/#f-41">F-41</a> (resolved in demo),
+  <a href="../../traceability/findings-closed/#f-39">F-39</a> (closed),
+  <a href="../../traceability/findings-closed/#f-41">F-41</a> (closed),
   <a href="../../traceability/findings-closed/#f-42">F-42</a> (closed),
-  <a href="../../traceability/findings-closed/#f-53">F-53</a> (resolved in demo),
+  <a href="../../traceability/findings-closed/#f-53">F-53</a> (closed),
   <a href="../../traceability/findings/#f-54">F-54</a> (open),
   <a href="../../traceability/findings-closed/#f-63">F-63</a> (closed),
-  <a href="../../traceability/findings-closed/#f-64">F-64</a> (resolved in demo),
+  <a href="../../traceability/findings-closed/#f-64">F-64</a> (closed),
   <a href="../../traceability/findings-closed/#f-65">F-65</a> (closed),
-  <a href="../../traceability/findings-closed/#f-67">F-67</a> (resolved in demo),
+  <a href="../../traceability/findings-closed/#f-67">F-67</a> (closed),
   <a href="../../traceability/findings/#f-68">F-68</a> (open),
-  <a href="../../traceability/findings-closed/#f-69">F-69</a> (resolved in demo),
+  <a href="../../traceability/findings-closed/#f-69">F-69</a> (closed),
   <a href="../../traceability/findings/#f-72">F-72</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-08">Q-08</a> (open),
   <a href="../../traceability/open-questions/#q-25">Q-25</a> (open),
   <a href="../../traceability/open-questions/#q-27">Q-27</a> (open),
   <a href="../../traceability/open-questions/#q-72">Q-72</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-38">SL-38</a> (done),
-  <a href="../../traceability/increments/#sl-50">SL-50</a> (exploration done, build
-  delivered), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 <li>Decisions: <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>,
   <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a>,
   <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>,

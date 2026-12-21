@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4271,62 +4271,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4560,12 +4504,6 @@
 <a href="../#quality-goals">quality goals</a> and make them testable. The
 scenarios use the IDs QS-01 to QS-52. The Q-NN IDs belong to the
 <a href="../traceability/open-questions/">open questions</a>.</p>
-<p>The column "Pinned by" links the test in gbo-demo
-<a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0">v0.9.0</a> that holds the
-scenario. "Not pinned" means that no automated test holds the scenario.
-In that case, the scenario is an acceptance criterion for future work, or
-it fails in demo v0.9.0. If a scenario fails in demo v0.9.0, its expected
-outcome says so.</p>
 <p>Reason codes have two layers
 (<a href="../concepts/authorization/#reason-codes-two-layers">Reason codes</a>). The
 consumer and the <abbr title="Authorization Decision Log">ADL</abbr> get a client code, for example
@@ -4580,7 +4518,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4588,55 +4525,46 @@ the code at the layer where the test checks it.</p>
 <td>QS-01</td>
 <td>A consumer asks for a field that no rule covers, for example <code>box2Inkomen</code> next to permitted income fields</td>
 <td>Deny. Rule code <code>NO_APPLICABLE_RULE</code> for that field. No data leaves the source.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L210"><code>engine_test.rego#L210</code></a></td>
 </tr>
 <tr>
 <td>QS-02</td>
 <td>A query asks for a year that the citizen did not give consent for</td>
 <td>Deny. Rule code <code>YEAR_NOT_COVERED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L167"><code>dvt0001_test.rego#L167</code></a></td>
 </tr>
 <tr>
 <td>QS-03</td>
 <td>A query has no year filter</td>
 <td>Deny (fail closed).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L172"><code>dvt0001_test.rego#L172</code></a></td>
 </tr>
 <tr>
 <td>QS-04</td>
 <td>The mapper cannot prove the field list because of a parse error, an exceeded limit (depth 64, 100 fragments, 1 MiB body), or an unknown schema</td>
 <td>Deny. Client code <code>COVERAGE_UNVERIFIABLE</code> with a subcode. A mutation or subscription gives <code>OPERATION_NOT_SUPPORTED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L117"><code>engine_test.rego#L117</code></a></td>
 </tr>
 <tr>
 <td>QS-05</td>
 <td>A request carries a consent proof, or carries none</td>
 <td>With a consent proof, only consent-regime rules judge the request. Without one, only <abbr title="Person Identification Data">PID</abbr>-regime rules judge it (<a href="../requirements/authorization/#req-74">REQ-74</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L227"><code>engine_test.rego#L227</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L234"><code>#L234</code></a></td>
 </tr>
 <tr>
 <td>QS-06</td>
 <td>The actor list of a <abbr title="Person Identification Data">PID</abbr> rule contains a consent consumer</td>
 <td>The test fails. The lists stay disjoint. The test knows only the local consumers (<a href="../traceability/findings/#f-70">F-70</a>, <a href="../risks/#r21">R21</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L371"><code>engine_test.rego#L371</code></a> (local consumers only)</td>
 </tr>
 <tr>
 <td>QS-07</td>
 <td>A rule for service <code>brp</code> meets a request on service <code>bri</code></td>
 <td>The rule does not bind, and the field gets <code>NO_APPLICABLE_RULE</code>. Every rule names its services (<a href="../requirements/authorization/#req-97">REQ-97</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L397"><code>engine_test.rego#L397</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L497"><code>#L497</code></a></td>
 </tr>
 <tr>
 <td>QS-08</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> gets a schema for a service whose digest the bundle does not pin</td>
 <td>Deny.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L108"><code>engine_test.rego#L108</code></a></td>
 </tr>
 <tr>
 <td>QS-09</td>
 <td>A consumer gets a deny</td>
 <td>The consumer sees only the client code. This code names no field and no rule code (<a href="../requirements/authorization/#req-06">REQ-06</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L29"><code>engine_test.rego#L29</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4648,7 +4576,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4656,43 +4583,36 @@ the code at the layer where the test checks it.</p>
 <td>QS-10</td>
 <td>The citizen revokes a consent between grant and use</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> denies the next request. Rule code <code>CONSENT_WITHDRAWN</code> (<a href="../requirements/consent/#req-14">REQ-14</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L202"><code>consent_test.rego#L202</code></a></td>
 </tr>
 <tr>
 <td>QS-11</td>
 <td>A forged or tampered consent token reaches the <abbr title="Policy Decision Point">PDP</abbr></td>
 <td>Deny. Rule code <code>CONSENT_SIGNATURE_INVALID</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L318"><code>consent_test.rego#L318</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L324"><code>#L324</code></a></td>
 </tr>
 <tr>
 <td>QS-12</td>
 <td>A consumer other than the one in the consent presents a valid consent proof</td>
 <td>Deny. Rule code <code>CONSENT_ACTOR_MISMATCH</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L84"><code>dvt0001_test.rego#L84</code></a></td>
 </tr>
 <tr>
 <td>QS-13</td>
 <td>The status service of the register does not answer</td>
 <td>Deny (fail closed). Rule code <code>CONSENT_STATUS_UNAVAILABLE</code>, and the consumer sees <code>ACCESS_DENIED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L303"><code>consent_test.rego#L303</code></a></td>
 </tr>
 <tr>
 <td>QS-14</td>
 <td>A consumer puts a literal <abbr title="Burgerservicenummer">BSN</abbr> in the query under a valid consent</td>
 <td>Deny. Rule code <code>CONSTRAINT_MISMATCH</code> (<a href="../requirements/pseudonymization/#req-79">REQ-79</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L131"><code>dvt0001_test.rego#L131</code></a></td>
 </tr>
 <tr>
 <td>QS-15</td>
 <td>A request carries two consent proofs</td>
 <td>Deny. The <abbr title="Policy Decision Point">PDP</abbr> picks neither proof. Rule code <code>CONSENT_CONTEXT_INVALID</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L438"><code>consent_test.rego#L438</code></a></td>
 </tr>
 <tr>
 <td>QS-16</td>
 <td>A citizen revokes an expired or already revoked consent</td>
-<td>The backend refuses the revocation with <code>CONSENT_NOT_REVOCABLE</code> (<a href="../requirements/consent/#req-109">REQ-109</a>). Fails in demo v0.9.0: the backend answers 200 (<a href="https://github.com/ICTU/GBO-demo/issues/600">#600</a>, <a href="../risks/#r31">R31</a>).</td>
-<td>Not pinned</td>
+<td>The backend refuses the revocation with <code>CONSENT_NOT_REVOCABLE</code> (<a href="../requirements/consent/#req-109">REQ-109</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4704,7 +4624,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4712,37 +4631,31 @@ the code at the layer where the test checks it.</p>
 <td>QS-17</td>
 <td>A suspended participant submits an <abbr title="Federated Service Connectivity">FSC</abbr> contract</td>
 <td>The contract stays proposed. Reason <code>PARTY_NOT_ACTIVE</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L138"><code>autosign_test.rego#L138</code></a></td>
 </tr>
 <tr>
 <td>QS-18</td>
 <td>A participant asks for a source outside its <code>allowed_source_peer_ids</code></td>
 <td>The contract stays proposed. Reason <code>SOURCE_NOT_ALLOWED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L109"><code>autosign_test.rego#L109</code></a></td>
 </tr>
 <tr>
 <td>QS-19</td>
 <td>The admission register is missing from the <abbr title="Policy Decision Point">PDP</abbr> data</td>
 <td>The contract stays proposed. Reason <code>ADMISSION_REGISTER_UNAVAILABLE</code>. The reason is not "party unknown".</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L86"><code>autosign_test.rego#L86</code></a></td>
 </tr>
 <tr>
 <td>QS-20</td>
 <td>An integrator proposes a delegated contract for a provider for which it has no registered integration</td>
 <td>The contract stays proposed. Reason <code>DELEGATION_NOT_REGISTERED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L176"><code>autosign_test.rego#L176</code></a></td>
 </tr>
 <tr>
 <td>QS-21</td>
 <td>An integrator calls for a provider without a mandate, or the register is unavailable</td>
 <td>Deny. Rule code <code>INTEGRATOR_NOT_REGISTERED</code>, or <code>INTEGRATOR_REGISTER_UNAVAILABLE</code> (<a href="../requirements/consent/#req-106">REQ-106</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621"><code>engine_test.rego#L621</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L631"><code>#L631</code></a></td>
 </tr>
 <tr>
 <td>QS-22</td>
 <td>A suspended consumer with an existing contract sends a query under a valid consent</td>
-<td>Deny (<a href="../requirements/admission/#req-110">REQ-110</a>). Fails in demo v0.9.0: the request passes until the contract is revoked.</td>
-<td>Not pinned</td>
+<td>Deny (<a href="../requirements/admission/#req-110">REQ-110</a>). See <a href="../risks/#r33">R33</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -4754,7 +4667,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4762,43 +4674,36 @@ the code at the layer where the test checks it.</p>
 <td>QS-23</td>
 <td>A <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consumer asks for income data under a consent</td>
 <td>The consumer request names the subject with the placeholder <code>consent:identity</code>. The request, the <abbr title="Policy Decision Point">PDP</abbr> input, and the <abbr title="Authorization Decision Log">ADL</abbr> hold no citizen identifier (<a href="../requirements/pseudonymization/#req-20">REQ-20</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/consumer_test.go#L86"><code>consumer_test.go#L86</code></a></td>
 </tr>
 <tr>
 <td>QS-24</td>
 <td>The proof carries a value made for another <abbr title="Organisatie-identificatienummer">OIN</abbr></td>
 <td>The source gateway refuses the value and does not forward the request (<a href="../requirements/pseudonymization/#req-80">REQ-80</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L112"><code>substitution_test.go#L112</code></a></td>
 </tr>
 <tr>
 <td>QS-25</td>
 <td>A consumer tries to reach a source gateway or a source API directly</td>
-<td>Unreachable (<a href="../requirements/pseudonymization/#req-81">REQ-81</a>). Partly met in demo v0.9.0: Docker Compose isolates the gateways, but the source APIs share networks with consumers (<a href="../risks/#r25">R25</a>).</td>
-<td>Not pinned (manual check of the gateways, October 5, 2026)</td>
+<td>Unreachable (<a href="../requirements/pseudonymization/#req-81">REQ-81</a>). See <a href="../risks/#r25">R25</a>.</td>
 </tr>
 <tr>
 <td>QS-26</td>
 <td>A consent record is read from the register</td>
 <td>The record holds no <abbr title="Burgerservicenummer">BSN</abbr> and no per-party value. The register keeps <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> under the <code>subject_ref</code> of the portal, and no consent answer carries them (<a href="../requirements/pseudonymization/#req-69">REQ-69</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic_test.go#L39"><code>polymorphic_test.go#L39</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic_test.go#L85"><code>#L85</code></a></td>
 </tr>
 <tr>
 <td>QS-27</td>
 <td>Two sources get values for the same citizen</td>
-<td>The values differ per recipient and cannot be linked. Not demonstrated in demo v0.9.0: the BSNk mock does not encrypt, and the demo sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr>.</td>
-<td>Not pinned</td>
+<td>The values differ per recipient and cannot be linked. Each source has its own decryption component and its own <abbr title="Organisatie-identificatienummer">OIN</abbr>.</td>
 </tr>
 <tr>
 <td>QS-28</td>
 <td>An EUDI or <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> request reaches the <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> input and both decision logs hold no <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../requirements/logging-audit/#req-60">REQ-60</a>). Fails in demo v0.9.0 (<a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a>, <a href="../risks/#r22">R22</a>).</td>
-<td>Not pinned</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> input and both decision logs hold no <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../requirements/logging-audit/#req-60">REQ-60</a>). See <a href="../risks/#r22">R22</a>.</td>
 </tr>
 <tr>
 <td>QS-29</td>
 <td>A component writes an <abbr title="Logboek Dataverwerkingen">LDV</abbr> record that contains a valid <abbr title="Burgerservicenummer">BSN</abbr> anywhere</td>
 <td>The logbook refuses the record.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/validate_test.go#L94"><code>validate_test.go#L94</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4810,7 +4715,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4818,37 +4722,31 @@ the code at the layer where the test checks it.</p>
 <td>QS-30</td>
 <td>A caller sends both <code>traceparent</code> and <code>Fsc-Transaction-Id</code></td>
 <td>The component takes the trace ID from <code>traceparent</code>. The transaction ID is recorded next to it (<a href="../requirements/logging-audit/#req-55">REQ-55</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/tracecontext_test.go#L100"><code>tracecontext_test.go#L100</code></a></td>
 </tr>
 <tr>
 <td>QS-31</td>
 <td>An auditor reads all processing records of one request</td>
 <td>Each logbook returns the records of that trace (<a href="../requirements/logging-audit/#req-72">REQ-72</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-logboek/internal/ldv/logbook_test.go#L180"><code>logbook_test.go#L180</code></a></td>
 </tr>
 <tr>
 <td>QS-32</td>
 <td>The logbook is unavailable while a request runs</td>
 <td>The request is served. Later, the outbox delivers the record once (<a href="../requirements/logging-audit/#req-72">REQ-72</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox_test.go#L86"><code>outbox_test.go#L86</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ldv-client/outbox_test.go#L119"><code>#L119</code></a></td>
 </tr>
 <tr>
 <td>QS-33</td>
 <td>An auditor holds a transaction ID and looks for the <abbr title="Authorization Decision Log">ADL</abbr> record</td>
-<td>The <abbr title="Authorization Decision Log">ADL</abbr> record carries the trace ID and the transaction ID (<a href="../requirements/logging-audit/#req-71">REQ-71</a>). Partly met in demo v0.9.0: behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway, the record has neither. The reader finds the record through the stored request header (<a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>, <a href="../risks/#r23">R23</a>).</td>
-<td>Not pinned (code: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dev-portal-backend/adl.go#L49-L66"><code>adl.go#L49-L66</code></a>)</td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> record carries the trace ID and the transaction ID (<a href="../requirements/logging-audit/#req-71">REQ-71</a>). See <a href="../risks/#r23">R23</a>.</td>
 </tr>
 <tr>
 <td>QS-34</td>
 <td>An auditor asks which policy version made the decision</td>
-<td>The <abbr title="Authorization Decision Log">ADL</abbr> record names the policy version (<a href="../requirements/logging-audit/#req-59">REQ-59</a>). Fails in demo v0.9.0.</td>
-<td>Not pinned</td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> record names the policy version (<a href="../requirements/logging-audit/#req-59">REQ-59</a>). See <a href="../risks/#r23">R23</a>.</td>
 </tr>
 <tr>
 <td>QS-35</td>
 <td>A citizen asks which parties processed data under one consent</td>
-<td>The answer is available per consent. Partly met in demo v0.9.0: each controller can answer from its logbook, but the citizen view per consent is not built (<a href="../risks/#r19">R19</a>).</td>
-<td>Not pinned</td>
+<td>The answer is available per consent. Each controller can answer from its logbook. A view per consent is open (<a href="../risks/#r19">R19</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4860,7 +4758,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4868,31 +4765,26 @@ the code at the layer where the test checks it.</p>
 <td>QS-36</td>
 <td>A caller outside the designated issuers asks for an attestation</td>
 <td>Deny. Rule code <code>ACTOR_NOT_ALLOWED</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0001_test.rego#L65"><code>eud0001_test.rego#L65</code></a></td>
 </tr>
 <tr>
 <td>QS-37</td>
 <td>A caller posts a <abbr title="Burgerservicenummer">BSN</abbr> to the adapter callback without the issuance server</td>
-<td>Refused (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>). Fails in demo v0.9.0: the callback is unauthenticated (<a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>, <a href="../risks/#r5">R5</a>).</td>
-<td>Not pinned</td>
+<td>Refused (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>). See <a href="../risks/#r5">R5</a>.</td>
 </tr>
 <tr>
 <td>QS-38</td>
 <td>A source has no certificate set</td>
 <td>Only that source is blocked. Other sources keep working (<a href="../requirements/eudi-issuance/#req-58">REQ-58</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L130"><code>service_test.go#L130</code></a></td>
 </tr>
 <tr>
 <td>QS-39</td>
 <td>The source metadata endpoint is unavailable</td>
 <td>The last candidate stays in use within the stale grace (<a href="../requirements/sources-identity/#req-66">REQ-66</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L213"><code>service_test.go#L213</code></a></td>
 </tr>
 <tr>
 <td>QS-40</td>
 <td>A published Type Metadata version is fetched twice</td>
 <td>The responses are byte-identical, and <code>vct#integrity</code> matches.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/type_metadata_test.go#L17"><code>type_metadata_test.go#L17</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4904,7 +4796,6 @@ the code at the layer where the test checks it.</p>
 <th>#</th>
 <th>Scenario</th>
 <th>Expected outcome</th>
-<th>Pinned by</th>
 </tr>
 </thead>
 <tbody>
@@ -4912,91 +4803,67 @@ the code at the layer where the test checks it.</p>
 <td>QS-41</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> uses a token issued for another data service</td>
 <td>401. A token is valid for one data service only (<a href="../requirements/asi/#req-95">REQ-95</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/dataservices_test.go#L16"><code>dataservices_test.go#L16</code></a></td>
 </tr>
 <tr>
 <td>QS-42</td>
 <td>A request has no <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr> proof, or replays one</td>
 <td>401.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L158"><code>token_test.go#L158</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L200"><code>#L200</code></a></td>
 </tr>
 <tr>
 <td>QS-43</td>
 <td>A request asks for an attribute outside the approved <code>authorization_details</code></td>
 <td>401 <code>insufficient_scope</code> (<a href="../requirements/asi/#req-103">REQ-103</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L217"><code>token_test.go#L217</code></a></td>
 </tr>
 <tr>
 <td>QS-44</td>
 <td>A verify or retrieve succeeds</td>
 <td>The body is sealed with a detached JWS in <code>X-JWS-Signature</code>. Errors are not sealed (<a href="../requirements/asi/#req-83">REQ-83</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L238"><code>handler_test.go#L238</code></a></td>
 </tr>
 <tr>
 <td>QS-45</td>
 <td>A verify gives <code>Match</code></td>
 <td>The response carries no value from the source (<a href="../requirements/asi/#req-85">REQ-85</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L108"><code>handler_test.go#L108</code></a></td>
 </tr>
 <tr>
 <td>QS-46</td>
 <td>The source holds no value, or the chain fails</td>
 <td>No value gives <code>Unknown</code>. A failed chain gives an error, never <code>Unknown</code> (<a href="../requirements/asi/#req-84">REQ-84</a>, <a href="../requirements/asi/#req-93">REQ-93</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L140"><code>handler_test.go#L140</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/source_test.go#L141"><code>source_test.go#L141</code></a></td>
 </tr>
 <tr>
 <td>QS-47</td>
 <td>A retrieve asks for an attribute for which the source has no value</td>
 <td>404. No partial result (<a href="../requirements/asi/#req-101">REQ-101</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L291"><code>handler_test.go#L291</code></a></td>
 </tr>
 <tr>
 <td>QS-48</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> reads the discovery records of the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
 <td>Each record leads to the data service endpoint, its contract, and the authorization server metadata (<a href="../requirements/asi/#req-99">REQ-99</a>, <a href="../requirements/asi/#req-100">REQ-100</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/discovery_test.go#L66"><code>discovery_test.go#L66</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/discovery_test.go#L105"><code>#L105</code></a></td>
 </tr>
 <tr>
 <td>QS-49</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> without <code>QEAA_Provider</code> in the register registers, or loses the entitlement later</td>
-<td>Registration refused (<code>unapproved_software_statement</code>). After a withdrawal, the next re-check deactivates the client (<a href="../requirements/asi/#req-88">REQ-88</a>, <a href="../requirements/asi/#req-89">REQ-89</a>). If the register is unreachable, the client stays active (<a href="../risks/#r27">R27</a>).</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L152"><code>registration_test.go#L152</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L276"><code>#L276</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L306"><code>#L306</code></a></td>
+<td>Registration refused (<code>unapproved_software_statement</code>). After a withdrawal, the next re-check deactivates the client (<a href="../requirements/asi/#req-88">REQ-88</a>, <a href="../requirements/asi/#req-89">REQ-89</a>). The behavior when the register is unreachable is open (<a href="../traceability/open-questions/#q-34">Q-34</a>, <a href="../risks/#r27">R27</a>).</td>
 </tr>
 <tr>
 <td>QS-50</td>
 <td>The wallet returns on the same device but in another browser</td>
 <td>Refused before the verifier is asked.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L123"><code>wallet_test.go#L123</code></a></td>
 </tr>
 <tr>
 <td>QS-51</td>
 <td>An <abbr title="Federated Service Connectivity">FSC</abbr> peer other than the <abbr title="Authentic Source Interface Provider">ASIP</abbr> asks for BRP personal data under the <abbr title="Person Identification Data">PID</abbr> regime</td>
 <td>Deny. Rule code <code>ACTOR_NOT_ALLOWED</code>. ASI0001 judges service <code>brp</code> only.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001_test.rego#L29"><code>asi0001_test.rego#L29</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001_test.rego#L56"><code>#L56</code></a></td>
 </tr>
 <tr>
 <td>QS-52</td>
 <td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> holds the access token</td>
-<td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> cannot read the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../traceability/findings/#f-86">F-86</a>). Fails in demo v0.9.0 (<a href="https://github.com/ICTU/GBO-demo/issues/595">#595</a>, <a href="../risks/#r26">R26</a>).</td>
-<td>Not pinned</td>
+<td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> cannot read the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../traceability/findings/#f-86">F-86</a>). See <a href="../risks/#r26">R26</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>The ETSI conformance matrix
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml"><code>etsi-ts-119478.yaml</code></a>
-gives each ETSI TS 119 478 requirement a status and the tests that hold
-it. The CI check fails in each of these cases:</p>
-<ul>
-<li>A requirement ID has no entry.</li>
-<li>A status lacks what it requires.</li>
-<li>A named test does not exist.</li>
-</ul>
-<p>One entry has the status <code>failing</code>: fuzzy matching against a response
-without a value (<a href="../risks/#r30">R30</a>).</p>
 <h2 id="open-quality-targets">Open quality targets<a class="headerlink" href="#open-quality-targets" title="Permanent link">&para;</a></h2>
 <p>Availability, capacity, and performance targets have no scenarios in
-this version of the TO. By design, the demo runs one instance of each
-component. For more information, see the
+this version of the TO. For more information, see the
 <a href="../deployment/#availability-model">availability model</a>. Two targets are
 open:</p>
 <ul>
@@ -5038,13 +4905,8 @@ open:</p>
 <li>Findings: <a href="../traceability/findings/#f-70">F-70</a> (open),
   <a href="../traceability/findings/#f-79">F-79</a> (open),
   <a href="../traceability/findings/#f-86">F-86</a> (open),
-  <a href="../traceability/findings-closed/#f-90">F-90</a> (resolved in demo)</li>
+  <a href="../traceability/findings-closed/#f-90">F-90</a> (closed)</li>
 <li>Open questions: <a href="../traceability/open-questions/#q-47">Q-47</a> (open)</li>
-<li>Demo increments: <a href="../traceability/increments/#sl-28">SL-28</a> (done),
-  <a href="../traceability/increments/#sl-45">SL-45</a> (done),
-  <a href="../traceability/increments/#sl-47">SL-47</a> (done),
-  <a href="../traceability/increments/#sl-50">SL-50</a> (done),
-  <a href="../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

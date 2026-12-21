@@ -1857,7 +1857,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4271,62 +4271,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4598,7 +4542,7 @@ The following principles constrain the technical design most directly:</p>
 <tr>
 <td><a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-06</a></td>
 <td>Support for the EUDI wallet</td>
-<td>The PSA treats this principle as a hook outside version 1. The demo still proves EUDI issuance and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification.</td>
+<td>The PSA treats this principle as a hook outside version 1. The TO still designs EUDI issuance and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification.</td>
 </tr>
 <tr>
 <td><a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-07</a></td>
@@ -4632,8 +4576,6 @@ The following principles constrain the technical design most directly:</p>
 </tr>
 </tbody>
 </table>
-<p>For the full list (P-01 to P-16) and the status of each principle in the
-demo, see the <a href="../traceability/matrix/#architecture-principles">matrix</a>.</p>
 <h2 id="design-principles-psa">Design principles (PSA)<a class="headerlink" href="#design-principles-psa" title="Permanent link">&para;</a></h2>
 <p>The 14 design principles govern how the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components are built. Each
 link opens the
@@ -4656,12 +4598,12 @@ The following design principles constrain the TO most directly:</p>
 <tr>
 <td><a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-03</a></td>
 <td>Use national generic facilities (GDI) unless</td>
-<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> reuses <abbr title="Federated Service Connectivity">FSC</abbr>, <abbr title="Federatieve Toegangsverlening">FTV</abbr>, BSNk <abbr title="Polymorphic pseudonym">PP</abbr>, DigiD, and PKIoverheid and does not rebuild them. The demo mocks DigiD, BSNk, and MijnOverheid.</td>
+<td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> reuses <abbr title="Federated Service Connectivity">FSC</abbr>, <abbr title="Federatieve Toegangsverlening">FTV</abbr>, BSNk <abbr title="Polymorphic pseudonym">PP</abbr>, DigiD, and PKIoverheid and does not rebuild them.</td>
 </tr>
 <tr>
 <td><a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-07</a></td>
 <td>Open source unless</td>
-<td>All <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components and the demo are open source (EUPL).</td>
+<td>All <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components are open source (EUPL).</td>
 </tr>
 <tr>
 <td><a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-08</a></td>
@@ -4685,13 +4627,11 @@ The following design principles constrain the TO most directly:</p>
 </tr>
 </tbody>
 </table>
-<p>For the full list (D-01 to D-14), see the
-<a href="../traceability/matrix/#design-principles">matrix</a>.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <p>The <a href="../requirements/">requirements</a> state testable demands on what
 <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> builds and on the interfaces between <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> and other parties. Each
 requirement names its source. The source is a passage in the GO, the PSA,
-or FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or a principle for which a demo finding showed the need. The
+or FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or a principle for which a finding showed the need. The
 arc42 sections explain how the design meets the requirements. The status
 of each requirement is one of these words: draft, ready for review,
 approved, covered, or withdrawn.</p>
@@ -4744,8 +4684,7 @@ requirements on <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>. Thr
   (<a href="../traceability/open-questions/#q-26">Q-26</a>,
   <a href="../traceability/open-questions/#q-49">Q-49</a>).</li>
 <li>The interfaces are SOAP with PKIoverheid
-  (<a href="../requirements/pseudonymization/#bsnk-11">BSNK-11</a>). The demo mock
-  offers the same operations as JSON.</li>
+  (<a href="../requirements/pseudonymization/#bsnk-11">BSNK-11</a>).</li>
 </ul>
 <p>How the register finds a returning citizen is an open design choice. The
 working assumption is
@@ -4754,8 +4693,7 @@ working assumption is
 <h2 id="functional-requirements-dvtp-fr-dvtp-v09">Functional requirements <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9)<a class="headerlink" href="#functional-requirements-dvtp-fr-dvtp-v09" title="Permanent link">&para;</a></h2>
 <p>FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9 contains the functional requirements FR-01 to FR-39 for the
 <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> route. The document is not public. For this reason, the TO
-names a criterion without a link, for example "FR-34, criterion 1". The
-<a href="../traceability/matrix/#fr-dvtp">matrix</a> gives the demo status per FR.</p>
+names a criterion without a link, for example "FR-34, criterion 1".</p>
 <p>FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9 has known contradictions. If the text and a decision
 conflict, the requirements follow the decision. The known contradictions
 are:</p>
@@ -4836,8 +4774,8 @@ The design builds directly on the following standards:</p>
   <abbr title="Authorization Decision Log">ADL</abbr> (Authorization Decision Log), <abbr title="Federated Service Connectivity">FSC</abbr>-Logging (draft), W3C Trace
   Context, and OpenTelemetry.</li>
 </ul>
-<p>If the demo deviates from a standard that the PSA names, a risk entry
-records the deviation. For example, the demo uses Rego instead of ODRL as
+<p>If the design deviates from a standard that the PSA names, a risk entry
+records the deviation. For example, the design uses Rego instead of ODRL as
 policy language (<a href="../risks/#r16">R16</a>).</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4863,8 +4801,6 @@ policy language (<a href="../risks/#r16">R16</a>).</p>
 <li>Open questions: <a href="../traceability/open-questions/#q-26">Q-26</a> (open),
   <a href="../traceability/open-questions/#q-28">Q-28</a> (open),
   <a href="../traceability/open-questions/#q-49">Q-49</a> (open)</li>
-<li>Demo increments: <a href="../traceability/increments/#sl-28">SL-28</a> (done),
-  <a href="../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
