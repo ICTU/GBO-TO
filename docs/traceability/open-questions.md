@@ -942,6 +942,80 @@ server.
 
 Forum, options, working assumption and links: [issue #84](https://github.com/ICTU/GBO-TO/issues/84).
 
+### Q-83: Which authorization server identifies the citizen when an attestation is issued with the authorization code flow? {#q-83}
+
+- **Status**: open
+
+In the authorization code flow, an authorization server identifies the
+citizen and records consent, instead of the citizen sharing the PID with
+the issuer. HAIP 1.0 requires this flow, while ETSI TS 119 472-3 asks an
+issuer to offer at least one of the two flows. OpenID4VCI 1.0 leaves open
+how the authorization server identifies the citizen, and ETSI TS 119 478
+covers only verification for QTSPs. GBO already plans an authorization
+server for the ASI that identifies the citizen and shows a request page
+per source. The question is which authorization server identifies the
+citizen if GBO offers this flow. It also asks what that means for the
+requirements that assume only a PID disclosure.
+
+Forum, options, working assumption and links: [issue #85](https://github.com/ICTU/GBO-TO/issues/85).
+
+### Q-84: Must a PuB-EAA issuer verify a PID from the wallet before it issues? {#q-84}
+
+- **Status**: open
+
+Implementing Regulation (EU) 2025/1569, as amended by Implementing
+Regulation (EU) 2026/1735, makes ETSI TS 119 471 apply to QEAA and
+PuB-EAA providers. That standard requires the issuer to verify the PID
+received from the wallet before it issues to an EUDI Wallet. The ARF
+lets a wallet without a PID request a PuB-EAA. It is open whether a PID
+is always needed, or only when the wallet presents one. It is also open
+whether a PID check at an authorization server counts. The answer decides which
+login routes a PuB-EAA issuer can offer. In the working assumption, the
+issuer issues only after a PID disclosure.
+
+Forum, options, working assumption and links: [issue #86](https://github.com/ICTU/GBO-TO/issues/86).
+
+### Q-89: When a wallet offers more keys than the batch size, does the issuer refuse, cap, or issue one credential per key? {#q-89}
+
+- **Status**: open
+
+A credential issuer publishes a batch size, for all its attestation
+types or for one type in its reuse policy. A wallet can offer more
+holder keys than that, for example in a key attestation. OpenID4VCI 1.0
+bounds only the number of proofs, lets the issuer issue fewer
+credentials than keys, and asks for one credential per attested key.
+The issuer can refuse the request, issue up to the batch size, or issue
+one credential per key. The working assumption is that the issuer
+refuses the request.
+
+The choice also decides what a wallet gets that reads only
+`batch_credential_issuance` and not the reuse policy. Such a wallet
+offers keys up to the issuer-wide batch size, which can exceed a type's
+policy. If the issuer refuses, that wallet gets no credential of the
+type. If it issues up to the batch size, the wallet gets as many as the
+policy allows. ETSI TS 119 472-3 has a wallet that reads the policy
+ignore `batch_credential_issuance`. CIR (EU) 2026/1731 (TR_KA-2.2) asks
+that a key attestation holds no more keys than the policy's batch size.
+
+Forum, options, working assumption and links: [issue #141](https://github.com/ICTU/GBO-TO/issues/141).
+
+### Q-92: Who sets the reuse policy of an attestation type, and how does the issuance facility apply it? {#q-92}
+
+- **Status**: open
+
+The ARF asks a provider for a policy that limits the presentations of
+one technical attestation (ARF v3.0.0 Annex 2, ISSU_38). The policy is
+per attestation type, rests on a risk analysis, and goes into the
+credential issuer metadata as `credential_reuse_policy` (ISSU_39). The
+bronhouder is the provider
+([ADR-0028](../decisions/0028-pubeaa-productization.md)). It is open who
+chooses the method and its parameters, how the issuance facility gets
+them, and what it does without a policy. The working assumption is that
+GBO offers a default policy with its risk analysis, which a bronhouder
+can adopt for an attestation type.
+
+Forum, options, working assumption and links: [issue #172](https://github.com/ICTU/GBO-TO/issues/172).
+
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
 
 - **Status**: partly answered

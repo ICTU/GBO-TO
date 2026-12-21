@@ -5,6 +5,10 @@
 - Satisfies: [P-06](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte), [GO: PuB-EAA issuance](https://ictu.github.io/GBO-GO/main/#uitgifte-van-attestaties-voor-de-eudi-wallet-pubeaa-uitgifte)
 - Deliberation: Reference architecture v0.6.2, PuB-EAA Provider (archived and unpublished), [REQ-45](../requirements/eudi-issuance.md#req-45)
 
+[ADR-0044](0044-issuance-flows.md) (proposed) replaces the protocol and
+the flow of this decision once it is accepted. The rest of this decision
+stays.
+
 ## Context and problem statement
 
 Citizens must receive attestations from government sources into their
