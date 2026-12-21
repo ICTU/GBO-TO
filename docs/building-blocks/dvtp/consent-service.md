@@ -30,8 +30,8 @@ flowchart LR
       db[("Consents,<br/>PI + PP per citizen")]
     end
   end
-  digid["DigiD<br/><i>mock</i>"]
-  bsnk["BSNk PP<br/><i>mock</i>"]
+  digid["DigiD"]
+  bsnk["BSNk PP"]
   inw("Register Inway<br/>FSC service consent-status")
   pdp("PDP of a source")
   log[("LDV logbook<br/>consent facility")]

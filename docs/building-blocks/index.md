@@ -4,12 +4,11 @@ GBO has one base and three channels. GBO Basis sits at every bronhouder
 and opens the source in one standard way. The DvTP, EUDI and OOTS
 channels each serve a different kind of consumer, and GBO Basis feeds all
 three. This picture is the overview of the
-[Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/#overzicht-voorgestelde-oplossing),
-with the state of gbo-demo v0.9.0 added.
+[Globaal Ontwerp](https://ictu.github.io/GBO-GO/main/#overzicht-voorgestelde-oplossing).
 
 Each block with a thick border is clickable and zooms in one level. The
 levels go from this overview, to one page per block, to the
-[component catalog](components.md) with the code.
+[component catalog](components.md).
 
 ```mermaid
 flowchart LR
@@ -20,7 +19,7 @@ flowchart LR
       direction TB
       cfg("Source configuration<br/>source metadata, registry")
       core("Generic source access<br/>FSC · GraphQL · PBAC")
-      tools("GBO tools<br/>translation layer<br/><i>design only</i>")
+      tools("GBO tools<br/>translation layer<br/><i>undecided</i>")
     end
   end
   subgraph eudi["EUDI wallet channel"]
@@ -32,7 +31,7 @@ flowchart LR
   end
   subgraph oots["OOTS channel"]
     direction LR
-    ootsa("OOTS adapter<br/>semantic mapping<br/><i>design only</i>")
+    ootsa("OOTS adapter<br/>semantic mapping<br/><i>undecided</i>")
     ootsb["Basisinrichting OOTS"]
     eu["EU government<br/>SDG portal"]
   end
@@ -85,25 +84,25 @@ flowchart LR
 ```
 
 *Figure 1: GBO Basis feeds three channels. Thick border: click to zoom in.
-Dashed: design only, not built in demo v0.9.0.*
+Dashed: no accepted decision.*
 {: .caption }
 
 ## The blocks
 
-The overview has seven GBO blocks. Five of them run in the demo:
+The overview has seven GBO blocks:
 
-| Block | What it does | In demo v0.9.0 | Zoom in |
-|---|---|---|---|
-| Generic source access | Opens a source over FSC with GraphQL. The PDP of the source decides on every request, field by field. | Built | [GBO Basis](gbo-basis/index.md) |
-| Source configuration | The source describes its own services. GBO validates the description and activates it as a release. | Built | [Source configuration](gbo-basis/source-configuration.md) |
-| GBO tools | Help a bronhouder that cannot offer GraphQL, through a translation layer. | Design only | [ADR-0027](../decisions/0027-onboarding-toolkit.md) |
-| Consent facility (toestemmingsvoorziening) | The citizen gives, views and revokes consent. The register signs a consent proof for the consumer. | Built, with a DigiD mock | [DvTP channel](dvtp/index.md) |
-| PuB-EAA provider | Issues an attestation from source data to the wallet of the citizen. | Built on the nl-wallet stack | [PuB-EAA provider](eudi/pubeaa.md) |
-| ASI provider | Lets a QTSP verify or retrieve an attribute at the source (eIDAS article 45e). | Built, demo grade | [ASI provider](eudi/asi.md) |
-| OOTS adapter | Answers an EU evidence request with source data. | Design only | [OOTS channel](oots.md) |
+| Block | What it does | Zoom in |
+|---|---|---|
+| Generic source access | Opens a source over FSC with GraphQL. The PDP of the source decides on every request, field by field. | [GBO Basis](gbo-basis/index.md) |
+| Source configuration | The source describes its own services. GBO validates the description and activates it as a release. | [Source configuration](gbo-basis/source-configuration.md) |
+| GBO tools | Help a bronhouder that cannot offer GraphQL, through a translation layer. | [ADR-0027](../decisions/0027-onboarding-toolkit.md) |
+| Consent facility (toestemmingsvoorziening) | The citizen gives, views and revokes consent. The register signs a consent proof for the consumer. | [DvTP channel](dvtp/index.md) |
+| PuB-EAA provider | Issues an attestation from source data to the wallet of the citizen. | [PuB-EAA provider](eudi/pubeaa.md) |
+| ASI provider | Lets a QTSP verify or retrieve an attribute at the source (eIDAS article 45e). | [ASI provider](eudi/asi.md) |
+| OOTS adapter | Answers an EU evidence request with source data. | [OOTS channel](oots.md) |
 
 The pseudonymization facility BSNk PP (pseudonimiseervoorziening) and
-the QTSP are not GBO components. GBO uses them. The demo runs a mock of BSNk PP.
+the QTSP are not GBO components. GBO uses them.
 
 ## How GBO Basis feeds every channel
 
@@ -188,7 +187,7 @@ The following table shows where each theme lives in the blocks:
 | [Pseudonymization](../concepts/pseudonymization.md) | Source gateway decrypts | Values made at consent | BSN from the PID | BSN in the token |
 | [Source onboarding](../concepts/source-onboarding.md) | Source description, registry | Not used | `eudi` capability | `asi` capability |
 | [Identity and trust](../concepts/identity-trust.md) | FSC certificates, admission | Admission register | Certificate set per source | QTSP register, seal |
-| [Logging and audit](../concepts/logging.md) | ADL, LDV, txlog | Logbook of the consent facility | Logbook of the adapter | ADL and source logbook. The ASIP writes no LDV records |
+| [Logging and audit](../concepts/logging.md) | ADL, LDV, txlog | Logbook of the consent facility | Logbook of the adapter | ADL, source logbook, and the logbook of the ASIP |
 
 ## Diagram legend
 
@@ -202,8 +201,7 @@ flowchart LR
   d[("Source or citizen")]:::source
   e["External party or system"]:::ext
   f[("Register, log, store")]:::store
-  g["Demo scaffolding or mock"]:::mock
-  h("Design only"):::planned
+  h("No accepted decision"):::planned
 --8<-- "mermaid/classes.mmd"
 ```
 
