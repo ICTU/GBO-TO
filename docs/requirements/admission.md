@@ -182,7 +182,8 @@ The design decision is
       organization: who closes the access, and how fast. The consent function
       does not need to do anything.
     - **Related**: [REQ-61](#req-61), [REQ-106](consent.md#req-106),
-      [REQ-123](#req-123), [Q-53](../traceability/open-questions.md#q-53).
+      [REQ-123](#req-123), [Q-53](../traceability/open-questions.md#q-53),
+      [Q-95](../traceability/open-questions.md#q-95).
     - **Notes**:
         - The requirement fixes the effect and leaves the mechanism open. A
           status check at every request meets it, and so does the withdrawal
@@ -405,6 +406,7 @@ on one of these groups:
         - [F-73](../traceability/findings-closed.md#f-73).
     - **Related**: [REQ-106](consent.md#req-106) (the technical side: binding
       and mandate), [REQ-61](admission.md#req-61),
+      [Q-94](../traceability/open-questions.md#q-94),
       [ADR 0034](../decisions/0034-integrator-delegation.md)
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}

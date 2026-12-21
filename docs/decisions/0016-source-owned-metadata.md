@@ -146,11 +146,6 @@ status separately (`transport_authenticated`,
 - An operator can roll back with `activate-source-release --release-id`.
   An auto-promoter that watches the registry keeps that choice while the
   candidate set stays the same.
-- Two deviations from REQ-66 remain:
-    - Promotion needs a valid version of every configured source. So one
-      broken source stops new releases for all sources.
-    - The offer list `/eudi-offers.json` takes the shortest grace of all
-      sources and fails for all sources at once.
 - The version rule has no test.
 - The origin depends on the authenticated transport and the OIN from the
   certificate set. The document itself is not signed.
