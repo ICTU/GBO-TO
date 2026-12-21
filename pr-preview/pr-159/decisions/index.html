@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4257,62 +4257,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4587,13 +4531,11 @@
 <h1 id="architecture-decisions">Architecture decisions<a class="headerlink" href="#architecture-decisions" title="Permanent link">&para;</a></h1>
 <p>The decision log holds every architecture decision of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> in MADR
 format. It contains the decisions of the archived reference architecture
-v0.6.2. It also contains the decisions that the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team made during the
-build of the demo.</p>
+v0.6.2. It also contains the decisions that the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team made after it.</p>
 <p>Each ADR names the PSA or GO constraint that it satisfies and the
-deliberation that produced it. Each ADR also links to its implementation
-in <a href="https://github.com/ICTU/GBO-demo">gbo-demo</a> at release v0.9.0. A
-"Traceability" section at the end of each ADR lists the requirements,
-findings, open questions, and demo increments that the ADR depends on.</p>
+deliberation that produced it. A "Traceability" section at the end of
+each ADR lists the requirements, findings, and open questions that the
+ADR depends on.</p>
 <p>If a later decision replaces an earlier one, both stay in the log. At the
 top of its body, the superseded ADR gives the reason. It keeps its text as
 history.</p>
@@ -4633,7 +4575,7 @@ full list is in the ADR.</p>
 <td><a href="0004-federated-authorization/">0004</a></td>
 <td>Five authorization concerns, federated evaluation, no central authorization server</td>
 <td><a href="../requirements/authorization/#req-18">REQ-18</a>, <a href="../requirements/authorization/#req-48">REQ-48</a></td>
-<td>The legal-basis path is not implemented</td>
+<td>The legal-basis path is open (<a href="../risks/#r3">R3</a>)</td>
 </tr>
 <tr>
 <td><a href="0005-bsnk-pp/">0005</a></td>
@@ -4681,7 +4623,7 @@ full list is in the ADR.</p>
 <td><a href="0020-as4-bridge-for-oots/">0020</a></td>
 <td>AS4 bridge for SDG-<abbr title="Once-Only Technical System">OOTS</abbr></td>
 <td><a href="../requirements/authorization/#req-44">REQ-44</a></td>
-<td>Not implemented in gbo-demo v0.9.0</td>
+<td>—</td>
 </tr>
 <tr>
 <td><a href="0021-central-pap-signed-bundles/">0021</a></td>
@@ -4741,7 +4683,7 @@ full list is in the ADR.</p>
 <td><a href="0037-asi-oauth-front-door/">0037</a></td>
 <td>Authentic Source Interface as an OAuth front door per ETSI TS 119 478 clause 6.1</td>
 <td><a href="../requirements/asi/#req-112">REQ-112</a>, <a href="../requirements/asi/#req-87">REQ-87</a>, <a href="../requirements/asi/#req-102">REQ-102</a></td>
-<td>Supersedes 0029. Demo grade</td>
+<td>Supersedes 0029</td>
 </tr>
 <tr>
 <td><a href="0038-asi-data-service-per-source/">0038</a></td>
@@ -4753,12 +4695,12 @@ full list is in the ADR.</p>
 <td><a href="0039-asi-source-described-attributes/">0039</a></td>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes described by the source (<code>asi</code> capability in source metadata)</td>
 <td><a href="../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../requirements/asi/#req-92">REQ-92</a></td>
-<td>Partly implemented (<a href="https://github.com/ICTU/GBO-demo/issues/592">#592</a>)</td>
+<td></td>
 </tr>
 </tbody>
 </table>
 <h2 id="proposed">Proposed<a class="headerlink" href="#proposed" title="Permanent link">&para;</a></h2>
-<p>A proposed ADR waits for an open question, a PSA decision, or demo work.
+<p>A proposed ADR waits for an open question or a PSA decision.
 These decisions are proposed:</p>
 <table>
 <thead>
@@ -4822,7 +4764,7 @@ These decisions are proposed:</p>
 <td><a href="0043-identifiers-out-of-pdp-input/">0043</a></td>
 <td>Keep identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input instead of masking decision logs</td>
 <td><a href="../requirements/logging-audit/#req-60">REQ-60</a></td>
-<td>Demo <a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a></td>
+<td>The choice between masking and "transform first"</td>
 </tr>
 <tr>
 <td><a href="0047-short-lived-consent-proof/">0047</a></td>
@@ -4922,7 +4864,7 @@ These decisions are proposed:</p>
 <td><a href="0022-sector-grants/">0022</a></td>
 <td>Sector-level grants with organizational attribute verification</td>
 <td><a href="../requirements/admission/#req-61">REQ-61</a></td>
-<td>Deferred. Admission runs through the admission register (toelatingsregister). The demo removed <code>sector-pip</code> (<a href="https://github.com/ICTU/GBO-demo/issues/378">#378</a>)</td>
+<td>Deferred. Admission runs through the admission register (toelatingsregister)</td>
 </tr>
 </tbody>
 </table>
@@ -4931,7 +4873,6 @@ These decisions are proposed:</p>
 <li>Requirements: see the column "Serves" and the footer of each ADR.</li>
 <li>Findings: see the footer of each ADR.</li>
 <li>Open questions: <a href="../traceability/open-questions/#q-32">Q-32</a>, <a href="../traceability/open-questions/#q-33">Q-33</a>, <a href="../traceability/open-questions/#q-49">Q-49</a>, <a href="../traceability/open-questions/#q-74">Q-74</a>, <a href="../traceability/open-questions/#q-91">Q-91</a> (block proposed ADRs)</li>
-<li>Demo increments: see the footer of each ADR.</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

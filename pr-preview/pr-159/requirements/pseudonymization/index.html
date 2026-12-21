@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4551,62 +4551,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4903,8 +4847,7 @@ requirements on this page cover four topics:</p>
 <li>where the value from the proof becomes a <abbr title="Burgerservicenummer">BSN</abbr> or a source pseudonym</li>
 <li>what the consent facility (toestemmingsvoorziening) must know to make those values</li>
 </ul>
-<p>The design of demo increment <a href="../../traceability/increments/#sl-51">SL-51</a>
-works in four steps:</p>
+<p>The design works in four steps:</p>
 <ol>
 <li>At consent time, the consent portal (toestemmingsportaal) backend asks BSNk <abbr title="Polymorphic pseudonym">PP</abbr> for a value
    for each receiving source. Every source gets an encrypted pseudonym
@@ -4919,7 +4862,7 @@ works in four steps:</p>
    <code>consent:identity</code> for a <abbr title="Burgerservicenummer">BSN</abbr> API and <code>consent:pseudonym</code> for an API on
    the own pseudonym of the source. The <abbr title="Policy Decision Point">PDP</abbr> sees no identifier of the
    citizen.</li>
-<li>After the allow, the source gateway (<code>bron-sidecar</code>) takes the value
+<li>After the allow, the source gateway takes the value
    for its own <abbr title="Organisatie-identificatienummer">OIN</abbr>. The decryption component of the source reads the
    value. The gateway checks that the value names its own <abbr title="Organisatie-identificatienummer">OIN</abbr> as
    recipient. Then the gateway puts the result in the place of the
@@ -4929,9 +4872,6 @@ works in four steps:</p>
 placeholder. <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR 0033</a>
 records the decryption at the gateway.
 <a href="./#bsnk-preconditions">BSNk preconditions</a> lists what BSNk <abbr title="Polymorphic pseudonym">PP</abbr> imposes.</p>
-<p>In the demo, the BSNk mock follows the BSNk interface but does not
-encrypt. As a result, anyone can read the values. The three demo sources
-share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decryption component.</p>
 <h3 id="req-20">REQ-20: In the consent path the consumer gets no <abbr title="Burgerservicenummer">BSN</abbr> in the proof or in the response<a class="headerlink" href="#req-20" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>In the consent path, the consumer MUST NOT receive a <abbr title="Burgerservicenummer">BSN</abbr>. The <abbr title="Burgerservicenummer">BSN</abbr> MUST NOT be in the consent proof, in another value from the consent facility, or in the answer of the source. The consumer MUST be able to make a request without knowing an identifier of the citizen. A rule in the consent regime MUST NOT allow a field that returns the <abbr title="Burgerservicenummer">BSN</abbr>. A policy set MUST enforce that with a test per rule.</p>
@@ -4962,7 +4902,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>,
@@ -4975,26 +4915,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   consent register (what the proof carries), and the reference policy
   of the <abbr title="Policy Decision Point">PDP</abbr> (which fields are allowed under consent). Interface
   agreement: what the consumer sees.</li>
-<li><strong>Evidence</strong>: to build:
-  <a href="https://github.com/ICTU/GBO-demo/issues/604">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#604</a>.
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a> gives this evidence:<ul>
-<li>The consumer reads only the consent ID and the scopes
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/token.go#L11-L18"><code>token.go#L11-L18</code></a>).</li>
-<li>The consumer names the subject with a placeholder
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/kind.go#L39-L54"><code>kind.go#L39-L54</code></a>,
-  test
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/consumer_test.go#L84-L99"><code>consumer_test.go#L84-L99</code></a>).</li>
-<li>The portal has values made only for the sources
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L197-L224"><code>portal.go#L197-L224</code></a>,
-  test
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L444-L457"><code>portal_test.go#L444-L457</code></a>).</li>
-<li>Under consent, no rule covers the <abbr title="Burgerservicenummer">BSN</abbr> field
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L32-L45"><code>dvt0001.rego#L32-L45</code></a>
-  against
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/pdp-mirror/bd.graphql#L45-L51"><code>bd.graphql#L45-L51</code></a>).</li>
-<li>No test covers the answer path.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../authorization/#req-17">REQ-17</a>, <a href="#req-21">REQ-21</a>,
   <a href="#req-69">REQ-69</a>, <a href="#req-79">REQ-79</a>, <a href="#req-80">REQ-80</a>,
   <a href="../../traceability/findings-closed/#f-15">F-15</a>,
@@ -5005,19 +4925,15 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Notes</strong>:<ul>
 <li>The requirement applies to the consent path. In the EUDI path, the
   request carries a <abbr title="Burgerservicenummer">BSN</abbr> that the <abbr title="Policy Decision Point">PDP</abbr> sees.
-  <a href="https://github.com/ICTU/GBO-demo/issues/368">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#368</a>
-  covers how to keep that <abbr title="Burgerservicenummer">BSN</abbr> out of the decision log.</li>
+  <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>
+  (proposed) covers how to keep that <abbr title="Burgerservicenummer">BSN</abbr> out of the decision log.</li>
 <li>P-04 and FR-35 criterion 2 allow a party-specific pseudonym for the
-  consumer. That pseudonym is outside this requirement and not built
-  (<a href="https://github.com/ICTU/GBO-demo/issues/478">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#478</a>).
+  consumer. That pseudonym is outside this requirement.
   Its form is <a href="../../traceability/open-questions/#q-01">Q-01</a>.</li>
 <li>The consumer holds no identifier. As a result, what the consumer
   records about "this person" depends on the consent
   (<a href="../../traceability/findings/#f-76">F-76</a>,
   <a href="../../traceability/open-questions/#q-27">Q-27</a>).</li>
-<li>In demo v0.9.0, the answer path depends only on the closed world of
-  the rules. No test checks, for each rule in the consent regime, that
-  the rule covers no <abbr title="Burgerservicenummer">BSN</abbr> field.</li>
 </ul>
 </li>
 </ul>
@@ -5072,7 +4988,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">PSA S03</a>
@@ -5087,28 +5003,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the source gateway and its link
   with the decryption component of the source.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a>, and
-  <a href="https://github.com/ICTU/GBO-demo/pull/494">PR #494</a> give this evidence:<ul>
-<li>The gateway acts on the proof and substitutes only behind the Inway
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main.go#L1-L9"><code>main.go#L1-L9</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main.go#L232-L259"><code>#L232-L259</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L149-L211"><code>substitution.go#L149-L211</code></a>).</li>
-<li>A component that offers nothing of BSNk decrypts with the own keys
-  of the source
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/decryption/decryption.go#L1-L8"><code>decryption.go#L1-L8</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L773-L793"><code>docker-compose.yml#L773-L793</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bsnk-mock/internal/httpapi/httpapi.go#L34-L53"><code>httpapi.go#L34-L53</code></a>).</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L182-L221"><code>ldv_test.go#L182-L221</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L228-L273"><code>#L228-L273</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L383-L410"><code>#L383-L410</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L494-L510"><code>#L494-L510</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport_test.go#L82-L104"><code>transport_test.go#L82-L104</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L160-L181"><code>substitution_test.go#L160-L181</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../authorization/#req-04">REQ-04</a>, <a href="#req-20">REQ-20</a>,
   <a href="#req-79">REQ-79</a>, <a href="#req-80">REQ-80</a>, <a href="#req-81">REQ-81</a>,
   <a href="../../traceability/findings-closed/#f-30">F-30</a>,
@@ -5118,8 +5012,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Notes</strong>:<ul>
 <li>Design choice: the conversion is in a gateway behind the Inway, and
   not in a plugin on the Inway. A plugin after the authorization is
-  possible only in an own build of the Inway
-  (<a href="https://github.com/ICTU/GBO-demo/issues/364">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#364</a>).</li>
+  possible only in an own build of the Inway.</li>
 <li>If the conversion takes place before the <abbr title="Policy Decision Point">PDP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> cannot tell a
   converted <abbr title="Burgerservicenummer">BSN</abbr> from a <abbr title="Burgerservicenummer">BSN</abbr> that the consumer filled in itself.</li>
 <li>The gateway acts on the presence of a consent token. A request
@@ -5128,10 +5021,8 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   than the Inway reaches the gateway
   (<a href="../authorization/#req-04">REQ-04</a>, <a href="#req-81">REQ-81</a>,
   <a href="../../traceability/findings/#f-79">F-79</a>). The gateway does not
-  check the proof itself
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L105-L107"><code>substitution.go#L105-L107</code></a>).</li>
-<li>In the demo, the sources share one decryption component and one
-  <abbr title="Organisatie-identificatienummer">OIN</abbr>. In production, every source runs its own.</li>
+  check the proof itself.</li>
+<li>Every source runs its own decryption component, with its own <abbr title="Organisatie-identificatienummer">OIN</abbr>.</li>
 </ul>
 </li>
 </ul>
@@ -5144,7 +5035,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>
@@ -5155,26 +5046,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   deliberately fills it in differently (see the notes). Precondition:
   <a href="./#bsnk-03">BSNK-03</a>.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent register (S01).</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/238">PR #238</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a> give this evidence:<ul>
-<li>The stored model knows only the reference
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L33-L46"><code>main.go#L33-L46</code></a>).</li>
-<li>The values per party go only into the signed proof
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L449"><code>#L449</code></a>).</li>
-<li>The register stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> separately under the reference, and
-  the first pair stays
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/postgres_store.go#L52-L60"><code>postgres_store.go#L52-L60</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/postgres_store.go#L122-L129"><code>#L122-L129</code></a>).</li>
-<li>The reference is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go#L11-L25"><code>subjectref.go#L11-L25</code></a>.</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic_test.go#L39"><code>polymorphic_test.go#L39</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic_test.go#L85"><code>#L85</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L348-L385"><code>portal_test.go#L348-L385</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L389-L419"><code>#L389-L419</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-20">REQ-20</a>, <a href="../consent/#req-23">REQ-23</a>,
   <a href="../consent/#req-68">REQ-68</a>, <a href="#req-80">REQ-80</a>,
   <a href="../../traceability/findings/#f-98">F-98</a>,
@@ -5242,7 +5113,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <tr>
 <td>3</td>
 <td>Placeholder literally in the query text</td>
-<td>denied (in the demo: allowed, and the source finds nobody)</td>
+<td>denied</td>
 </tr>
 <tr>
 <td>4</td>
@@ -5281,7 +5152,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a> and
@@ -5294,37 +5165,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Addressee</strong>: interface agreement: the placeholder in the request.
   <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy of the <abbr title="Policy Decision Point">PDP</abbr> and the source
   gateway.</li>
-<li><strong>Evidence</strong>: to build:
-  <a href="https://github.com/ICTU/GBO-demo/issues/603">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#603</a>.
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/476">PR #476</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/507">PR #507</a>, and
-  <a href="https://github.com/ICTU/GBO-demo/pull/484">PR #484</a> give this evidence:<ul>
-<li>The placeholders are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L43-L53"><code>lib.rego#L43-L53</code></a>.</li>
-<li>The placeholders apply only under a verified proof
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper.rego#L67-L74"><code>dvtp_helper.rego#L67-L74</code></a>).</li>
-<li>Each rule names its placeholders
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L72-L80"><code>dvt0001.rego#L72-L80</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/lvg0001.rego#L50-L56"><code>lvg0001.rego#L50-L56</code></a>).</li>
-<li>The <abbr title="Person Identification Data">PID</abbr> regime takes no placeholder
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eudi_helper.rego#L32-L39"><code>eudi_helper.rego#L32-L39</code></a>).</li>
-<li>The consumer sends a placeholder per kind of question
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/kind.go#L39-L54"><code>kind.go#L39-L54</code></a>).</li>
-<li>The gateway refuses a literal value
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L167-L179"><code>substitution.go#L167-L179</code></a>).</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001_test.rego#L128-L158"><code>dvt0001_test.rego#L128-L158</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/lvg0001_test.rego#L52-L55"><code>lvg0001_test.rego#L52-L55</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvtp_helper_test.rego#L31-L56"><code>dvtp_helper_test.rego#L31-L56</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L272-L285"><code>engine_test.rego#L272-L285</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L340-L347"><code>#L340-L347</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/eudi/eud0001_test.rego#L75-L79"><code>eud0001_test.rego#L75-L79</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L291-L305"><code>ldv_test.go#L291-L305</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L139-L158"><code>substitution_test.go#L139-L158</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../authorization/#req-06">REQ-06</a>,
   <a href="../authorization/#req-17">REQ-17</a>, <a href="#req-20">REQ-20</a>,
   <a href="#req-21">REQ-21</a>, <a href="../authorization/#req-48">REQ-48</a>,
@@ -5333,8 +5173,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   <a href="../../traceability/findings/#f-77">F-77</a>,
   <a href="../../decisions/0032-consent-proof/">ADR 0032</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>Design choice: the names <code>consent:identity</code> and <code>consent:pseudonym</code>
-  come from the demo.</li>
+<li>Design choice: the names <code>consent:identity</code> and <code>consent:pseudonym</code>.</li>
 <li>The argument at the source is called <code>bsn</code>, also when a pseudonym
   goes into it. This fact belongs in the connection documentation for
   consumers.</li>
@@ -5349,8 +5188,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   consent was given to this caller.</li>
 <li>If the <abbr title="Policy Decision Point">PDP</abbr> denies, the consumer sees <code>FIELD_NOT_PERMITTED</code>
   (<a href="../authorization/#req-06">REQ-06</a>).</li>
-<li>In demo v0.9.0, the subject variable is not in one place
-  (<a href="https://github.com/ICTU/GBO-demo/issues/479">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#479</a>).</li>
 </ul>
 </li>
 </ul>
@@ -5400,7 +5237,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>,
@@ -5418,37 +5255,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   made), the register (signs them into the proof), and the source gateway
   (reads them). Interface agreement: the claim <code>encrypted_subject</code> in the
   proof.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/466">PR #466</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>, and
-  <a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a> give this evidence:<ul>
-<li>The claim is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L22-L36"><code>consent_token.go#L22-L36</code></a>
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L70-L80"><code>#L70-L80</code></a>.</li>
-<li>The register and the <abbr title="Policy Decision Point">PDP</abbr> require a pseudonym per party
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L45-L64"><code>consent_token.go#L45-L64</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L154-L161"><code>consent.rego#L154-L161</code></a>).</li>
-<li>The portal has values made per form
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L197-L224"><code>portal.go#L197-L224</code></a>).</li>
-<li>The source reads with its own keys
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/decryption/decryption.go#L1-L8"><code>decryption.go#L1-L8</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/decryption/decryption.go#L44-L71"><code>#L44-L71</code></a>)
-  and checks the recipient
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L213-L251"><code>substitution.go#L213-L251</code></a>).</li>
-<li>The consumer does not read the values
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/token.go#L11-L18"><code>token.go#L11-L18</code></a>).</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L110-L137"><code>substitution_test.go#L110-L137</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L183-L196"><code>#L183-L196</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution_test.go#L232-L245"><code>#L232-L245</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/ldv_test.go#L275-L289"><code>ldv_test.go#L275-L289</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/main_test.go#L151-L158"><code>main_test.go#L151-L158</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent_test.rego#L406-L424"><code>consent_test.rego#L406-L424</code></a>.
-  The register test is
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main_test.go#L197"><code>main_test.go#L197</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-21">REQ-21</a>, <a href="../consent/#req-68">REQ-68</a>,
   <a href="#req-69">REQ-69</a>, <a href="#req-82">REQ-82</a>,
   <a href="../admission/#av-09">AV-09</a>,
@@ -5457,25 +5263,13 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   <a href="../../traceability/open-questions/#q-01">Q-01</a>,
   <a href="../../traceability/open-questions/#q-26">Q-26</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The demo tries out the form and the split of roles. It uses a mock
-  that follows the BSNk interface but does not encrypt.</li>
-<li>In the demo, anyone can read the values. As a result, the demo does
-  not demonstrate the last sentence of the requirement.</li>
 <li>The real BSNk needs pre-production access.</li>
-<li>In the demo, the sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr>, so there is one value per
-  form.</li>
-<li>Proofs from before SL-51 (with a <code>pi</code> claim) are refused.</li>
-<li>An own pseudonym for the consumer is not built
-  (<a href="https://github.com/ICTU/GBO-demo/issues/478">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#478</a>).
-  No demo source takes a pseudonym
-  (<a href="https://github.com/ICTU/GBO-demo/issues/474">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#474</a>).</li>
-<li><a href="https://github.com/ICTU/GBO-demo/issues/467">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#467</a> and
-  <a href="./#bsnk-09">BSNK-09</a> cover how a source gets its
+<li>An own pseudonym for the consumer is outside this requirement.</li>
+<li><a href="./#bsnk-09">BSNK-09</a> covers how a source gets its
   keys.</li>
 <li>A source keeps the keys of an older version as long as proofs for
   that version are valid
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/decryption/decryption.go#L44-L46"><code>decryption.go#L44-L46</code></a>,
-  <a href="../admission/#av-09">AV-09</a>). For more information, see
+  (<a href="../admission/#av-09">AV-09</a>). For more information, see
   <a href="#req-82">REQ-82</a>.</li>
 </ul>
 </li>
@@ -5516,7 +5310,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>
@@ -5529,25 +5323,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the source gateway and the
   deployment that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> delivers with it. Guideline for bronhouders: the
   isolation in their own network.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a> gives
-  this evidence:<ul>
-<li>The gateways are only on a network with the Inways and on the source
-  network. They publish no port
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L829-L836"><code>docker-compose.yml#L829-L836</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L881-L888"><code>#L881-L888</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L966-L973"><code>#L966-L973</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L1893-L1902"><code>#L1893-L1902</code></a>).</li>
-<li>Only the Inways of the sources are on that network
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L744-L748"><code>fsc-infra/docker-compose.yml#L744-L748</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1840-L1844"><code>#L1840-L1844</code></a>).</li>
-<li>The gateway relies on the decision and does not check the proof
-  itself
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/substitution/substitution.go#L105-L107"><code>substitution.go#L105-L107</code></a>).</li>
-<li>A manual test showed that the gateway is not reachable from the
-  consumer networks and from the host. The Inways can reach it. No
-  automated test exists.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../authorization/#req-04">REQ-04</a>, <a href="#req-21">REQ-21</a>,
   <a href="../consent/#req-68">REQ-68</a>, <a href="#req-80">REQ-80</a>,
   <a href="../../traceability/findings/#f-79">F-79</a>,
@@ -5556,17 +5331,12 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li>Design choice: the isolation is in the network, and the gateway has
   no own proof check. Such a check does not stop a consumer with a
   real proof.</li>
-<li>The isolation exists only in compose. In Kubernetes, the isolation
-  needs a NetworkPolicy or an equivalent.</li>
 <li>Open point: bind the value to the consent for which it was made,
   with what <a href="./#spec-extras">BSNk offers in addition</a>.
-  Then the value is unusable under another proof. This binding is not
-  built.</li>
-<li>In the demo, the source services themselves publish a port for the
-  GraphQL playground
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L613-L614"><code>docker-compose.yml#L613-L614</code></a>).
-  That port falls under <a href="../authorization/#req-04">REQ-04</a> and not
-  under this requirement.</li>
+  Then the value is unusable under another proof.</li>
+<li>A port that a source service publishes itself, for example for a
+  GraphQL playground, falls under <a href="../authorization/#req-04">REQ-04</a>
+  and not under this requirement.</li>
 </ul>
 </li>
 </ul>
@@ -5616,7 +5386,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">PSA S03</a>.
@@ -5629,28 +5399,6 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   <a href="./#bsnk-08">BSNK-08</a>.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal (S02),
   which has the values made at BSNk.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a> give this evidence:<ul>
-<li>The sources come from the configuration
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/main.go#L153-L189"><code>main.go#L153-L189</code></a>).</li>
-<li>Without a source, there is no consent
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L126-L128"><code>portal.go#L126-L128</code></a>).</li>
-<li>The form follows the authorization
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L197-L224"><code>portal.go#L197-L224</code></a>).</li>
-<li>The <abbr title="Burgerservicenummer">BSN</abbr> Authorization List and its maximum age are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go#L84-L100"><code>bsnk.go#L84-L100</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L226-L247"><code>portal.go#L226-L247</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/main.go#L132-L135"><code>main.go#L132-L135</code></a>.</li>
-<li>The tests are
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L459-L491"><code>portal_test.go#L459-L491</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L493-L508"><code>#L493-L508</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L510-L548"><code>#L510-L548</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L550-L562"><code>#L550-L562</code></a>,
-  and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L639-L651"><code>#L639-L651</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="../sources-identity/#req-64">REQ-64</a>,
   <a href="../consent/#req-68">REQ-68</a>, <a href="#req-80">REQ-80</a>,
   <a href="../../traceability/findings/#f-74">F-74</a>,
@@ -5658,23 +5406,13 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
   <a href="../../traceability/open-questions/#q-26">Q-26</a>,
   <a href="../../traceability/open-questions/#q-49">Q-49</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>Design choice (stand-in): the sources are in the configuration of
-  the portal (<code>CONSENT_SOURCES=&lt;OIN&gt;@&lt;key set version&gt;</code>). Every
-  consent gets values for all configured sources, whatever the
-  service.</li>
-<li>In the target design, the sources come from a service catalog (dienstencatalogus)
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>).
-  The keys come from onboarding
-  (<a href="https://github.com/ICTU/GBO-demo/issues/467">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#467</a>).</li>
-<li>The mock gives the list without a validity period. So the portal
-  uses its copy for a configurable time at most
-  (<code>BSN_AUTHORISATION_LIST_MAX_AGE</code>), by default one hour. That period
-  is an assumption. <a href="../../traceability/open-questions/#q-26">Q-26</a>
-  sub-question 8 covers how the list is delivered.</li>
+<li>The sources come from a service catalog (dienstencatalogus).
+  The keys come from onboarding.</li>
+<li><a href="../../traceability/open-questions/#q-26">Q-26</a> sub-question 8
+  covers how the list is delivered and how long a copy is valid.</li>
 <li>BSNk takes at most four recipients per request
   (<a href="./#bsnk-05">BSNK-05</a>). The portal splits the
-  request
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go#L102-L115"><code>bsnk.go#L102-L115</code></a>).</li>
+  request.</li>
 <li>The proof fixes parties and key versions for its whole life
   (<a href="../../traceability/findings/#f-78">F-78</a>). If a source changes
   keys, it must keep the old keys as long as proofs for them are
@@ -5687,8 +5425,7 @@ share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decry
 </details>
 <h2 id="bsnk-preconditions">BSNk <abbr title="Polymorphic pseudonym">PP</abbr> preconditions for the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> design<a class="headerlink" href="#bsnk-preconditions" title="Permanent link">&para;</a></h2>
 <p>BSNk <abbr title="Polymorphic pseudonym">PP</abbr> is the polymorphic pseudonymization of the <abbr title="Burgerservicenummer">BSN</abbr> connection point.
-Logius runs it. BSNk <abbr title="Polymorphic pseudonym">PP</abbr> sets preconditions for the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> design
-(<a href="https://github.com/ICTU/GBO-demo/issues/364">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#364</a>). In
+Logius runs it. BSNk <abbr title="Polymorphic pseudonym">PP</abbr> sets preconditions for the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> design. In
 that design, the consent proof holds an encrypted value per party. The
 source decrypts its value itself, after the authorization decision.</p>
 <p>This page also holds the analysis of how the consent facility recognizes a
@@ -5709,8 +5446,8 @@ September 30, 2026. The working assumptions date from October 5, 2026.</p>
 <h3 id="assumptions">Assumptions<a class="headerlink" href="#assumptions" title="Permanent link">&para;</a></h3>
 <p>The design starts from four working assumptions:</p>
 <ul>
-<li>The design is the one of
-  <a href="https://github.com/ICTU/GBO-demo/issues/364">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#364</a>.</li>
+<li>The design is the one on this page: values per recipient, made at
+  consent time.</li>
 <li>The citizen logs in at MijnOverheid. The consent portal and the
   consent register are behind MijnOverheid.</li>
 <li>After the login, MijnOverheid passes the <abbr title="Burgerservicenummer">BSN</abbr> to the consent portal.
@@ -5719,8 +5456,8 @@ September 30, 2026. The working assumptions date from October 5, 2026.</p>
 <li>The consent register becomes a recognized BSNk participant and
   requests activation and transformation itself.</li>
 </ul>
-<p>In the demo, the consent portal backend activates and transforms, and the
-register stores the polymorphic values. In the rest of this page, "the
+<p>In this design, the consent portal backend activates and transforms, and
+the register stores the polymorphic values. In the rest of this page, "the
 register" means the party that talks to BSNk. Which component that is, is
 open (<a href="../../traceability/open-questions/#q-49">Q-49</a>).</p>
 <h3 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h3>
@@ -5926,7 +5663,7 @@ from those three or an Authentication Service.</p>
 <li><strong>Status</strong>: fixed, recognition open.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>BSNk opens the interfaces per role (p. 79, 132).</li>
@@ -5964,7 +5701,7 @@ Personal Records Database (BRP).</p>
 <li><strong>Status</strong>: fixed, delivery to check.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>The input is a plain <abbr title="Burgerservicenummer">BSN</abbr>, an encrypted <abbr title="Burgerservicenummer">BSN</abbr>, or an encrypted identity
@@ -6014,7 +5751,7 @@ Personal Records Database (BRP).</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>BSNk makes <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> with key material specific to the requester
@@ -6028,7 +5765,7 @@ Personal Records Database (BRP).</p>
   stronger ("Dit verhoogt de robuustheid van de oplossing", p. 42). A <abbr title="Polymorphic identity">PI</abbr>
   that leaks is of no use to another party.</li>
 <li><strong>Consequence for the design</strong>: the <abbr title="Polymorphic identity">PI</abbr> does not belong in the consent
-  proof. The source and the <abbr title="Policy Decision Point">PDP</abbr> can do nothing with it. The design of #364
+  proof. The source and the <abbr title="Policy Decision Point">PDP</abbr> can do nothing with it. This design
   agrees with this: the proof holds only values per recipient. The <abbr title="Polymorphic identity">PI</abbr> of
   the DigiD login is not usable for the register either. The register needs
   an activation of its own.</li>
@@ -6052,7 +5789,7 @@ assurance before it requests a transformation.</p>
 <li><strong>Status</strong>: fixed, application to check.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>"MUST authenticate a User at the requested Level of Assurance
@@ -6076,10 +5813,9 @@ assurance before it requests a transformation.</p>
   (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
 <li><strong>Consequence for the design</strong>: BSNk makes all values in the proof when
   the citizen gives consent. At query time, days later and
-  without the citizen, no party is allowed to transform. The design of #364
+  without the citizen, no party is allowed to transform. This design
   does not transform at query time either. This has two consequences:<ul>
-<li>All parties of a service must be known at consent time
-  (<a href="https://github.com/ICTU/GBO-demo/issues/382">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#382</a>).</li>
+<li>All parties of a service must be known at consent time.</li>
 <li>To extend a consent to an extra source, the citizen must log in
   again.</li>
 </ul>
@@ -6103,7 +5839,7 @@ initial threshold is four.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>: "Will be limited. Initial threshold will
   be set to 4" (p. 133). The requester chooses identity or pseudonym per
@@ -6113,12 +5849,6 @@ initial threshold is four.</p>
 <li><strong>Consequence for the design</strong>: a service with more than four parties
   (sources plus consumer) needs more than one request. This is extra work.
   It does not block the design.</li>
-<li><strong>In the demo</strong> (<a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a>):
-  the portal splits the parties over requests of at most four, per form
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go#L106"><code>bsnk.go#L106</code></a>).
-  A test tried a consent with five sources. It gave two requests for the
-  pseudonyms and one for the identity
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk_test.go#L77"><code>bsnk_test.go#L77</code></a>).</li>
 <li><strong>Related</strong>: <a href="./#req-82">REQ-82</a>.</li>
 <li><strong>Kind</strong>: technical.</li>
 </ul>
@@ -6132,7 +5862,7 @@ identity. Otherwise, it gets an encrypted pseudonym.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>Before the requester has a <abbr title="Polymorphic identity">PI</abbr> transformed, it "MUST check the relying
@@ -6145,30 +5875,18 @@ identity. Otherwise, it gets an encrypted pseudonym.</p>
 </li>
 <li><strong>Why</strong>: BSNk uses the <abbr title="Burgerservicenummer">BSN</abbr> only where that is strictly necessary and
   allowed by law. In all other cases, it uses a pseudonym (p. 42).</li>
-<li><strong>Consequence for the design</strong>: in #364, "may process the <abbr title="Burgerservicenummer">BSN</abbr>" is a
+<li><strong>Consequence for the design</strong>: "may process the <abbr title="Burgerservicenummer">BSN</abbr>" is a
   lookup by <abbr title="Organisatie-identificatienummer">OIN</abbr> in a list of RvIG. The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team does not make this
   judgement itself. The register must process that list. The lock is
   double: if a party is not on the list, it gets no <abbr title="Encrypted identity">VI</abbr> and also no key.</li>
-<li><strong>In the demo</strong> (<a href="https://github.com/ICTU/GBO-demo/pull/477">PR #477</a>):<ul>
-<li>The portal reads the list from the mock
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/bsnk/bsnk.go#L86"><code>bsnk.go#L86</code></a>).</li>
-<li>Every source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L197"><code>portal.go#L197</code></a>).</li>
-<li>The list of the mock has no validity period. For this reason, the
-  portal uses its copy for at most <code>BSN_AUTHORISATION_LIST_MAX_AGE</code>
-  (default one hour).</li>
-<li>If the copy is expired and the portal cannot renew it, the portal
-  gives no consent
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L228"><code>portal.go#L228</code></a>).</li>
-<li>The period of one hour is an assumption. How the list is delivered
-  in practice is open
-  (<a href="../../traceability/open-questions/#q-26">Q-26</a>, sub-question 8).</li>
 </ul>
-</li>
-<li><strong>Related</strong>: <a href="./#req-82">REQ-82</a>,
-  <a href="../consent/#req-117">REQ-117</a>.</li>
-<li><strong>Kind</strong>: technical.</li>
-</ul>
+<p>Every source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>. If
+  the copy of the list is expired and cannot be renewed, no consent is
+  given (<a href="#req-82">REQ-82</a>). How the list is delivered, and for how long a copy is valid, is
+  open (<a href="../../traceability/open-questions/#q-26">Q-26</a>, sub-question 8).
+- <strong>Related</strong>: <a href="./#req-82">REQ-82</a>,
+  <a href="../consent/#req-117">REQ-117</a>.
+- <strong>Kind</strong>: technical.</p>
 </details>
 <h3 id="bsnk-07">BSNK-07: The recipient is an <abbr title="Organisatie-identificatienummer">OIN</abbr><a class="headerlink" href="#bsnk-07" title="Permanent link">&para;</a></h3>
 <blockquote>
@@ -6179,7 +5897,7 @@ derived from that <abbr title="Organisatie-identificatienummer">OIN</abbr>.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>BSNk uses the <abbr title="Organisatie-identificatienummer">OIN</abbr> to derive the keys of the service provider that
@@ -6197,7 +5915,7 @@ derived from that <abbr title="Organisatie-identificatienummer">OIN</abbr>.</p>
   recognize a citizen by the pseudonym of that citizen at another
   service provider (p. 69).</li>
 <li><strong>Consequence for the design</strong>: this precondition answers the open point
-  in #364 about more than one peer.<ul>
+  about more than one peer.<ul>
 <li>Two peers with the same <abbr title="Organisatie-identificatienummer">OIN</abbr> share one <abbr title="Encrypted identity">VI</abbr> and one key.</li>
 <li>A peer with another <abbr title="Organisatie-identificatienummer">OIN</abbr> needs its own <abbr title="Encrypted identity">VI</abbr>, and must itself be on the
   <abbr title="Burgerservicenummer">BSN</abbr> Authorization List.</li>
@@ -6220,7 +5938,7 @@ version is the issue date of its certificate.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>The transformation request names the key version per recipient
@@ -6261,7 +5979,7 @@ version is the issue date of its certificate.</p>
 <li><strong>Status</strong>: fixed, who fills the role is open.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>Only an Access Service or a Key Requester calls <code>provideDVKeys</code>, and
@@ -6303,7 +6021,7 @@ date.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>At activation, BSNk registers the relation between the requester and
@@ -6339,7 +6057,7 @@ certificates, with a signature on every message.</p>
 <li><strong>Status</strong>: fixed.</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>What the specification says</strong>:<ul>
 <li>The interfaces use Digikoppeling profile 2W-be, with a WS-Security
@@ -6352,8 +6070,7 @@ certificates, with a signature on every message.</p>
 <li><strong>Why</strong>: interoperability and security based on open standards (p. 73).</li>
 <li><strong>Consequence for the design</strong>: the register needs integration work. This
   does not block the design. The source and the <abbr title="Policy Decision Point">PDP</abbr> do not talk to BSNk, so
-  nothing changes for them. The demo mock offers the BSNk interface as JSON
-  instead of SOAP.</li>
+  nothing changes for them.</li>
 <li><strong>Kind</strong>: technical.</li>
 </ul>
 </details>
@@ -6476,21 +6193,17 @@ shows route D:</p>
   In route A, that is possible only through BSNk, and every activation goes
   into the inspection register (<a href="#bsnk-10">BSNK-10</a>).</li>
 </ul>
-<p>The demo builds route D
-(<a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>):</p>
+<p>Route D works as follows:</p>
 <ul>
 <li>The consent portal backend derives its stable key with an HMAC of the
-  <abbr title="Burgerservicenummer">BSN</abbr> under its own secret key (<code>SUBJECT_REF_KEY</code>, versioned,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go#L40"><code>subjectref.go#L40</code></a>).</li>
+  <abbr title="Burgerservicenummer">BSN</abbr> under its own secret key (versioned).</li>
 <li>At the first consent, the backend activates and keeps <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> under
   that key in the consent register. At every later consent, it only has
-  values transformed
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L298-L314"><code>portal.go#L298-L314</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic.go#L10-L17"><code>polymorphic.go#L10-L17</code></a>).</li>
+  values transformed.</li>
 <li>Viewing and revoking do not call BSNk.</li>
 <li>A new secret key gives every citizen a new stable key. For this reason,
-  the key version is part of the key. The demo does not build migration of
-  existing data (<a href="../../traceability/open-questions/#q-56">Q-56</a>).</li>
+  the key version is part of the key. Migration of existing data is open
+  (<a href="../../traceability/open-questions/#q-56">Q-56</a>).</li>
 <li>The protection of the stored <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> is
   <a href="../../traceability/open-questions/#q-57">Q-57</a>.</li>
 <li>This setup fits only if the backend and the register are one BSNk
@@ -6641,10 +6354,8 @@ following table:</p>
 <p>A source or consumer can read a value from the proof only if it got keys
 in advance. That follows from <a href="#bsnk-06">BSNK-06</a>, <a href="#bsnk-08">BSNK-08</a>, and
 <a href="#bsnk-09">BSNK-09</a>. The key request is a step in the admission of a
-party. It is not a step in the data exchange. The design and demo v0.9.0
-do not have this step.
-<a href="https://github.com/ICTU/GBO-demo/issues/467">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#467</a> asks for
-it.</p>
+party. It is not a step in the data exchange. The design does not
+describe this step. It is open.</p>
 <h4 id="two-kinds-of-certificate">Two kinds of certificate<a class="headerlink" href="#two-kinds-of-certificate" title="Permanent link">&para;</a></h4>
 <p>Both kinds are PKIoverheid certificates with the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the organization.
 BSNk issues neither kind. A party requests its certificate at a
@@ -6785,8 +6496,7 @@ Requester.</p>
 </ul>
 </li>
 <li>Where in admission the step goes:<ul>
-<li>The demo has an admission register for <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>.</li>
-<li>Per consumer, it records the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID, the name, and the sources
+<li>The admission register for <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> records, per consumer, the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID, the name, and the sources
   to which the consumer is admitted. Sources are in it as
   configuration.</li>
 <li>It knows no certificate, key version, or <abbr title="Burgerservicenummer">BSN</abbr> authorization.</li>
@@ -6812,8 +6522,8 @@ Requester.</p>
 <li>A role for a consent facility (p. 34).</li>
 </ul>
 <h3 id="spec-extras">What the specification offers in addition<a class="headerlink" href="#spec-extras" title="Permanent link">&para;</a></h3>
-<p>The specification offers two things that touch an open point from #364.
-That point is whether the source checks the signature of the proof again.</p>
+<p>The specification offers two things that touch an open point of this
+design. That point is whether the source checks the signature of the proof again.</p>
 <ul>
 <li>A <abbr title="Encrypted identity">VI</abbr> is signed by BSNk itself and names the recipient (p. 176 to 177).
   Thus the source can check, apart from the proof, that the value is real
@@ -6822,8 +6532,7 @@ That point is whether the source checks the signature of the proof again.</p>
 <li>BSNk can sign a nonce with the <abbr title="Encrypted identity">VI</abbr>. Per recipient, the transformation
   request can give a nonce of 8 to 128 letters and digits, which goes into
   the <abbr title="Encrypted identity">VI</abbr> (p. 134, 181). With the consent ID as nonce, the <abbr title="Encrypted identity">VI</abbr> itself is
-  bound to this one consent, in addition to the signature of the proof.
-  Demo v0.9.0 does not build this nonce
+  bound to this one consent, in addition to the signature of the proof
   (<a href="./#req-81">REQ-81</a>).</li>
 </ul>
 <h3 id="open-administrative-and-legal">Open: administrative and legal<a class="headerlink" href="#open-administrative-and-legal" title="Permanent link">&para;</a></h3>
@@ -6833,8 +6542,8 @@ That point is whether the source checks the signature of the proof again.</p>
   (<a href="#bsnk-01">BSNK-01</a>, <a href="../../traceability/open-questions/#q-26">Q-26</a>).</li>
 <li>A private consumer outside the public domain. The specification is
   written for service providers with a public task (p. 26). This point
-  matters only if the consumer gets a <abbr title="Encrypted pseudonym">VP</abbr>. In #364, the <abbr title="Encrypted pseudonym">VP</abbr> for the consumer
-  is optional (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
+  matters only if the consumer gets a <abbr title="Encrypted pseudonym">VP</abbr>. In this design, the <abbr title="Encrypted pseudonym">VP</abbr> for the
+  consumer is optional (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
 <li>The consumer carries an encrypted <abbr title="Burgerservicenummer">BSN</abbr>. The <abbr title="Encrypted identity">VI</abbr> for the source is in the
   proof that the consumer sends, and the consumer cannot read it. The
   lawyer must decide whether this counts as processing of the <abbr title="Burgerservicenummer">BSN</abbr>
@@ -6861,9 +6570,6 @@ That point is whether the source checks the signature of the proof again.</p>
 <li>The questions under <a href="#recognition">questions to answer</a>: what
   MijnOverheid can pass at login, and how BSNk handles repeated activation
   and new keys of the register.</li>
-<li>Can the mock make the encrypted structures itself? The decryption
-  component contains only the decryption side. The demo mock does not
-  encrypt: anyone can read its values.</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

@@ -1867,7 +1867,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4309,62 +4309,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4669,7 +4613,7 @@ components reach the source through <abbr title="Gemeenschappelijke Bronontsluit
   subgraph extp["External parties"]
     direction TB
     wallet["NL Wallet&lt;br/&gt;PID, attestations"]
-    qtsp["QTSP&lt;br/&gt;&lt;i&gt;reference QTSP in the demo&lt;/i&gt;"]
+    qtsp["QTSP"]
   end
   subgraph pub["PuB-EAA provider: flow A"]
     direction TB
@@ -4762,7 +4706,7 @@ channel, with <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis 
 </tr>
 <tr>
 <td>NL Wallet and <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
-<td>External parties. The wallet holds the <abbr title="Person Identification Data">PID</abbr> of the citizen. The demo runs a reference <abbr title="Qualified Trust Service Provider">QTSP</abbr>, which is not a real <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</td>
+<td>External parties. The wallet holds the <abbr title="Person Identification Data">PID</abbr> of the citizen.</td>
 <td><a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</a></td>
 </tr>
 </tbody>
@@ -4832,7 +4776,7 @@ authorization server:</p>
   B-&gt;&gt;Q: ask for a statement
   Q--&gt;&gt;B: redirect to the authorization server
   B-&gt;&gt;AS: see who asks what at which source
-  W-&gt;&gt;AS: log in with the PID (or the DigiD mock)
+  W-&gt;&gt;AS: log in with the PID (or DigiD)
   AS--&gt;&gt;Q: code, then a token with the BSN
   Q-&gt;&gt;ASIP: verify or retrieve, with the token
   Note over ASIP: check the token,&lt;br/&gt;BSN from the token
@@ -4845,8 +4789,7 @@ authorization server:</p>
 <p class="caption"><em>Figure 3: Flow B, at essence level. Discovery and registration of the <abbr title="Qualified Trust Service Provider">QTSP</abbr>
 happen once, before the first request.</em></p>
 <p>A token is valid for one data service, and each data service serves one
-source. The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr> itself. In the demo, the reference <abbr title="Qualified Trust Service Provider">QTSP</abbr>
-issues a test statement through the issuance server of flow A. For every
+source. The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr> itself. For every
 hop, see <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</a>.</p>
 <h2 id="who-sees-which-identifier">Who sees which identifier<a class="headerlink" href="#who-sees-which-identifier" title="Permanent link">&para;</a></h2>
 <p>The channel does not use BSNk. The <abbr title="Burgerservicenummer">BSN</abbr> goes into the source query as a
@@ -4924,7 +4867,7 @@ the regime, so both flows land in the <abbr title="Person Identification Data">P
   f{"Fields and limits&lt;br/&gt;of the rule?"}
   ok(["Allow"])
   no(["Deny"])
-  ev("Verified PID as&lt;br/&gt;positive evidence&lt;br/&gt;&lt;i&gt;design only&lt;/i&gt;")
+  ev("Verified PID as&lt;br/&gt;positive evidence&lt;br/&gt;(REQ-45)")
   q -- "one" --&gt; c
   q -- "none" --&gt; p
   p --&gt; a
@@ -4949,11 +4892,10 @@ the regime, so both flows land in the <abbr title="Person Identification Data">P
   class q,a,s,f,ok basis
   class c,no dvtp
   class p eudi
-  class ev planned
+  class ev eudi
   class p zoom
   click p "../gbo-basis/authorization/#regime-from-evidence" "Regime from evidence"</div>
-<p class="caption"><em>Figure 5: The <abbr title="Person Identification Data">PID</abbr> regime. Dashed: the positive evidence that the design
-asks for. Demo v0.9.0 does not build it.</em></p>
+<p class="caption"><em>Figure 5: The <abbr title="Person Identification Data">PID</abbr> regime.</em></p>
 <p>Each <abbr title="Person Identification Data">PID</abbr> rule admits only named callers: the <abbr title="Federated Service Connectivity">FSC</abbr> peer of the EUDI adapter,
 or the <abbr title="Authentic Source Interface Provider">ASIP</abbr> peer. Only consent is positive evidence. A request enters the
 <abbr title="Person Identification Data">PID</abbr> regime because it carries no token
@@ -4961,8 +4903,9 @@ or the <abbr title="Authentic Source Interface Provider">ASIP</abbr> peer. Only 
 lists of the <abbr title="Person Identification Data">PID</abbr> rules must stay disjoint from the consent consumers. The
 fix in the design is a verified <abbr title="Person Identification Data">PID</abbr> disclosure, bound to the subject of the
 query (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>).</p>
-<p>In demo v0.9.0, the callback that carries the <abbr title="Person Identification Data">PID</abbr> is not authenticated.
-<a href="pubeaa/#the-callback-gap">The callback gap</a> shows what that allows.</p>
+<p>The callback that carries the <abbr title="Person Identification Data">PID</abbr> must be authenticated
+(<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>).
+<a href="pubeaa/#the-callback-gap">The callback gap</a> shows why.</p>
 <h3 id="approval-in-the-wallet-is-no-legal-basis">Approval in the wallet is no legal basis<a class="headerlink" href="#approval-in-the-wallet-is-no-legal-basis" title="Permanent link">&para;</a></h3>
 <p>In flow A, the citizen chooses in the wallet to share the <abbr title="Person Identification Data">PID</abbr>. In flow B,
 the citizen approves one request by logging in
@@ -4973,13 +4916,13 @@ also not stored, and the citizen cannot revoke it. A <abbr title="Delen van gege
 wallet approval cannot replace each other. For the detail, see
 <a href="../../concepts/authorization/#wallet-approval-is-not-a-legal-basis">Wallet approval is not a legal basis</a>.</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows the two flows of pattern A. It differs in six steps:</p>
+<p>The TO follows the two flows of pattern A. It differs in six steps:</p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -4991,12 +4934,12 @@ wallet approval cannot replace each other. For the detail, see
 <tr>
 <td>Authorization in flow A</td>
 <td>An authorization facility (autorisatievoorziening) asks the wallet for the <abbr title="Person Identification Data">PID</abbr> and authorizes the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider.</td>
-<td>No separate service. The nl-wallet issuance server checks the <abbr title="Person Identification Data">PID</abbr> and calls the adapter. The adapter does not authenticate that call.</td>
+<td>No separate service. The nl-wallet issuance server checks the <abbr title="Person Identification Data">PID</abbr> and calls the adapter. The adapter must authenticate that call (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>).</td>
 </tr>
 <tr>
 <td>Authorization in flow B</td>
 <td>The verify and retrieve service uses the same authorization facility of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.</td>
-<td>The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider has its own OAuth authorization server, with a wallet verifier and a DigiD mock (<a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>).</td>
+<td>The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider has its own OAuth authorization server, with a wallet verifier and DigiD (<a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>).</td>
 </tr>
 <tr>
 <td>Approval by the citizen</td>
@@ -5011,13 +4954,13 @@ wallet approval cannot replace each other. For the detail, see
 <tr>
 <td>Result of flow B</td>
 <td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues a <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>.</td>
-<td>The reference <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues a test statement, marked as not qualified.</td>
+<td>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> issues the <abbr title="Qualified Electronic Attestation of Attributes">QEAA</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> supplies the attributes.</td>
 </tr>
 </tbody>
 </table>
 <p>The GO also says that a request over ISO 15000 needs no authorization. The
-demo offers clause 6.1 of ETSI TS 119 478 only
-(<a href="../../requirements/asi/#req-112">REQ-112</a>). In both the GO and the demo,
+TO offers clause 6.1 of ETSI TS 119 478 only
+(<a href="../../requirements/asi/#req-112">REQ-112</a>). In both the GO and the TO,
 <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> itself is not a <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider.</p>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
 <p>The main open points in the EUDI wallet channel are these:</p>
@@ -5052,9 +4995,6 @@ demo offers clause 6.1 of ETSI TS 119 478 only
   <a href="../../traceability/findings/#f-93">F-93</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-18">Q-18</a> (open),
   <a href="../../traceability/open-questions/#q-28">Q-28</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-19">SL-19</a> (done),
-  <a href="../../traceability/increments/#sl-26">SL-26</a> (done),
-  <a href="../../traceability/increments/#sl-28">SL-28</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

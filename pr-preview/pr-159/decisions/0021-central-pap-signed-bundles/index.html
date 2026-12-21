@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4259,62 +4259,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4609,8 +4553,7 @@
 <li>Status: accepted</li>
 <li>Date: 2026-08-24 (proposed as "Policy distribution through a central <abbr title="Policy Administration Point">PAP</abbr> with signed bundles", rewritten and accepted 2026-11-02)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s06-beleidsbeheer-distributie">S06</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a></li>
-<li>Deliberation: Reference architecture v0.6.2, gap 1 "authorization policy lifecycle" (archived and unpublished), <a href="../../traceability/answered-questions/#q-21">Q-21</a> (answered October 28, 2026), <a href="../../traceability/findings-closed/#f-09">F-09</a>, <a href="../../traceability/findings/#f-51">F-51</a>, <a href="../../traceability/findings/#f-52">F-52</a>, demo <a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a> (bundle signing, closed as not planned), <a href="https://github.com/ICTU/GBO-demo/pull/337">PR #337</a></li>
-<li>Implemented in: opt-in Manager profile: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml">bundles/gbo-pdp.yaml</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/pdp-bundle.cedar">authz/pdp-bundle.cedar</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L116">scripts/seed-openftv-manager.py</a> (retire, never delete), and validation in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L92-L117">Makefile</a> (<code>policy-check</code>, <code>policy-test</code>)</li>
+<li>Deliberation: Reference architecture v0.6.2, gap 1 "authorization policy lifecycle" (archived and unpublished), <a href="../../traceability/answered-questions/#q-21">Q-21</a> (answered October 28, 2026), <a href="../../traceability/findings-closed/#f-09">F-09</a>, <a href="../../traceability/findings/#f-51">F-51</a>, <a href="../../traceability/findings/#f-52">F-52</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>Each bronhouder runs its own <abbr title="Policy Decision Point">PDP</abbr>
@@ -4621,8 +4564,7 @@ bundles, and governance in the <abbr title="Gemeenschappelijke Bronontsluiting">
 <p><a href="../../traceability/answered-questions/#q-21">Q-21</a> asked who can manage and
 publish the policy of a bronhouder. The answer is that policy
 management stays with each bronhouder. The policy belongs to the source
-(P-10). Bundle signing inside one organization is not planned
-(<a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a>).</p>
+(P-10). Bundle signing inside one organization is not planned.</p>
 <h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The <abbr title="Policy Administration Point">PAP</abbr> and the <abbr title="Policy Decision Point">PDP</abbr> are at each bronhouder. The bronhouder
@@ -4667,25 +4609,15 @@ management stays with each bronhouder. The policy belongs to the source
   <a href="../../traceability/findings-closed/#f-09">F-09</a>: signing is required only
   across an organization boundary. The guidelines and their adoption
   remain.</li>
-<li>The demo shows the guidelines with the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager (opt-in,
-  <code>make demo-manager</code>):<ul>
-<li>The bundle <code>gbo-pdp</code> is tagged and has a version. The <abbr title="Policy Decision Point">PDP</abbr> pulls it
-  at start.</li>
-<li>Seeding withdraws stale policies and never deletes them.</li>
-<li>A Cedar policy limits the pull of the <abbr title="Policy Decision Point">PDP</abbr> to one bundle and to GET.</li>
-<li>By default, the <abbr title="Policy Decision Point">PDP</abbr> loads <code>./policies</code> from a mount.</li>
-</ul>
-</li>
 <li>Push distribution does not work. The <abbr title="Policy Decision Point">PDP</abbr> authorizes its own management
   endpoints with the decision policy. That policy denies everything that
   is not a data request (<a href="../../traceability/findings/#f-51">F-51</a>). So the
   <abbr title="Policy Decision Point">PDP</abbr> pulls instead.</li>
 <li>The policy store is cumulative and cannot delete. One duplicate or
   broken module stops every decision
-  (<a href="../../traceability/findings/#f-52">F-52</a>). Before every <abbr title="Policy Decision Point">PDP</abbr> start,
-  <code>make policy-check</code> refuses non-Rego files and duplicate file names, and
-  compiles the set. A visible fallback to the last valid set is not built
-  (RL-05).</li>
+  (<a href="../../traceability/findings/#f-52">F-52</a>). Validation before
+  activation and a visible fallback to the last valid set are a guideline
+  for bronhouders (<a href="../../requirements/authorization/#rl-05">RL-05</a>).</li>
 <li>The <abbr title="Authorization Decision Log">ADL</abbr> does not record the policy version that made the decision
   (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>).</li>
 <li>The PSA mentions ODRL. This mention stays a deviation
@@ -4696,7 +4628,6 @@ management stays with each bronhouder. The policy belongs to the source
 <li>Requirements: <a href="../../requirements/authorization/#rl-01">RL-01</a>, <a href="../../requirements/authorization/#rl-02">RL-02</a>, <a href="../../requirements/authorization/#rl-03">RL-03</a>, <a href="../../requirements/authorization/#rl-04">RL-04</a>, <a href="../../requirements/authorization/#rl-05">RL-05</a>, <a href="../../requirements/logging-audit/#req-59">REQ-59</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-09">F-09</a> (closed by this ADR), <a href="../../traceability/findings/#f-51">F-51</a> (open), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-59">F-59</a> (closed)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-21">Q-21</a> (answered)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-44">SL-44</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

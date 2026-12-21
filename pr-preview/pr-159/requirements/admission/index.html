@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4474,62 +4474,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4880,7 +4824,7 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <tr>
 <td>6</td>
 <td>Proposal with another kind of grant, with both kinds at the same time, or without a grant</td>
-<td>refused: <code>GRANT_TYPE_NOT_ALLOWED</code>. The proposal stays pending (code)</td>
+<td>refused: <code>GRANT_TYPE_NOT_ALLOWED</code>. The proposal stays pending</td>
 </tr>
 </tbody>
 </table>
@@ -4889,7 +4833,7 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
@@ -4903,23 +4847,6 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the admission register, its
   link to the <abbr title="Policy Decision Point">PDP</abbr>, and the reference policy for co-signing.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/239">PR #239</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/228">PR #228</a>. Code and tests:<ul>
-<li>The
-  <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0/services/dvtp-onboarding-register">register</a>
-  and the
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml#L1-L31"><abbr title="Policy Information Point">PIP</abbr> link</a>.</li>
-<li>The refusals are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L166-L175"><code>autosign.rego#L166-L175</code></a>,
-  tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L126-L141"><code>autosign_test.rego#L126-L141</code></a>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/pull/579">PR #579</a>: the policy
-  tells a missing register apart from an empty register in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L50-L52"><code>autosign.rego#L50-L52</code></a>,
-  tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L86-L99"><code>autosign_test.rego#L86-L99</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-62">REQ-62</a>, <a href="../consent/#req-106">REQ-106</a>,
   <a href="#req-110">REQ-110</a>, <a href="../../traceability/findings-closed/#f-55">F-55</a>,
   <a href="../../traceability/answered-questions/#q-22">Q-22</a>,
@@ -4951,19 +4878,13 @@ MAY read the same admission data from the register.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
   (the setup handles technical identity and admission status apart from
   the role and authority in one interaction: "de inrichting behandelt technische identiteit en toelatingsstatus apart van de rol en bevoegdheid in een concrete interactie").</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/228">PR #228</a>. The
-  rule set is its own package without an import, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L1-L10"><code>autosign.rego#L1-L10</code></a>.
-  The request policy reads the same register for the mandate in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L253-L267"><code>engine.rego#L253-L267</code></a>
-  (<a href="https://github.com/ICTU/GBO-demo/pull/464">PR #464</a>).</li>
 <li><strong>Related</strong>: <a href="#req-61">REQ-61</a>, <a href="../consent/#req-106">REQ-106</a>,
   <a href="../../traceability/findings/#f-52">F-52</a>,
   <a href="../../traceability/findings-closed/#f-55">F-55</a>,
@@ -4971,9 +4892,7 @@ MAY read the same admission data from the register.</p>
   <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR 0015</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>Design choice: the contract decision runs as an <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> evaluation
-  through the same <abbr title="Policy Decision Point">PDP</abbr> as the requests
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L701"><code>fsc-infra/docker-compose.yml#L701</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L773"><code>#L773</code></a>).
+  through the same <abbr title="Policy Decision Point">PDP</abbr> as the requests.
   So both decisions are in the same decision log.</li>
 <li>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager selects the policy on
   <code>doelbinding = "auto_sign_contract"</code>. A renamed package switches the
@@ -5020,7 +4939,7 @@ submission MUST get a new assessment.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-16</a> and
@@ -5029,10 +4948,6 @@ submission MUST get a new assessment.</p>
   into an exclusion.</li>
 <li><strong>Addressee</strong>: interface agreement: the observable behavior of the
   admission process.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/228">PR #228</a>,
-  tested by hand. The co-signature follows only on allow, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L3-L5"><code>autosign.rego#L3-L5</code></a>.
-  No automated test.</li>
 <li><strong>Related</strong>: <a href="#req-61">REQ-61</a>, <a href="../../traceability/findings-closed/#f-55">F-55</a>,
   <a href="../../traceability/answered-questions/#q-22">Q-22</a>,
   <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR 0015</a>.</li>
@@ -5092,7 +5007,7 @@ existing consents MUST be usable again.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design.
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
@@ -5103,16 +5018,9 @@ existing consents MUST be usable again.</p>
 <li><strong>Addressee</strong>: interface agreement between source and management
   organization: who closes the access, and how fast. The consent function
   does not need to do anything.</li>
-<li><strong>Evidence</strong>: not built. The demo issue follows after
-  <a href="../../traceability/open-questions/#q-53">Q-53</a>. Partly built: a
-  suspended party gets no new contract
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L172"><code>autosign.rego#L172</code></a>).
-  At a request, the policy checks only the status of an integrator
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L263"><code>engine.rego#L263</code></a>).
-  So a suspended consumer with an existing contract can still call the
-  source.</li>
 <li><strong>Related</strong>: <a href="#req-61">REQ-61</a>, <a href="../consent/#req-106">REQ-106</a>,
-  <a href="#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-53">Q-53</a>.</li>
+  <a href="#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-53">Q-53</a>,
+  <a href="../../traceability/open-questions/#q-95">Q-95</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The requirement fixes the effect and leaves the mechanism open. A
   status check at every request meets it, and so does the withdrawal
@@ -5120,16 +5028,12 @@ existing consents MUST be usable again.</p>
   stays valid until it expires. A new contract is then necessary after
   the suspension ends. The deny reason depends on the mechanism
   (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
-<li>In the demo, a status change in the register reaches the <abbr title="Policy Decision Point">PDP</abbr> within
-  the pull interval of 5 s
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml#L9"><code>dvtp-onboarding.yaml#L9</code></a>).</li>
 <li>A suspension or departure does not revoke the consents. The citizen
   sees them as active (shown as "Actief") while the party cannot use them.</li>
 <li>A consumer with a new <abbr title="Organisatie-identificatienummer">OIN</abbr> is a new party. Old consents become
   unusable and do not move to the new party.</li>
 <li>New consent requests of a suspended consumer belong to the check of
-  the initiator
-  (<a href="https://github.com/ICTU/GBO-demo/issues/427">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#427</a>).</li>
+  the initiator.</li>
 </ul>
 </li>
 </ul>
@@ -5182,7 +5086,7 @@ same way as the audit records of <a href="../logging-audit/#req-32">REQ-32</a>.<
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>
@@ -5202,8 +5106,6 @@ same way as the audit records of <a href="../logging-audit/#req-32">REQ-32</a>.<
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the admission register, the
   activation in the EUDI adapter, and the authorization server of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>.</li>
-<li><strong>Evidence</strong>: not built. The register has no accounts (notes of
-  <a href="#req-61">REQ-61</a>).</li>
 <li><strong>Related</strong>: <a href="#req-61">REQ-61</a>, <a href="#req-110">REQ-110</a>,
   <a href="../sources-identity/#req-65">REQ-65</a>, <a href="../sources-identity/#req-66">REQ-66</a>,
   <a href="../asi/#req-88">REQ-88</a>, <a href="../asi/#req-89">REQ-89</a>,
@@ -5225,8 +5127,8 @@ same way as the audit records of <a href="../logging-audit/#req-32">REQ-32</a>.<
 </ul>
 </details>
 <h2 id="connection-conditions">Connection conditions (candidates)<a class="headerlink" href="#connection-conditions" title="Permanent link">&para;</a></h2>
-<p>The demo asks participants for certain behavior to make the chain work.
-The TO records these demands as candidate connection conditions (AV-NN).
+<p>The chain works only if participants show certain behavior. The TO
+records these demands as candidate connection conditions (AV-NN).
 They cover every channel: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis, <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, and EUDI. None of them is an
 approved condition.</p>
 <p><a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
@@ -5239,7 +5141,7 @@ decision <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregis
 <p>A connection condition puts an obligation on a party that is not <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>. The
 management organization sets the condition. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not. For that reason,
 each item is a candidate, written as SHOULD. Each candidate has its basis
-in the demo, the PSA, or the FR, as input for the decision. A candidate can
+in the design, the PSA, or the FR, as input for the decision. A candidate can
 refer to a requirement (REQ) that enforces the same behavior on the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
 side.</p>
 <p>The connection conditions name three participant groups: private
@@ -5290,7 +5192,7 @@ source, and SHOULD record the <code>Fsc-Transaction-Id</code>.</p>
 <li><strong>Status</strong>: candidate, normative minimum according to S09</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5310,15 +5212,14 @@ source, and SHOULD record the <code>Fsc-Transaction-Id</code>.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
 <li><strong>Source</strong>: the <abbr title="Logboek Dataverwerkingen">LDV</abbr> read extension (the chain starts at the application
   that started the processing),
   <a href="../../traceability/findings/#f-68">F-68</a>, and
-  <a href="../../traceability/answered-questions/#q-24">Q-24</a> option 3. The demo does
-  this (<a href="https://github.com/ICTU/GBO-demo/pull/366">PR #366</a>).</li>
+  <a href="../../traceability/answered-questions/#q-24">Q-24</a> option 3.</li>
 <li><strong>Related</strong>: <a href="../logging-audit/#req-72">REQ-72</a>,
   <a href="../consent/#req-75">REQ-75</a></li>
 <li><strong>Notes</strong>: <abbr title="Logboek Dataverwerkingen">LDV</abbr> does not bind private parties itself. The chain-wide
@@ -5335,7 +5236,7 @@ consent function and BSNk <abbr title="Polymorphic pseudonym">PP</abbr>.</p>
 <li><strong>Status</strong>: candidate, already in the GO</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5355,7 +5256,7 @@ PKIoverheid certificate, and SHOULD use the <abbr title="Organisatie-identificat
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5375,23 +5276,19 @@ PKIoverheid certificate, and SHOULD use the <abbr title="Organisatie-identificat
 identifier of the citizen as it is in the proof.</p>
 </blockquote>
 <ul>
-<li><strong>Status</strong>: candidate, depends on the outcome of #377</li>
+<li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
 <li><strong>Source</strong>: <a href="../consent/#req-68">REQ-68</a> (the policy binds the query
   subject to the proof). With a real BSNk, a <abbr title="Polymorphic identity">PI</abbr> is randomized. So only the
-  exact value binds
-  (<a href="https://github.com/ICTU/GBO-demo/issues/377">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#377</a>,
-  consequence 1).</li>
+  exact value binds.</li>
 <li><strong>Related</strong>: <a href="../consent/#req-68">REQ-68</a>,
   <a href="../pseudonymization/#req-80">REQ-80</a></li>
-<li><strong>Notes</strong>: from demo increment
-  <a href="../../traceability/increments/#sl-51">SL-51</a> on, the proof carries an
-  encrypted value for each source
+<li><strong>Notes</strong>: the proof carries an encrypted value for each source
   (<a href="../pseudonymization/#req-80">REQ-80</a>). The query names the subject only
   with a placeholder.</li>
 </ul>
@@ -5407,7 +5304,7 @@ SHOULD have a registration for each service provider and use case.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: integrator</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5417,11 +5314,11 @@ SHOULD have a registration for each service provider and use case.</p>
   and <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">PSA S05</a>,
   <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister">B-19</a>.</li>
 <li><a href="../../traceability/findings-closed/#f-73">F-73</a>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/issues/379">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#379</a>.</li>
 </ul>
 </li>
 <li><strong>Related</strong>: <a href="../consent/#req-106">REQ-106</a> (the technical side: binding
   and mandate), <a href="./#req-61">REQ-61</a>,
+  <a href="../../traceability/open-questions/#q-94">Q-94</a>,
   <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a></li>
 </ul>
 </details>
@@ -5442,7 +5339,7 @@ the mapping) instead of repeating them.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: all channels</li>
@@ -5477,7 +5374,7 @@ its behalf.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
@@ -5496,7 +5393,7 @@ with that key version exist.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5518,7 +5415,7 @@ requester alone is not enough.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
@@ -5538,7 +5435,7 @@ only the relation of the identified citizen.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
@@ -5556,7 +5453,7 @@ period for each attestation type in its configuration.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
@@ -5577,7 +5474,7 @@ SHOULD tell the issuance function that the attestation must be revoked.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
@@ -5600,7 +5497,7 @@ without those details SHOULD NOT be admitted.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
@@ -5628,7 +5525,7 @@ screen can name it.</p>
 <li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>

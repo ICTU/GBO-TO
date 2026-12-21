@@ -1700,7 +1700,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4149,62 +4149,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../findings/" class="md-nav__link">
         
   
@@ -4664,12 +4608,11 @@
 
 
 <h1 id="feedback-on-etsi-ts-119-478">Feedback on ETSI TS 119 478<a class="headerlink" href="#feedback-on-etsi-ts-119-478" title="Permanent link">&para;</a></h1>
-<p>The demo found gaps and conflicts in ETSI TS 119 478 V1.1.1. In increment
-<a href="../increments/#sl-28">SL-28</a>, the demo built an Authentic Source Interface
-Provider (<abbr title="Authentic Source Interface Provider">ASIP</abbr>) mock to that standard. Each item gives the clause, the
-issue, and a proposal for the text. It also gives the related findings,
-open questions, and requirements. The finding or the open question holds
-the reasoning.</p>
+<p>Building an Authentic Source Interface Provider (<abbr title="Authentic Source Interface Provider">ASIP</abbr>) prototype to ETSI
+TS 119 478 V1.1.1 showed gaps and conflicts in that standard. Each item
+gives the clause, the issue, and a proposal for the text. It also gives
+the related findings, open questions, and requirements. The finding or
+the open question holds the reasoning.</p>
 <ul>
 <li><strong>Audience</strong>: ETSI ESI, the group that maintains the standard.</li>
 <li><strong>Route</strong>: through the Ministry of the Interior (BZK) and the EUDI
@@ -4798,8 +4741,7 @@ mechanism. The items fall into two groups:</p>
 <li><strong>Related</strong>: <a href="../findings/#f-92">F-92</a>,
   <a href="../open-questions/#q-29">Q-29</a>, <a href="../open-questions/#q-70">Q-70</a>,
   <a href="../../requirements/asi/#req-85">REQ-85</a>,
-  <a href="../../requirements/asi/#req-113">REQ-113</a>. The demo returns
-  <code>MatchWithVariation</code> and never returns the stored value.</li>
+  <a href="../../requirements/asi/#req-113">REQ-113</a>.</li>
 <li><strong>Status</strong>: open (submitter not decided).</li>
 </ul>
 <h2 id="e3">E3: A response names one authentic source<a class="headerlink" href="#e3" title="Permanent link">&para;</a></h2>
@@ -4814,7 +4756,7 @@ mechanism. The items fall into two groups:</p>
 <li><strong>Related</strong>: <a href="../findings/#f-89">F-89</a>,
   <a href="../../requirements/asi/#req-94">REQ-94</a>,
   <a href="../../requirements/asi/#req-95">REQ-95</a>,
-  <a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>. The demo
+  <a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>. The design
   follows the second option.</li>
 <li><strong>Status</strong>: open (submitter not decided).</li>
 </ul>
@@ -4838,9 +4780,9 @@ mechanism. The items fall into two groups:</p>
 <li><strong>Clause</strong>: 6.1.3.2.</li>
 <li><strong>Issue</strong>: clause 6.1.3.2 defines the scopes <code>verify</code> and <code>retrieve</code>.
   A token is then valid for every attribute of the data service. The
-  token does not show which attributes the citizen approved. The demo
-  binds per attribute with RFC 9396 <code>authorization_details</code> and a type of
-  its own. This works only between parties that know that type.</li>
+  token does not show which attributes the citizen approved. A binding
+  per attribute with RFC 9396 <code>authorization_details</code> needs a type of its
+  own. That works only between parties that know the type.</li>
 <li><strong>Proposal</strong>: define an <code>authorization_details</code> type for the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>, with
   data service, operations, and attribute identifiers. A member state that
   authorizes per attribute (art. 9(5)) can then do so in an interoperable
@@ -4885,9 +4827,7 @@ mechanism. The items fall into two groups:</p>
   encrypted for the resource server (JWE), or that the token carries a
   pseudonym.</li>
 <li><strong>Related</strong>: <a href="../findings/#f-86">F-86</a>,
-  <a href="../../requirements/asi/#req-86">REQ-86</a>.
-  <a href="https://github.com/ICTU/GBO-demo/issues/595">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#595</a> holds
-  the demo work to protect the <abbr title="Burgerservicenummer">BSN</abbr> in the token.</li>
+  <a href="../../requirements/asi/#req-86">REQ-86</a>.</li>
 <li><strong>Status</strong>: open (submitter not decided).</li>
 </ul>
 <h2 id="e8">E8: Security profile left open, with conflicts on PAR and RS256 against the norms it references<a class="headerlink" href="#e8" title="Permanent link">&para;</a></h2>
@@ -4902,9 +4842,7 @@ mechanism. The items fall into two groups:</p>
 <li><strong>Proposal</strong>: fix one profile: client authentication, token binding,
   PAR or no PAR, and the algorithms.</li>
 <li><strong>Related</strong>: <a href="../findings/#f-84">F-84</a>,
-  <a href="../open-questions/#q-66">Q-66</a>. The demo records its choice per point
-  in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md"><code>conformance/security-considerations.md</code></a>.</li>
+  <a href="../open-questions/#q-66">Q-66</a>.</li>
 <li><strong>Status</strong>: open (submitter not decided).</li>
 </ul>
 <h2 id="e9">E9: RFC 9207 (<code>iss</code> in the authorization response) is missing<a class="headerlink" href="#e9" title="Permanent link">&para;</a></h2>
@@ -4954,9 +4892,7 @@ mechanism. The items fall into two groups:</p>
   <a href="../findings/#f-96">F-96</a> (all open)</li>
 <li>Open questions: <a href="../open-questions/#q-29">Q-29</a>,
   <a href="../open-questions/#q-32">Q-32</a>, <a href="../open-questions/#q-33">Q-33</a>,
-  <a href="../open-questions/#q-39">Q-39</a>, <a href="../open-questions/#q-40">Q-40</a>,
-  <a href="../open-questions/#q-41">Q-41</a></li>
-<li>Demo increments: <a href="../increments/#sl-28">SL-28</a></li>
+  <a href="../open-questions/#q-39">Q-39</a>, <a href="../open-questions/#q-40">Q-40</a>,  <a href="../open-questions/#q-41">Q-41</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

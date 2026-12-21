@@ -25,7 +25,7 @@
     
     
       
-        <title>Design-level scenarios - Gemeenschappelijke Bronontsluiting</title>
+        <title>Outline scenarios - Gemeenschappelijke Bronontsluiting</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#design-level-scenarios" class="md-skip">
+        <a href="#outline-scenarios" class="md-skip">
           Ga naar inhoud
         </a>
       
@@ -164,7 +164,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Design-level scenarios
+              Outline scenarios
             
           </span>
         </div>
@@ -1722,7 +1722,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -1740,7 +1740,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -1789,10 +1789,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-v090-does" class="md-nav__link">
+  <a href="#behavior-without-a-rule-set" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What v0.9.0 does
+        Behavior without a rule set
       
     </span>
   </a>
@@ -1839,10 +1839,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-v090-does_1" class="md-nav__link">
+  <a href="#behavior-without-an-oots-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What v0.9.0 does
+        Behavior without an OOTS rule
       
     </span>
   </a>
@@ -1882,17 +1882,6 @@
     <span class="md-ellipsis">
       
         Data per hop
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-v090-does_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What v0.9.0 does
       
     </span>
   </a>
@@ -4363,62 +4352,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4690,11 +4623,11 @@
   
 
 
-<h1 id="design-level-scenarios">Design-level scenarios<a class="headerlink" href="#design-level-scenarios" title="Permanent link">&para;</a></h1>
-<p>The scenarios on this page have no implementation in gbo-demo v0.9.0.
-Each section gives the intended sequence, the behavior of v0.9.0 for such
-a request, and the open points. The first two scenarios go through the
-same chain as every built data-plane scenario, in this order:</p>
+<h1 id="outline-scenarios">Outline scenarios<a class="headerlink" href="#outline-scenarios" title="Permanent link">&para;</a></h1>
+<p>The scenarios on this page are outlines. Each section gives the intended
+sequence, the behavior of the current design for such a request, and the
+open points. The first two scenarios go through the same chain as every
+other data-plane scenario, in this order:</p>
 <ol>
 <li>the Outway,</li>
 <li>the Inway of the source, as <abbr title="Policy Enforcement Point">PEP</abbr>,</li>
@@ -4716,8 +4649,8 @@ can process the <abbr title="Burgerservicenummer">BSN</abbr>. The design makes t
 <li>The <abbr title="Policy Decision Point">PDP</abbr> evaluates the legal basis locally from policy data, with no
   <abbr title="Policy Information Point">PIP</abbr> call (<a href="../../decisions/0004-federated-authorization/">ADR-0004</a>).</li>
 </ul>
-<p>Demo v0.9.0 has no rule set, no evidence format, and no legal-basis data.
-This gap is risk R3 in <a href="../../risks/">Risks and technical debt</a>.</p>
+<p>A rule set, an evidence format, and legal-basis data are open. This gap is
+risk <a href="../../risks/#r3">R3</a>.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Consumer
@@ -4772,7 +4705,7 @@ This gap is risk R3 in <a href="../../risks/">Risks and technical debt</a>.</p>
 <td>4 to 7</td>
 <td>Inway → <abbr title="Policy Decision Point">PDP</abbr> → Inway</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> input with the <abbr title="Burgerservicenummer">BSN</abbr></td>
-<td>The <abbr title="Burgerservicenummer">BSN</abbr> is in the <abbr title="Policy Decision Point">PDP</abbr> input and in the decision logs, as in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes of demo v0.9.0 (<a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>)</td>
+<td>The <abbr title="Burgerservicenummer">BSN</abbr> is in the <abbr title="Policy Decision Point">PDP</abbr> input and in the decision logs, as in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes (<a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>)</td>
 </tr>
 <tr>
 <td>8 to 10</td>
@@ -4782,31 +4715,28 @@ This gap is risk R3 in <a href="../../risks/">Risks and technical debt</a>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="what-v090-does">What v0.9.0 does<a class="headerlink" href="#what-v090-does" title="Permanent link">&para;</a></h3>
-<p>Demo v0.9.0 handles a <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> request as follows:</p>
+<h3 id="behavior-without-a-rule-set">Behavior without a rule set<a class="headerlink" href="#behavior-without-a-rule-set" title="Permanent link">&para;</a></h3>
+<p>Without a <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> rule set, the chain handles a <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> request as
+follows:</p>
 <table>
 <thead>
 <tr>
 <th>Request</th>
 <th>Result</th>
-<th>Evidence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Government peer without an admission for the source</td>
-<td>Contract refused: <code>PARTY_NOT_IN_REGISTRY</code> or <code>SOURCE_NOT_ALLOWED</code></td>
-<td><a href="../admission/#contract-admission">Admission</a></td>
+<td>Contract refused: <code>PARTY_NOT_IN_REGISTRY</code> or <code>SOURCE_NOT_ALLOWED</code> (<a href="../admission/#contract-admission">Admission</a>)</td>
 </tr>
 <tr>
 <td>Admitted peer, no consent token, a real <abbr title="Burgerservicenummer">BSN</abbr> as subject</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, denied: <code>ACTOR_NOT_ALLOWED</code> (not a designated issuer)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L351"><code>engine_test.rego#L351</code></a></td>
 </tr>
 <tr>
 <td>Service without a rule for the field</td>
 <td>denied: <code>NO_APPLICABLE_RULE</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L282"><code>engine.rego#L282</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4907,12 +4837,9 @@ does not show them.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="what-v090-does_1">What v0.9.0 does<a class="headerlink" href="#what-v090-does_1" title="Permanent link">&para;</a></h3>
-<p>The demo does not touch <abbr title="Once-Only Technical System">OOTS</abbr>. It has no adapter, no access point, and no
-rule for <abbr title="Once-Only Technical System">OOTS</abbr>. If an adapter peer sends a request without a consent token, the request
-enters the <abbr title="Person Identification Data">PID</abbr> regime and fails the actor check, as in
-<a href="#gov-to-gov"><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr></a>. The gap is risk R2 in
-<a href="../../risks/">Risks and technical debt</a>.</p>
+<h3 id="behavior-without-an-oots-rule">Behavior without an <abbr title="Once-Only Technical System">OOTS</abbr> rule<a class="headerlink" href="#behavior-without-an-oots-rule" title="Permanent link">&para;</a></h3>
+<p>Without an <abbr title="Once-Only Technical System">OOTS</abbr> rule, an adapter request without a consent token enters
+the <abbr title="Person Identification Data">PID</abbr> regime. It fails the actor check, as in <a href="#gov-to-gov"><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr></a>. The gap is risk <a href="../../risks/#r2">R2</a>.</p>
 <h3 id="open-points_1">Open points<a class="headerlink" href="#open-points_1" title="Permanent link">&para;</a></h3>
 <p>The <abbr title="Once-Only Technical System">OOTS</abbr> design has these open points:</p>
 <ul>
@@ -4997,18 +4924,6 @@ carries no presentation load. For the issuance itself, see
 </tr>
 </tbody>
 </table>
-<h3 id="what-v090-does_2">What v0.9.0 does<a class="headerlink" href="#what-v090-does_2" title="Permanent link">&para;</a></h3>
-<p>For this scenario, demo v0.9.0 has these limits:</p>
-<ul>
-<li>The demo has no relying party for <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> attestations. The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> wallet
-  verifier asks only for the <abbr title="Person Identification Data">PID</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-wallet-verifier/README.md"><code>asi-wallet-verifier/README.md</code></a>).</li>
-<li>Trust uses the development CA chain. The test wallet and the demo
-  verifiers trust the development issuer CA.</li>
-<li>Every attestation is valid for 365 days. A status list exists per type,
-  but revocation on instruction of the bronhouder is not built
-  (<a href="../../requirements/eudi-issuance/#req-77">REQ-77</a>).</li>
-</ul>
 <h3 id="open-points_2">Open points<a class="headerlink" href="#open-points_2" title="Permanent link">&para;</a></h3>
 <p>The relying-party scenario has these open points:</p>
 <ul>
@@ -5023,14 +4938,15 @@ carries no presentation load. For the issuance itself, see
 <li>Freshness. The attestation shows the source data at issuance. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> only
   reads the source on request. If the data change, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> gets no signal.
   Long-lived attestations need a change feed and revocation
-  (<a href="../../traceability/findings/#f-82">F-82</a>).</li>
+  (<a href="../../traceability/findings/#f-82">F-82</a>). Validity and revocation per
+  type, set by the bronhouder, are open
+  (<a href="../../requirements/eudi-issuance/#req-77">REQ-77</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/authorization/#req-44">REQ-44</a>, <a href="../../requirements/sources-identity/#req-46">REQ-46</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/eudi-issuance/#req-77">REQ-77</a>, <a href="../../requirements/eudi-issuance/#req-124">REQ-124</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-70">F-70</a> (open), <a href="../../traceability/findings/#f-82">F-82</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-79">Q-79</a> (open), <a href="../../traceability/open-questions/#q-30">Q-30</a> (open), <a href="../../traceability/open-questions/#q-28">Q-28</a> (open)</li>
-<li>Demo increments: none</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

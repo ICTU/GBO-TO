@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4259,62 +4259,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4609,13 +4553,7 @@
 <li>Status: proposed (waits for <a href="../../traceability/open-questions/#q-49">Q-49</a>)</li>
 <li>Date: 2026-11-02</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">S02</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a></li>
-<li>Deliberation: <a href="../../requirements/pseudonymization/#recognition">Open design choice: how does the register find the citizen again?</a>, <a href="../../requirements/pseudonymization/#route-d">route D</a>, <a href="../../requirements/pseudonymization/#routes-abc">routes A, B and C</a>, <a href="../../traceability/findings/#f-75">F-75</a>, <a href="../../traceability/findings/#f-98">F-98</a>, and demo <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a></li>
-<li>Implemented in: demo, provisionally:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go#L38-L42">subjectref.go</a>: the HMAC reference.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L296-L314">portal.go</a>: one activation per citizen.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic.go#L10-L17">polymorphic.go</a>: <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> stored under the reference.</li>
-</ul>
-</li>
+<li>Deliberation: <a href="../../requirements/pseudonymization/#recognition">Open design choice: how does the register find the citizen again?</a>, <a href="../../requirements/pseudonymization/#route-d">route D</a>, <a href="../../requirements/pseudonymization/#routes-abc">routes A, B and C</a>, <a href="../../traceability/findings/#f-75">F-75</a>, <a href="../../traceability/findings/#f-98">F-98</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>The consent facility (toestemmingsvoorziening) needs two things from a citizen who logged in:</p>
@@ -4639,8 +4577,8 @@ recognized BSNk participant can activate and transform
 <li>Are the consent register (toestemmingsregister) and the consent portal (toestemmingsportaal) backend one system?</li>
 <li>Which of them is the BSNk participant?</li>
 </ul>
-<p>The working assumption puts the BSNk calls at the register. The demo
-puts them at the backend. The TO removed the earlier requirement on this
+<p>The working assumption puts the BSNk calls at the register. The TO
+removed the earlier requirement on this
 point (REQ-22) until a decision on Q-49.</p>
 <h2 id="proposed-decision">Proposed decision<a class="headerlink" href="#proposed-decision" title="Permanent link">&para;</a></h2>
 <p>The proposal is route D, under the working assumption that MijnOverheid
@@ -4659,9 +4597,6 @@ passes the <abbr title="Burgerservicenummer">BSN</abbr>:</p>
   BSNk transform values.</li>
 <li>To show and revoke consents, the service needs no BSNk call.</li>
 </ul>
-<p>In the demo, the portal backend derives the reference and activates.
-The register stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr>. This split fits only if both are one BSNk
-participant (Q-49).</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <p><a href="../../requirements/pseudonymization/#routes-abc">BSNk preconditions</a>
 describes the routes in full. The design weighed four options:</p>
@@ -4692,8 +4627,8 @@ describes the routes in full. The design weighed four options:</p>
   exist, without a trace elsewhere.</li>
 <li>The secret key is the whole protection. Without the key, anyone can
   compute every reference back from the small <abbr title="Burgerservicenummer">BSN</abbr> space.</li>
-<li>A new key gives every citizen a new reference. A migration of existing
-  records is not built
+<li>A new key gives every citizen a new reference. How existing records
+  migrate is open
   (<a href="../../traceability/open-questions/#q-56">Q-56</a>).</li>
 <li>The consent facility must become a recognized BSNk participant
   (<a href="../../traceability/findings/#f-75">F-75</a>,
@@ -4718,7 +4653,6 @@ replaces it.</p>
 <li>Requirements: <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-02">BSNK-02</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-10">BSNK-10</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-98">F-98</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-57">Q-57</a> (open), <a href="../../traceability/open-questions/#q-58">Q-58</a> (open), <a href="../../traceability/open-questions/#q-63">Q-63</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
