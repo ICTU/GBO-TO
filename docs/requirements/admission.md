@@ -661,7 +661,12 @@ on one of these groups:
     - **Notes**:
         - GBO offers the source gateway as a reference implementation
           ([`bron-sidecar/main.go#L170-L240`](https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/bron-sidecar/main.go#L170-L240)).
-          A bronhouder can also build the same behavior itself.
+          The gateway already has the decryption component read the
+          subject after the allow decision
+          ([ADR-0033](../decisions/0033-gateway-decrypts-after-allow.md)).
+          For this requirement, it also registers each delivery and writes
+          the delivery record. A bronhouder can also build the same
+          behavior itself.
         - What a bronhouder does when it cannot register or record a
           delivery is open ([Q-86](../traceability/open-questions.md#q-86)).
           What counts as a delivery is open

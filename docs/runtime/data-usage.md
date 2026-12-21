@@ -29,8 +29,11 @@ MijnOverheid ([Q-59](../traceability/open-questions.md#q-59)).
 
 The component has four parts:
 
-- The source gateway, which registers each delivery and writes the
-  delivery record.
+- The source gateway. It already has the decryption component read the
+  subject after the allow decision
+  ([ADR-0033](../decisions/0033-gateway-decrypts-after-allow.md)). In this
+  component, it also registers each delivery and writes the delivery
+  record.
 - A delivery logbook, with the LDV write interface and the LDV read
   extension. The source does not have to connect its own logbook to the
   gateway.
