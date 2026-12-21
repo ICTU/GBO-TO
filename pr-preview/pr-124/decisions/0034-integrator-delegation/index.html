@@ -2752,6 +2752,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scope-of-the-mandate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of the mandate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#considered-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4526,7 +4537,7 @@
 <li>Date: 2026-11-02</li>
 <li>Amended: 2026-11-23. The mandate covers the service provider, not a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
-<li>Deliberation: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-20">F-20</a>, <a href="../../traceability/findings-closed/#f-73">F-73</a>, <a href="../../traceability/answered-questions/#q-12">Q-12</a></li>
+<li>Deliberation: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-20">F-20</a>, <a href="../../traceability/findings-closed/#f-73">F-73</a>, <a href="../../traceability/answered-questions/#q-12">Q-12</a>, and <a href="../../traceability/open-questions/#q-94">Q-94</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>A consumer (afnemer) can let a software party, the integrator,
@@ -4550,10 +4561,10 @@ registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
   delegated grant only if the admission register has that integration.
   If not, the decision refuses with <code>DELEGATION_NOT_REGISTERED</code>
   (<a href="../0015-contract-acceptance-by-policy/">ADR-0015</a>).</li>
-<li>Mandate. The admission register records per integrator the consumers
-  that it acts for (<code>integrations</code>, pulled into <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> as <code>acts_for</code>). At
-  request time, every delegated call needs a mandate for the represented
-  party:<ul>
+<li>Mandate. The admission register records which consumers an integrator
+  represents in <code>integrations</code>. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> reads these mandates as
+  <code>acts_for</code>. At request time, every delegated call needs a mandate for
+  the represented party.<ul>
 <li>If the mandate is missing, the engine denies with
   <code>INTEGRATOR_NOT_REGISTERED</code>.</li>
 <li>If the register data is missing, the engine denies with
@@ -4566,6 +4577,16 @@ registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
   <abbr title="Federated Service Connectivity">FSC</abbr> delegator, or the calling peer if there is no delegator. The
   consent gives the integrator no mandate.</li>
 </ul>
+<h2 id="scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#scope-of-the-mandate" title="Permanent link">&para;</a></h2>
+<p><a href="../../traceability/open-questions/#q-94">Q-94</a> remains open. The working
+assumption is that the mandate names only the service provider. The
+processing agreement sets any narrower limits on the assignment. Under
+this assumption, the mandate check cannot distinguish between two
+services of the same provider. The source still checks the consent and
+its own policy for each request.</p>
+<p>Each source defines its own rule IDs, so a rule cannot be the shared
+unit. The open question is whether the register also needs to name
+services or a use case.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li><abbr title="Federated Service Connectivity">FSC</abbr> delegation plus a mandate in the admission register (chosen).</li>
@@ -4596,8 +4617,8 @@ registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
 <li>The autosign input has no grant data. For this reason, the contract
   decision admits the pair, but not the direction of the delegation. The
   mandate check at request time closes that gap.</li>
-<li>One point is open: can policy read the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the
-  consumer (<a href="../../traceability/open-questions/#q-68">Q-68</a>)?</li>
+<li><a href="../../traceability/open-questions/#q-68">Q-68</a> asks whether the policy
+  can read the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the consumer.</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
