@@ -225,6 +225,7 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
 | 5 | ASI rule, caller is not the ASIP | denied: `ACTOR_NOT_ALLOWED` |
 | 6 | Integrator without a mandate for this rule | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 7 | One field denied, the rest allowed | the whole request denied |
+| 8 | A rule, asked about a caller that no rule knows | denied with the actor reason of its regime: `ACTOR_NOT_ALLOWED` or `CONSENT_ACTOR_MISMATCH` |
 
 - **Verification**: test
 - **Status**: ready for review

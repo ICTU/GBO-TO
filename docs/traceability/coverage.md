@@ -400,7 +400,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-08](../requirements/authorization.md#req-08) | ready for review | test | 2 |
 | [REQ-10](../requirements/consent.md#req-10) | ready for review | test | 4 |
 | [REQ-11](../requirements/authorization.md#req-11) | ready for review | test | 2 |
-| [REQ-12](../requirements/consent.md#req-12) | draft | test | 5 |
+| [REQ-12](../requirements/consent.md#req-12) | draft | test | 6 |
 | [REQ-14](../requirements/consent.md#req-14) | ready for review | test | 2 |
 | [REQ-17](../requirements/authorization.md#req-17) | ready for review | test | 8 |
 | [REQ-18](../requirements/authorization.md#req-18) | ready for review | test | 2 |
@@ -418,7 +418,7 @@ Each requirement has one row. The row names the verification method and the numb
 | [REQ-44](../requirements/authorization.md#req-44) | ready for review | inspection | — |
 | [REQ-45](../requirements/eudi-issuance.md#req-45) | draft | test | 5 |
 | [REQ-46](../requirements/sources-identity.md#req-46) | ready for review | test | 3 |
-| [REQ-48](../requirements/authorization.md#req-48) | ready for review | test | 7 |
+| [REQ-48](../requirements/authorization.md#req-48) | ready for review | test | 8 |
 | [REQ-55](../requirements/logging-audit.md#req-55) | ready for review | test | 4 |
 | [REQ-57](../requirements/eudi-issuance.md#req-57) | draft | test | 7 |
 | [REQ-58](../requirements/eudi-issuance.md#req-58) | ready for review | test | 5 |

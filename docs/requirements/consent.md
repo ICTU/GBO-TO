@@ -97,6 +97,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 3 | No set chosen | button disabled. The backend refuses: `CONSENT_SCOPE_MISSING` |
 | 4 | No purpose | refused: `CONSENT_SCOPE_MISSING` |
 | 5 | A set that the portal does not know | no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek") |
+| 6 | A set that the portal does not know, in a direct request to the backend | refused: `CONSENT_SCOPE_MISSING`. Nothing is recorded |
 
 - **Verification**: test
 - **Status**: draft
