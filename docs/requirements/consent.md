@@ -391,20 +391,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 > decision MUST check the consent against the represented party. It MUST NOT
 > check the consent against the party that makes the connection.
 
-> The connecting party MUST have a registered mandate for that service
-> provider. If there is no mandate, the request MUST be denied. A mandate
-> MUST have a validity. Outside that validity, a request MUST be denied as
-> if there is no mandate. The consents of the service provider set what the
-> integrator can ask for. A narrower limit belongs in the processing
-> agreement between service provider and integrator
-> ([AV-06](admission.md#av-06)).
+> The connecting party MUST have a registered mandate for that
+> service provider. If there is no mandate, the request MUST be denied.
+> A mandate MUST have a validity. Outside that validity, a request MUST
+> be denied as if there is no mandate.
 
 > A contract in which a party connects on behalf of another party MAY come
 > into force only if that representation is registered.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent for service provider X, and integrator registered for X | allowed |
+| 1 | Consent for service provider X, and integrator with a valid mandate for X | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
 | 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal)* |
@@ -464,6 +461,10 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           delegator, it is the subject ID of the caller.
         - The mandates are in the admission register and reach the PDP as
           `acts_for`.
+        - [Q-94](../traceability/open-questions.md#q-94) leaves the scope
+          of the mandate open. The working assumption is that the mandate
+          names only the service provider. The processing agreement sets
+          any narrower limits on the assignment.
         - [Q-46](../traceability/open-questions.md#q-46) asks whether the
           integrator also belongs in the proof, or whether the mandate in the
           register is sufficient.

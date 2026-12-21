@@ -365,7 +365,8 @@ The main open points in source configuration are these:
   [F-58](../../traceability/findings-closed.md#f-58) (closed),
   [F-59](../../traceability/findings-closed.md#f-59) (closed),
   [F-71](../../traceability/findings.md#f-71) (open),
-  [F-74](../../traceability/findings.md#f-74) (open)
+  [F-74](../../traceability/findings.md#f-74) (open),
+  [F-106](../../traceability/findings.md#f-106) (open)
 - Open questions: [Q-17](../../traceability/open-questions.md#q-17) (open),
   [Q-19](../../traceability/answered-questions.md#q-19) (answered),
   [Q-31](../../traceability/open-questions.md#q-31) (open),

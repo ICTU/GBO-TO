@@ -82,9 +82,11 @@ question or a choice:
 - Findings: [F-70](traceability/findings.md#f-70) (open),
   [F-79](traceability/findings.md#f-79) (open),
   [F-87](traceability/findings.md#f-87) (open),
-  [F-89](traceability/findings.md#f-89) (open)
+  [F-89](traceability/findings.md#f-89) (open),
+  [F-108](traceability/findings.md#f-108) (open)
 - Open questions: [Q-21](traceability/answered-questions.md#q-21) (answered),
   [Q-32](traceability/open-questions.md#q-32) (open),
   [Q-33](traceability/open-questions.md#q-33) (open),
   [Q-38](traceability/open-questions.md#q-38) (partly answered),
-  [Q-49](traceability/open-questions.md#q-49) (open)
+  [Q-49](traceability/open-questions.md#q-49) (open),
+  [Q-98](traceability/open-questions.md#q-98) (open)
