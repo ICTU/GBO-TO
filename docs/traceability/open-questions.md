@@ -198,10 +198,11 @@ Forum, options, working assumption and links: [issue #31](https://github.com/ICT
 
 Wallets and relying parties check the seal of a GBO attestation against
 a trust list, and that list also goes into the attestation schema. The
-EUDI specifications disagree on which list holds PuB-EAA issuers: a List
-of Trusted Entities or the trusted lists. It is also open who manages
-that list for the Netherlands. No decision exists, so a TO page that
-names one list describes an assumption.
+Commission keeps and publishes the list of PuB-EAA providers. The ARF
+and TS2 put PuB-EAA providers on a List of Trusted Entities. One
+sentence in TS11 names the trusted lists. The working assumption is a
+List of Trusted Entities, and the question stays open for the conflict
+in TS11.
 
 Forum, options, working assumption and links: [issue #32](https://github.com/ICTU/GBO-TO/issues/32).
 
@@ -965,3 +966,58 @@ as in the TransparantieApp, or no index at all. The working assumption
 is that the index finds uses by consent only.
 
 Forum, options, working assumption and links: [issue #134](https://github.com/ICTU/GBO-TO/issues/134).
+
+### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
+
+- **Status**: partly answered
+
+A wallet asks for a new batch of an attestation without the citizen
+([ARF v3.0.0 Annex 2, ISSU_42](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_42)).
+It does so with a refresh token
+([OpenID4VCI 1.0, section 14.5](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-14.5)).
+At a renewal, the provider checks that the attributes are still valid
+([ETSI TS 119 471, REQ-EAASP-4.2.4.1-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=14)).
+
+[REQ-11](../requirements/authorization.md#req-11) forbids that a GBO
+component stores source data. It is open what the issuance facility
+keeps until the last re-issuance. The options are the attribute values,
+only a sealed subject identifier to query the source again, or nothing.
+
+One part is answered: the facility keeps only the original source
+request, sealed, while the refresh token is valid. Each re-issuance sends
+that request to the source again, and the facility revokes the previous
+batch. Still open is a legal assessment of the kept identifier and its
+longest retention period. In the working assumption, that period is at
+most 30 days.
+
+Forum, options, working assumption and links: [issue #175](https://github.com/ICTU/GBO-TO/issues/175).
+
+### Q-94: What is the scope of an integrator's mandate: the service provider, a service, or a use case? {#q-94}
+
+- **Status**: open
+
+An integrator acts for a service provider with a mandate in the admission
+register ([REQ-106](../requirements/consent.md#req-106)). PSA S05 asks for
+the scope of that authority, and REQ-106 and
+[AV-06](../requirements/admission.md#av-06) read it as a use. A policy rule
+ID belongs to one source and cannot be that shared unit. The options are a
+mandate for the service provider only, for one or more of its services, or
+for a use case. The working assumption is a mandate for the service provider
+only, with any narrower assignment in the processing agreement.
+
+Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).
+
+### Q-95: What happens to a running consent when its data set is no longer registered for the service? {#q-95}
+
+- **Status**: open
+
+If the registration names the data sets of a service, the consent facility
+checks a request against it once, at the start
+([REQ-111](../requirements/consent.md#req-111)). A registration can change
+later, while consents that name the data set are still valid. For a
+suspended consumer, [REQ-110](../requirements/admission.md#req-110) stops
+the data and leaves the consent unchanged. Nothing says the same for a data
+set that leaves the registration. The working assumption is that the
+consent facility no longer renews the proof of such a consent.
+
+Forum, options, working assumption and links: [issue #179](https://github.com/ICTU/GBO-TO/issues/179).

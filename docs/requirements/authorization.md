@@ -623,7 +623,9 @@ That rule is [REQ-10](consent.md#req-10) on the consent page.
       The ASIP reads the BRP through FSC
       ([PR #527](https://github.com/ICTU/GBO-demo/pull/527)). No test shows
       that nothing is stored.
-    - **Related**: [REQ-46](sources-identity.md#req-46), [REQ-92](asi.md#req-92).
+    - **Related**: [REQ-46](sources-identity.md#req-46), [REQ-92](asi.md#req-92),
+      [Q-93](../traceability/open-questions.md#q-93) (what the issuance
+      facility keeps for a re-issuance).
     - **Notes**:
         - The adapter stores source metadata (registration, freshness). It
           does not store source data.
