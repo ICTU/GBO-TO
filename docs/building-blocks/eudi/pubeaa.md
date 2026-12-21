@@ -451,7 +451,7 @@ The TO follows flow A of pattern A. It differs in three points:
 |---|---|---|
 | Role of GBO | A technical, central and optional facility. GBO is not a PuB-EAA provider. | The same. The bronhouder is the provider ([ADR-0028](../../decisions/0028-pubeaa-productization.md), proposed). |
 | Authorization | An authorization facility (autorisatievoorziening) authorizes the PuB-EAA facility after a PID login. | The issuance server checks the PID itself. No separate authorization service exists. |
-| Semantic mapping | A shared GBO facility translates the format of the source. | The source maps its own fields to claims with gbo-simple-v1. No translation layer exists. |
+| Semantic mapping | A shared GBO facility translates the format of the source. | The source maps its own fields to claims with gbo-simple-v1. No translation layer exists. [ADR-0049](../../decisions/0049-jsonata-mapping.md) proposes a mapping that can convert. |
 
 ## Open points
 

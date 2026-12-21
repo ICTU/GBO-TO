@@ -69,7 +69,7 @@ The channel has these parts:
 |---|---|---|
 | Basisinrichting OOTS | Delivered by RINIS for the Ministry of the Interior (BZK) and the Ministry of Economic Affairs (EZK). Its part OOTS-V receives evidence requests and has the citizen authenticate again. It checks for a mix-up of identities, fetches the data, and shows them to the citizen before it sends them. Not a GBO component | [GO pattern B](https://ictu.github.io/GBO-GO/main/#patroon-b-grensoverschrijdend-verzoek-via-oots) |
 | Protocol adapter | Translates the OOTS request into a GraphQL query over FSC and passes it on. It decides nothing about source data ([REQ-44](../requirements/authorization.md#req-44)) | [ADR-0020](../decisions/0020-as4-bridge-for-oots.md) |
-| Semantic mapping | Maps the source format to the SDG Evidence Data Model, if the bronhouder configures a mapping. Optional for the bronhouder | [ADR-0024](../decisions/0024-canonical-semantic-models.md) |
+| Semantic mapping | Maps the source format to the SDG Evidence Data Model, if the bronhouder configures a mapping. Optional for the bronhouder | [ADR-0024](../decisions/0024-canonical-semantic-models.md), [Service definition](../concepts/service-definition.md) (proposed) |
 | GBO Basis | Decides at the source, field by field, and only then asks the source. The same chain as for every other channel | [GBO Basis](gbo-basis/index.md) |
 
 ## One evidence request
@@ -172,7 +172,7 @@ part of GBO Basis and adds no decision of its own:
 | FSC connection and admission | The adapter calls the source as an FSC consumer, with a contract after admission ([REQ-46](../requirements/sources-identity.md#req-46)) | Design |
 | PDP and policy | The PDP of the source decides on every field. OOTS needs a regime, evidence and a rule of its own | Not designed |
 | Source gateway | Without a consent proof, the gateway passes the query on unchanged | Design, shared with the other channels |
-| Source configuration | The Globaal Ontwerp takes the mapping configuration from the bronhouder. The source document has no OOTS capability | Not designed |
+| Source configuration | The Globaal Ontwerp takes the mapping configuration from the bronhouder. The source document has no OOTS capability. The proposed [service definition](../concepts/service-definition.md) has a channel `oots` | Proposed ([ADR-0048](../decisions/0048-service-definition.md)) |
 | Records | ADL, LDV and the FSC txlog record the request like any other request | Design, shared with the other channels |
 
 A channel adapter that GBO delivers does only protocol translation

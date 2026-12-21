@@ -289,6 +289,8 @@ These requirements apply to GBO-delivered components and interface agreements:
 | [REQ-122](consent.md#req-122) | The citizen gets a confirmation of their choice | DvTP | [Consent (DvTP)](consent.md) | design | draft |
 | [REQ-123](admission.md#req-123) | Every change to an admission, mandate, or activation is traceable | GBO Basis | [Admission and contracts](admission.md) | design | draft |
 | [REQ-124](eudi-issuance.md#req-124) | For every attestation, the versions of the mapping, the source schema, and the attestation schema are traceable | EUDI | [EUDI issuance](eudi-issuance.md) | design | draft |
+| [REQ-128](sources-identity.md#req-128) | GBO validates a service definition as a whole before activation | GBO Basis | [Source metadata](sources-identity.md#source-metadata) | derived | draft |
+| [REQ-129](sources-identity.md#req-129) | A mapping of a source runs without side effects and within limits | GBO Basis | [Source metadata](sources-identity.md#source-metadata) | derived | draft |
 
 ### Guidelines for bronhouders (RL) {#guidelines-for-bronhouders-rl}
 

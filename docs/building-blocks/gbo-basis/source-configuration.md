@@ -320,7 +320,11 @@ many sources the ASIP must connect, and how fast, is open
 
 The document does not hold the GraphQL schema: the PDP keeps its own copy.
 It also holds no access decision: the rules decide which fields a channel
-gets. The source does not sign the document. Its origin rests on the
+gets. A proposal replaces the capabilities with one
+[service definition](../../concepts/service-definition.md) for every
+channel ([ADR-0048](../../decisions/0048-service-definition.md)).
+
+The source does not sign the document. Its origin rests on the
 authenticated FSC transport and the OIN in the certificate set.
 
 ## Compared with the Globaal Ontwerp
@@ -333,7 +337,7 @@ in three places:
 |---|---|---|
 | Form of the configuration | A decentral configuration component at the bronhouder | One closed JSON document per source at `/.well-known/gbo`, a proposal for PSA S10 ([ADR-0016](../../decisions/0016-source-owned-metadata.md)) |
 | Findability | A service catalog (dienstencatalogus) with a shared profile and central findability, based on DCAT-AP-NL | No central findability and no DCAT-AP-NL reference ([F-57](../../traceability/findings.md#f-57)) |
-| Channels | Every channel reads the configuration | EUDI and ASI read it. DvTP does not: the GBO rules hold the DvTP offer ([F-74](../../traceability/findings.md#f-74)) |
+| Channels | Every channel reads the configuration | EUDI and ASI read it. DvTP does not: the GBO rules hold the DvTP offer ([F-74](../../traceability/findings.md#f-74)). [ADR-0048](../../decisions/0048-service-definition.md) proposes one description for all channels |
 
 ## Open points
 

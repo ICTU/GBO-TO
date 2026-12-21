@@ -87,6 +87,9 @@ The consumer sees only the HTTP status. The code is in the adapter log.
 - Nobody can trace which versions of the mapping, the
   source schema, and the attestation schema an attestation used
   ([REQ-124](../requirements/eudi-issuance.md#req-124)).
+- Attestations that need a derived or converted value, such as the Proof of
+  Age. [ADR-0049](0049-jsonata-mapping.md) proposes JSONata in place of this
+  profile.
 
 ## Traceability
 

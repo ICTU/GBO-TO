@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lod.gbo-semantiek.nl/schemas/code-list-v1.schema.json",
+  "title": "GBO code list for value mappings v1 (draft)",
+  "description": "A translation table that a mapping uses: from a value in the source to a value in the message. Always a separate file, with a version and an origin; services can share one list. In a mapping code_lists.<name> is the object under `values`.",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "source",
+    "values"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "The name of the list; equal to the key under which a mapping refers to it.",
+      "examples": [
+        "landen"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "description": "The version of this list.",
+      "examples": [
+        "1.0"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "The origin of the values: the code list or the agreement on which the translation is based.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The name of the origin."
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The address where the origin is published, if it has one."
+        },
+        "version": {
+          "type": "string",
+          "description": "The version or reference date of the origin, if known."
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "What the list translates, and choices made in it."
+    },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "The table. The key is the value in the source; the value is the value in the message, or an object if one source value gives several values.",
+      "examples": [
+        {
+          "Man": "MALE",
+          "Vrouw": "FEMALE"
+        }
+      ]
+    }
+  }
+}

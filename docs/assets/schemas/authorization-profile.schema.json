@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lod.gbo-semantiek.nl/schemas/authorization-profile-v1.schema.json",
+  "title": "GBO authorization profile v1 (draft)",
+  "description": "The rule data for one query of a service, for the decision point (PDP) of the source that answers the query: the content of an authorization rule, as data in the policy bundle and not as code. A query refers to its profile with `authorization`; a query has at most one, and a source that does not use policy-based authorization has none. A separate file, so that each source receives only its own part.",
+  "type": "object",
+  "required": [
+    "service_id",
+    "version",
+    "query",
+    "regime",
+    "actors",
+    "services",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "service_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+      "description": "The service to which the profile belongs; equal to service_id in the service definition.",
+      "examples": [
+        "bd:inkomensverklaring"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "description": "The version of the service; equal to version in the service definition.",
+      "examples": [
+        "3.0"
+      ]
+    },
+    "query": {
+      "type": "string",
+      "description": "The name of the query to which the profile belongs, as in the service definition.",
+      "examples": [
+        "via"
+      ]
+    },
+    "regime": {
+      "description": "The ground on which the data is delivered. It follows from the proof in the request. `consent`: a consent token of the citizen. `pid`: the person identification data the holder discloses from the wallet. `legal-obligation`: a legal duty, for OOTS the Evidence Request. `open`: a public source without a decision bound to a person. One value when every channel of the service carries the same proof. Otherwise a value per channel, with every channel of the service as a key.",
+      "oneOf": [
+        {
+          "enum": [
+            "consent",
+            "pid",
+            "legal-obligation",
+            "open"
+          ]
+        },
+        {
+          "type": "object",
+          "minProperties": 2,
+          "propertyNames": {
+            "enum": [
+              "eudi",
+              "asi",
+              "oots",
+              "dvtp"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "consent",
+              "pid",
+              "legal-obligation",
+              "open"
+            ],
+            "description": "The regime of this channel."
+          },
+          "description": "The regime per channel, for a service whose channels carry a different proof."
+        }
+      ],
+      "examples": [
+        "pid",
+        {
+          "oots": "legal-obligation",
+          "eudi": "pid"
+        }
+      ]
+    },
+    "proof": {
+      "type": "object",
+      "description": "The proof the request must carry, per channel: the key is the channel, the value says what the proof must contain.",
+      "examples": [
+        {
+          "eudi": {
+            "pid": "bsn"
+          }
+        }
+      ]
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "An FSC peer id."
+      },
+      "description": "The organisations that may send the query, by their FSC peer id. Checked against subject.id in the AuthZEN request."
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "The name of an FSC service."
+      },
+      "description": "The FSC services through which the query may be sent. Checked against the service name in the AuthZEN request.",
+      "examples": [
+        [
+          "bri"
+        ]
+      ]
+    },
+    "action": {
+      "type": "string",
+      "default": "POST",
+      "description": "The HTTP method of the request."
+    },
+    "resource": {
+      "type": "string",
+      "default": "/graphql",
+      "description": "The path of the request."
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$",
+        "description": "One field, as Type.field: the GraphQL type and the field in it."
+      },
+      "description": "Every field the query may select. A closed world: a query that selects any other field is denied as a whole. One list, including the fields of a structured datatype such as Bedrag.waarde. Derived from the GraphQL document, not written by hand.",
+      "examples": [
+        [
+          "AangifteInkomstenbelasting.verzamelinkomen",
+          "Bedrag.waarde"
+        ]
+      ]
+    },
+    "arguments": {
+      "type": "object",
+      "description": "The arguments of the fields, with the rule for each. The key is Type.field.argument.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "enum": [
+              "variable",
+              "literal"
+            ],
+            "description": "Where the value of the argument comes from: `variable` for a variable of the query, `literal` for a value fixed in the GraphQL document."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether the argument must be present."
+          },
+          "allowed": {
+            "type": "array",
+            "items": {},
+            "description": "The values the source accepts. Absent: every value. Equal to `allowed` of the service parameter that feeds the argument.",
+            "examples": [
+              [
+                2024,
+                2025
+              ]
+            ]
+          }
+        },
+        "description": "The rule for one argument."
+      },
+      "examples": [
+        {
+          "Query.aangifteOverJaar.jaar": {
+            "origin": "variable",
+            "required": true,
+            "allowed": [
+              2024,
+              2025
+            ]
+          }
+        }
+      ]
+    },
+    "deny_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "One code, in capitals."
+      },
+      "description": "The codes with which the rule can explain a denial.",
+      "examples": [
+        [
+          "PID_NOT_PRESENT",
+          "YEAR_NOT_ALLOWED"
+        ]
+      ]
+    },
+    "test_vector": {
+      "type": "object",
+      "required": [
+        "input",
+        "expected"
+      ],
+      "properties": {
+        "input": {
+          "type": "object",
+          "required": [
+            "subject",
+            "action",
+            "resource",
+            "context"
+          ],
+          "description": "The AuthZEN evaluation request as the decision point receives it, with subject, action, resource and context."
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "decision"
+          ],
+          "properties": {
+            "decision": {
+              "type": "boolean",
+              "description": "True if the query must be allowed, false if it must be denied."
+            },
+            "reason": {
+              "type": "string",
+              "description": "The deny code that must be given with a denial."
+            }
+          },
+          "description": "The decision that must follow from the input."
+        }
+      },
+      "description": "An example request with the decision that must follow, to test the decision point with this profile."
+    }
+  }
+}

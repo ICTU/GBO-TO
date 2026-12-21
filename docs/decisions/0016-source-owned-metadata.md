@@ -182,7 +182,8 @@ The following points are open:
   recorded (PSA B-09 in the
   [decision register](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister)).
 - The final form of the source configuration. This is the open PSA S10
-  decision.
+  decision. [ADR-0048](0048-service-definition.md) proposes one service
+  definition for every channel in place of `capabilities`.
 
 ## Traceability
 

@@ -36,7 +36,8 @@ These points are open:
 - The mapping coverage for the evidence types of the OOTS Semantic
   Repository.
 - Is gbo-simple-v1 ([ADR-0017](0017-gbo-simple-v1.md)) sufficient as the
-  projection language for richer models?
+  projection language for richer models? [ADR-0049](0049-jsonata-mapping.md)
+  proposes the answer: no, and JSONata replaces it.
 
 ## Traceability
 

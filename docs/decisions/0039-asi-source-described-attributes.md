@@ -114,6 +114,8 @@ These points are open:
 - The document format is part of the open PSA S10 decision on the
   source-specific configuration
   ([ADR-0016](0016-source-owned-metadata.md)).
+- Derived values, such as `age_over_18`. [ADR-0049](0049-jsonata-mapping.md)
+  proposes an exception under five conditions.
 
 ## Traceability
 

@@ -18,6 +18,7 @@ PSA within the solution shape of the
 | Admission | A register admits parties. The decision policy does not admit parties. A separate policy decides on FSC contracts. An integrator connects under FSC delegation with a registered mandate. | [ADR-0015](decisions/0015-contract-acceptance-by-policy.md), [ADR-0034](decisions/0034-integrator-delegation.md) | [Admission and activation](runtime/admission.md) |
 | Policy management | Each bronhouder manages and distributes its own policy. GBO supplies a reference policy set and guidelines (RL-01 to RL-05). GBO does not supply a central PAP. | [ADR-0021](decisions/0021-central-pap-signed-bundles.md) | [Policy lifecycle](concepts/policy-lifecycle.md) |
 | Source onboarding | Sources publish their own service description. A reconciler validates the description, and an operator activates it. A valid contract alone does not activate a source. | [ADR-0016](decisions/0016-source-owned-metadata.md) | [Source onboarding](concepts/source-onboarding.md) |
+| Service definition (proposed) | A source describes a service once for every channel: queries, a mapping in JSONata, and channels. GBO runs the published mapping and adds nothing. | [ADR-0048](decisions/0048-service-definition.md), [ADR-0049](decisions/0049-jsonata-mapping.md), [ADR-0050](decisions/0050-service-definition-schema.md) | [Service definition](concepts/service-definition.md) |
 
 ## Consent and pseudonymization (DvTP)
 

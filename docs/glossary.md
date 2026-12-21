@@ -42,6 +42,8 @@ These terms follow the [building block view](building-blocks/index.md):
 | Admission register | toelatingsregister | The register of admitted participants and integrator mandates. The PDP pulls it as a PIP (code name `dvtp-onboarding-register`). | onboarding register |
 | Source registry | — | The store of source descriptions: candidates, immutable releases, and the active release. | — |
 | Source metadata | — | The description that a source publishes of its own services, at `/.well-known/gbo` ([Source configuration](building-blocks/gbo-basis/source-configuration.md)). | — |
+| Service definition | dienstspecificatie | The proposed description of one service of a source, for every channel: queries, mapping, and channels ([Service definition](concepts/service-definition.md)). | — |
+| Mapping | mapping | The rules of a source that turn the answers of its queries into the content of a message ([ADR-0049](decisions/0049-jsonata-mapping.md), proposed). | — |
 | EUDI adapter | — | The component between the issuance server and the FSC chain. | — |
 | Wallet verifier | — | The nl-wallet verification server that the ASI authorization server uses for a login with the NL Wallet. | — |
 | Integrator | integrator | A software party that calls a source on behalf of a consumer, under an FSC delegated grant and a registered mandate ([ADR-0034](decisions/0034-integrator-delegation.md)). | — |
@@ -115,6 +117,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | FTV, OpenFTV | Federatieve Toegangsverlening. The authorization framework that hosts the PDP. |
 | GBO | Gemeenschappelijke Bronontsluiting. |
 | Gov-to-Gov | The route in which a government consumer gets data on a legal basis, without consent. Design only. |
+| JSONata | An expression language for JSON data. It is the proposed language for mappings ([ADR-0049](decisions/0049-jsonata-mapping.md)). |
 | LDV | Logboek Dataverwerkingen. The Logius standard (v1.0.0) that records each processing in the logbook of its controller. |
 | OIN | Organisatie-identificatienummer. The organization identifier, bound to PKI certificates. |
 | OOTS | Once-Only Technical System. The EU cross-border evidence exchange under the SDG-verordening. |

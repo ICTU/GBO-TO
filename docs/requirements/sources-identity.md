@@ -238,6 +238,74 @@ mechanism.
             them ("on failure they fall back in a controlled way", "rollback
             procedure").
 
+### REQ-128: GBO validates a service definition as a whole before activation {#req-128}
+
+> Before GBO activates a description of a service, the reconciler MUST validate that its parts fit together. These parts are the queries, the mapping, the offers, and the values per channel. Each query MUST be valid against the GraphQL schema of its source. If a part does not fit, the reconciler MUST refuse the description and MUST name the part.
+
+> A description MUST NOT let a private consumer receive a BSN. A description for the ASIP MUST use one source.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | All parts fit | candidate |
+| 2 | Query selects a field that the schema of the source does not have | refused, with the query and the field |
+| 3 | Channel names a value that the mapping does not deliver | refused, with the channel and the value |
+| 4 | Offer has a parameter value outside the allowed values | refused, with the offer |
+| 5 | DvTP query selects a BSN | refused |
+| 6 | Service for the ASIP uses two sources | refused |
+| 7 | No schema for the outcome of the mapping | candidate, with a warning |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: derived. The requirement serves
+        [PSA S10](https://ictu.github.io/GBO-PSA/main/capabilities/#s10-semantiek-gegevenscatalogus)
+        ("the configuration can be validated, versioned and traced"),
+        [D-14](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/), and
+        [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/).
+        Without it, a difference between the parts shows at the first request
+        of a citizen.
+    - **Addressee**: GBO-delivered component: the reconciler.
+    - **Related**: [REQ-64](#req-64), [REQ-94](asi.md#req-94),
+        [REQ-116](eudi-issuance.md#req-116),
+        [ADR 0048](../decisions/0048-service-definition.md) (proposed),
+        [ADR 0050](../decisions/0050-service-definition-schema.md) (proposed).
+    - **Notes**:
+        - The source document does not hold the GraphQL schema. The proposed
+            canonical schema per source
+            ([ADR 0024](../decisions/0024-canonical-semantic-models.md)) is the
+            schema to validate against.
+
+### REQ-129: A mapping of a source runs without side effects and within limits {#req-129}
+
+> A GBO-delivered component that runs a mapping MUST give it only the parameters, the answers, and the code lists of that service. The mapping MUST NOT reach a network, a file, or the data of another request. The component MUST stop a mapping that exceeds its limit for time, depth, or output size. It MUST then deliver nothing.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Mapping within its limits | the outcome of the mapping |
+| 2 | Mapping calls a function outside the allowed set | refused at onboarding |
+| 3 | Mapping exceeds a limit | stopped, nothing delivered, and the reason is in the log |
+| 4 | Mapping refuses with a reason | nothing delivered, and the reason is in the log |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: derived. The requirement serves
+        [D-10](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) (privacy
+        and security by design). A mapping comes from a source, and a shared
+        facility runs it. Without this requirement, one source can affect the
+        data or the availability of another source.
+    - **Addressee**: GBO-delivered component: the issuance facility, the ASIP,
+        and the OOTS adapter.
+    - **Related**: [REQ-64](#req-64), [REQ-66](#req-66),
+        [REQ-116](eudi-issuance.md#req-116), [R38](../risks.md#r38),
+        [ADR 0049](../decisions/0049-jsonata-mapping.md) (proposed).
+    - **Notes**:
+        - The values of the limits are open.
+
 ### Removed numbers
 
 No numbers of this page were removed. The list of all removed numbers is
