@@ -982,6 +982,23 @@ that a key attestation holds no more keys than the policy's batch size.
 
 Forum, options, working assumption and links: [issue #141](https://github.com/ICTU/GBO-TO/issues/141).
 
+### Q-92: Who sets the reuse policy of an attestation type, and how does the issuance facility apply it? {#q-92}
+
+- **Status**: open
+
+The ARF asks a provider for a policy that limits the presentations of
+one technical attestation (ARF v3.0.0 Annex 2, ISSU_38). The policy is
+per attestation type, rests on a risk analysis, and goes into the
+credential issuer metadata as `credential_reuse_policy` (ISSU_39). The
+bronhouder is the provider
+([ADR-0028](../decisions/0028-pubeaa-productization.md)). It is open who
+chooses the method and its parameters, how the issuance facility gets
+them, and what it does without a policy. The working assumption is that
+GBO offers a default policy with its risk analysis, which a bronhouder
+can adopt for an attestation type.
+
+Forum, options, working assumption and links: [issue #172](https://github.com/ICTU/GBO-TO/issues/172).
+
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
 
 - **Status**: partly answered

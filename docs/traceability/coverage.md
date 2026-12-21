@@ -378,6 +378,7 @@ Each register entry has one row. The row names the TO pages and the decisions th
 | [Q-83](open-questions.md#q-83) | Which authorization server identifies the citizen when an attestation is issued with the authorization code flow? | open | [PuB-EAA provider](../building-blocks/eudi/pubeaa.md) |
 | [Q-84](open-questions.md#q-84) | Must a PuB-EAA issuer verify a PID from the wallet before it issues? | open | [PuB-EAA provider](../building-blocks/eudi/pubeaa.md) |
 | [Q-89](open-questions.md#q-89) | When a wallet offers more keys than the batch size, does the issuer refuse, cap, or issue one credential per key? | open | [PuB-EAA provider](../building-blocks/eudi/pubeaa.md) |
+| [Q-92](open-questions.md#q-92) | Who sets the reuse policy of an attestation type, and how does the issuance facility apply it? | open | [PuB-EAA provider](../building-blocks/eudi/pubeaa.md) |
 | [Q-93](open-questions.md#q-93) | What may the issuance facility keep after an issuance to re-issue without the citizen? | partly answered | [PuB-EAA provider](../building-blocks/eudi/pubeaa.md) |
 | [Q-94](open-questions.md#q-94) | What is the scope of an integrator's mandate: the service provider, a service, or a use case? | open | [ADR-0034](../decisions/0034-integrator-delegation.md) |
 | [Q-95](open-questions.md#q-95) | What happens to a running consent when its data set is no longer registered for the service? | open | [Consent](../concepts/consent.md) |

@@ -480,6 +480,9 @@ The main open points in the PuB-EAA provider are these:
 - A wallet can offer more holder keys than the batch size. It is open
   whether the issuer then refuses, caps, or issues one copy per key
   ([Q-89](../../traceability/open-questions.md#q-89)).
+- It is open who chooses the reuse policy of an attestation type (the
+  method, the batch size and the reissue triggers), and how the facility
+  gets it ([Q-92](../../traceability/open-questions.md#q-92)).
 - To re-issue without the citizen, the facility keeps only the sealed
   source request. A legal assessment of the kept identifier and its
   retention period is still open
@@ -510,4 +513,5 @@ The main open points in the PuB-EAA provider are these:
   [Q-83](../../traceability/open-questions.md#q-83) (open),
   [Q-84](../../traceability/open-questions.md#q-84) (open),
   [Q-89](../../traceability/open-questions.md#q-89) (open),
+  [Q-92](../../traceability/open-questions.md#q-92) (open),
   [Q-93](../../traceability/open-questions.md#q-93) (partly answered)
