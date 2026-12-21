@@ -4938,6 +4938,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#q-82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-82: May the authorization server offer wallet login on another device, where it has no session binding?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#q-83" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6070,6 +6081,21 @@ the versioned mapping to <abbr title="Once-Only Technical System">OOTS</abbr>-ED
 <abbr title="Person Identification Data">PID</abbr> regimes, so it denies an <abbr title="Once-Only Technical System">OOTS</abbr> request without its own evidence.
 There is no working assumption.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/81">issue #81</a>.</p>
+<h3 id="q-82">Q-82: May the authorization server offer wallet login on another device, where it has no session binding?<a class="headerlink" href="#q-82" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>When the authorization server identifies the citizen with the EUDI
+wallet on the same device, the wallet returns the browser with a code.
+The server then checks that the presentation belongs to the session that
+asked for it (<a href="../../requirements/asi/#req-102">REQ-102</a>). With a wallet
+on another device, the browser of the wallet does not have that session,
+so the check is not possible. HAIP 1.0 therefore recommends the
+same-device flow only, unless the verifier does not rely on session
+binding for phishing resistance. The question is whether <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> accepts the
+other-device flow, for every route that logs in at the authorization
+server.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/84">issue #84</a>.</p>
 <h3 id="q-83">Q-83: Which authorization server identifies the citizen when an attestation is issued with the authorization code flow?<a class="headerlink" href="#q-83" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
@@ -6290,8 +6316,6 @@ unless an ADR records an exception.</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
