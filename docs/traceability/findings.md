@@ -551,6 +551,21 @@ builders do not get two conflicting sources.
 
 Evidence, impact, proposal and links: [issue #120](https://github.com/ICTU/GBO-TO/issues/120).
 
+### F-100: FSC contract acceptance does not see the service, so admission to a peer opens all its services {#f-100}
+
+- **Status**: open
+
+Contract acceptance decides which organisation connects to which source
+peer, but not to which service, because the Manager sends the decision
+no service name. A party admitted to a peer can get a contract for every
+service that peer publishes. Service providers admitted to the consent
+register's peer to push consent requests can also connect to the consent
+status. The proposal checks the service on every call, at the Inway of
+each peer. For DvTP data, a consent covers only the data sets registered
+for the service.
+
+Evidence, impact, proposal and links: [issue #125](https://github.com/ICTU/GBO-TO/issues/125).
+
 ### F-101: A consent can exist that no consumer holds {#f-101}
 
 - **Status**: open
@@ -624,7 +639,7 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Admission and service descriptions
 
-- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded).
+- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded), and [F-100](#f-100) (contract acceptance does not see the service).
 - **Decided**: admission is a register entry instead of a policy rule ([F-55](findings-closed.md#f-55)).
 - **PSA to decide**: accept or reject the role split "the source publishes, GBO validates and activates" (S10), and decide where central findability lives.
 
