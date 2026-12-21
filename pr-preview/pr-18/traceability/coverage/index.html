@@ -14,7 +14,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../matrix/">
+        <link rel="next" href="../findings/">
       
       
         
@@ -1702,7 +1702,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4222,17 +4222,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#demo-increments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Demo increments
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#findings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4296,62 +4285,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -4646,14 +4579,13 @@
 <h1 id="coverage">Coverage<a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h1>
 <p>The script <code>scripts/gen_traceability.py</code> makes this page from the registers and from the <em>Traceability</em> section of every page. Do not edit this page by hand. After you change a register entry or a <em>Traceability</em> section, run <code>python3 scripts/gen_traceability.py</code>.</p>
 <h2 id="decision-chains">Decision chains<a class="headerlink" href="#decision-chains" title="Permanent link">&para;</a></h2>
-<p>Each architecture decision has one row. The row names the requirements that the decision serves and the demo increments that are its evidence. It also names the findings that led to the decision or stay open against it, and the open questions that the decision depends on. An open finding or an open question is in bold.</p>
+<p>Each architecture decision has one row. The row names the requirements that the decision serves. It also names the findings that led to the decision or stay open against it, and the open questions that the decision depends on. An open finding or an open question is in bold.</p>
 <table>
 <thead>
 <tr>
 <th>Decision</th>
 <th>Status</th>
 <th>Requirements</th>
-<th>Demo increments</th>
 <th>Findings</th>
 <th>Open questions</th>
 </tr>
@@ -4663,7 +4595,6 @@
 <td><a href="../../decisions/0001-graphql-source-access/">ADR-0001</a> GraphQL as the source access interface</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-08">REQ-08</a>, <a href="../../requirements/authorization/#req-11">REQ-11</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a></td>
-<td><a href="../increments/#sl-03a">SL-03a</a>, <a href="../increments/#sl-03b">SL-03b</a></td>
 <td>—</td>
 <td><a href="../answered-questions/#q-11">Q-11</a>, <strong><a href="../open-questions/#q-14">Q-14</a></strong></td>
 </tr>
@@ -4671,7 +4602,6 @@
 <td><a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a> OPA/Rego in <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>, the <abbr title="Federated Service Connectivity">FSC</abbr> Inway as <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> with the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-04">REQ-04</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-42">REQ-42</a>, <a href="../../requirements/authorization/#req-44">REQ-44</a></td>
-<td><a href="../increments/#sl-17">SL-17</a>, <a href="../increments/#sl-18">SL-18</a>, <a href="../increments/#sl-31">SL-31</a>, <a href="../increments/#sl-40">SL-40</a></td>
 <td><a href="../findings-closed/#f-02">F-02</a>, <a href="../findings-closed/#f-27">F-27</a>, <a href="../findings-closed/#f-31">F-31</a>, <a href="../findings-closed/#f-35">F-35</a></td>
 <td><a href="../answered-questions/#q-16">Q-16</a></td>
 </tr>
@@ -4679,7 +4609,6 @@
 <td><a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a> <abbr title="Federated Service Connectivity">FSC</abbr> for all domestic connectivity</td>
 <td>accepted</td>
 <td><a href="../../requirements/sources-identity/#req-46">REQ-46</a></td>
-<td><a href="../increments/#sl-34">SL-34</a>, <a href="../increments/#sl-39">SL-39</a>, <a href="../increments/#sl-42">SL-42</a></td>
 <td>—</td>
 <td><strong><a href="../open-questions/#q-53">Q-53</a></strong></td>
 </tr>
@@ -4687,7 +4616,6 @@
 <td><a href="../../decisions/0004-federated-authorization/">ADR-0004</a> Five authorization concerns, federated evaluation, no central authorization server</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-04">REQ-04</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/sources-identity/#req-46">REQ-46</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a></td>
-<td>—</td>
 <td><a href="../findings-closed/#f-02">F-02</a>, <a href="../findings-closed/#f-08">F-08</a></td>
 <td><a href="../answered-questions/#q-02">Q-02</a>, <a href="../answered-questions/#q-09">Q-09</a>, <a href="../answered-questions/#q-10">Q-10</a></td>
 </tr>
@@ -4695,7 +4623,6 @@
 <td><a href="../../decisions/0005-bsnk-pp/">ADR-0005</a> BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonyms for private-sector access</td>
 <td>accepted</td>
 <td><a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a></td>
-<td><a href="../increments/#sl-02">SL-02</a>, <a href="../increments/#sl-51">SL-51</a></td>
 <td><a href="../findings-closed/#f-15">F-15</a>, <strong><a href="../findings/#f-75">F-75</a></strong>, <strong><a href="../findings/#f-78">F-78</a></strong></td>
 <td><strong><a href="../open-questions/#q-01">Q-01</a></strong>, <strong><a href="../open-questions/#q-26">Q-26</a></strong></td>
 </tr>
@@ -4703,7 +4630,6 @@
 <td><a href="../../decisions/0006-consent-register-as-pip/">ADR-0006</a> Consent register as runtime <abbr title="Policy Information Point">PIP</abbr></td>
 <td>superseded by ADR-0007, which ADR-0032 supersedes in turn</td>
 <td><a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/consent/#req-68">REQ-68</a></td>
-<td><a href="../increments/#sl-08">SL-08</a></td>
 <td><a href="../findings-closed/#f-24">F-24</a></td>
 <td><a href="../answered-questions/#q-05">Q-05</a>, <a href="../answered-questions/#q-23">Q-23</a></td>
 </tr>
@@ -4711,7 +4637,6 @@
 <td><a href="../../decisions/0007-consent-signed-token/">ADR-0007</a> Consent as a signed token with a live status check</td>
 <td>superseded by ADR-0032</td>
 <td><a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a></td>
-<td><a href="../increments/#sl-23">SL-23</a>, <a href="../increments/#sl-47">SL-47</a>, <a href="../increments/#sl-51">SL-51</a></td>
 <td><a href="../findings-closed/#f-04">F-04</a>, <a href="../findings-closed/#f-44">F-44</a></td>
 <td><a href="../answered-questions/#q-05">Q-05</a></td>
 </tr>
@@ -4719,7 +4644,6 @@
 <td><a href="../../decisions/0008-dienstencatalogus-ceiling/">ADR-0008</a> Service catalog as a data-driven policy ceiling</td>
 <td>superseded by ADR-0009</td>
 <td><a href="../../requirements/authorization/#req-08">REQ-08</a>, <a href="../../requirements/consent/#req-121">REQ-121</a></td>
-<td><a href="../increments/#sl-14">SL-14</a></td>
 <td><a href="../findings-closed/#f-21">F-21</a>, <a href="../findings-closed/#f-23">F-23</a>, <a href="../findings-closed/#f-38">F-38</a></td>
 <td>—</td>
 </tr>
@@ -4727,7 +4651,6 @@
 <td><a href="../../decisions/0009-closed-world-rules/">ADR-0009</a> Closed-world per-field rules: the rule is the catalog</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-06">REQ-06</a>, <a href="../../requirements/authorization/#req-08">REQ-08</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a></td>
-<td><a href="../increments/#sl-03b">SL-03b</a>, <a href="../increments/#sl-13">SL-13</a>, <a href="../increments/#sl-33">SL-33</a></td>
 <td><a href="../findings-closed/#f-21">F-21</a>, <a href="../findings-closed/#f-23">F-23</a>, <a href="../findings-closed/#f-90">F-90</a></td>
 <td><strong><a href="../open-questions/#q-14">Q-14</a></strong></td>
 </tr>
@@ -4735,7 +4658,6 @@
 <td><a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a> <abbr title="Burgerservicenummer">BSN</abbr> resolution inside the <abbr title="Policy Enforcement Point">PEP</abbr></td>
 <td>superseded by ADR-0011, which ADR-0033 supersedes in turn</td>
 <td><a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a></td>
-<td><a href="../increments/#sl-02">SL-02</a></td>
 <td><a href="../findings-closed/#f-30">F-30</a>, <a href="../findings-closed/#f-37">F-37</a></td>
 <td>—</td>
 </tr>
@@ -4743,7 +4665,6 @@
 <td><a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a> Source-owned sidecar resolves pseudonyms, and the <abbr title="Policy Decision Point">PDP</abbr> never sees a <abbr title="Burgerservicenummer">BSN</abbr></td>
 <td>superseded by ADR-0033</td>
 <td><a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a></td>
-<td><a href="../increments/#sl-02">SL-02</a>, <a href="../increments/#sl-22">SL-22</a>, <a href="../increments/#sl-29">SL-29</a></td>
 <td><a href="../findings-closed/#f-30">F-30</a>, <a href="../findings-closed/#f-37">F-37</a>, <strong><a href="../findings/#f-54">F-54</a></strong></td>
 <td>—</td>
 </tr>
@@ -4751,7 +4672,6 @@
 <td><a href="../../decisions/0012-opa-graphql-parse/">ADR-0012</a> Query AST inspection with OPA's graphql.parse_query</td>
 <td>superseded by ADR-0013</td>
 <td><a href="../../requirements/authorization/#req-17">REQ-17</a></td>
-<td><a href="../increments/#sl-03a">SL-03a</a></td>
 <td><a href="../findings-closed/#f-25">F-25</a></td>
 <td><strong><a href="../open-questions/#q-14">Q-14</a></strong></td>
 </tr>
@@ -4759,7 +4679,6 @@
 <td><a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a> GraphQL request mapping in the <abbr title="Policy Decision Point">PDP</abbr> ahead of policy evaluation</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/authorization/#req-42">REQ-42</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a></td>
-<td><a href="../increments/#sl-03a">SL-03a</a>, <a href="../increments/#sl-18">SL-18</a>, <a href="../increments/#sl-31">SL-31</a></td>
 <td><a href="../findings-closed/#f-25">F-25</a>, <strong><a href="../findings/#f-54">F-54</a></strong></td>
 <td><strong><a href="../open-questions/#q-14">Q-14</a></strong></td>
 </tr>
@@ -4767,7 +4686,6 @@
 <td><a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a> Flow and subject identifier semantics through a provider-side Additional Claims service</td>
 <td>superseded by ADR-0030, which ADR-0031 supersedes in turn</td>
 <td><a href="../../requirements/authorization/#req-74">REQ-74</a></td>
-<td><a href="../increments/#sl-48">SL-48</a></td>
 <td><a href="../findings-closed/#f-32">F-32</a>, <a href="../findings-closed/#f-45">F-45</a>, <a href="../findings-closed/#f-62">F-62</a></td>
 <td><a href="../answered-questions/#q-15">Q-15</a></td>
 </tr>
@@ -4775,7 +4693,6 @@
 <td><a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a> <abbr title="Federated Service Connectivity">FSC</abbr> contract acceptance by policy</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a></td>
-<td><a href="../increments/#sl-09">SL-09</a>, <a href="../increments/#sl-45">SL-45</a></td>
 <td><strong><a href="../findings/#f-52">F-52</a></strong>, <a href="../findings-closed/#f-55">F-55</a>, <a href="../findings-closed/#f-56">F-56</a></td>
 <td><a href="../answered-questions/#q-22">Q-22</a>, <strong><a href="../open-questions/#q-53">Q-53</a></strong>, <strong><a href="../open-questions/#q-74">Q-74</a></strong></td>
 </tr>
@@ -4783,7 +4700,6 @@
 <td><a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a> Source-owned metadata and reconciliation-based onboarding</td>
 <td>accepted (mechanism). The document format is a proposal for PSA S10</td>
 <td><a href="../../requirements/admission/#av-07">AV-07</a>, <a href="../../requirements/admission/#av-08">AV-08</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/sources-identity/#req-65">REQ-65</a>, <a href="../../requirements/sources-identity/#req-66">REQ-66</a>, <a href="../../requirements/sources-identity/#req-67">REQ-67</a></td>
-<td><a href="../increments/#sl-46">SL-46</a></td>
 <td><a href="../findings-closed/#f-50">F-50</a>, <strong><a href="../findings/#f-57">F-57</a></strong>, <a href="../findings-closed/#f-58">F-58</a>, <a href="../findings-closed/#f-59">F-59</a>, <strong><a href="../findings/#f-68">F-68</a></strong>, <strong><a href="../findings/#f-71">F-71</a></strong>, <strong><a href="../findings/#f-74">F-74</a></strong></td>
 <td><strong><a href="../open-questions/#q-17">Q-17</a></strong>, <a href="../answered-questions/#q-19">Q-19</a>, <strong><a href="../open-questions/#q-38">Q-38</a></strong></td>
 </tr>
@@ -4791,7 +4707,6 @@
 <td><a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a> Gbo-simple-v1 as the attestation mapping profile</td>
 <td>accepted</td>
 <td><a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/eudi-issuance/#req-78">REQ-78</a>, <a href="../../requirements/eudi-issuance/#req-116">REQ-116</a>, <a href="../../requirements/eudi-issuance/#req-124">REQ-124</a></td>
-<td><a href="../increments/#sl-46">SL-46</a></td>
 <td>—</td>
 <td><a href="../answered-questions/#q-20">Q-20</a>, <strong><a href="../open-questions/#q-38">Q-38</a></strong></td>
 </tr>
@@ -4799,7 +4714,6 @@
 <td><a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a> EUDI issuance through disclosure-based <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr> on the nl-wallet stack</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-44">REQ-44</a>, <a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../requirements/eudi-issuance/#req-57">REQ-57</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/eudi-issuance/#req-77">REQ-77</a></td>
-<td><a href="../increments/#sl-19">SL-19</a>, <a href="../increments/#sl-25">SL-25</a>, <a href="../increments/#sl-26">SL-26</a>, <a href="../increments/#sl-29">SL-29</a>, <a href="../increments/#sl-43">SL-43</a></td>
 <td><strong><a href="../findings/#f-47">F-47</a></strong>, <strong><a href="../findings/#f-70">F-70</a></strong>, <strong><a href="../findings/#f-82">F-82</a></strong>, <strong><a href="../findings/#f-83">F-83</a></strong></td>
 <td><strong><a href="../open-questions/#q-14">Q-14</a></strong>, <strong><a href="../open-questions/#q-18">Q-18</a></strong></td>
 </tr>
@@ -4807,14 +4721,12 @@
 <td><a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a> <abbr title="Federated Service Connectivity">FSC</abbr> transaction ID as the end-to-end correlation key</td>
 <td>superseded by ADR-0035</td>
 <td><a href="../../requirements/logging-audit/#req-55">REQ-55</a></td>
-<td><a href="../increments/#sl-07">SL-07</a>, <a href="../increments/#sl-38">SL-38</a></td>
 <td><a href="../findings-closed/#f-39">F-39</a>, <a href="../findings-closed/#f-41">F-41</a>, <a href="../findings-closed/#f-67">F-67</a></td>
 <td>—</td>
 </tr>
 <tr>
 <td><a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a> AS4 bridge for SDG-<abbr title="Once-Only Technical System">OOTS</abbr></td>
-<td>accepted (not implemented in gbo-demo v0.9.0)</td>
-<td>—</td>
+<td>accepted</td>
 <td>—</td>
 <td>—</td>
 <td><strong><a href="../open-questions/#q-79">Q-79</a></strong></td>
@@ -4823,7 +4735,6 @@
 <td><a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a> Policy management and distribution per bronhouder</td>
 <td>accepted</td>
 <td><a href="../../requirements/logging-audit/#req-59">REQ-59</a>, <a href="../../requirements/authorization/#rl-01">RL-01</a>, <a href="../../requirements/authorization/#rl-02">RL-02</a>, <a href="../../requirements/authorization/#rl-03">RL-03</a>, <a href="../../requirements/authorization/#rl-04">RL-04</a>, <a href="../../requirements/authorization/#rl-05">RL-05</a></td>
-<td><a href="../increments/#sl-44">SL-44</a></td>
 <td><a href="../findings-closed/#f-09">F-09</a>, <strong><a href="../findings/#f-51">F-51</a></strong>, <strong><a href="../findings/#f-52">F-52</a></strong>, <a href="../findings-closed/#f-59">F-59</a></td>
 <td><a href="../answered-questions/#q-21">Q-21</a></td>
 </tr>
@@ -4831,7 +4742,6 @@
 <td><a href="../../decisions/0022-sector-grants/">ADR-0022</a> Sector-level grants with organizational attribute verification</td>
 <td>deferred</td>
 <td><a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a></td>
-<td><a href="../increments/#sl-05">SL-05</a></td>
 <td><a href="../findings-closed/#f-36">F-36</a>, <a href="../findings-closed/#f-56">F-56</a></td>
 <td>—</td>
 </tr>
@@ -4839,7 +4749,6 @@
 <td><a href="../../decisions/0023-identity-convergence/">ADR-0023</a> Organization identity from the certificate, and separate EUDI certificate roles</td>
 <td>accepted (part A, organization identity), proposed (part B, EUDI certificate roles)</td>
 <td><a href="../../requirements/sources-identity/#req-46">REQ-46</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/sources-identity/#req-67">REQ-67</a></td>
-<td><a href="../increments/#sl-34a">SL-34a</a>, <a href="../increments/#sl-49">SL-49</a></td>
 <td><a href="../findings-closed/#f-60">F-60</a>, <a href="../findings-closed/#f-66">F-66</a>, <strong><a href="../findings/#f-81">F-81</a></strong></td>
 <td><a href="../answered-questions/#q-06">Q-06</a>, <a href="../answered-questions/#q-07">Q-07</a>, <strong><a href="../open-questions/#q-17">Q-17</a></strong>, <strong><a href="../open-questions/#q-30">Q-30</a></strong>, <strong><a href="../open-questions/#q-68">Q-68</a></strong></td>
 </tr>
@@ -4847,7 +4756,6 @@
 <td><a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a> Canonical semantic models per bronhouder</td>
 <td>proposed</td>
 <td><a href="../../requirements/eudi-issuance/#req-124">REQ-124</a></td>
-<td>—</td>
 <td>—</td>
 <td><strong><a href="../open-questions/#q-79">Q-79</a></strong></td>
 </tr>
@@ -4857,13 +4765,11 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td>—</td>
 </tr>
 <tr>
 <td><a href="../../decisions/0026-ldv-integration/">ADR-0026</a> Each controller logs its own processing in an <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-02">AV-02</a>, <a href="../../requirements/logging-audit/#req-32">REQ-32</a>, <a href="../../requirements/logging-audit/#req-55">REQ-55</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-76">REQ-76</a></td>
-<td><a href="../increments/#sl-50">SL-50</a></td>
 <td><a href="../findings-closed/#f-07">F-07</a>, <a href="../findings-closed/#f-63">F-63</a>, <a href="../findings-closed/#f-64">F-64</a>, <a href="../findings-closed/#f-65">F-65</a>, <strong><a href="../findings/#f-68">F-68</a></strong>, <a href="../findings-closed/#f-69">F-69</a></td>
 <td><strong><a href="../open-questions/#q-08">Q-08</a></strong>, <a href="../answered-questions/#q-24">Q-24</a>, <strong><a href="../open-questions/#q-25">Q-25</a></strong>, <strong><a href="../open-questions/#q-27">Q-27</a></strong>, <strong><a href="../open-questions/#q-72">Q-72</a></strong></td>
 </tr>
@@ -4871,7 +4777,6 @@
 <td><a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a> Bronhouder onboarding toolkit</td>
 <td>proposed</td>
 <td><a href="../../requirements/admission/#av-07">AV-07</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/sources-identity/#req-65">REQ-65</a></td>
-<td><a href="../increments/#sl-09">SL-09</a>, <a href="../increments/#sl-46">SL-46</a></td>
 <td><strong><a href="../findings/#f-57">F-57</a></strong>, <strong><a href="../findings/#f-71">F-71</a></strong></td>
 <td><strong><a href="../open-questions/#q-74">Q-74</a></strong></td>
 </tr>
@@ -4879,7 +4784,6 @@
 <td><a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a> PubEAA Provider productization</td>
 <td>proposed</td>
 <td><a href="../../requirements/admission/#av-12">AV-12</a>, <a href="../../requirements/admission/#av-13">AV-13</a>, <a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/eudi-issuance/#req-77">REQ-77</a></td>
-<td><a href="../increments/#sl-26">SL-26</a></td>
 <td><a href="../findings-closed/#f-66">F-66</a>, <strong><a href="../findings/#f-81">F-81</a></strong>, <strong><a href="../findings/#f-82">F-82</a></strong></td>
 <td><strong><a href="../open-questions/#q-17">Q-17</a></strong>, <strong><a href="../open-questions/#q-28">Q-28</a></strong>, <strong><a href="../open-questions/#q-30">Q-30</a></strong>, <strong><a href="../open-questions/#q-75">Q-75</a></strong></td>
 </tr>
@@ -4887,7 +4791,6 @@
 <td><a href="../../decisions/0029-authentic-source-interface/">ADR-0029</a> Authentic Source Interface per ETSI TS 119 478</td>
 <td>superseded by ADR-0037</td>
 <td><a href="../../requirements/asi/#req-101">REQ-101</a>, <a href="../../requirements/asi/#req-112">REQ-112</a></td>
-<td><a href="../increments/#sl-28">SL-28</a></td>
 <td><strong><a href="../findings/#f-80">F-80</a></strong>, <strong><a href="../findings/#f-87">F-87</a></strong></td>
 <td>—</td>
 </tr>
@@ -4895,7 +4798,6 @@
 <td><a href="../../decisions/0030-grant-properties/">ADR-0030</a> Flow and subject identifier semantics as <abbr title="Federated Service Connectivity">FSC</abbr> grant properties</td>
 <td>superseded by ADR-0031</td>
 <td><a href="../../requirements/authorization/#req-74">REQ-74</a></td>
-<td><a href="../increments/#sl-24">SL-24</a>, <a href="../increments/#sl-48">SL-48</a></td>
 <td><a href="../findings-closed/#f-32">F-32</a>, <a href="../findings-closed/#f-43">F-43</a>, <a href="../findings-closed/#f-62">F-62</a>, <strong><a href="../findings/#f-70">F-70</a></strong></td>
 <td><a href="../answered-questions/#q-15">Q-15</a></td>
 </tr>
@@ -4903,7 +4805,6 @@
 <td><a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a> The authorization regime follows from the evidence a request carries</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a></td>
-<td><a href="../increments/#sl-24">SL-24</a>, <a href="../increments/#sl-48">SL-48</a></td>
 <td><a href="../findings-closed/#f-32">F-32</a>, <a href="../findings-closed/#f-43">F-43</a>, <a href="../findings-closed/#f-49">F-49</a>, <a href="../findings-closed/#f-62">F-62</a>, <strong><a href="../findings/#f-70">F-70</a></strong></td>
 <td><a href="../answered-questions/#q-15">Q-15</a></td>
 </tr>
@@ -4911,7 +4812,6 @@
 <td><a href="../../decisions/0032-consent-proof/">ADR-0032</a> The consent proof: signed, a value per source, a placeholder in the query, status online over <abbr title="Federated Service Connectivity">FSC</abbr>, verified in policy</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-05">AV-05</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a></td>
-<td><a href="../increments/#sl-08">SL-08</a>, <a href="../increments/#sl-23">SL-23</a>, <a href="../increments/#sl-47">SL-47</a>, <a href="../increments/#sl-51">SL-51</a></td>
 <td><a href="../findings-closed/#f-44">F-44</a>, <a href="../findings-closed/#f-61">F-61</a>, <strong><a href="../findings/#f-72">F-72</a></strong>, <strong><a href="../findings/#f-76">F-76</a></strong>, <strong><a href="../findings/#f-77">F-77</a></strong>, <strong><a href="../findings/#f-78">F-78</a></strong></td>
 <td><a href="../answered-questions/#q-05">Q-05</a>, <strong><a href="../open-questions/#q-13">Q-13</a></strong>, <strong><a href="../open-questions/#q-46">Q-46</a></strong>, <strong><a href="../open-questions/#q-47">Q-47</a></strong>, <strong><a href="../open-questions/#q-55">Q-55</a></strong>, <strong><a href="../open-questions/#q-69">Q-69</a></strong></td>
 </tr>
@@ -4919,7 +4819,6 @@
 <td><a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a> The source gateway decrypts its own value after the allow, and only the Inway reaches it</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-07">BSNK-07</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/authorization/#req-04">REQ-04</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-81">REQ-81</a></td>
-<td><a href="../increments/#sl-02">SL-02</a>, <a href="../increments/#sl-22">SL-22</a>, <a href="../increments/#sl-51">SL-51</a></td>
 <td><a href="../findings-closed/#f-06">F-06</a>, <a href="../findings-closed/#f-30">F-30</a>, <a href="../findings-closed/#f-37">F-37</a>, <strong><a href="../findings/#f-79">F-79</a></strong></td>
 <td><strong><a href="../open-questions/#q-01">Q-01</a></strong></td>
 </tr>
@@ -4927,15 +4826,13 @@
 <td><a href="../../decisions/0034-integrator-delegation/">ADR-0034</a> An integrator connects under <abbr title="Federated Service Connectivity">FSC</abbr> delegation, and the consent binds the represented party</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#req-110">REQ-110</a></td>
-<td>—</td>
 <td><a href="../findings-closed/#f-20">F-20</a>, <a href="../findings-closed/#f-73">F-73</a></td>
-<td><a href="../answered-questions/#q-12">Q-12</a>, <strong><a href="../open-questions/#q-46">Q-46</a></strong>, <strong><a href="../open-questions/#q-68">Q-68</a></strong></td>
+<td><a href="../answered-questions/#q-12">Q-12</a>, <strong><a href="../open-questions/#q-46">Q-46</a></strong>, <strong><a href="../open-questions/#q-68">Q-68</a></strong>, <strong><a href="../open-questions/#q-94">Q-94</a></strong></td>
 </tr>
 <tr>
 <td><a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a> W3C Trace Context is the correlation key, and the <abbr title="Federated Service Connectivity">FSC</abbr> transaction ID is recorded next to it</td>
 <td>accepted</td>
 <td><a href="../../requirements/admission/#av-01">AV-01</a>, <a href="../../requirements/logging-audit/#req-55">REQ-55</a>, <a href="../../requirements/logging-audit/#req-71">REQ-71</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a></td>
-<td><a href="../increments/#sl-07">SL-07</a>, <a href="../increments/#sl-38">SL-38</a>, <a href="../increments/#sl-50">SL-50</a></td>
 <td><a href="../findings-closed/#f-16">F-16</a>, <a href="../findings-closed/#f-39">F-39</a>, <a href="../findings-closed/#f-40">F-40</a>, <a href="../findings-closed/#f-41">F-41</a>, <a href="../findings-closed/#f-67">F-67</a></td>
 <td>—</td>
 </tr>
@@ -4943,15 +4840,13 @@
 <td><a href="../../decisions/0036-adl-decision-record/">ADR-0036</a> The <abbr title="Authorization Decision Log">ADL</abbr> is the authoritative record of authorization decisions</td>
 <td>accepted</td>
 <td><a href="../../requirements/authorization/#req-06">REQ-06</a>, <a href="../../requirements/logging-audit/#req-32">REQ-32</a>, <a href="../../requirements/logging-audit/#req-59">REQ-59</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/logging-audit/#req-71">REQ-71</a></td>
-<td><a href="../increments/#sl-04">SL-04</a>, <a href="../increments/#sl-50">SL-50</a></td>
 <td><a href="../findings-closed/#f-07">F-07</a>, <a href="../findings-closed/#f-53">F-53</a>, <a href="../findings-closed/#f-63">F-63</a>, <strong><a href="../findings/#f-72">F-72</a></strong></td>
 <td><strong><a href="../open-questions/#q-08">Q-08</a></strong>, <strong><a href="../open-questions/#q-25">Q-25</a></strong></td>
 </tr>
 <tr>
 <td><a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a> Authentic Source Interface as an OAuth front door per ETSI TS 119 478 clause 6.1</td>
-<td>accepted (demo grade)</td>
+<td>accepted</td>
 <td><a href="../../requirements/authorization/#req-44">REQ-44</a>, <a href="../../requirements/sources-identity/#req-46">REQ-46</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/asi/#req-83">REQ-83</a>, <a href="../../requirements/asi/#req-84">REQ-84</a>, <a href="../../requirements/asi/#req-85">REQ-85</a>, <a href="../../requirements/asi/#req-86">REQ-86</a>, <a href="../../requirements/asi/#req-87">REQ-87</a>, <a href="../../requirements/asi/#req-88">REQ-88</a>, <a href="../../requirements/asi/#req-89">REQ-89</a>, <a href="../../requirements/asi/#req-90">REQ-90</a>, <a href="../../requirements/asi/#req-91">REQ-91</a>, <a href="../../requirements/asi/#req-92">REQ-92</a>, <a href="../../requirements/asi/#req-93">REQ-93</a>, <a href="../../requirements/asi/#req-99">REQ-99</a>, <a href="../../requirements/asi/#req-100">REQ-100</a>, <a href="../../requirements/asi/#req-101">REQ-101</a>, <a href="../../requirements/asi/#req-102">REQ-102</a>, <a href="../../requirements/asi/#req-112">REQ-112</a>, <a href="../../requirements/asi/#req-114">REQ-114</a></td>
-<td><a href="../increments/#sl-28">SL-28</a></td>
 <td><strong><a href="../findings/#f-80">F-80</a></strong>, <strong><a href="../findings/#f-83">F-83</a></strong>, <strong><a href="../findings/#f-84">F-84</a></strong>, <strong><a href="../findings/#f-85">F-85</a></strong>, <strong><a href="../findings/#f-86">F-86</a></strong>, <strong><a href="../findings/#f-87">F-87</a></strong>, <strong><a href="../findings/#f-88">F-88</a></strong>, <strong><a href="../findings/#f-91">F-91</a></strong>, <strong><a href="../findings/#f-92">F-92</a></strong>, <strong><a href="../findings/#f-93">F-93</a></strong>, <strong><a href="../findings/#f-94">F-94</a></strong>, <strong><a href="../findings/#f-96">F-96</a></strong></td>
 <td><strong><a href="../open-questions/#q-28">Q-28</a></strong>, <strong><a href="../open-questions/#q-29">Q-29</a></strong>, <strong><a href="../open-questions/#q-31">Q-31</a></strong>, <strong><a href="../open-questions/#q-34">Q-34</a></strong>, <strong><a href="../open-questions/#q-35">Q-35</a></strong>, <strong><a href="../open-questions/#q-36">Q-36</a></strong>, <strong><a href="../open-questions/#q-37">Q-37</a></strong>, <strong><a href="../open-questions/#q-39">Q-39</a></strong>, <strong><a href="../open-questions/#q-40">Q-40</a></strong>, <strong><a href="../open-questions/#q-41">Q-41</a></strong>, <strong><a href="../open-questions/#q-64">Q-64</a></strong>, <strong><a href="../open-questions/#q-65">Q-65</a></strong>, <strong><a href="../open-questions/#q-66">Q-66</a></strong>, <strong><a href="../open-questions/#q-67">Q-67</a></strong></td>
 </tr>
@@ -4959,15 +4854,13 @@
 <td><a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a> One data service per authentic source, one token per data service</td>
 <td>accepted</td>
 <td><a href="../../requirements/asi/#req-91">REQ-91</a>, <a href="../../requirements/asi/#req-94">REQ-94</a>, <a href="../../requirements/asi/#req-95">REQ-95</a>, <a href="../../requirements/asi/#req-99">REQ-99</a></td>
-<td><a href="../increments/#sl-28">SL-28</a></td>
 <td><strong><a href="../findings/#f-89">F-89</a></strong></td>
 <td><strong><a href="../open-questions/#q-37">Q-37</a></strong>, <strong><a href="../open-questions/#q-67">Q-67</a></strong></td>
 </tr>
 <tr>
 <td><a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a> <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> attributes described by the source (<code>asi</code> capability in source metadata)</td>
-<td>accepted, partly implemented. In demo v0.9.0, the authorization server takes its resour...</td>
+<td>accepted</td>
 <td><a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/asi/#req-84">REQ-84</a>, <a href="../../requirements/asi/#req-92">REQ-92</a>, <a href="../../requirements/asi/#req-93">REQ-93</a>, <a href="../../requirements/asi/#req-94">REQ-94</a>, <a href="../../requirements/asi/#req-113">REQ-113</a>, <a href="../../requirements/asi/#req-115">REQ-115</a></td>
-<td><a href="../increments/#sl-28">SL-28</a>, <a href="../increments/#sl-46">SL-46</a></td>
 <td><strong><a href="../findings/#f-57">F-57</a></strong></td>
 <td><strong><a href="../open-questions/#q-31">Q-31</a></strong>, <strong><a href="../open-questions/#q-38">Q-38</a></strong>, <strong><a href="../open-questions/#q-70">Q-70</a></strong>, <strong><a href="../open-questions/#q-71">Q-71</a></strong></td>
 </tr>
@@ -4975,7 +4868,6 @@
 <td><a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a> Citizen recognition and the BSNk participant: route D</td>
 <td>proposed (waits for Q-49)</td>
 <td><a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-02">BSNK-02</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-10">BSNK-10</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a></td>
-<td><a href="../increments/#sl-51">SL-51</a></td>
 <td><strong><a href="../findings/#f-75">F-75</a></strong>, <strong><a href="../findings/#f-98">F-98</a></strong></td>
 <td><strong><a href="../open-questions/#q-26">Q-26</a></strong>, <strong><a href="../open-questions/#q-49">Q-49</a></strong>, <strong><a href="../open-questions/#q-50">Q-50</a></strong>, <strong><a href="../open-questions/#q-56">Q-56</a></strong>, <strong><a href="../open-questions/#q-57">Q-57</a></strong>, <strong><a href="../open-questions/#q-58">Q-58</a></strong>, <strong><a href="../open-questions/#q-63">Q-63</a></strong></td>
 </tr>
@@ -4983,7 +4875,6 @@
 <td><a href="../../decisions/0041-asi-seal-format/">ADR-0041</a> Seal format of <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> results</td>
 <td>proposed (waits for Q-32)</td>
 <td><a href="../../requirements/asi/#req-83">REQ-83</a>, <a href="../../requirements/asi/#req-94">REQ-94</a></td>
-<td><a href="../increments/#sl-28">SL-28</a></td>
 <td><strong><a href="../findings/#f-80">F-80</a></strong></td>
 <td><strong><a href="../open-questions/#q-17">Q-17</a></strong>, <strong><a href="../open-questions/#q-28">Q-28</a></strong>, <strong><a href="../open-questions/#q-32">Q-32</a></strong>, <strong><a href="../open-questions/#q-75">Q-75</a></strong></td>
 </tr>
@@ -4991,15 +4882,13 @@
 <td><a href="../../decisions/0042-asi-attribute-token-binding/">ADR-0042</a> Optional per-attribute token binding for <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> tokens</td>
 <td>proposed (waits for Q-33)</td>
 <td><a href="../../requirements/asi/#req-91">REQ-91</a>, <a href="../../requirements/asi/#req-95">REQ-95</a>, <a href="../../requirements/asi/#req-103">REQ-103</a></td>
-<td><a href="../increments/#sl-28">SL-28</a></td>
 <td><strong><a href="../findings/#f-95">F-95</a></strong></td>
 <td><strong><a href="../open-questions/#q-33">Q-33</a></strong></td>
 </tr>
 <tr>
 <td><a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a> Keep identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input instead of masking decision logs</td>
-<td>proposed (waits for demo #368)</td>
+<td>proposed</td>
 <td><a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/logging-audit/#req-71">REQ-71</a></td>
-<td><a href="../increments/#sl-29">SL-29</a></td>
 <td><strong><a href="../findings/#f-54">F-54</a></strong></td>
 <td><strong><a href="../open-questions/#q-08">Q-08</a></strong></td>
 </tr>
@@ -5092,7 +4981,7 @@
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-23">REQ-23</a></td>
-<td>The consent register gets no <abbr title="Burgerservicenummer">BSN</abbr>, not even temporarily</td>
+<td>The consent register stores no <abbr title="Burgerservicenummer">BSN</abbr> and returns none</td>
 <td>draft</td>
 <td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
@@ -5142,7 +5031,7 @@
 <td><a href="../../requirements/authorization/#req-44">REQ-44</a></td>
 <td>A channel adapter translates protocol, and the decision on source data lies with the <abbr title="Policy Decision Point">PDP</abbr> of the source</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/eudi-issuance/#req-45">REQ-45</a></td>
@@ -5154,7 +5043,7 @@
 <td><a href="../../requirements/sources-identity/#req-46">REQ-46</a></td>
 <td>Every channel that calls a source on behalf of an external party does so through <abbr title="Federated Service Connectivity">FSC</abbr>, with a valid certificate</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>, <a href="../../decisions/0004-federated-authorization/">ADR-0004</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>, <a href="../../decisions/0004-federated-authorization/">ADR-0004</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/authorization/#req-48">REQ-48</a></td>
@@ -5190,7 +5079,7 @@
 <td><a href="../../requirements/logging-audit/#req-60">REQ-60</a></td>
 <td>Logging contains no <abbr title="Burgerservicenummer">BSN</abbr> that the processing does not need</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../building-blocks/gbo-basis/source-access/">Generic source access</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
+<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../building-blocks/gbo-basis/source-access/">Generic source access</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/admission/#req-61">REQ-61</a></td>
@@ -5214,7 +5103,7 @@
 <td><a href="../../requirements/sources-identity/#req-64">REQ-64</a></td>
 <td>A <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component works only with the service description the source publishes itself, after validation</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>, <a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../runtime/admission/">Admission and activation</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>, <a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../runtime/admission/">Admission and activation</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/sources-identity/#req-65">REQ-65</a></td>
@@ -5262,7 +5151,7 @@
 <td><a href="../../requirements/authorization/#req-74">REQ-74</a></td>
 <td>The authorization regime follows from the evidence a request carries</td>
 <td>ready for review</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0004-federated-authorization/">ADR-0004</a>, <a href="../../decisions/0009-closed-world-rules/">ADR-0009</a>, <a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0004-federated-authorization/">ADR-0004</a>, <a href="../../decisions/0009-closed-world-rules/">ADR-0009</a>, <a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-75">REQ-75</a></td>
@@ -5280,7 +5169,7 @@
 <td><a href="../../requirements/eudi-issuance/#req-77">REQ-77</a></td>
 <td>An attestation gets the validity and revocation policy of the bronhouder</td>
 <td>draft</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/eudi-issuance/#req-78">REQ-78</a></td>
@@ -5532,13 +5421,13 @@
 <td><a href="../../requirements/admission/#req-123">REQ-123</a></td>
 <td>Every change to an admission, mandate, or activation is traceable</td>
 <td>draft</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../runtime/admission/">Admission and activation</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/admission/">Admission and activation</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/eudi-issuance/#req-124">REQ-124</a></td>
 <td>For every attestation, the versions of the mapping, the source schema, and the attestation schema are traceable</td>
 <td>draft</td>
-<td><a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 </tbody>
 </table>
@@ -5767,361 +5656,6 @@
 </tr>
 </tbody>
 </table>
-<h3 id="demo-increments">Demo increments<a class="headerlink" href="#demo-increments" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Title</th>
-<th>Status</th>
-<th>Explained in</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="../increments/#sl-01a">SL-01a</a></td>
-<td>Consent TTL and finer denial reasons</td>
-<td>done</td>
-<td><a href="../../concepts/consent/">Consent</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-01b">SL-01b</a></td>
-<td>Single use and status machine</td>
-<td>blocked</td>
-<td><a href="../../concepts/consent/">Consent</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-02">SL-02</a></td>
-<td>Pseudonymization in the path</td>
-<td>done</td>
-<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-03a">SL-03a</a></td>
-<td>AST field parsing in OPA</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../decisions/0001-graphql-source-access/">ADR-0001</a>, <a href="../../decisions/0012-opa-graphql-parse/">ADR-0012</a>, <a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-03b">SL-03b</a></td>
-<td>Constraint axis (4b) and two-schema model</td>
-<td>done</td>
-<td><a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0001-graphql-source-access/">ADR-0001</a>, <a href="../../decisions/0009-closed-world-rules/">ADR-0009</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-04">SL-04</a></td>
-<td>Persist OPA decision logs</td>
-<td>done</td>
-<td><a href="../../decisions/0036-adl-decision-record/">ADR-0036</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-05">SL-05</a></td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> sector-grant check</td>
-<td>done</td>
-<td><a href="../../decisions/0022-sector-grants/">ADR-0022</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-06a">SL-06a</a></td>
-<td>User demo flow A: consent issuance</td>
-<td>done</td>
-<td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-06b">SL-06b</a></td>
-<td>User demo flow B: access under MijnOverheid</td>
-<td>done</td>
-<td><a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-07">SL-07</a></td>
-<td>Restore trace correlation</td>
-<td>done</td>
-<td><a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-08">SL-08</a></td>
-<td>Consent <abbr title="Policy Information Point">PIP</abbr> through <abbr title="Policy Enforcement Point">PEP</abbr> pre-fetch</td>
-<td>done</td>
-<td><a href="../../decisions/0006-consent-register-as-pip/">ADR-0006</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-09">SL-09</a></td>
-<td>Onboarding and gatekeeper flow</td>
-<td>partly covered</td>
-<td><a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../runtime/admission/">Admission and activation</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-10">SL-10</a></td>
-<td>Observability infrastructure (Loki and Grafana)</td>
-<td>done</td>
-<td><a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-11">SL-11</a></td>
-<td>Consent portal backend (S02)</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-12">SL-12</a></td>
-<td>Consent register persistence</td>
-<td>planned</td>
-<td><a href="../../risks/">Risks and technical debt</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-13">SL-13</a></td>
-<td>Rego structure clean-up</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/policy/">Policy rules and their management</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/policy-lifecycle/">Policy lifecycle</a>, <a href="../../decisions/0009-closed-world-rules/">ADR-0009</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-14">SL-14</a></td>
-<td>Query template as upper bound (POC)</td>
-<td>done</td>
-<td><a href="../../decisions/0008-dienstencatalogus-ceiling/">ADR-0008</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-15">SL-15</a></td>
-<td>Phase out orchestrator</td>
-<td>done</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-16">SL-16</a></td>
-<td>Developer portal</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-17">SL-17</a></td>
-<td><abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> envelope adoption</td>
-<td>done</td>
-<td><a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-18">SL-18</a></td>
-<td>RFC0052-<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> policy refactor and <abbr title="Policy Decision Point">PDP</abbr> handler</td>
-<td>done</td>
-<td><a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>, <a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-19">SL-19</a></td>
-<td>EUDI stand-alone in the demo compose stack</td>
-<td>done</td>
-<td><a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-20">SL-20</a></td>
-<td>EUDI adapter with <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> dispatch through the <abbr title="Policy Enforcement Point">PEP</abbr></td>
-<td>done</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-21">SL-21</a></td>
-<td>Level C multi-policy demo</td>
-<td>planned</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-22">SL-22</a></td>
-<td>Source gateway de-pseudonymization (<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>)</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/source-access/">Generic source access</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-23">SL-23</a></td>
-<td>Consent out of the query, pseudonym in the query, and policy binding</td>
-<td>done</td>
-<td><a href="../../decisions/0007-consent-signed-token/">ADR-0007</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-24">SL-24</a></td>
-<td>Access-basis dispatch through component metadata or certificate</td>
-<td>dropped</td>
-<td><a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-25">SL-25</a></td>
-<td><abbr title="Person Identification Data">PID</abbr> signature verification in the EDI adapter</td>
-<td>dropped</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-26">SL-26</a></td>
-<td>EDI issuer through an <abbr title="Federated Service Connectivity">FSC</abbr> Outway (<abbr title="Organisatie-identificatienummer">OIN</abbr>): <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</td>
-<td>done</td>
-<td><a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../">Introduction and goals</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-27">SL-27</a></td>
-<td>Legitimation of the authorization context (signed envelope)</td>
-<td>merged</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-28">SL-28</a></td>
-<td>Authentic Source Interface (<abbr title="Qualified Trust Service Provider">QTSP</abbr> verification)</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../constraints/">Constraints</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0029-authentic-source-interface/">ADR-0029</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0038-asi-data-service-per-source/">ADR-0038</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../decisions/0041-asi-seal-format/">ADR-0041</a>, <a href="../../decisions/0042-asi-attribute-token-binding/">ADR-0042</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-29">SL-29</a></td>
-<td><abbr title="Burgerservicenummer">BSN</abbr> out of the EDI decision logs</td>
-<td>done</td>
-<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, <a href="../../risks/">Risks and technical debt</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-30">SL-30</a></td>
-<td>Dev portal EUDI flow tracing</td>
-<td>done</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-31">SL-31</a></td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> Inway payload is pure GraphQL and a token, with no envelope</td>
-<td>done</td>
-<td><a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>, <a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-32">SL-32</a></td>
-<td>Adapter parameters from a use-case catalog instead of code</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-33">SL-33</a></td>
-<td>EUD0001 explicit scope and actor authorization</td>
-<td>done</td>
-<td><a href="../../decisions/0009-closed-world-rules/">ADR-0009</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-34">SL-34</a></td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> exploration</td>
-<td>done</td>
-<td><a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>, <a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-34a">SL-34a</a></td>
-<td>Root CA and self-hosted certificate portal (offline CA)</td>
-<td>done</td>
-<td><a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-34b">SL-34b</a></td>
-<td>Tracer bullet: one organization running before broad roll-out</td>
-<td>merged</td>
-<td><a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-34c">SL-34c</a></td>
-<td>Self-hosted directory peer and directory UI (offline registry)</td>
-<td>done</td>
-<td><a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-35">SL-35</a></td>
-<td>Bootstrap of the <abbr title="Federated Service Connectivity">FSC</abbr> organization EDI issuer (consumer)</td>
-<td>done</td>
-<td><a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-36">SL-36</a></td>
-<td>Bootstrap of the <abbr title="Federated Service Connectivity">FSC</abbr> organization Belastingdienst mock (provider)</td>
-<td>done</td>
-<td><a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-37">SL-37</a></td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> service bri and contract negotiation between organizations</td>
-<td>done</td>
-<td><a href="../../deployment/">Deployment view</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-38">SL-38</a></td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> txlog observability and trace ID equal to Fsc-Transaction-Id</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-39">SL-39</a></td>
-<td>Eudi-adapter to real <abbr title="Federated Service Connectivity">FSC</abbr> Outway</td>
-<td>done</td>
-<td><a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-40">SL-40</a></td>
-<td>Pdp-service as <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> endpoint behind <abbr title="Federated Service Connectivity">FSC</abbr> Inway (EUDI)</td>
-<td>done</td>
-<td><a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-41">SL-41</a></td>
-<td>Documentation and developer portal update: real <abbr title="Federated Service Connectivity">FSC</abbr> nodes</td>
-<td>done</td>
-<td>—</td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-42">SL-42</a></td>
-<td>Follow-up: fully phase out fsc-mock (option B, <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>)</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-43">SL-43</a></td>
-<td>Death certificate: BRP source and second EUDI attestation (subject differs from discloser)</td>
-<td>done</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-44">SL-44</a></td>
-<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager: policy management and distribution through bundles (<abbr title="Policy Administration Point">PAP</abbr>)</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/policy/">Policy rules and their management</a>, <a href="../../concepts/policy-lifecycle/">Policy lifecycle</a>, <a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-45">SL-45</a></td>
-<td>Admission as a register and contract decision by the <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/policy/">Policy rules and their management</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/admission/">Admission and activation</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-46">SL-46</a></td>
-<td>Generic source metadata: source publishes, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates and activates</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>, <a href="../../decisions/0017-gbo-simple-v1/">ADR-0017</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../runtime/admission/">Admission and activation</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-47">SL-47</a></td>
-<td>Signed, actor-bound consent proof</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0007-consent-signed-token/">ADR-0007</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-48">SL-48</a></td>
-<td>Flow dispatch cleaned up: no default regime, no flow header</td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-49">SL-49</a></td>
-<td>Identity separation: <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID separate from source <abbr title="Organisatie-identificatienummer">OIN</abbr></td>
-<td>done</td>
-<td><a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-50">SL-50</a></td>
-<td><abbr title="Logboek Dataverwerkingen">LDV</abbr> and <abbr title="Authorization Decision Log">ADL</abbr> exploration: three logging standards, one trace ID</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-<tr>
-<td><a href="../increments/#sl-51">SL-51</a></td>
-<td>Encrypted identity per source in the consent proof, replaced after the decision</td>
-<td>done</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../building-blocks/gbo-basis/source-access/">Generic source access</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0007-consent-signed-token/">ADR-0007</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../glossary/">Glossary</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
-</tr>
-</tbody>
-</table>
 <h3 id="findings">Findings<a class="headerlink" href="#findings" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6177,14 +5711,14 @@
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-11">F-11</a></td>
-<td>The demo lets the consumer set the validity period</td>
+<td>The consumer could set the validity period</td>
 <td>closed</td>
 <td><a href="../../concepts/consent/">Consent</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-14">F-14</a></td>
 <td>The scope header is an untrusted catalog index, not a token claim</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td>—</td>
 </tr>
 <tr>
@@ -6244,7 +5778,7 @@
 <tr>
 <td><a href="../findings-closed/#f-24">F-24</a></td>
 <td>An unknown consent gave an HTTP error instead of a clean deny</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0006-consent-register-as-pip/">ADR-0006</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
 <tr>
@@ -6280,7 +5814,7 @@
 <tr>
 <td><a href="../findings-closed/#f-30">F-30</a></td>
 <td>De-pseudonymization belongs at the source, and the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> core stays <abbr title="Burgerservicenummer">BSN</abbr>-free (<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> path)</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a></td>
 </tr>
 <tr>
@@ -6292,31 +5826,31 @@
 <tr>
 <td><a href="../findings-closed/#f-32">F-32</a></td>
 <td>Access basis from a self-declared <code>flow</code> field was an interim solution</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-34">F-34</a></td>
 <td>Placement of per-request context in transport is a choice</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td>—</td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-35">F-35</a></td>
 <td>The <abbr title="Federated Service Connectivity">FSC</abbr> Inway has a built-in <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> plugin, so the <abbr title="Policy Enforcement Point">PEP</abbr> service doubled the <abbr title="Policy Enforcement Point">PEP</abbr> role</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-36">F-36</a></td>
 <td>A sector grant is not a native <abbr title="Federated Service Connectivity">FSC</abbr> concept</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0022-sector-grants/">ADR-0022</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-37">F-37</a></td>
 <td>Transformation after authorization is a gateway task, not a policy task</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0010-pep-bsn-resolution/">ADR-0010</a>, <a href="../../decisions/0011-sidecar-pseudonym-resolution/">ADR-0011</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a></td>
 </tr>
 <tr>
@@ -6328,19 +5862,19 @@
 <tr>
 <td><a href="../findings-closed/#f-39">F-39</a></td>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> v2.4.0 has no OTel instrumentation, so trace context breaks at <abbr title="Federated Service Connectivity">FSC</abbr> hops</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-40">F-40</a></td>
 <td><code>fsc-logging</code> defines a transaction log and <code>Fsc-Transaction-Id</code> correlation</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-41">F-41</a></td>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> plugins use <code>context.Background()</code> for downstream calls</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
 </tr>
 <tr>
@@ -6358,7 +5892,7 @@
 <tr>
 <td><a href="../findings-closed/#f-44">F-44</a></td>
 <td>Where does the <abbr title="Polymorphic identity">PI</abbr> live, and how does policy bind to the subject?</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0007-consent-signed-token/">ADR-0007</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a></td>
 </tr>
 <tr>
@@ -6406,7 +5940,7 @@
 <tr>
 <td><a href="../findings-closed/#f-53">F-53</a></td>
 <td>Two decision logs side by side and no designated audit source</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
 </tr>
 <tr>
@@ -6460,19 +5994,19 @@
 <tr>
 <td><a href="../findings-closed/#f-62">F-62</a></td>
 <td>The additional-claims service is a version-compatibility workaround, and the contract-properties route is open again</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../decisions/0014-provider-signed-flow-claims/">ADR-0014</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-63">F-63</a></td>
-<td>Logius has three related logging standards, and the demo decision log implements one of them</td>
+<td>Logius has three related logging standards, and the decision log implements one of them</td>
 <td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a></td>
 </tr>
 <tr>
 <td><a href="../findings-closed/#f-64">F-64</a></td>
 <td>The <abbr title="Logboek Dataverwerkingen">LDV</abbr> gap is at the processing instead of the decision, and the source gateway transformation is itself a processing</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a></td>
 </tr>
 <tr>
@@ -6490,7 +6024,7 @@
 <tr>
 <td><a href="../findings-closed/#f-67">F-67</a></td>
 <td>A trace ID equal to <code>Fsc-Transaction-Id</code> conflicts with <abbr title="Logboek Dataverwerkingen">LDV</abbr> and the <abbr title="Authorization Decision Log">ADL</abbr></td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0019-fsc-transaction-id-tracing/">ADR-0019</a>, <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a></td>
 </tr>
 <tr>
@@ -6502,14 +6036,14 @@
 <tr>
 <td><a href="../findings-closed/#f-69">F-69</a></td>
 <td>A pseudonym that travels across the chain lands in the logbooks of two controllers</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-70">F-70</a></td>
 <td>The regime follows from the proof, but only consent is positive proof: the <abbr title="Person Identification Data">PID</abbr> regime comes from not sending something</td>
 <td>open</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/policy/">Policy rules and their management</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/policy-lifecycle/">Policy lifecycle</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../building-blocks/gbo-basis/policy/">Policy rules and their management</a>, <a href="../../building-blocks/">Building block view</a>, <a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/policy-lifecycle/">Policy lifecycle</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0030-grant-properties/">ADR-0030</a>, <a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>, <a href="../../">Introduction and goals</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-71">F-71</a></td>
@@ -6581,13 +6115,13 @@
 <td><a href="../findings/#f-82">F-82</a></td>
 <td>An issuer must track changes in the source, but <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> only supports queries</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-83">F-83</a></td>
 <td>Approval in the wallet is not a legal basis, so the EUDI route and <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent cannot lean on each other</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-84">F-84</a></td>
@@ -6599,7 +6133,7 @@
 <td><a href="../findings/#f-85">F-85</a></td>
 <td>The admission of QTSPs depends on a register and a certificate profile that do not exist</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-86">F-86</a></td>
@@ -6617,7 +6151,7 @@
 <td><a href="../findings/#f-88">F-88</a></td>
 <td>An identification means must deliver the mandatory identification data, or the data must come from elsewhere</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
 </tr>
 <tr>
 <td><a href="../findings/#f-89">F-89</a></td>
@@ -6628,7 +6162,7 @@
 <tr>
 <td><a href="../findings-closed/#f-90">F-90</a></td>
 <td>Field keys are unique only within one schema, so a rule without a service binding applied on every service</td>
-<td>resolved in demo</td>
+<td>closed</td>
 <td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/authorization/">Authorization in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a>, <a href="../../concepts/authorization/">Authorization</a>, <a href="../../decisions/0009-closed-world-rules/">ADR-0009</a>, <a href="../../quality/">Quality requirements</a></td>
 </tr>
 <tr>
@@ -6696,7 +6230,7 @@
 <td><a href="../open-questions/#q-01">Q-01</a></td>
 <td>Which pseudonym form does the system use?</td>
 <td>partly answered</td>
-<td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a></td>
+<td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
 <tr>
 <td><a href="../answered-questions/#q-02">Q-02</a></td>
@@ -6738,7 +6272,7 @@
 <td><a href="../open-questions/#q-08">Q-08</a></td>
 <td>What belongs in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> (processing log), and who holds the retention duty?</td>
 <td>open</td>
-<td><a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/gbo-basis/records/">Records: decisions, processing, transport</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>, <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/policy-distribution/">Policy distribution</a></td>
 </tr>
 <tr>
 <td><a href="../answered-questions/#q-09">Q-09</a></td>
@@ -6858,7 +6392,7 @@
 <td><a href="../open-questions/#q-28">Q-28</a></td>
 <td>Who designates the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuer and the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> intermediary of the Netherlands, and who supervises?</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0041-asi-seal-format/">ADR-0041</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../">Introduction and goals</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
+<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/eudi/">EUDI wallet channel</a>, <a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0041-asi-seal-format/">ADR-0041</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../">Introduction and goals</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-29">Q-29</a></td>
@@ -6870,13 +6404,13 @@
 <td><a href="../open-questions/#q-30">Q-30</a></td>
 <td>On which trust list are <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuers: LoTE or the trusted lists?</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a></td>
+<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a>, <a href="../../concepts/identity-trust/">Identity and trust</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>, <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/eudi-issuance/">EUDI issuance: the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route</a>, <a href="../../runtime/">Runtime view</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-31">Q-31</a></td>
 <td>Who registers the Dutch verification points in the catalogue of attributes?</td>
 <td>open</td>
-<td><a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../building-blocks/gbo-basis/source-configuration/">Source configuration</a>, <a href="../../concepts/source-onboarding/">Source onboarding</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../decisions/0039-asi-source-described-attributes/">ADR-0039</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-32">Q-32</a></td>
@@ -6894,7 +6428,7 @@
 <td><a href="../open-questions/#q-34">Q-34</a></td>
 <td>What happens to admitted QTSPs if the register is unreachable during a re-check, and how often is it checked?</td>
 <td>open</td>
-<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../building-blocks/eudi/asi/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</a>, <a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../quality/">Quality requirements</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: a <abbr title="Qualified Trust Service Provider">QTSP</abbr> verifies or retrieves an attribute</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-35">Q-35</a></td>
@@ -6984,13 +6518,13 @@
 <td><a href="../open-questions/#q-49">Q-49</a></td>
 <td>Are the consent register and the consent portal backend one system, and who is the BSNk participant?</td>
 <td>open</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../decisions/">Architecture decisions</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../constraints/">Constraints</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../decisions/">Architecture decisions</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a>, <a href="../../solution-strategy/">Solution strategy</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-50">Q-50</a></td>
 <td>How does the consent portal backend inside MijnOverheid get the verified citizen identity?</td>
 <td>open</td>
-<td><a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
+<td><a href="../../building-blocks/components/">Component catalog</a>, <a href="../../concepts/pseudonymization/">Pseudonymization</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen views and revokes consents</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-51">Q-51</a></td>
@@ -7134,7 +6668,7 @@
 <td><a href="../open-questions/#q-74">Q-74</a></td>
 <td>Does <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> build the registration and onboarding facility for service providers, or the management organization?</td>
 <td>open</td>
-<td><a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../decisions/">Architecture decisions</a>, <a href="../../runtime/admission/">Admission and activation</a></td>
+<td><a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>, <a href="../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, <a href="../../decisions/">Architecture decisions</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../runtime/admission/">Admission and activation</a></td>
 </tr>
 <tr>
 <td><a href="../open-questions/#q-75">Q-75</a></td>
@@ -7164,7 +6698,25 @@
 <td><a href="../open-questions/#q-79">Q-79</a></td>
 <td>Does <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> build the <abbr title="Once-Only Technical System">OOTS</abbr> adapter, or does the <abbr title="Once-Only Technical System">OOTS</abbr>-V operator extend its facility with the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> interface?</td>
 <td>open</td>
-<td><a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>, <a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a>, <a href="../../runtime/design-level/">Design-level scenarios</a>, <a href="../../runtime/">Runtime view</a></td>
+<td><a href="../../building-blocks/oots/"><abbr title="Once-Only Technical System">OOTS</abbr> channel</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>, <a href="../../decisions/0024-canonical-semantic-models/">ADR-0024</a>, <a href="../../runtime/design-level/">Outline scenarios</a>, <a href="../../runtime/">Runtime view</a></td>
+</tr>
+<tr>
+<td><a href="../open-questions/#q-93">Q-93</a></td>
+<td>What may the issuance facility keep after an issuance to re-issue without the citizen?</td>
+<td>partly answered</td>
+<td><a href="../../building-blocks/eudi/pubeaa/"><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider</a></td>
+</tr>
+<tr>
+<td><a href="../open-questions/#q-94">Q-94</a></td>
+<td>What is the scope of an integrator's mandate: the service provider, a service, or a use case?</td>
+<td>open</td>
+<td><a href="../../decisions/0034-integrator-delegation/">ADR-0034</a></td>
+</tr>
+<tr>
+<td><a href="../open-questions/#q-95">Q-95</a></td>
+<td>What happens to a running consent when its data set is no longer registered for the service?</td>
+<td>open</td>
+<td><a href="../../concepts/consent/">Consent</a></td>
 </tr>
 </tbody>
 </table>
@@ -7287,7 +6839,7 @@
 <td><a href="../../requirements/consent/#req-12">REQ-12</a></td>
 <td>draft</td>
 <td>test</td>
-<td>5</td>
+<td>6</td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-14">REQ-14</a></td>
@@ -7328,8 +6880,8 @@
 <tr>
 <td><a href="../../requirements/consent/#req-23">REQ-23</a></td>
 <td>draft</td>
-<td>—</td>
-<td>—</td>
+<td>test</td>
+<td>3</td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-24">REQ-24</a></td>
@@ -7395,7 +6947,7 @@
 <td><a href="../../requirements/authorization/#req-48">REQ-48</a></td>
 <td>ready for review</td>
 <td>test</td>
-<td>7</td>
+<td>8</td>
 </tr>
 <tr>
 <td><a href="../../requirements/logging-audit/#req-55">REQ-55</a></td>
@@ -7461,7 +7013,7 @@
 <td><a href="../../requirements/sources-identity/#req-66">REQ-66</a></td>
 <td>ready for review</td>
 <td>test</td>
-<td>10</td>
+<td>12</td>
 </tr>
 <tr>
 <td><a href="../../requirements/sources-identity/#req-67">REQ-67</a></td>
@@ -7478,8 +7030,8 @@
 <tr>
 <td><a href="../../requirements/pseudonymization/#req-69">REQ-69</a></td>
 <td>ready for review</td>
-<td>—</td>
-<td>—</td>
+<td>test</td>
+<td>3</td>
 </tr>
 <tr>
 <td><a href="../../requirements/logging-audit/#req-71">REQ-71</a></td>
@@ -7502,8 +7054,8 @@
 <tr>
 <td><a href="../../requirements/consent/#req-75">REQ-75</a></td>
 <td>draft</td>
-<td>—</td>
-<td>—</td>
+<td>test</td>
+<td>3</td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-76">REQ-76</a></td>
@@ -7562,8 +7114,8 @@
 <tr>
 <td><a href="../../requirements/asi/#req-85">REQ-85</a></td>
 <td>draft</td>
-<td>—</td>
-<td>—</td>
+<td>test</td>
+<td>3</td>
 </tr>
 <tr>
 <td><a href="../../requirements/asi/#req-86">REQ-86</a></td>
@@ -7599,7 +7151,7 @@
 <td><a href="../../requirements/asi/#req-91">REQ-91</a></td>
 <td>ready for review</td>
 <td>test</td>
-<td>5</td>
+<td>4</td>
 </tr>
 <tr>
 <td><a href="../../requirements/asi/#req-92">REQ-92</a></td>
@@ -7700,8 +7252,8 @@
 <tr>
 <td><a href="../../requirements/asi/#req-112">REQ-112</a></td>
 <td>draft</td>
-<td>—</td>
-<td>—</td>
+<td>test</td>
+<td>4</td>
 </tr>
 <tr>
 <td><a href="../../requirements/asi/#req-113">REQ-113</a></td>
@@ -7777,7 +7329,6 @@
 </tr>
 </tbody>
 </table>
-<p>5 of 87 requirements have no verification method yet.</p>
 <h2 id="not-explained">Not explained<a class="headerlink" href="#not-explained" title="Permanent link">&para;</a></h2>
 <p>Every open finding and every open question is cited by at least one TO page or decision.</p>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->

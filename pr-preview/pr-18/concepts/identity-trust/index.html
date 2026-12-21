@@ -1711,7 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -2085,10 +2085,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#demo-pki-and-production" class="md-nav__link">
+  <a href="#pki-per-role" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Demo PKI and production
+        PKI per role
       
     </span>
   </a>
@@ -4295,62 +4295,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4682,12 +4626,8 @@ one request. For more information, see <a href="../authorization/">Authorization
 </table>
 <p>If the bronhouder runs its own peer, its Peer ID is its <abbr title="Organisatie-identificatienummer">OIN</abbr>. In other cases,
 the two values can differ. One peer can offer services of more than one
-bronhouder. Simulation Peer IDs are not OINs, for example
-<code>0000009950HYPBV00000</code>. Until <a href="../../traceability/increments/#sl-49">SL-49</a>
-(<a href="https://github.com/ICTU/GBO-demo/pull/242">PR #242</a>), the demo used one
-field for both values. In demo v0.9.0, the source configuration keeps
-<code>provider_peer_id</code> as a separate field
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L35-L44"><code>source_configuration.go#L35-L44</code></a>).</p>
+bronhouder. The source configuration therefore keeps the Peer ID
+(<code>provider_peer_id</code>) apart from the <abbr title="Organisatie-identificatienummer">OIN</abbr>.</p>
 <p>It is open whether policy can read the Peer ID of a consumer as its <abbr title="Organisatie-identificatienummer">OIN</abbr>.
 The alternative is that policy takes that link from the admission register
 (toelatingsregister) (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</p>
@@ -4720,27 +4660,17 @@ the source (<a href="../../requirements/sources-identity/#req-67">REQ-67</a>,
 </tr>
 </tbody>
 </table>
-<p>The rule is in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/development_ca_provider.go#L280-L288"><code>development_ca_provider.go#L280-L288</code></a>
-and
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L293-L297"><code>source-registry/onboarding/service.go#L293-L297</code></a>.
-The source document also names its <code>source_oin</code>. This value must equal the
+<p>The source document also names its <code>source_oin</code>. This value must equal the
 <abbr title="Organisatie-identificatienummer">OIN</abbr> in the certificate set. If it differs, the onboarding refuses the
 document (<a href="../source-onboarding/">Source onboarding</a>). The issuer name, the
 description, and the logo that the wallet shows also come from the
-certificate (<a href="https://github.com/ICTU/GBO-demo/pull/321">PR #321</a>).</p>
+certificate.</p>
 <p>This rule has these consequences:</p>
 <ul>
 <li>The runtime gets leaf material and public CA certificates, but never CA
   private keys. Provisioning is a separate privileged command.</li>
 <li>Consents are bound to the identity of the consumer. If that identity
-  changes, the consents become unusable. The migration in
-  <a href="https://github.com/ICTU/GBO-demo/pull/244">PR #244</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/277">PR #277</a> showed this.</li>
-<li>In the default demo onboarding, the Belastingdienst peer publishes RvIG
-  with the Belastingdienst <abbr title="Organisatie-identificatienummer">OIN</abbr>. This is a demo shortcut, and it does not
-  show one <abbr title="Organisatie-identificatienummer">OIN</abbr> per bronhouder. The certificate sets still differ per
-  source.</li>
+  changes, the consents become unusable. A prototype showed this.</li>
 </ul>
 <h2 id="every-channel-goes-through-fsc">Every channel goes through <abbr title="Federated Service Connectivity">FSC</abbr><a class="headerlink" href="#every-channel-goes-through-fsc" title="Permanent link">&para;</a></h2>
 <p>Every channel that calls a source for an external party goes through <abbr title="Federated Service Connectivity">FSC</abbr>,
@@ -4752,8 +4682,7 @@ between peers. The Manager of the provider issues the access token with the
 grant hash of the contract.</p>
 <p><abbr title="Federated Service Connectivity">FSC</abbr> refuses a connection with an expired or revoked certificate. open-fsc
 checks revocation with a CRL cache. An operator can switch off this cache
-per Inway, Outway, and Manager. The requirement forbids this. The demo does
-not check this behavior. It is open within which time a revocation must
+per Inway, Outway, and Manager. The requirement forbids this. It is open within which time a revocation must
 take effect (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</p>
 <h2 id="private-parties">Private parties<a class="headerlink" href="#private-parties" title="Permanent link">&para;</a></h2>
 <p>A private consumer authenticates in two ways, with separate roles
@@ -4861,28 +4790,18 @@ responsibilities around these certificates:</p>
   (<a href="../../traceability/open-questions/#q-28">Q-28</a>).</li>
 <li>The issuer registers as relying party with the entitlement
   <code>PUB_EAA_Provider</code>.</li>
-<li>It is open on which trust list <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> providers appear. The options are
-  a List of Trusted Entities (ETSI TS 119 602) or the trusted lists
-  (ETSI TS 119 612). The specifications contradict each other
-  (<a href="../../traceability/open-questions/#q-30">Q-30</a>). No decision exists for
-  either list.</li>
+<li><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> providers appear on a List of Trusted Entities (ETSI TS 119 602)
+  that the Commission publishes. This is the working assumption
+  (<a href="../../traceability/open-questions/#q-30">Q-30</a>). The ARF and TS2 say so,
+  but one sentence in TS11 names the trusted lists (ETSI TS 119 612).</li>
 <li>It is open who holds the seal and status-list keys. The options are the
   central facility, a remote signing service, or an HSM at the bronhouder
-  (<a href="../../traceability/open-questions/#q-17">Q-17</a>). In the demo, the
-  central issuance server holds them.</li>
+  (<a href="../../traceability/open-questions/#q-17">Q-17</a>).</li>
 </ul>
 <p>To verify the <abbr title="Person Identification Data">PID</abbr> that the wallet discloses, the issuance server also
-trusts <abbr title="Person Identification Data">PID</abbr> issuers. Its list of <abbr title="Person Identification Data">PID</abbr> trust anchors holds these CAs
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/config/issuance_server.toml.example#L3-L9"><code>issuance_server.toml.example#L3-L9</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/issuance_release.go#L120-L121"><code>issuance_release.go#L120-L121</code></a>):</p>
-<ul>
-<li>The BZK pre-production <abbr title="Person Identification Data">PID</abbr> issuer CA.</li>
-<li>The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> development issuer CA.</li>
-<li>The issuer CA of every source.</li>
-</ul>
-<p>That list is too broad. It must hold <abbr title="Person Identification Data">PID</abbr>-provider anchors only. The
-callback from the issuance server to the adapter has no caller
-authentication (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>,
+trusts <abbr title="Person Identification Data">PID</abbr> issuers. Its list of <abbr title="Person Identification Data">PID</abbr> trust anchors must hold <abbr title="Person Identification Data">PID</abbr> providers
+only. The callback from the issuance server to the adapter must be
+authenticated (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>,
 <a href="../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>).</p>
 <h2 id="asi-trust-roles"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> trust roles<a class="headerlink" href="#asi-trust-roles" title="Permanent link">&para;</a></h2>
 <p>In the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route, the <abbr title="Qualified Trust Service Provider">QTSP</abbr> is not an <abbr title="Federated Service Connectivity">FSC</abbr> participant. The chain on <abbr title="Federated Service Connectivity">FSC</abbr>
@@ -4892,77 +4811,63 @@ trust points apply:</p>
 <li>Admission of a <abbr title="Qualified Trust Service Provider">QTSP</abbr>: only a <abbr title="Qualified Trust Service Provider">QTSP</abbr> with the <code>QEAA_Provider</code> right in the
   register becomes a client of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
   (<a href="../../requirements/asi/#req-88">REQ-88</a>). That register and the
-  certificate profile do not exist in demo v0.9.0
+  certificate profile do not exist yet
   (<a href="../../traceability/findings/#f-85">F-85</a>). It is open which identifier
   links the access certificate of a <abbr title="Qualified Trust Service Provider">QTSP</abbr> to its register entry
   (<a href="../../traceability/open-questions/#q-35">Q-35</a>).</li>
 <li>The seal on a result: the <abbr title="Authentic Source Interface Provider">ASIP</abbr> seals every verification result
   (<a href="../../requirements/asi/#req-83">REQ-83</a>). The format is open
   (<a href="../../traceability/open-questions/#q-32">Q-32</a>,
-  <a href="../../decisions/0041-asi-seal-format/">ADR-0041</a>). The demo seals with a
-  development certificate. This certificate is not a qualified seal
-  certificate.</li>
+  <a href="../../decisions/0041-asi-seal-format/">ADR-0041</a>).</li>
 </ul>
 <p><a href="../../decisions/0037-asi-oauth-front-door/">ADR-0037</a> describes the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
 front door.</p>
-<h2 id="demo-pki-and-production">Demo PKI and production<a class="headerlink" href="#demo-pki-and-production" title="Permanent link">&para;</a></h2>
-<p>The demo generates its own trust anchors. Git ignores the private keys, and
-the demo generates them again for each checkout.</p>
-<p>The demo and production use different PKI parts:</p>
+<h2 id="pki-per-role">PKI per role<a class="headerlink" href="#pki-per-role" title="Permanent link">&para;</a></h2>
+<p>Each area uses these PKI parts:</p>
 <table>
 <thead>
 <tr>
 <th>Area</th>
-<th>Demo</th>
-<th>Production</th>
+<th>PKI part</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> group root</td>
-<td>A self-hosted CA: cfssl with a root and intermediate CA (<code>GBO-DEMO Root CA</code>) (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/generate-root-ca.sh"><code>fsc-infra/pki/generate-root-ca.sh</code></a>)</td>
 <td>PKIoverheid</td>
 </tr>
 <tr>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> certificate requests</td>
-<td>The <abbr title="Federated Service Connectivity">FSC</abbr> <code>ca-certportal</code> in front of cfssl (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L60-L72"><code>fsc-infra/docker-compose.yml#L60-L72</code></a>)</td>
 <td>The PKIoverheid issuance process of each organization</td>
 </tr>
 <tr>
 <td>Organization certificates</td>
-<td>Per organization, a group certificate with <code>serialNumber</code> = <abbr title="Organisatie-identificatienummer">OIN</abbr>, and internal mTLS certificates (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/bootstrap-bd-mock.sh#L48"><code>bootstrap-bd-mock.sh#L48</code></a>)</td>
 <td>PKIoverheid certificates of each organization</td>
 </tr>
 <tr>
 <td><abbr title="Policy Decision Point">PDP</abbr> <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> endpoint</td>
-<td>A self-signed certificate that the Inways pin as CA (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/pki/generate-pdp-cert.sh"><code>generate-pdp-cert.sh</code></a>)</td>
 <td>An organization certificate</td>
 </tr>
 <tr>
 <td>EUDI issuer and reader CAs</td>
-<td>Two pre-provisioned development CAs. The demo never generates them, and onboarding stops without them (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L268-L272"><code>Makefile#L268-L272</code></a>)</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> for the seal, an access CA, and a registration certificate provider</td>
 </tr>
 <tr>
 <td>Source leaf certificates</td>
-<td>The development CA provider mints source-bound issuer, reader, and status-list leafs, under a separate privileged command (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L326-L336"><code>Makefile#L326-L336</code></a>)</td>
 <td>Issued per bronhouder, per role</td>
 </tr>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr> seal and <abbr title="Qualified Trust Service Provider">QTSP</abbr> client certificates</td>
-<td>From the same development CAs (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L276-L283"><code>Makefile#L276-L283</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L320-L324"><code>#L320-L324</code></a>)</td>
 <td>A qualified seal certificate, and access certificates of admitted QTSPs</td>
 </tr>
 <tr>
 <td><abbr title="Person Identification Data">PID</abbr> trust anchor</td>
-<td>The BZK pre-production <abbr title="Person Identification Data">PID</abbr> issuer CA</td>
 <td>The notified <abbr title="Person Identification Data">PID</abbr> providers</td>
 </tr>
 </tbody>
 </table>
-<p>In the demo, the development CA fills all EUDI roles at the same time.
-Production separates the roles. The demo is not tested against these
-standards (<a href="../../traceability/findings/#f-81">F-81</a>):</p>
+<p>Each EUDI role has its own CA. The issuance facility must conform to
+these standards (<a href="../../traceability/findings/#f-81">F-81</a>):</p>
 <ul>
 <li>ETSI TS 119 471.</li>
 <li>The certificate profile.</li>
@@ -4984,7 +4889,6 @@ standards (<a href="../../traceability/findings/#f-81">F-81</a>):</p>
 <li>The time limit for a revocation to take effect
   (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
 <li>The trust framework for private parties (PSA B-09).</li>
-<li>Migration from the self-generated demo CAs.</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5010,9 +4914,6 @@ standards (<a href="../../traceability/findings/#f-81">F-81</a>):</p>
   <a href="../../traceability/open-questions/#q-35">Q-35</a> (open),
   <a href="../../traceability/open-questions/#q-53">Q-53</a> (open),
   <a href="../../traceability/open-questions/#q-68">Q-68</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-34a">SL-34a</a> (done),
-  <a href="../../traceability/increments/#sl-34c">SL-34c</a> (done),
-  <a href="../../traceability/increments/#sl-49">SL-49</a> (done)</li>
 <li>Decisions: <a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>,
   <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>,
   <a href="../../decisions/0028-pubeaa-productization/">ADR-0028</a> (proposed)</li>
