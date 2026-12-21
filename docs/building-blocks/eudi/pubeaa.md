@@ -471,6 +471,10 @@ The main open points in the PuB-EAA provider are these:
   [REQ-77](../../requirements/eudi-issuance.md#req-77)).
 - The source description does not mark the relation behind a
   related-person attestation ([F-47](../../traceability/findings.md#f-47)).
+- To re-issue without the citizen, the facility keeps only the sealed
+  source request. A legal assessment of the kept identifier and its
+  retention period is still open
+  ([Q-93](../../traceability/open-questions.md#q-93)).
 
 ## Traceability
 
@@ -493,4 +497,5 @@ The main open points in the PuB-EAA provider are these:
   [Q-17](../../traceability/open-questions.md#q-17) (open),
   [Q-18](../../traceability/open-questions.md#q-18) (open),
   [Q-28](../../traceability/open-questions.md#q-28) (open),
-  [Q-30](../../traceability/open-questions.md#q-30) (open)
+  [Q-30](../../traceability/open-questions.md#q-30) (open),
+  [Q-93](../../traceability/open-questions.md#q-93) (partly answered)
