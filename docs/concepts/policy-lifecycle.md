@@ -3,8 +3,8 @@
 Each bronhouder owns, writes, and publishes the policy that its own PDP
 evaluates. GBO supplies a reference policy set, an engine choice, and
 guidelines. GBO does not supply a central policy service. The following
-sections show how a policy travels from version control to a decision in
-demo v0.9.0, and which points are open.
+sections show how a policy travels from version control to a decision,
+and which points are open.
 
 The policy lifecycle realizes
 capability
@@ -40,9 +40,6 @@ table later on this page). A
 guideline becomes a requirement only if GBO delivers the management setup
 itself ([Policy management guidelines](../requirements/authorization.md#policy-management)).
 
-In the demo, all components run in one compose stack. This is a demo
-artifact and makes no statement about the architecture.
-
 ## Policy authoring
 
 All authorization policies are Rego in version control,
@@ -59,18 +56,11 @@ A new access verdict is a new rule file with tests. The engine does not
 change. For the rule model, see
 [Authorization](authorization.md#rule-model).
 
-Scripts generate two files, and CI checks them:
-
-- The schema pins (`scripts/gen-graphql-pins.sh`).
-- The rule list that the developer portal shows (`scripts/gen-rules-json.sh`).
-  OpenFTV has no data API, so the portal reads a generated file.
-
 ## Validation before activation
 
 The PDP compiles the policy set as a whole. One bad module does not give a
 deny. Instead, it breaks every decision
-([F-52](../traceability/findings.md#f-52)). The demo had this type of fault
-several times:
+([F-52](../traceability/findings.md#f-52)). These faults show this:
 
 - A stale policy declared the same package as an existing rule. Every
   request got HTTP 500.
@@ -81,22 +71,18 @@ several times:
 - The PAP reports a module that does not compile as loaded, while the old
   policy continues to decide.
 
-The local safety net is `make policy-check`.
-It refuses non-Rego files and duplicate file names under `policies/`. Then
-it runs `opa check`. Every make target that starts the PDP depends on it.
+A check step refuses non-Rego files and duplicate file names under
+`policies/`. Then it runs `opa check`. A test step adds `opa fmt --diff`
+and `opa test`. Both steps run before distribution.
 
-`make policy-test` adds `opa fmt --diff` and `opa test`.
-CI repeats these steps. CI also checks that the generated files are up to
-date.
-
-Validation and a visible fallback at activation are not built
+Validation and a visible fallback at activation are open
 ([RL-05](../requirements/authorization.md#rl-05)). If a PDP gets a
 broken bundle, it does not keep the last valid set. It also does not
 report that a later version did not load. Source metadata has this
-lifecycle in demo v0.9.0: validation before activation, atomic promotion,
+lifecycle: validation before activation, atomic promotion,
 and rollback ([F-59](../traceability/findings-closed.md#f-59),
 [REQ-66](../requirements/sources-identity.md#req-66)). For policy, this
-lifecycle is a backlog item.
+lifecycle is open.
 
 The contract policy is in the same set. As a result, one broken module also
 stops the admission of new participants. The contract policy has a fixed
@@ -105,12 +91,10 @@ resolves to nothing, and every contract stays pending.
 
 ## Distribution
 
-The demo distributes policy in two modes:
-
-| Mode | How | When |
-|---|---|---|
-| Mount (default) | The PDP image carries the policies. Compose mounts `./policies` over them | Every `make demo*` target. Edit and save while you write Rego |
-| Bundle (opt-in) | The OpenFTV Manager stores the policies in Postgres. Bundle `gbo-pdp` collects every policy with tag `gbo-authz`, with a version. If `PDP_BUNDLE_MANAGER` is set, the PDP pulls the bundle at start | `make demo-manager`, `make manager-seed` |
+The bronhouder delivers policy to its PDP as a versioned bundle
+([RL-01](../requirements/authorization.md#rl-01)). The OpenFTV Manager
+stores the policies. Bundle `gbo-pdp` collects every policy with tag
+`gbo-authz`, with a version. The PDP pulls the bundle at start:
 
 ```mermaid
 sequenceDiagram
@@ -119,15 +103,15 @@ sequenceDiagram
       participant GIT as Version control (policies/)
     end
     box rgb(241,239,232) Deployment
-      participant SEED as seed-openftv-manager.py<br/>(deployment identity)
-      participant IDP as Keycloak (realm gbo)
+      participant SEED as Publication<br/>(deployment identity)
+      participant IDP as Identity provider
     end
     box rgb(220,252,231) GBO Basis
       participant MGR as OpenFTV Manager (PAP)
       participant PDP as OpenFTV PDP
     end
     box rgb(237,233,254) Records
-      participant PG as postgres-ftv
+      participant PG as Policy store
     end
     SEED->>IDP: token request (deployment identity)
     IDP-->>SEED: short-lived access token
@@ -136,7 +120,7 @@ sequenceDiagram
     MGR->>PG: store policy and audit trail
     SEED->>MGR: GET /v1/policies: what left version control?
     SEED->>MGR: PUT /v1/policy/{id}, tag gbo-retired
-    Note over SEED,PDP: make demo-manager restarts the PDP
+    Note over SEED,PDP: the PDP restarts
     PDP->>MGR: GET /v1/bundle/gbo-pdp (internal port)
     MGR-->>PDP: bundle {version, policies}
     PDP->>PDP: compile and activate the whole set
@@ -155,8 +139,8 @@ The distribution has these properties:
   ([F-51](../traceability/findings.md#f-51)).
   The bundle has no push targets. The PDP pulls at start, so a new seed
   needs a PDP restart.
-- The seed script retires policy and does not delete it. A delete fails
-  upstream on a foreign key to the audit trail. The seed script removes
+- Publication retires policy and does not delete it. A delete fails
+  upstream on a foreign key to the audit trail. Publication removes
   the bundle tag from every policy that left version control.
   Without that reconciliation, a renamed rule stays in the bundle
   ([RL-04](../requirements/authorization.md#rl-04)).
@@ -179,19 +163,13 @@ The distribution has these properties:
   ([RL-03](../requirements/authorization.md#rl-03)).
 - The bundle has no signature. The bundle has an ID and a version. A bundle
   gets a signature only when it crosses an organization boundary. Inside
-  one organization, signing is not planned
-  (closed as not
-  planned). If a bronhouder lets another organization build or host
+  one organization, signing is not planned. If a bronhouder lets another organization build or host
   its bundles, signing and verification become a requirement
   ([F-09](../traceability/findings-closed.md#f-09)).
 
 Two components have the name Manager. The OpenFTV Manager manages policy.
 The FSC Manager manages contracts and issues access tokens. Always name
 which Manager you mean.
-
-The ADL database (`postgres-ftv`) runs in every profile, because the PDP
-does not start without it. Only the OpenFTV Manager, its management
-interface, and Keycloak are opt-in.
 
 ## Policy data
 
@@ -208,20 +186,18 @@ A place on a PID actor list (`designated_issuers`, `asip`) is an admission
 decision with authorization weight. In every environment, those lists must
 stay disjoint from the consent consumers
 ([F-70](../traceability/findings.md#f-70),
-[Authorization](authorization.md#regime-selection)). In demo v0.9.0, the
-lists are policy data and not register data.
+[Authorization](authorization.md#regime-selection)). The lists are policy
+data and not register data.
 
 ## Guidelines for bronhouders {#guidelines-for-source-holders}
 
-Each guideline has a demo status in demo v0.9.0:
+GBO gives five guidelines:
 
-| Guideline | Demo status |
-|---|---|
-| [RL-01](../requirements/authorization.md#rl-01) Deliver policy as a versioned bundle. Do not bake it into the PDP | Opt-in only (`make demo-manager`). The default mounts the policies. No signature |
-| [RL-02](../requirements/authorization.md#rl-02) Authorize the management API with its own policy set. Deny on an empty store | Built for the Manager (Cedar). The PDP itself does not obey it ([F-51](../traceability/findings.md#f-51)). The engine opens up on an empty store |
-| [RL-03](../requirements/authorization.md#rl-03) Separate writing from publishing. Publish with a non-personal, short-lived identity | Deployment identity built. The `author` role grants no action, so writing and publishing are not separate |
-| [RL-04](../requirements/authorization.md#rl-04) Withdraw policy, and do not delete it. Reconcile with version control | Built: `retire_stale` at every seed |
-| [RL-05](../requirements/authorization.md#rl-05) Validate a bundle before activation. Fall back visibly to the last valid set | Local check built (`make policy-check`). Visible fallback not built |
+- [RL-01](../requirements/authorization.md#rl-01): Deliver policy as a versioned bundle. Do not bake it into the PDP.
+- [RL-02](../requirements/authorization.md#rl-02): Authorize the management API with its own policy set. Deny on an empty store.
+- [RL-03](../requirements/authorization.md#rl-03): Separate writing from publishing. Publish with a non-personal, short-lived identity.
+- [RL-04](../requirements/authorization.md#rl-04): Withdraw policy, and do not delete it. Reconcile with version control.
+- [RL-05](../requirements/authorization.md#rl-05): Validate a bundle before activation. Fall back visibly to the last valid set.
 
 Each guideline is a SHOULD for the bronhouder. A promotion rule names
 when the guideline becomes a requirement.
@@ -229,9 +205,7 @@ when the guideline becomes a requirement.
 ## Policy version and the decision record
 
 The decision record must name the policy version that decided
-([REQ-59](../requirements/logging-audit.md#req-59)). This is not built.
-The ADL records show no policy version, also when the PDP runs on a
-versioned bundle. Without the version, nobody can trace a decision back to
+([REQ-59](../requirements/logging-audit.md#req-59)). Without the version, nobody can trace a decision back to
 the rule text.
 
 Withdrawn policy stays in the Manager. This is a precondition for the

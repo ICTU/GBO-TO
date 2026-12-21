@@ -6,8 +6,7 @@ which personal data
 ([P-12](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/),
 capability
 [S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid)).
-The record and correlation model on this page is the model that gbo-demo
-v0.9.0 implements. The decisions behind the model are
+The decisions behind the record and correlation model are
 [ADR-0035](../decisions/0035-w3c-trace-context.md) (correlation),
 [ADR-0036](../decisions/0036-adl-decision-record.md) (decision records),
 and [ADR-0026](../decisions/0026-ldv-integration.md) (processing records).
@@ -22,13 +21,13 @@ Logius maintains three related logging standards. Each standard records a
 different thing. GBO uses all three, together with traces and logs
 ([F-63](../traceability/findings-closed.md#f-63)):
 
-| Record | Standard | What it records | Writer | Store in the demo | Role |
+| Record | Standard | What it records | Writer | Store | Role |
 |---|---|---|---|---|---|
-| Decision | Authorization Decision Log (ADL) | each PDP evaluation | the PDP (OpenFTV) | Postgres database `ftv_adl` | authoritative |
+| Decision | Authorization Decision Log (ADL) | each PDP evaluation | the PDP (OpenFTV) | the ADL database of the PDP | authoritative |
 | Processing | Logboek Dataverwerkingen (LDV) 1.0.0 | each processing of personal data | each component, in the logbook of its controller | one logbook per controller | authoritative |
 | Transport | FSC-Logging (draft) | each FSC transaction | FSC Inway and Outway | transaction log per FSC peer | authoritative |
-| Traces | OpenTelemetry (OTLP) | technical operations | all services | Jaeger, 7 days | observability |
-| Logs | none | operational log lines, including the console decision log of the policy engine | all services | Loki, 7 days | observability |
+| Traces | OpenTelemetry (OTLP) | technical operations | all services | a trace store | observability |
+| Logs | none | operational log lines, including the console decision log of the policy engine | all services | a log store | observability |
 
 A PDP decision is not a processing, so it gets no LDV record. The LDV
 records are at three processings
@@ -127,19 +126,17 @@ Separate units of work keep separate traces. The `consent_id` joins
 consent issuance and the later query. The two do not share a trace
 ([F-16](../traceability/findings-closed.md#f-16)).
 
-In most services, operational logs carry the trace ID through structured
-logging.
+Operational logs carry the trace ID through structured logging
+([REQ-55](../requirements/logging-audit.md#req-55)).
 Logs and traces join on equal identifiers. Time stamps play no part in
-the join. In demo v0.9.0, the operational logs of `bron-sidecar`,
-`eudi-adapter`, and `asi-provider` carry no trace ID.
+the join.
 
 ## Decision records (ADL)
 
-The PDP writes one ADL record for each evaluation, to the Postgres
-database `ftv_adl`
+The PDP writes one ADL record for each evaluation, to its ADL database
 ([REQ-71](../requirements/logging-audit.md#req-71),
 [ADR-0036](../decisions/0036-adl-decision-record.md)). The PDP does not
-start without this database, so the ADL runs in every deployment profile.
+start without this database.
 Contract-acceptance decisions are ADL records too. A reader gets a
 SELECT-only role, `adl_reader`.
 
@@ -186,22 +183,18 @@ record per processing and per data subject. It writes to the logbook of
 its own controller
 ([REQ-72](../requirements/logging-audit.md#req-72),
 [ADR-0026](../decisions/0026-ldv-integration.md)). Only trace metadata
-crosses an organization boundary. A shared logbook breaks this rule,
-so the demo runs one
-`ldv-logboek`
-image as seven logbooks:
+crosses an organization boundary. A shared logbook breaks this rule, so
+each controller runs its own logbook:
 
-| Logbook | Controller | Writers |
-|---|---|---|
-| `logboek-afnemer` | Hypotheek-BV (demo consumer) | `dienstverlener-backend`, `integrator-backend` |
-| `logboek-ir` | Installatie Register (demo consumer) | `ir-backend` |
-| `logboek-bd` | Belastingdienst | `bron-sidecar`, `graphql-server` |
-| `logboek-brp` | RvIG | `brp-sidecar`, `brp-graphql-server` |
-| `logboek-lvg` | LVG | `lvg-sidecar`, `lvg-graphql-server` |
-| `logboek-toestemming` | GBO | `consent-register`, `consent-portal-backend` |
-| `logboek-eudi-adapter` | GBO | `eudi-adapter` |
+| Controller | Writers |
+|---|---|
+| Bronhouder | The source gateway and the source |
+| GBO consent facility (toestemmingsvoorziening) | The consent register and the portal backend |
+| GBO issuance facility | The EUDI adapter |
+| GBO, for the ASI provider | The ASIP |
+| Consumer | The consumer application |
 
-In production, GBO does not build these logbooks. Each controller runs
+GBO does not build these logbooks. Each controller runs
 its own logbook, and GBO ships the client.
 The client holds the parts that are the same everywhere: configuration,
 the acknowledged write, trace and span IDs, and the attribute map. It
@@ -223,16 +216,14 @@ Each record carries five elements:
     | `brp-persoon-id` | the own record ID of RvIG, for a person named in a certificate about another person | RvIG only |
 
 - A processing activity: `processing_activity_id` refers to a versioned,
-  resolvable activity, for example `bd-ib-2025@v1`. Each logbook serves a
-  stand-in register of processing activities
-  (`GET /verwerkingsactiviteiten`). The logbook validates writes against
-  this register. The stand-in has no legal status
+  resolvable activity, for example `bd-ib-2025@v1`. The logbook validates
+  writes against the register of processing activities of its controller.
+  Where that register lives is open
   ([Q-08](../traceability/open-questions.md#q-08)).
 - A pointer to the next logbook: if a component calls another party, it
   sets `dpl.read.nextLogbookId` to the read API of that party. The
   consumer does this for each source call. The EUDI adapter does it on the
-  attestation record. The portal points to BSNk. That value is a demo
-  placeholder, because the BSNk mock has no read API.
+  attestation record.
 - The calling party: on a lookup over FSC,
   `dpl.core.foreign_operation.processor` names the FSC peer of the caller.
   At the consent register, this is the peer verified from
@@ -277,9 +268,6 @@ The LDV integration rests on six design choices:
   adapter write `dpl.gbo.*` attributes. This extension has no approval
   from Logius. The honest claim is "LDV core with a local extension"
   ([Q-72](../traceability/open-questions.md#q-72)).
-
-In demo v0.9.0, the ASIP writes no LDV records, although it is a
-GBO-delivered component that processes personal data.
 
 ## How to read a chain {#reading-a-chain}
 
@@ -331,7 +319,7 @@ Two gaps limit this route ([F-68](../traceability/findings.md#f-68)):
     The minimum for a consumer is trace context and the transaction ID
     ([AV-01](../requirements/admission.md#av-01)). LDV for the
     consumer is a candidate condition
-    ([AV-02](../requirements/admission.md#av-02)). The demo
+    ([AV-02](../requirements/admission.md#av-02)). A
     consumer logs under the consent ID, because it has no citizen
     identifier ([Q-27](../traceability/open-questions.md#q-27)).
 
@@ -341,21 +329,19 @@ Two gaps limit this route ([F-68](../traceability/findings.md#f-68)):
 
 - The step from the decision to the consent logbook. The PDP writes only
   an ADL record and no LDV record. The ADL has no field like
-  `nextLogbookId`. The demo applies option 3 of
-  [Q-25](../traceability/open-questions.md#q-25): a reader calls the
-  consent logbook by trace ID. The chain view in the developer portal
-  shows that logbook as "reached without pointer".
+  `nextLogbookId`. The working assumption of
+  [Q-25](../traceability/open-questions.md#q-25) is that a reader calls
+  the consent logbook by trace ID.
 
 A caller can fill `nextLogbookId` only if the source publishes the read
-API of its logbook. In demo v0.9.0, the source metadata does not carry
-this API. The consumer and the EUDI adapter get it from configuration
+API of its logbook. The source description names that API
 ([REQ-64](../requirements/sources-identity.md#req-64),
 [Source onboarding](source-onboarding.md)).
 
 Citizen access works per controller, through the read extension of each
 logbook, by data subject. Each controller answers for its own processings
-(GDPR article 15) ([F-65](../traceability/findings-closed.md#f-65)). Demo v0.9.0
-does not build a view of the processings per consent.
+(GDPR article 15) ([F-65](../traceability/findings-closed.md#f-65)). A view
+of the processings per consent is open.
 
 ## Data handling
 
@@ -381,10 +367,8 @@ the console log ignores the OPA mask policy
 ([F-54](../traceability/findings.md#f-54)).
 
 Earlier, the request mapper pseudonymized the BSN before evaluation.
-[PR #370](https://github.com/ICTU/GBO-demo/pull/370) removed this step
-when the mapper became a pure mapper. Until
-[#368](https://github.com/ICTU/GBO-demo/issues/368) decides, the demo
-accepts the BSN in both decision logs. The proposal is to keep
+That step left when the mapper became a pure mapper. The choice between
+masking and keeping identifiers out of the PDP input is open. The proposal is to keep
 identifiers out of the PDP input
 ([ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)).
 
@@ -392,19 +376,17 @@ identifiers out of the PDP input
 
 [REQ-32](../requirements/logging-audit.md#req-32) requires three things
 of audit records: protection against change and deletion, no sampling,
-and separation from operational logs. Demo v0.9.0 has this status for
-each property:
+and separation from operational logs. Each record type has these
+properties:
 
 | Property | ADL | LDV logbooks | FSC transaction logs |
 |---|---|---|---|
-| Separate store | yes | yes, SQLite per logbook, `synchronous = FULL` | yes, per peer |
+| Separate store | yes | yes, per logbook | yes, per peer |
 | Never sampled | yes | yes, acknowledged per record | yes |
 | Read access | SELECT-only role | read token | intra-organization API or the remote Manager ([F-42](../traceability/findings-closed.md#f-42)) |
-| Tamper evidence (WORM, hash chain, notary) | no | no | no |
-| Retention period | not set | not set | not set |
 
-Two points are open: who can read which records, and how long the
-records are kept ([Q-08](../traceability/open-questions.md#q-08)). The
+Three points are open: tamper evidence, who can read which records, and
+how long the records are kept ([Q-08](../traceability/open-questions.md#q-08)). The
 ADL source-reference model adds a constraint: a source that a record
 points to must stay available as long as the record exists.
 
@@ -420,17 +402,17 @@ points to must stay available as long as the record exists.
   [AV-01](../requirements/admission.md#av-01),
   [AV-02](../requirements/admission.md#av-02)
 - Findings: [F-16](../traceability/findings-closed.md#f-16) (closed),
-  [F-39](../traceability/findings-closed.md#f-39) (resolved in demo),
-  [F-41](../traceability/findings-closed.md#f-41) (resolved in demo),
+  [F-39](../traceability/findings-closed.md#f-39) (closed),
+  [F-41](../traceability/findings-closed.md#f-41) (closed),
   [F-42](../traceability/findings-closed.md#f-42) (closed),
-  [F-53](../traceability/findings-closed.md#f-53) (resolved in demo),
+  [F-53](../traceability/findings-closed.md#f-53) (closed),
   [F-54](../traceability/findings.md#f-54) (open),
   [F-63](../traceability/findings-closed.md#f-63) (closed),
-  [F-64](../traceability/findings-closed.md#f-64) (resolved in demo),
+  [F-64](../traceability/findings-closed.md#f-64) (closed),
   [F-65](../traceability/findings-closed.md#f-65) (closed),
-  [F-67](../traceability/findings-closed.md#f-67) (resolved in demo),
+  [F-67](../traceability/findings-closed.md#f-67) (closed),
   [F-68](../traceability/findings.md#f-68) (open),
-  [F-69](../traceability/findings-closed.md#f-69) (resolved in demo),
+  [F-69](../traceability/findings-closed.md#f-69) (closed),
   [F-72](../traceability/findings.md#f-72) (open)
 - Open questions: [Q-08](../traceability/open-questions.md#q-08) (open),
   [Q-25](../traceability/open-questions.md#q-25) (open),

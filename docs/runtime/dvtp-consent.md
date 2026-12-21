@@ -32,32 +32,32 @@ sequenceDiagram
       participant CR as Consent register
     end
     box rgb(241,239,232) External
-      participant BSNK as BSNk mock
+      participant BSNK as BSNk
     end
 
     B->>DVF: Start a request, for example a mortgage
     DVF->>PF: Redirect with service, purpose, scope,<br/>client_oin, client_name, valid_until, return_url
     Note over PF: The return_url origin must be on the allowlist.<br/>A scope the portal cannot describe stops the request.
-    B->>PF: Log in (DigiD mock)
-    PF->>PB: POST /portal/login {citizen_bsn}
-    PB-->>PF: Portal token (HS256, sub = BSN)
+    B->>PF: Log in (DigiD through MijnOverheid)
+    PF->>PB: Login result
+    PB-->>PF: Portal session
     B->>PF: Choose data sets (one toggle per set) and give consent
     PF->>PB: POST /portal/consents<br/>dienstverlener_oin, scopes, validity_seconds, use_case
-    PB->>PB: subject_ref = HMAC of the BSN (SUBJECT_REF_KEY)
+    PB->>PB: subject_ref = HMAC of the BSN (own versioned key)
     PB->>CR: GET /subjects/{subject_ref}/polymorphic
     alt First consent of this citizen
         CR-->>PB: 404 not found
-        PB->>BSNK: POST /v2/activate {BSN}
+        PB->>BSNK: Activate {BSN}
         BSNK-->>PB: PI and PP for the portal
         PB->>CR: PUT /subjects/{subject_ref}/polymorphic {PI, PP}
     else Later consent
         CR-->>PB: PI and PP
     end
-    PB->>BSNK: GET /v2/bsn-authorisation-list<br/>(copy kept up to BSN_AUTHORISATION_LIST_MAX_AGE)
+    PB->>BSNK: BSN authorization list<br/>(copy kept up to a maximum age)
     BSNK-->>PB: OINs that can receive the BSN
-    PB->>BSNK: POST /v2/transform PP to VP<br/>every source, at most four per call
+    PB->>BSNK: Transform PP to VP<br/>every source, at most four per call
     BSNK-->>PB: VP per source
-    PB->>BSNK: POST /v2/transform PI to VI<br/>listed sources only
+    PB->>BSNK: Transform PI to VI<br/>listed sources only
     BSNK-->>PB: VI per listed source
     PB->>CR: POST /consents<br/>encrypted_subject, subject_ref, dienstverlener_oin,<br/>scopes, use_case, validity_seconds
     Note over CR: Stores the record and its LDV record in one transaction.<br/>Signs the ES256 proof. Does not store VI or VP.
@@ -77,23 +77,23 @@ carries the following data:
 |---|---|---|---|---|---|
 | 1 | Citizen → consumer frontend | (UI) | — | — | The consumer starts the request. No identity data travels at this hop |
 | 2 | Consumer frontend → portal frontend | Redirect | `service`, `purpose`, `scope`, `client_oin`, `client_name`, `valid_until`, `return_url` | — | Low: OIN and scope. All values are unsigned and come from the URL. The portal checks only the return origin. [REQ-111](../requirements/consent.md#req-111) asks for the name, the purpose, and the return address from the registration. For more information, see [Q-60](../traceability/open-questions.md#q-60) |
-| 3 | Citizen → portal frontend | (UI) | Login with the DigiD mock | — | The citizen types the BSN as the password. This shortcut exists only in the demo |
-| 4 | Portal frontend → portal backend | `POST /portal/login` | `citizen_bsn` | — | The **BSN** is in the browser and on the wire. In production, the identity comes from the MijnOverheid login ([REQ-24](../requirements/consent.md#req-24), [Q-50](../traceability/open-questions.md#q-50)) |
-| 5 | Portal backend → portal frontend | — | — | Portal token, HS256, `sub` = BSN | The **BSN** is inside the token. Later calls send this token instead of a raw BSN |
+| 3 | Citizen → portal frontend | (UI) | Login with DigiD through MijnOverheid | — | The identity comes from the MijnOverheid login ([REQ-24](../requirements/consent.md#req-24)) |
+| 4 | Portal frontend → portal backend | Login result | — | — | The portal backend gets the **BSN** from the login. How the MijnOverheid login delivers it is open ([Q-50](../traceability/open-questions.md#q-50)) |
+| 5 | Portal backend → portal frontend | — | — | Portal session | Later calls carry the session instead of a BSN |
 | 6 | Citizen → portal frontend | (UI) | Data-set choice | — | One toggle per data set. The citizen cannot choose single fields ([REQ-10](../requirements/consent.md#req-10)). The portal shows only the requested sets |
-| 7 | Portal frontend → portal backend | `POST /portal/consents` | Portal token, `dienstverlener_oin`, `scopes`, `validity_seconds`, `use_case` | — | The body holds no BSN. The backend takes the BSN from the verified token. `use_case` is the redirect `purpose`. The consumer sets the validity ([Q-13](../traceability/open-questions.md#q-13)) |
+| 7 | Portal frontend → portal backend | `POST /portal/consents` | Portal session, `dienstverlener_oin`, `scopes`, `validity_seconds`, `use_case` | — | The body holds no BSN. The backend takes the BSN from the session. `use_case` is the redirect `purpose`. The consumer sets the validity ([Q-13](../traceability/open-questions.md#q-13)) |
 | 8 | Portal backend (internal) | — | BSN | `subject_ref` | The portal computes an HMAC of the BSN with its own secret, versioned key ([route D](../requirements/pseudonymization.md#route-d)). The portal does not call BSNk |
 | 9 | Portal backend → register | `GET /subjects/{subject_ref}/polymorphic` | `subject_ref` | — | Medium: `subject_ref`. Only the portal asks for these values |
 | 10 | Register → portal backend | — | — | 404 | The register has no values, because this is the first consent of this citizen |
-| 11 | Portal backend → BSNk | `POST /v2/activate` | BSN, requester OIN and key set version of the portal | — | The portal sends the **BSN** to BSNk, once per citizen. The mock follows the BSNk interface, but uses JSON instead of SOAP ([BSNK-11](../requirements/pseudonymization.md#bsnk-11)) |
+| 11 | Portal backend → BSNk | Activate | BSN, requester OIN and key set version of the portal | — | The portal sends the **BSN** to BSNk, once per citizen. The BSNk interfaces are SOAP over mutual TLS ([BSNK-11](../requirements/pseudonymization.md#bsnk-11)) |
 | 12 | BSNk → portal backend | — | — | PI and PP | Medium. Only the portal, as requester, can use them ([BSNK-03](../requirements/pseudonymization.md#bsnk-03)) |
 | 13 | Portal backend → register | `PUT /subjects/{subject_ref}/polymorphic` | `subject_ref`, PI, PP | — | The register keeps PI and PP under the reference ([REQ-69](../requirements/pseudonymization.md#req-69)). The register gets no BSN and no per-party value |
 | 14 | Register → portal backend | — | — | PI and PP | Later consent: the portal finds the values again and does not activate |
-| 15 | Portal backend → BSNk | `GET /v2/bsn-authorisation-list` | — | — | The portal reads the list only when its copy is older than `BSN_AUTHORISATION_LIST_MAX_AGE` (default 1 hour, an assumption) |
+| 15 | Portal backend → BSNk | BSN authorization list | — | — | The portal reads the list only when its copy is older than a maximum age |
 | 16 | BSNk → portal backend | — | — | OINs that can receive the BSN | The BSN authorization list ([BSNK-06](../requirements/pseudonymization.md#bsnk-06)). If the copy is too old and BSNk does not answer, the portal gives no consent |
-| 17 | Portal backend → BSNk | `POST /v2/transform` | PP, per source `EntityID` (OIN), `KeySetVersion`, `IdentifierType=Pseudonym` | — | The portal makes this call for every source in `CONSENT_SOURCES`. One call holds at most four parties. More sources give more calls ([BSNK-05](../requirements/pseudonymization.md#bsnk-05)) |
-| 18 | BSNk → portal backend | — | — | VP per source | Only its own source can read a VP ([BSNK-08](../requirements/pseudonymization.md#bsnk-08)). In the demo, anyone can read the values, because the mock does not encrypt |
-| 19 | Portal backend → BSNk | `POST /v2/transform` | PI, per listed source `EntityID`, `KeySetVersion`, `IdentifierType=Identity` | — | The portal makes this call only for sources on the list. If no source is on the list, this call does not occur. A party can occur only once per call, so each form takes its own call |
+| 17 | Portal backend → BSNk | Transform | PP, per source `EntityID` (OIN), `KeySetVersion`, `IdentifierType=Pseudonym` | — | The portal makes this call for every configured source. One call holds at most four parties. More sources give more calls ([BSNK-05](../requirements/pseudonymization.md#bsnk-05)) |
+| 18 | BSNk → portal backend | — | — | VP per source | Only its own source can read a VP ([BSNK-08](../requirements/pseudonymization.md#bsnk-08)) |
+| 19 | Portal backend → BSNk | Transform | PI, per listed source `EntityID`, `KeySetVersion`, `IdentifierType=Identity` | — | The portal makes this call only for sources on the list. If no source is on the list, this call does not occur. A party can occur only once per call, so each form takes its own call |
 | 20 | BSNk → portal backend | — | — | VI per listed source | High at the recipient, and unreadable for others. This call and calls 17 and 18 work only while the citizen is logged in ([BSNK-04](../requirements/pseudonymization.md#bsnk-04)) |
 | 21 | Portal backend → register | `POST /consents` | `encrypted_subject` (per OIN a `pseudonym` and, if listed, an `identity`, each with `key_set_version`), `subject_ref`, `dienstverlener_oin`, `scopes`, `use_case`, `validity_seconds` | — | The register never gets a BSN ([REQ-23](../requirements/consent.md#req-23)). Before this call, the portal writes its LDV record `dataverwerking.bsn-pseudonimisering` under `subject_ref` ([REQ-72](../requirements/logging-audit.md#req-72)) |
 | 22 | Register → portal backend | — | — | `consent_id`, `consent_token` | The register signs the proof and stores the record with `dataverwerking.toestemming-verlenen` in one transaction. It does not store the per-party values ([REQ-80](../requirements/pseudonymization.md#req-80)). For the proof claims, see [The consent proof](../concepts/consent.md#the-consent-proof) |
@@ -108,50 +108,48 @@ stays in the portal and the consumer gets no redirect. If a row states a
 different result, the row applies. The consent flow has the following
 error paths:
 
-| Trigger | What the consumer sees | Administrator reason |
-|---|---|---|
-| The `return_url` origin is not on the allowlist, or a required redirect parameter is missing | No redirect. The portal has no request context and cannot send the citizen back | `validatedRedirectContext` returns null |
-| A requested scope that the portal cannot describe | No redirect. The citizen sees an unknown request (shown as "Onbekend verzoek") and cannot consent ([REQ-119](../requirements/consent.md#req-119) gap) | The scope is in `unknown` of `requestedScopeGroups` |
-| The citizen cancels the login or refuses consent | A redirect with `status=denied` and no `consent_id`. The portal does not record the refusal ([Q-43](../traceability/open-questions.md#q-43)) | — |
-| The portal token is missing, expired, or not signed by the portal | No consent. The portal answers HTTP 401 | `invalid token: …` |
-| No source configured in `CONSENT_SOURCES` | No consent (HTTP 502) | `no sources configured: a consent no source can read is not given` |
-| BSNk fails, or answers for another party, in another form, or without a value | No consent (HTTP 502) | `activate: …` or `encrypt the subject for the sources: …` |
-| The copy of the BSN authorization list is too old and BSNk does not answer | No consent (HTTP 502) | `read the BSN authorisation list: …` |
-| The portal cannot write its LDV record for the pseudonymization | No consent (HTTP 502) | `log pseudonymisation: …` |
-| The register gets no `encrypted_subject`, or a party without a pseudonym | No consent. The register answers 400, and the portal answers 502 | `encrypted_subject is required (no plain BSN accepted)` |
-| The register cannot sign, store, or log the consent | No consent. The register answers 500 | `could not issue consent token`, `could not store consent`, or the refused LDV record |
+| Trigger | What the consumer sees |
+|---|---|
+| The `return_url` origin is not on the allowlist, or a required redirect parameter is missing | No redirect. The portal has no request context and cannot send the citizen back |
+| A requested scope that the portal cannot describe | No redirect. The citizen sees an unknown request (shown as "Onbekend verzoek") and cannot consent ([REQ-119](../requirements/consent.md#req-119)) |
+| The citizen cancels the login or refuses consent | A redirect with `status=denied` and no `consent_id`. The portal does not record the refusal ([Q-43](../traceability/open-questions.md#q-43)) |
+| The portal session is missing or expired | No consent |
+| No source configured | No consent. A consent that no source can read is not given |
+| BSNk fails, or answers for another party, in another form, or without a value | No consent |
+| The copy of the BSN authorization list is too old and BSNk does not answer | No consent |
+| The portal cannot write its LDV record for the pseudonymization | No consent |
+| The register gets no `encrypted_subject`, or a party without a pseudonym | No consent. The register accepts no plain BSN |
+| The register cannot sign, store, or log the consent | No consent |
 
-## Main observations
+## Properties and open points
 
-The consent flow in gbo-demo v0.9.0 has these properties and gaps:
+The consent flow has these properties and open points:
 
 - **The BSN boundary.** The BSN occurs only in these places:
-    - the browser and the portal token (hops 3 to 5),
+    - the login (hops 3 to 4),
     - the portal backend (hop 8),
     - BSNk, at the first consent (hop 11).
 
     The register and the consumer never see the BSN
     ([REQ-20](../requirements/pseudonymization.md#req-20),
-    [REQ-23](../requirements/consent.md#req-23)). The BSN in the
-    browser is a demo shortcut.
+    [REQ-23](../requirements/consent.md#req-23)).
 
 - **One activation per citizen.** At every later consent, the portal finds
   PI and PP under its own reference. Then the portal only transforms.
-  A new `SUBJECT_REF_KEY` gives every citizen a new reference. Migration to
-  a new key is not built in demo v0.9.0
-  ([Q-56](../traceability/open-questions.md#q-56)).
+  A new key gives every citizen a new reference. Migration to a new key
+  is open ([Q-56](../traceability/open-questions.md#q-56)).
 - **No consumer identifier in the proof.** The proof carries values that
   only the sources can read. The consumer does not recognize the citizen
   across consents ([F-76](../traceability/findings.md#f-76)). A VP for the
-  consumer itself is not built in demo v0.9.0.
+  consumer is open ([Q-01](../traceability/open-questions.md#q-01)). Until a
+  decision, the consumer gets none.
 - **The proof freezes at consent.** BSNk makes the values only while the
   citizen is present. As a result, the parties, the key versions, and the
   proof form are fixed for the whole validity
   ([F-78](../traceability/findings.md#f-78),
   [The proof freezes at consent](../concepts/consent.md#the-proof-freezes-at-consent)).
-  The portal configuration (`CONSENT_SOURCES`) names the sources. No
-  catalogue supplies them
-  ([REQ-82](../requirements/pseudonymization.md#req-82)).
+  The portal configuration names the sources. Which catalogue supplies
+  them is open ([REQ-82](../requirements/pseudonymization.md#req-82)).
 - **BSNk recognition is open.** Only a recognized party can activate and
   transform ([BSNK-01](../requirements/pseudonymization.md#bsnk-01)).
   It is open whether the consent facility (toestemmingsvoorziening) can be a recognized party. It is
@@ -167,7 +165,7 @@ The consent flow in gbo-demo v0.9.0 has these properties and gaps:
   the purpose as `use_case`. The proof does not hold the purpose
   ([REQ-12](../requirements/consent.md#req-12),
   [Q-69](../traceability/open-questions.md#q-69)).
-- **Some portal duties are not built.** Demo v0.9.0 does not have these
+- **Three portal duties are open.** The design does not cover these
   portal duties:
     - a step in which the citizen states that they saw the information
       ([REQ-107](../requirements/consent.md#req-107)),
@@ -183,4 +181,4 @@ The consent flow in gbo-demo v0.9.0 has these properties and gaps:
 
 - Requirements: [REQ-10](../requirements/consent.md#req-10), [REQ-12](../requirements/consent.md#req-12), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-23](../requirements/consent.md#req-23), [REQ-24](../requirements/consent.md#req-24), [REQ-37](../requirements/consent.md#req-37), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [REQ-107](../requirements/consent.md#req-107), [REQ-111](../requirements/consent.md#req-111), [REQ-117](../requirements/consent.md#req-117), [REQ-119](../requirements/consent.md#req-119), [REQ-122](../requirements/consent.md#req-122), [BSNK-01](../requirements/pseudonymization.md#bsnk-01), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-05](../requirements/pseudonymization.md#bsnk-05), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-11](../requirements/pseudonymization.md#bsnk-11)
 - Findings: [F-75](../traceability/findings.md#f-75) (open), [F-76](../traceability/findings.md#f-76) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-26](../traceability/open-questions.md#q-26) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/open-questions.md#q-44) (partly answered), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-60](../traceability/open-questions.md#q-60) (open), [Q-69](../traceability/open-questions.md#q-69) (open)
+- Open questions: [Q-01](../traceability/open-questions.md#q-01) (partly answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-26](../traceability/open-questions.md#q-26) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/open-questions.md#q-44) (partly answered), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-60](../traceability/open-questions.md#q-60) (open), [Q-69](../traceability/open-questions.md#q-69) (open)

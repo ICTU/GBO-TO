@@ -22,7 +22,7 @@ The following principles constrain the technical design most directly:
 | [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Legal basis before exchange | Before data flows, the PDP judges every request under a regime. The evidence in the request selects the regime ([ADR-0031](decisions/0031-regime-from-evidence.md)). |
 | [P-02](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Minimal data processing | The PDP decides on each field of the GraphQL query ([REQ-17](requirements/authorization.md#req-17)). |
 | [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | BSN-free for private consumers | In DvTP, the consumer holds no citizen identifier. After the allow decision, the source decrypts its own value ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). See [Pseudonymization](concepts/pseudonymization.md). |
-| [P-06](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Support for the EUDI wallet | The PSA treats this principle as a hook outside version 1. The demo still proves EUDI issuance and ASI verification. |
+| [P-06](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Support for the EUDI wallet | The PSA treats this principle as a hook outside version 1. The TO still designs EUDI issuance and ASI verification. |
 | [P-07](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Trust through recognized admission and trust anchors (until September 2026: "trust framework based on PKI") | Every FSC connection uses mTLS with PKI certificates. Admission comes from a register ([REQ-61](requirements/admission.md#req-61)). The legal identity comes from the certificate ([REQ-67](requirements/sources-identity.md#req-67)). See [Identity and trust](concepts/identity-trust.md). |
 | [P-09](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Open standards and vendor independence | The design uses FSC, AuthZEN, OpenID4VCI and OpenID4VP, GraphQL, OPA, LDV, W3C Trace Context, and OAuth 2.0. |
 | [P-10](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/) | Data sovereignty: the bronhouder keeps control | Sources own their schema, service description, decryption keys, and policy. PAP and PDP are at the bronhouder ([ADR-0021](decisions/0021-central-pap-signed-bundles.md)). |
@@ -40,8 +40,8 @@ The following design principles constrain the TO most directly:
 | ID | Principle | Bearing on the TO |
 |---|---|---|
 | [D-01](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Decentral where possible, central where necessary | Each bronhouder has its own PDP and PAP. Each provider issues its own tokens. GBO has central components only where they are necessary: the consent facility (toestemmingsvoorziening) and the admission register. |
-| [D-03](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Use national generic facilities (GDI) unless | GBO reuses FSC, FTV, BSNk PP, DigiD, and PKIoverheid and does not rebuild them. The demo mocks DigiD, BSNk, and MijnOverheid. |
-| [D-07](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Open source unless | All GBO components and the demo are open source (EUPL). |
+| [D-03](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Use national generic facilities (GDI) unless | GBO reuses FSC, FTV, BSNk PP, DigiD, and PKIoverheid and does not rebuild them. |
+| [D-07](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Open source unless | All GBO components are open source (EUPL). |
 | [D-08](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Comply or explain: mandatory open standards | A deviation from a mandated standard is an explicit ADR or risk. |
 | [D-09](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | API-first | All interfaces (koppelvlakken) are specified APIs. See [Context and scope](context.md). |
 | [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/) | Least privilege | Authorization is closed-world: without a rule, there is no access. Only the FSC Inway reaches the source gateway ([REQ-81](requirements/pseudonymization.md#req-81)). |
@@ -52,7 +52,7 @@ The following design principles constrain the TO most directly:
 The [requirements](requirements/index.md) state testable demands on what
 GBO builds and on the interfaces between GBO and other parties. Each
 requirement names its source. The source is a passage in the GO, the PSA,
-or FR-DvTP, or a principle for which a demo finding showed the need. The
+or FR-DvTP, or a principle for which a finding showed the need. The
 arc42 sections explain how the design meets the requirements. The status
 of each requirement is one of these words: draft, ready for review,
 approved, covered, or withdrawn.
@@ -95,8 +95,7 @@ requirements on GBO. Three of them shape the design most:
   ([Q-26](traceability/open-questions.md#q-26),
   [Q-49](traceability/open-questions.md#q-49)).
 - The interfaces are SOAP with PKIoverheid
-  ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). The demo mock
-  offers the same operations as JSON.
+  ([BSNK-11](requirements/pseudonymization.md#bsnk-11)).
 
 How the register finds a returning citizen is an open design choice. The
 working assumption is
@@ -156,8 +155,8 @@ The design builds directly on the following standards:
   ADL (Authorization Decision Log), FSC-Logging (draft), W3C Trace
   Context, and OpenTelemetry.
 
-If the demo deviates from a standard that the PSA names, a risk entry
-records the deviation. For example, the demo uses Rego instead of ODRL as
+If the design deviates from a standard that the PSA names, a risk entry
+records the deviation. For example, the design uses Rego instead of ODRL as
 policy language ([R16](risks.md#r16)).
 
 ## Traceability

@@ -20,23 +20,23 @@ flowchart LR
   burger(["Citizen"])
   subgraph outer["External roles"]
     direction TB
-    qtsp["QTSP<br/><i>reference QTSP</i>"]
-    dip["Discover Interface<br/><i>stub</i>"]
-    reg[("Register of<br/>relying parties<br/><i>stub</i>")]
+    qtsp["QTSP"]
+    dip["Discover Interface"]
+    reg[("Register of<br/>relying parties")]
     wallet["NL Wallet"]
   end
   subgraph asi["ASI provider"]
     direction TB
     as("Authorization server<br/>registration, login, tokens")
     wv("Wallet verifier<br/>nl-wallet")
-    dg["DigiD mock"]
+    dg["DigiD"]
     asip("ASIP<br/>data service brp")
   end
   rel[("Source registry<br/>asi description")]
   subgraph basis["GBO Basis at the source"]
     direction TB
     pdp("PEP + PDP<br/>rule ASI0001")
-    src[("BRP mock")]
+    src[("BRP")]
   end
 
   qtsp -- "① find the data service" --> dip
@@ -54,8 +54,7 @@ flowchart LR
   pdp --> src
 --8<-- "mermaid/classes.mmd"
   class burger,src source
-  class qtsp,dip,reg,dg mock
-  class wallet ext
+  class qtsp,dip,reg,dg,wallet ext
   class as,wv,asip eudi
   class rel store
   class pdp basis
@@ -69,21 +68,21 @@ flowchart LR
   click pdp "../../gbo-basis/authorization/#the-rules" "The rules"
 ```
 
-*Figure 1: The components of the ASI provider and their interfaces. Grey
-dashed: stubs and the reference QTSP. Thick border: click to zoom in.*
+*Figure 1: The components of the ASI provider and their interfaces. Thick
+border: click to zoom in.*
 {: .caption }
 
 Each component has one job:
 
-| Component | Job | In demo v0.9.0 |
-|---|---|---|
-| ASIP | Offers verify and retrieve per data service at `/<ds>/authsrc-api`. Checks the DPoP-bound token first and takes the BSN only from the token ([REQ-87](../../requirements/asi.md#req-87)). Seals every 200 response. | Real |
-| Authorization server | Registers a QTSP, shows the request page, runs the login, and issues a DPoP-bound token of 10 minutes for one data service. | Real. It keeps the registered clients in memory. |
-| Wallet verifier | The nl-wallet verification server. It runs the PID disclosure for the login and asks for the BSN ([REQ-102](../../requirements/asi.md#req-102)). | Real. It also serves the login of the reference QTSP, as a demo shortcut. |
-| DigiD mock | A second means to log in. | Stub. It checks for nine digits and gives only a BSN ([F-88](../../traceability/findings.md#f-88)). |
-| Register of relying parties | Holds the entitlement `QEAA_Provider` of each QTSP. | Stub: a file |
-| Discover Interface | An external role. Tells a QTSP which data service offers an attribute, from the records of the ASIP. | Stub |
-| Reference QTSP | An external role. Discovers, registers, gets a token, verifies, and checks the seal. | Real client behavior. It is not a real QTSP. |
+| Component | Job |
+|---|---|
+| ASIP | Offers verify and retrieve per data service at `/<ds>/authsrc-api`. Checks the DPoP-bound token first and takes the BSN only from the token ([REQ-87](../../requirements/asi.md#req-87)). Seals every 200 response. |
+| Authorization server | Registers a QTSP, shows the request page, runs the login, and issues a DPoP-bound token of 10 minutes for one data service. |
+| Wallet verifier | The nl-wallet verification server. It runs the PID disclosure for the login and asks for the BSN ([REQ-102](../../requirements/asi.md#req-102)). |
+| DigiD | A second means to log in. |
+| Register of relying parties | Holds the entitlement `QEAA_Provider` of each QTSP. |
+| Discover Interface | An external role. Tells a QTSP which data service offers an attribute, from the records of the ASIP. |
+| QTSP | An external role. Discovers, registers, gets a token, verifies, and checks the seal. |
 
 ## Trust boundary
 
@@ -103,7 +102,7 @@ flowchart LR
   subgraph fsc["FSC trust, inside the GBO chain"]
     direction TB
     inw("PEP + PDP<br/>rule ASI0001")
-    src[("BRP mock")]
+    src[("BRP")]
   end
   qtsp -- "software statement" --> as
   as -. "chain to a trust anchor" .-> cert
@@ -112,8 +111,7 @@ flowchart LR
   asip -- "actor is the ASIP peer,<br/>nothing about the QTSP" --> inw
   inw --> src
 --8<-- "mermaid/classes.mmd"
-  class qtsp,ent mock
-  class cert ext
+  class qtsp,ent,cert ext
   class as,asip eudi
   class inw basis
   class src source
@@ -129,8 +127,8 @@ flowchart LR
 
 The QTSP is an OAuth client of the authorization server. It has no FSC
 peer, no OIN and no PKIoverheid certificate. The reference architecture
-placed the interface in front of the FSC chain. The demo showed that this
-placement does not fit a QTSP, so the QTSP trust ends before FSC
+placed the interface in front of the FSC chain. A prototype showed that
+this placement does not fit a QTSP, so the QTSP trust ends before FSC
 ([ADR-0037](../../decisions/0037-asi-oauth-front-door.md)).
 
 The admission of a QTSP has two parts
@@ -175,7 +173,7 @@ sequenceDiagram
     participant PDP as PEP + PDP
   end
   box rgb(221,235,247) Source
-    participant S as BRP mock
+    participant S as BRP
   end
   rect rgb(255,250,245)
   Note over Q,AS: Once per QTSP
@@ -189,7 +187,7 @@ sequenceDiagram
   B->>Q: ask for a statement, with values to check
   Q-->>B: redirect with resource, scope, attributes
   B->>AS: request page, who asks what at which source
-  W->>AS: PID with the BSN (or the DigiD mock)
+  W->>AS: PID with the BSN (or DigiD)
   AS-->>Q: code, through the browser
   Q->>AS: token request with PKCE, client assertion, DPoP
   AS-->>Q: access token for one data service, with the BSN
@@ -218,11 +216,6 @@ attribute identifiers without values, and the sealed answer carries the
 values. If the source holds no value for one attribute, the answer is 404,
 without a partial result ([REQ-101](../../requirements/asi.md#req-101)).
 
-After an accepted result, the reference QTSP issues a test statement to
-the wallet. It uses the issuance server of the
-[PuB-EAA provider](pubeaa.md). The statement has a test marking and is not
-a QEAA.
-
 ## One data service per source
 
 An ASIP that serves several sources offers one data service per source
@@ -236,24 +229,22 @@ flowchart LR
   subgraph asip["ASIP"]
     direction TB
     ds1("Data service brp<br/>/brp/authsrc-api")
-    ds2("Data service of<br/>a second source<br/><i>unit tests only</i>")
+    ds2("Data service of<br/>a second source")
   end
-  s1[("RvIG<br/>BRP mock")]
+  s1[("RvIG<br/>BRP")]
   s2[("Second source")]
   qtsp -- "token 1, audience brp" --> ds1
   qtsp -. "token 2, second login" .-> ds2
   ds1 --> s1
   ds2 -.-> s2
 --8<-- "mermaid/classes.mmd"
-  class qtsp mock
-  class ds1 eudi
-  class ds2,s2 planned
-  class s1 source
+  class qtsp ext
+  class ds1,ds2 eudi
+  class s1,s2 source
   style asip fill:#F4F5F7,stroke:#EA580C
 ```
 
-*Figure 4: One data service and one token per source. Dashed: only in unit
-tests in demo v0.9.0.*
+*Figure 4: One data service and one token per source.*
 {: .caption }
 
 ETSI lets a response name one authentic source. Article 9(4) requires that
@@ -321,9 +312,8 @@ The identifiers and their value schemas are provisional until the EU
 catalog of attributes exists
 ([Q-31](../../traceability/open-questions.md#q-31)). If the `asi` part has
 an error, the reconciler refuses the whole source, with its EUDI issuance.
-In demo v0.9.0, the authorization server takes its list of data services
-from configuration (`AZSP_RESOURCES`). The source descriptions do not feed
-that list ([Q-38](../../traceability/open-questions.md#q-38)).
+The authorization server takes its list of data services from the source
+descriptions ([REQ-64](../../requirements/sources-identity.md#req-64)).
 
 ## Results and the seal
 
@@ -383,20 +373,19 @@ body of every 200 response with a detached JWS in `X-JWS-Signature`
 ([ADR-0041](../../decisions/0041-asi-seal-format.md), proposed). It does
 not seal errors. The QTSP refuses a result without a valid seal. ETSI
 defines no seal format, so the format waits for a decision
-([Q-32](../../traceability/open-questions.md#q-32)). The demo seals with a
-development certificate, and it is open who holds the qualified seal
-certificate in production ([Q-28](../../traceability/open-questions.md#q-28)).
+([Q-32](../../traceability/open-questions.md#q-32)). It is open who holds
+the qualified seal certificate ([Q-28](../../traceability/open-questions.md#q-28)).
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows flow B of pattern A. It differs in four steps:
+The TO follows flow B of pattern A. It differs in four steps:
 
-| Step | Globaal Ontwerp | Demo v0.9.0 |
+| Step | Globaal Ontwerp | TO design |
 |---|---|---|
 | Authorization | The verify and retrieve service uses the authorization facility (autorisatievoorziening) of GBO. | The ASI provider has its own OAuth authorization server, as ETSI clause 6.1.3 describes ([ADR-0037](../../decisions/0037-asi-oauth-front-door.md)). |
-| Approval | The wallet shows the request and asks for consent. | The citizen logs in with the NL Wallet or the DigiD mock. The demo stores no approval ([REQ-90](../../requirements/asi.md#req-90)). |
+| Approval | The wallet shows the request and asks for consent. | The citizen logs in with the NL Wallet or DigiD. The approval is not stored ([REQ-90](../../requirements/asi.md#req-90)). |
 | ISO 15000 | A request over ISO 15000 needs no authorization. | Clause 6.2 is not offered ([REQ-112](../../requirements/asi.md#req-112)). |
-| After an accepted result | The QTSP issues a QEAA. | The reference QTSP issues a test statement that is not qualified. |
+| After an accepted result | The QTSP issues a QEAA. | The QTSP issues the QEAA. GBO supplies the attributes. |
 
 ## Open points
 
@@ -410,7 +399,7 @@ The main open points in the ASI provider are these:
   logs in at the authorization server
   ([F-93](../../traceability/findings.md#f-93),
   [Q-40](../../traceability/open-questions.md#q-40)).
-- The NL PID has no place of birth, and the DigiD mock gives only the BSN
+- The NL PID has no place of birth, and DigiD gives only the BSN
   ([F-94](../../traceability/findings.md#f-94),
   [F-88](../../traceability/findings.md#f-88)).
 - Who decides the seal format for all Dutch ASIPs

@@ -56,7 +56,7 @@ flowchart LR
   click pins "../source-access/#the-pdp-copy-of-the-schema" "Schema copy"
 ```
 
-*Figure 1: The policy set of demo v0.9.0. Thick border: click to zoom in.*
+*Figure 1: The reference policy set. Thick border: click to zoom in.*
 {: .caption }
 
 All policy is Rego in version control, with tests next to the rules. The
@@ -112,26 +112,25 @@ uses it:
 flowchart LR
   a(["Author edits<br/>a .rego file"])
   g[("policies/<br/>with tests")]
-  c["make policy-check<br/>Rego only, unique names,<br/>opa check"]
-  t["make policy-test<br/>opa fmt, opa test"]
-  ci["CI<br/>same checks, generated<br/>files up to date"]
-  d["Distribution<br/>mount or bundle"]
+  c["Check<br/>Rego only, unique names,<br/>opa check"]
+  t["Test<br/>opa fmt, opa test"]
+  d["Distribution<br/>as a bundle"]
   p("PDP compiles<br/>the whole set")
   ok(["Decides,<br/>writes ADL records"])
   stop(["PDP does not start"])
   br(["Every decision fails<br/>no visible fallback"])
-  a --> g --> c --> t --> ci --> d --> p
+  a --> g --> c --> t --> d --> p
   p -- "compiles" --> ok
   c -- "fails" --> stop
   p -- "one bad module" --> br
 --8<-- "mermaid/classes.mmd"
   class a ext
   class g store
-  class c,t,ci ext
+  class c,t ext
   class d,p,ok basis
   class stop,br dvtp
   class d zoom
-  click d "#two-distribution-modes" "Distribution modes"
+  click d "#distribution" "Distribution"
 ```
 
 *Figure 2: From version control to the PDP. Red: failure.*
@@ -139,8 +138,7 @@ flowchart LR
 
 The PDP compiles the policy set as a whole. One bad module does not give a
 deny. It breaks every decision
-([F-52](../../traceability/findings.md#f-52)). The demo had this fault
-several times:
+([F-52](../../traceability/findings.md#f-52)). These faults show this:
 
 - A stale policy declared the same package as an existing rule. Every
   request got HTTP 500.
@@ -151,78 +149,54 @@ several times:
 - At hot reload, the PDP reports a module that does not compile as loaded,
   while the old policy keeps deciding.
 
-`make policy-check` is the local safety net. It refuses non-Rego files and
-duplicate file names, and then it runs `opa check`. Every make target that
-starts the PDP depends on it. `make policy-test` adds `opa fmt --diff` and
-`opa test`. CI repeats these steps. CI also checks that two generated
-files are up to date: the schema pins and the rule list of the developer
-portal.
+The check step refuses non-Rego files and duplicate file names, and then
+it runs `opa check`. The test step adds `opa fmt --diff` and `opa test`.
+Both steps run before distribution
+([RL-05](../../requirements/authorization.md#rl-05)).
 
 The contract policy is in the same set. One broken module therefore also
 stops the admission of new parties. Its package name is fixed
 (`doelbinding.auto_sign_contract`). If someone renames it, every contract
 stays pending without a signal.
 
-## Two distribution modes
+## Distribution
 
-The demo gets the policy set to the PDP in one of two modes:
+The bronhouder delivers its policy set to its PDP as a versioned bundle
+([RL-01](../../requirements/authorization.md#rl-01),
+[ADR-0021](../../decisions/0021-central-pap-signed-bundles.md)):
 
 ```mermaid
 flowchart LR
   git[("policies/<br/>version control")]
-  subgraph mount["Mount mode: default"]
-    direction TB
-    bm["Bind mount<br/>./policies"]
-    pdp1("PDP<br/>hot reload")
-    bm --> pdp1
-  end
-  subgraph bundle["Bundle mode: opt-in"]
-    direction TB
-    seed["seed-openftv-manager.py<br/>deployment identity"]
-    kc["Keycloak<br/>realm gbo"]
-    mgr("OpenFTV Manager<br/>PAP, Cedar on its API")
-    pg[("postgres-ftv<br/>policy + audit trail")]
-    pdp2("PDP<br/>pulls at start")
-    seed -- "short-lived token" --> kc
-    seed -- "write, retire" --> mgr
-    mgr --> pg
-    pdp2 -- "GET /v1/bundle/gbo-pdp" --> mgr
-  end
-  git --> bm
-  git --> seed
+  pub["Publication<br/>deployment identity"]
+  idp["Identity provider"]
+  mgr("OpenFTV Manager<br/>PAP, Cedar on its API")
+  pg[("Policy store<br/>and audit trail")]
+  pdp("PDP<br/>pulls at start")
+  git --> pub
+  pub -- "short-lived token" --> idp
+  pub -- "write, retire" --> mgr
+  mgr --> pg
+  pdp -- "GET /v1/bundle/gbo-pdp" --> mgr
 --8<-- "mermaid/classes.mmd"
-  class git store
-  class bm,seed mock
-  class kc ext
-  class mgr,pdp1,pdp2 basis
-  class pg store
-  class pdp1,mgr zoom
-  style mount fill:#F4F5F7,stroke:#16A34A
-  style bundle fill:#F4F5F7,stroke:#16A34A
-  click pdp1 "../../../runtime/policy-distribution/#mount-mode" "Mount mode"
+  class git,pg store
+  class pub,idp ext
+  class mgr,pdp basis
+  class mgr zoom
   click mgr "../../../runtime/policy-distribution/#bundle-mode" "Bundle mode"
 ```
 
-*Figure 3: The two distribution modes. Version control is the source of
-the content in both.*
+*Figure 3: Distribution as a bundle. Version control is the source of the
+content.*
 {: .caption }
 
-The two modes differ as follows:
-
-| | Mount mode | Bundle mode |
-|---|---|---|
-| How the PDP gets the policy | The image carries `policies/`, and compose bind-mounts `./policies` over it | The PDP pulls bundle `gbo-pdp` from the OpenFTV Manager, because `PDP_BUNDLE_MANAGER` is set |
-| When a change takes effect | At each edit, by hot reload | At the next PDP start. `make manager-seed` restarts the PDP |
-| Started by | Every `make demo*` target | `make demo-manager`, then `make manager-seed` |
-| Version | None | The bundle has an ID and a version |
-
-Bundle mode has these properties:
+The bundle route has these properties:
 
 - The PDP pulls, and nothing pushes. The PDP guards its own management
   endpoints with the decision policy, which denies every request that is
   not a data request. A push therefore gets HTTP 403
   ([F-51](../../traceability/findings.md#f-51)).
-- The seed script retires policy and does not delete it. It gives every
+- Publication retires policy and does not delete it. It gives every
   policy that left version control the tag `gbo-retired`. A delete fails
   upstream on a foreign key to the audit trail.
 - Cedar policies authorize the API of the OpenFTV Manager, apart from the
@@ -231,9 +205,7 @@ Bundle mode has these properties:
 - The Manager seeds its Cedar policies only into an empty store. An
   existing volume does not pick up a changed Cedar file.
 - The realm has the roles `admin`, `author` and `auditor`. Publication
-  uses a non-personal deployment identity with a token of 30 minutes. In
-  demo v0.9.0, no Cedar policy grants `author` an action, so only `admin`
-  writes and publishes.
+  uses a non-personal deployment identity with a token of 30 minutes.
 - The bundle has no signature. Inside one organization, signing is not
   planned. If a
   bronhouder lets another organization build or host its bundles,
@@ -245,29 +217,26 @@ The FSC Manager manages contracts and issues access tokens.
 
 ## Guidelines for bronhouders {#guidelines-for-bronhouders}
 
-GBO gives five guidelines for policy management. Each guideline has a
-status in demo v0.9.0:
+GBO gives five guidelines for policy management:
 
-| Guideline | Demo status |
-|---|---|
-| [RL-01](../../requirements/authorization.md#rl-01) Deliver policy as a versioned bundle. Do not bake it into the PDP | Opt-in only. The default mounts the policies. No signature |
-| [RL-02](../../requirements/authorization.md#rl-02) Authorize the management API with its own policy set. Deny on an empty store | Built for the OpenFTV Manager (Cedar). The PDP itself does not follow it ([F-51](../../traceability/findings.md#f-51)) |
-| [RL-03](../../requirements/authorization.md#rl-03) Separate writing from publishing. Publish with a non-personal, short-lived identity | Deployment identity built. The `author` role grants no action |
-| [RL-04](../../requirements/authorization.md#rl-04) Withdraw policy, and do not delete it. Reconcile with version control | Built: `retire_stale` at every seed |
-| [RL-05](../../requirements/authorization.md#rl-05) Validate a bundle before activation. Fall back visibly to the last valid set | Local check built (`make policy-check`). Visible fallback not built |
+- [RL-01](../../requirements/authorization.md#rl-01): Deliver policy as a versioned bundle. Do not bake it into the PDP.
+- [RL-02](../../requirements/authorization.md#rl-02): Authorize the management API with its own policy set. Deny on an empty store.
+- [RL-03](../../requirements/authorization.md#rl-03): Separate writing from publishing. Publish with a non-personal, short-lived identity.
+- [RL-04](../../requirements/authorization.md#rl-04): Withdraw policy, and do not delete it. Reconcile with version control.
+- [RL-05](../../requirements/authorization.md#rl-05): Validate a bundle before activation. Fall back visibly to the last valid set.
 
 Source metadata has the lifecycle that RL-05 asks for: validation before
 activation, atomic promotion, and rollback
 ([F-59](../../traceability/findings-closed.md#f-59),
 [Source configuration](source-configuration.md)). For policy, this
-lifecycle is a backlog item.
+lifecycle is open ([F-52](../../traceability/findings.md#f-52)).
 
 ## Compared with the Globaal Ontwerp
 
-The demo follows the Globaal Ontwerp in the PEP, PDP and PIP chain with
+The TO follows the Globaal Ontwerp in the PEP, PDP and PIP chain with
 AuthZEN and Rego. It differs in the management of the policy:
 
-| Topic | Globaal Ontwerp | Demo v0.9.0 |
+| Topic | Globaal Ontwerp | TO design |
 |---|---|---|
 | Place of the PAP | A PAP manages the policies and distributes them to the PDPs of the bronhouders | A PAP and a PDP at each bronhouder. No central PAP ([ADR-0021](../../decisions/0021-central-pap-signed-bundles.md)) |
 | Bundles | Signed policy bundles | A bundle with an ID and a version, without a signature. Signing only across an organization boundary |

@@ -31,9 +31,8 @@ Each identifier of the citizen or the consent has its own maker and holder:
 | `consent_id` | The consent record | Consent register (toestemmingsregister) | Consumer: its only handle on "this person" |
 
 PI and PP belong to the portal. VI and VP belong to their recipient. No
-other party can read them. In the demo, every party can read them because
-the mock does not encrypt. For more information, see
-[Demo mock and production BSNk](#demo-mock-and-production-bsnk).
+other party can read them. For more information, see
+[BSNk properties](#bsnk-properties).
 
 ## Where each identifier lives
 
@@ -105,10 +104,9 @@ The portal does these steps:
    proof and does not store them.
 
 For each source, the portal must know the OIN, the key version, and the BSN
-authorization ([REQ-82](../requirements/pseudonymization.md#req-82)). In
-the demo, this is configuration: `CONSENT_SOURCES=<OIN>@<key set version>`.
-If no source is configured, the portal gives no consent. A service
-catalogue that carries these facts is not built.
+authorization ([REQ-82](../requirements/pseudonymization.md#req-82)).
+If no source is known, the portal gives no consent. Which catalogue
+carries these facts is open.
 
 The portal makes all
 values at consent, so the proof freezes. For more information, see
@@ -138,11 +136,10 @@ For the other routes, see
 Route D has these open points:
 
 - Are the register and the portal backend one BSNk participant
-  ([Q-49](../traceability/open-questions.md#q-49))? In the demo, the
-  backend activates and the register stores.
+  ([Q-49](../traceability/open-questions.md#q-49))?
 - A changed HMAC key gives every citizen a different reference. Then the
-  service does not show older consents. Migration is not built
-  ([Q-56](../traceability/open-questions.md#q-56)).
+  service does not show older consents. How existing records migrate is
+  open ([Q-56](../traceability/open-questions.md#q-56)).
 - The protection of the stored PI and PP is open
   ([Q-57](../traceability/open-questions.md#q-57)). Retention is also open
   ([Q-63](../traceability/open-questions.md#q-63)).
@@ -187,16 +184,12 @@ that reaches the gateway
 ([REQ-81](../requirements/pseudonymization.md#req-81),
 [F-79](../traceability/findings.md#f-79)).
 
-In the demo, the gateways publish no port. They are on two networks only:
+The gateways publish no port. Only the source Inways share a zone with
+them. The source services, the decryption component, and the logbooks
+share a second zone. No consumer is in either zone.
 
-- `source-gateways`, shared with the source Inways.
-- `sources`, shared with the source services, the decryption component,
-  and the logbooks.
-
-No consumer is on either network. Outside Docker Compose, this isolation
-needs a Kubernetes NetworkPolicy or an equivalent control. The Helm chart
-in demo v0.9.0 has no NetworkPolicy. A nonce that binds a value to one
-consent, as a second line, is not built. For the zones, see
+A Kubernetes deployment needs a NetworkPolicy or an equivalent. A nonce that binds a
+value to one consent is open. For the zones, see
 [Deployment](../deployment.md).
 
 ## Subject binding
@@ -233,11 +226,10 @@ This has three effects:
 - Recognition: through GBO, the consumer cannot tell that two consents are
   from the same person. This is data minimization, and a design choice.
 
-With its own VP, the consumer has a pseudonym to log under. This option is
-in the design and not built
-([Q-01](../traceability/open-questions.md#q-01)). A source API that answers
-on a pseudonym is also not built. No demo rule accepts
-`consent:pseudonym`.
+With its own VP, the consumer has a pseudonym to log under. Whether the
+consumer gets its own VP is open
+([Q-01](../traceability/open-questions.md#q-01)). Until a decision, the
+consumer gets none. A source API that answers on a pseudonym is open too.
 
 ## Exception: the BSN in the EUDI and ASI routes
 
@@ -245,9 +237,8 @@ The EUDI adapter and the ASIP put the plain BSN from the PID or the token
 into the query variables. As a result, the BSN is in the PDP input and in
 both decision logs: the ADL and the console log.
 The PDP does not call BSNk. This is a known violation of
-[REQ-60](../requirements/logging-audit.md#req-60). The demo accepts it
-until [#368](https://github.com/ICTU/GBO-demo/issues/368) decides between
-masking and "transform first".
+[REQ-60](../requirements/logging-audit.md#req-60). The choice between
+masking and keeping identifiers out of the PDP input is open.
 
 The proposed decision keeps identifiers out of the PDP input and uses
 masking only as a second line
@@ -256,40 +247,26 @@ Earlier, masking in the policy engine had no effect
 ([F-54](../traceability/findings.md#f-54)). LDV records never hold a BSN,
 because the logbook refuses one ([Logging](logging.md)).
 
-## Demo mock and production BSNk
+## BSNk properties {#bsnk-properties}
 
-The demo uses `bsnk-mock`.
-The mock follows the BSNk interface (`/v2/activate`, `/v2/transform`,
-`/v2/bsn-authorisation-list`, and more), but as JSON instead of SOAP. The
-mock enforces these rules:
+BSNk has these properties:
 
-- Only the requester can use the PI.
-- The BSN authorization list applies.
-- A request names at most four parties.
-- The mock reads values per key version.
+| Property | BSNk |
+|---|---|
+| Encryption | Encrypted values, unlinkable between parties |
+| Values | Different at every request |
+| Interface | SOAP with PKIoverheid ([BSNK-11](../requirements/pseudonymization.md#bsnk-11)) |
+| Who can activate | Only a recognized participant ([BSNK-01](../requirements/pseudonymization.md#bsnk-01), [F-75](../traceability/findings.md#f-75), [Q-26](../traceability/open-questions.md#q-26)) |
+| Activation input | The BSN and check data ([BSNK-02](../requirements/pseudonymization.md#bsnk-02)) |
+| Recipient keys | Per recipient through an Access Service or Key Requester ([BSNK-09](../requirements/pseudonymization.md#bsnk-09)) |
+| Key versions | A value belongs to one key version. The source keeps older keys while proofs for them are valid ([BSNK-08](../requirements/pseudonymization.md#bsnk-08), [AV-09](../requirements/admission.md#av-09)) |
+| Decryption component | One per source, each with its own OIN ([BSNK-07](../requirements/pseudonymization.md#bsnk-07)) |
 
-The mock and production BSNk differ in these properties:
-
-| Property | Demo | Production |
-|---|---|---|
-| Encryption | None: any party that holds a PI or VI can read the BSN | Encrypted values, unlinkable between parties |
-| Values | Stable by default. Random with `RANDOMIZE_VALUES=true`, as real BSNk | Different at every request |
-| Interface | JSON over HTTP | SOAP with PKIoverheid ([BSNK-11](../requirements/pseudonymization.md#bsnk-11)) |
-| Who can activate | Not checked: the mock takes the requester from the request | Only a recognized participant ([BSNK-01](../requirements/pseudonymization.md#bsnk-01), [F-75](../traceability/findings.md#f-75), [Q-26](../traceability/open-questions.md#q-26)) |
-| Activation input | The BSN. The mock does not check it against a population register | The BSN and check data ([BSNK-02](../requirements/pseudonymization.md#bsnk-02)) |
-| Recipient keys | Demo keys in the gateway image | Per recipient through an Access Service or Key Requester ([BSNK-09](../requirements/pseudonymization.md#bsnk-09)) |
-| Key versions | The mock accepts any key set version | A value belongs to one key version. The source keeps older keys while proofs for them are valid ([BSNK-08](../requirements/pseudonymization.md#bsnk-08), [AV-09](../requirements/admission.md#av-09)) |
-| Decryption component | One, shared by the three demo sources, which also share one OIN | One per source, each with its own OIN ([BSNK-07](../requirements/pseudonymization.md#bsnk-07)) |
-
-The same image, started with `DECRYPTION_COMPONENT_ONLY=true`, is the
-decryption component of the sources.
-The mock does not encrypt and the sources share one OIN. As a result, the
-demo does not show unlinkability between parties. For the certificates and
-keys per party at onboarding, see
+For the certificates and keys per party at onboarding, see
 [BSNk preconditions](../requirements/pseudonymization.md#onboarding-keys).
 
 ## Traceability
 
 - Requirements: [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-23](../requirements/consent.md#req-23), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-81](../requirements/pseudonymization.md#req-81), [REQ-82](../requirements/pseudonymization.md#req-82), [AV-09](../requirements/admission.md#av-09), [BSNK-01](../requirements/pseudonymization.md#bsnk-01), [BSNK-02](../requirements/pseudonymization.md#bsnk-02), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-05](../requirements/pseudonymization.md#bsnk-05), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-07](../requirements/pseudonymization.md#bsnk-07), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-09](../requirements/pseudonymization.md#bsnk-09), [BSNK-10](../requirements/pseudonymization.md#bsnk-10), [BSNK-11](../requirements/pseudonymization.md#bsnk-11)
-- Findings: [F-30](../traceability/findings-closed.md#f-30) (resolved in demo), [F-54](../traceability/findings.md#f-54) (open), [F-75](../traceability/findings.md#f-75) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open), [F-79](../traceability/findings.md#f-79) (open), [F-98](../traceability/findings.md#f-98) (open)
+- Findings: [F-30](../traceability/findings-closed.md#f-30) (closed), [F-54](../traceability/findings.md#f-54) (open), [F-75](../traceability/findings.md#f-75) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open), [F-79](../traceability/findings.md#f-79) (open), [F-98](../traceability/findings.md#f-98) (open)
 - Open questions: [Q-01](../traceability/open-questions.md#q-01) (partly answered), [Q-26](../traceability/open-questions.md#q-26) (open), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-57](../traceability/open-questions.md#q-57) (open), [Q-63](../traceability/open-questions.md#q-63) (open)
