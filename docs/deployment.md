@@ -248,7 +248,9 @@ consent path only. It is not on the query path.
 - Risks: [R10](risks.md#r10), [R14](risks.md#r14), [R25](risks.md#r25),
   [R32](risks.md#r32)
 - Findings: [F-42](traceability/findings-closed.md#f-42) (closed),
-  [F-79](traceability/findings.md#f-79) (open)
+  [F-79](traceability/findings.md#f-79) (open),
+  [F-107](traceability/findings.md#f-107) (open),
+  [F-108](traceability/findings.md#f-108) (open)
 - Open questions: [Q-08](traceability/open-questions.md#q-08),
   [Q-17](traceability/open-questions.md#q-17),
   [Q-28](traceability/open-questions.md#q-28),
@@ -260,4 +262,7 @@ consent path only. It is not on the query path.
   [Q-50](traceability/open-questions.md#q-50),
   [Q-55](traceability/open-questions.md#q-55),
   [Q-58](traceability/open-questions.md#q-58),
-  [Q-74](traceability/open-questions.md#q-74)
+  [Q-74](traceability/open-questions.md#q-74),
+  [Q-96](traceability/open-questions.md#q-96),
+  [Q-98](traceability/open-questions.md#q-98),
+  [Q-100](traceability/open-questions.md#q-100)

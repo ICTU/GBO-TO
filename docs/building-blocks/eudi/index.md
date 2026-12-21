@@ -351,6 +351,7 @@ The main open points in the EUDI wallet channel are these:
   [F-83](../../traceability/findings.md#f-83) (open),
   [F-86](../../traceability/findings.md#f-86) (open),
   [F-87](../../traceability/findings.md#f-87) (open),
-  [F-93](../../traceability/findings.md#f-93) (open)
+  [F-93](../../traceability/findings.md#f-93) (open),
+  [F-112](../../traceability/findings.md#f-112) (open)
 - Open questions: [Q-18](../../traceability/open-questions.md#q-18) (open),
   [Q-28](../../traceability/open-questions.md#q-28) (open)
