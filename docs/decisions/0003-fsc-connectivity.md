@@ -62,4 +62,4 @@ a suspension takes effect
 ## Traceability
 
 - Requirements: [REQ-46](../requirements/sources-identity.md#req-46)
-- Open questions: [Q-53](../traceability/open-questions.md#q-53)
+- Open questions: [Q-53](../traceability/open-questions.md#q-53), [Q-100](../traceability/open-questions.md#q-100)

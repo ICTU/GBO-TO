@@ -420,7 +420,7 @@ conditions:
 
 ## Open points
 
-Eight points are open:
+Seven points are open:
 
 - The document is not signed. The origin depends on the authenticated
   transport plus the OIN from the certificate set.
@@ -470,12 +470,15 @@ Eight points are open:
   [F-59](../traceability/findings-closed.md#f-59) (closed),
   [F-68](../traceability/findings.md#f-68) (open),
   [F-71](../traceability/findings.md#f-71) (open),
-  [F-74](../traceability/findings.md#f-74) (open)
+  [F-74](../traceability/findings.md#f-74) (open),
+  [F-105](../traceability/findings.md#f-105) (open),
+  [F-109](../traceability/findings.md#f-109) (open)
 - Open questions: [Q-17](../traceability/open-questions.md#q-17) (open),
   [Q-19](../traceability/answered-questions.md#q-19) (answered),
   [Q-31](../traceability/open-questions.md#q-31) (open),
   [Q-38](../traceability/open-questions.md#q-38) (partly answered),
-  [Q-80](../traceability/open-questions.md#q-80) (open)
+  [Q-80](../traceability/open-questions.md#q-80) (open),
+  [Q-99](../traceability/open-questions.md#q-99) (open)
 - Decisions: [ADR-0016](../decisions/0016-source-owned-metadata.md),
   [ADR-0017](../decisions/0017-gbo-simple-v1.md),
   [ADR-0039](../decisions/0039-asi-source-described-attributes.md)
