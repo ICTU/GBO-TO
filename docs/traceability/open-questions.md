@@ -371,21 +371,6 @@ and issued tokens stay valid until they expire, at most 10 minutes.
 
 Forum, options, working assumption and links: [issue #43](https://github.com/ICTU/GBO-TO/issues/43).
 
-### Q-42: When is a consent "retrieved", and how does the register learn that? {#q-42}
-
-- **Status**: open
-
-The functional requirements ask the consent register to record
-whether and when a source first retrieved data under a consent. The
-register cannot see a delivery, so the question is how it learns of one.
-It is also open whether retrieved means a delivery or a use of the
-consent. Each option changes what a source must build, from nothing to
-an extra interface (koppelvlak) to the register. Until a decision, the
-overview shows only Active, Expired, and Revoked
-([REQ-38](../requirements/consent.md#req-38)).
-
-Forum, options, working assumption and links: [issue #44](https://github.com/ICTU/GBO-TO/issues/44).
-
 ### Q-43: For what purpose is a citizen's refusal recorded, and in which form? {#q-43}
 
 - **Status**: partly answered
@@ -942,6 +927,46 @@ server.
 
 Forum, options, working assumption and links: [issue #84](https://github.com/ICTU/GBO-TO/issues/84).
 
+### Q-86: Must a source withhold a delivery under a consent when it cannot register or record it? {#q-86}
+
+- **Status**: open
+
+A source that delivers data under a consent registers the delivery at
+the data usage index and records it in a delivery logbook. A prototype
+withheld the data when one of these steps failed. ADR 0026 decides the
+opposite for log records: a local outbox, and an outage never fails the
+request. The choice trades the availability of the chain against the
+completeness of what the citizen sees. The working assumption is that
+the source withholds the data.
+
+Forum, options, working assumption and links: [issue #132](https://github.com/ICTU/GBO-TO/issues/132).
+
+### Q-87: What counts as a use of a consent? {#q-87}
+
+- **Status**: open
+
+FR-11 and FR-22 ask the register to record when data was first retrieved
+under a consent. How the register learns of a delivery has an answer:
+the data usage index ([ADR-0046](../decisions/0046-data-usage-index.md)). What counts as a use is still open: a
+status lookup, a delivery, or only a delivery with data. The working
+assumption counts every 200 answer of a source to a request with a
+consent token.
+
+Forum, options, working assumption and links: [issue #133](https://github.com/ICTU/GBO-TO/issues/133).
+
+### Q-88: Which person key lets a citizen see every processing about them through the data usage index? {#q-88}
+
+- **Status**: open
+
+The data usage index finds uses by consent. A general overview of what
+happened with the data of a citizen must find registrations by person.
+The index then needs a person key that is the same for every source,
+without a BSN. The known routes are a BSNk pseudonym, an own key service
+as in the TransparantieApp, or no index at all. The working assumption
+is that the index finds uses by consent only.
+
+Forum, options, working assumption and links: [issue #134](https://github.com/ICTU/GBO-TO/issues/134).
+
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
 
 - **Status**: partly answered
@@ -1011,6 +1036,19 @@ decide contract acceptance, so the question is where the policy of the
 bronhouder applies. There is no working assumption.
 
 Forum, options, working assumption and links: [issue #193](https://github.com/ICTU/GBO-TO/issues/193).
+
+### Q-97: Must the PDP of a source check that a read of its delivery logbook belongs to the consent that the citizen opened? {#q-97}
+
+- **Status**: open
+
+The consent register reads each registered trace back from the delivery
+logbook of a source. The PDP of the source checks only the peer of the
+register and a single trace ID. It does not check that the trace belongs
+to the consent that the citizen opened. The choice is between trust in
+the register and a check of trace against consent at each source. The
+working assumption is trust in the register.
+
+Forum, options, working assumption and links: [issue #163](https://github.com/ICTU/GBO-TO/issues/163).
 
 ### Q-98: Which organization operates each GBO facility, under which governance model? {#q-98}
 
