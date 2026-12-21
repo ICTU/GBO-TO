@@ -8,13 +8,11 @@ the authentic source. This exchange follows eIDAS Article 45e and ETSI TS
 The citizen approves each request by logging in at the authorization
 server of the ASIP.
 
-The ASI route in gbo-demo
-[v0.9.0](https://github.com/ICTU/GBO-demo/tree/v0.9.0) has four runs:
+The ASI route has three runs:
 
 1. [Discovery and registration](#discovery-and-registration)
 2. [Authorization and login](#authorization-and-login)
 3. [Verify through the chain](#verify-through-the-chain)
-4. [Test statement to the wallet](#test-statement-to-the-wallet)
 
 For the concepts, see these pages:
 
@@ -24,11 +22,9 @@ For the concepts, see these pages:
 - The trust roles: [ASI trust roles](../concepts/identity-trust.md#asi-trust-roles).
 - The source description: [The `asi` capability](../concepts/source-onboarding.md#the-asi-capability-schema-11).
 
-The demo runs one data service, `brp`, for the authentic source `rvig`
-(BRP mock). Its base URL is `/brp/authsrc-api`
+The examples use one data service, `brp`, for the authentic source `rvig`
+(BRP). Its base URL is `/brp/authsrc-api`
 ([ADR-0038](../decisions/0038-asi-data-service-per-source.md)).
-The QTSP is the reference QTSP of the demo. It is not a real QTSP. The
-route runs only in the local stack (`make demo-asi`).
 
 ## Discovery and registration
 
@@ -41,15 +37,15 @@ authorization server ([REQ-88](../requirements/asi.md#req-88)).
 sequenceDiagram
     autonumber
     box rgb(241,239,232) External roles
-      participant Q as QTSP<br/>(qtsp-reference)
-      participant DIP as Discover Interface<br/>(asi-discovery-stub)
+      participant Q as QTSP
+      participant DIP as Discover Interface
     end
     box rgb(255,237,213) ASI provider
-      participant ASIP as ASIP<br/>(asi-provider)
-      participant AS as Authorization server<br/>(asi-authorization-server)
+      participant ASIP as ASIP
+      participant AS as Authorization server
     end
     box rgb(237,233,254) Register
-      participant REG as Register of relying parties<br/>(stub file)
+      participant REG as Register of relying parties
     end
 
     Q->>DIP: GET /retrieve, queryType dataServices,<br/>attributeIdentifier, conformsTo
@@ -69,20 +65,20 @@ sequenceDiagram
     AS-->>Q: 201: client_id, jwks with the certificate key
     Note over AS,REG: Every hour, for each registered client
     AS->>REG: Look up registryURI again
-    AS->>AS: No QEAA_Provider: deactivate.<br/>Register unreachable: keep active.
+    AS->>AS: No QEAA_Provider: deactivate.<br/>Register unreachable: open (Q-34).
 ```
 
 Each hop of discovery and registration carries the following data:
 
 | # | From → To | Data | Notes |
 |---|---|---|---|
-| 1 to 4 | QTSP → Discover Interface → ASIP | In: an attribute identifier. Out: one record per attribute and data service | No personal data travels. The stub holds no records. It reads them per query from the ASIP and checks them against the ETSI schema. The ASIP lists the attributes of the active source description. If no description is active, the ASIP answers 503. |
+| 1 to 4 | QTSP → Discover Interface → ASIP | In: an attribute identifier. Out: one record per attribute and data service | No personal data travels. How the data services get into the Discover Interface is open ([Q-31](../traceability/open-questions.md#q-31), [Q-67](../traceability/open-questions.md#q-67)). The ASIP lists the attributes of the active source description. If no description is active, the ASIP answers 503. |
 | 5 | QTSP (internal) | The records | A token is for one data service. If no data service provides all attributes, the QTSP stops before the authorization server ([F-89](../traceability/findings.md#f-89)). |
 | 6 to 7 | QTSP → ASIP | The contract (ETSI Annex B OpenAPI) | `servers` must equal the `endpointURI`. `x-oauth-authorization-server` is a GBO extension: ETSI requires the reference but gives no field ([F-91](../traceability/findings.md#f-91), [Q-39](../traceability/open-questions.md#q-39), [E1](../traceability/standards-feedback.md#e1)). |
 | 8 to 10 | QTSP → authorization server | RFC 8414 metadata | The QTSP checks that the metadata URL is the RFC 8414 location for the issuer. |
-| 11 to 12 | QTSP → authorization server | RFC 7591 request with a software statement, sealed with the QTSP certificate (`x5c`, `registryURI`) | No personal data travels. The certificate must chain to a trust anchor and carry an `organizationIdentifier`. In the demo, the certificate comes from the development reader CA. It is not an access certificate per ETSI TS 119 411-8 ([F-85](../traceability/findings.md#f-85)). |
-| 13 to 15 | Authorization server ↔ register | `registryURI`. Out: identifiers, entitlements, legal name | The entry must carry `QEAA_Provider` and the `organizationIdentifier` of the certificate. It is open which identifier links the two ([Q-35](../traceability/open-questions.md#q-35)). The client key is the certificate key. The authorization server keeps clients in memory. |
-| 16 to 17 | Authorization server ↔ register | The same lookup | The re-check runs every `AZSP_ENTITLEMENT_RECHECK_INTERVAL` (1 h) ([REQ-89](../requirements/asi.md#req-89)). If the register is unreachable, the client stays active ([Q-34](../traceability/open-questions.md#q-34)). Tokens already issued stay valid ([Q-41](../traceability/open-questions.md#q-41)). |
+| 11 to 12 | QTSP → authorization server | RFC 7591 request with a software statement, sealed with the QTSP certificate (`x5c`, `registryURI`) | No personal data travels. The certificate must chain to a trust anchor and carry an `organizationIdentifier`. Access certificates per ETSI TS 119 411-8 are open ([F-85](../traceability/findings.md#f-85)). |
+| 13 to 15 | Authorization server ↔ register | `registryURI`. Out: identifiers, entitlements, legal name | The entry must carry `QEAA_Provider` and the `organizationIdentifier` of the certificate. It is open which identifier links the two ([Q-35](../traceability/open-questions.md#q-35)). The client key is the certificate key. |
+| 16 to 17 | Authorization server ↔ register | The same lookup | The re-check runs every hour ([REQ-89](../requirements/asi.md#req-89)). Whether a client stays active while the register is unreachable is open ([Q-34](../traceability/open-questions.md#q-34)). Tokens already issued stay valid ([Q-41](../traceability/open-questions.md#q-41)). |
 
 ## Authorization and login
 
@@ -91,8 +87,7 @@ sends the browser to the authorization server. One request page shows who
 asks what at which source ([REQ-91](../requirements/asi.md#req-91)). The
 citizen approves by logging in, or refuses
 ([REQ-90](../requirements/asi.md#req-90)). The diagram shows three
-alternatives: the cross-device wallet login, the DigiD mock, and a
-refusal.
+alternatives: the cross-device wallet login, DigiD, and a refusal.
 
 ```mermaid
 sequenceDiagram
@@ -111,7 +106,7 @@ sequenceDiagram
       participant W as NL Wallet<br/>(phone)
     end
 
-    C->>Q: Log in at the QTSP: NL Wallet without BSN,<br/>or test data
+    C->>Q: Log in at the QTSP (own means, no BSN)
     C->>Q: POST /start: product and values
     Q-->>C: 302 to /authorize: code, PKCE S256, state,<br/>scope, resource, authorization_details
     C->>AS: GET /authorize
@@ -127,9 +122,9 @@ sequenceDiagram
         C->>AS: GET /authorize/wallet: status DONE
         AS->>V: GET disclosed attributes, API key
         V-->>AS: bsn, family_name, given_name,<br/>birthdate, nationalities
-    else DigiD mock
-        AS-->>C: DigiD mock page
-        C->>AS: POST /authorize/digid: BSN as password
+    else DigiD
+        AS-->>C: DigiD login
+        C->>AS: DigiD result: BSN
     else Refuse
         AS-->>C: 302 to redirect_uri: error access_denied
     end
@@ -143,26 +138,24 @@ Each hop of authorization and login carries the following data:
 
 | # | From → To | Data | Notes |
 |---|---|---|---|
-| 1 | Citizen → QTSP | **name, birth date, nationalities** (no BSN) | The QTSP uses use case `qtsp-login` on the same verifier, with its own reader certificate. This shared verifier is a demo shortcut. The test-data login is a stub. The QTSP keeps the login in memory for 30 minutes. |
+| 1 | Citizen → QTSP | **name, birth date, nationalities** (no BSN) | The QTSP logs the citizen in with its own means. That login is outside GBO. |
 | 2 to 3 | Citizen → QTSP → browser | The product and the values to check (**address**) | The redirect carries PKCE S256, `state`, the operation as `scope`, `resource` = the `endpointURI`, and `authorization_details` with the attribute identifiers ([REQ-103](../requirements/asi.md#req-103), [ADR-0042](../decisions/0042-asi-attribute-token-binding.md)). The values stay at the QTSP. |
 | 4 to 5 | Browser → authorization server | The authorization request. Out: the request page | If `resource` does not name exactly one data service, the answer is `invalid_target` ([REQ-95](../requirements/asi.md#req-95)). The page names the QTSP by its legal name from the register, the operation, the source, and the attributes. The transaction lives 5 minutes and is used once. A cookie binds the transaction to the browser. |
 | 6 | Browser → authorization server | The choice: `wallet`, `digid`, or `deny` | The choice of a means starts the approval. The code comes only after a successful login. |
 | 7 to 9 | Authorization server → verifier → browser | DCQL: `urn:eudi:pid:nl:1` with `bsn`, `family_name`, `given_name`, `birthdate`, `nationalities` | The authorization server keeps the session with the transaction and never takes one from the browser. |
 | 10 to 12 | Wallet ↔ verifier | **PID** with the **BSN** | The reader certificate names the authorization server. It does not name the QTSP. Any phone can scan the QR code ([F-93](../traceability/findings.md#f-93)). The verifier verifies the issuer signature, the trusted issuer, and the wallet binding. The trusted issuers come from a fixed list. They do not come from a trusted list ([REQ-102](../requirements/asi.md#req-102), [Q-36](../traceability/open-questions.md#q-36)). |
 | 13 to 15 | Authorization server ↔ verifier | **BSN**, names, birth date, nationalities | Only a PID of the right type with a BSN identifies the citizen. The NL PID has no place of birth ([F-94](../traceability/findings.md#f-94)). |
-| 16 to 17 | Browser → DigiD mock | **BSN** | The DigiD mock is a stub. It checks only for nine digits and gives only the BSN ([F-88](../traceability/findings.md#f-88)). |
+| 16 to 17 | Browser → DigiD | **BSN** | DigiD gives only the BSN ([F-88](../traceability/findings.md#f-88)). |
 | 18 | Authorization server → browser | `error=access_denied` | No login takes place, and the source gets no request. |
 | 19 to 20 | Browser → QTSP | `code`, `state` | The code is single use and valid for 60 s. Before the QTSP asks for a token, it checks its session and `state`. |
-| 21 | QTSP → authorization server | `POST /token`: code, `code_verifier`, `private_key_jwt` client assertion, DPoP proof | From each pair of mechanisms that ETSI offers, the demo uses one: `private_key_jwt` and DPoP. The demo uses no mTLS and no PAR ([F-84](../traceability/findings.md#f-84), [Q-66](../traceability/open-questions.md#q-66)). |
+| 21 | QTSP → authorization server | `POST /token`: code, `code_verifier`, `private_key_jwt` client assertion, DPoP proof | From each pair of mechanisms that ETSI offers, the [profile](../requirements/asi.md#asi-profile) uses one: `private_key_jwt` and DPoP. mTLS and PAR are open ([F-84](../traceability/findings.md#f-84), [Q-66](../traceability/open-questions.md#q-66)). |
 | 22 | Authorization server → QTSP | RFC 9068 access token, ES256: `aud` = data service, `scope`, `authorization_details`, `cnf.jkt`, opaque `sub`, **BSN** claim, `acr`/`amr`, **PID claims** (wallet only) | The QTSP can read the BSN in the token ([F-86](../traceability/findings.md#f-86), [E7](../traceability/standards-feedback.md#e7)). The token carries the means used ([REQ-86](../requirements/asi.md#req-86)). |
 
 ### Same-device wallet login
 
 If the browser and the wallet are on one phone, a button opens the
 wallet. The wallet returns the browser with a nonce. This flow needs an
-HTTPS issuer, because nl-wallet accepts only an HTTPS return URL. Over
-local HTTP, the button is disabled, and only the QR code works. A run on a
-real phone waits for the simulation environment.
+HTTPS issuer, because nl-wallet accepts only an HTTPS return URL.
 
 ```mermaid
 sequenceDiagram
@@ -218,13 +211,13 @@ sequenceDiagram
       participant AS as Authorization server
     end
     box rgb(220,252,231) GBO Basis
-      participant OW as asip-outway<br/>(peer …1200)
-      participant IW as bd-inway<br/>(PEP, peer …0200)
+      participant OW as Outway<br/>(ASIP)
+      participant IW as BRP Inway<br/>(PEP)
       participant PDP as OpenFTV PDP<br/>(ASI0001)
-      participant GW as Source gateway<br/>(brp-sidecar)
+      participant GW as Source gateway
     end
     box rgb(221,235,247) Source
-      participant SRC as BRP mock<br/>(brp-graphql-server)
+      participant SRC as BRP
     end
 
     Q->>ASIP: POST /brp/authsrc-api/verify: DPoP token,<br/>DPoP proof, traceparent, attributes
@@ -254,14 +247,14 @@ Each hop of the verification carries the following data:
 | 4 | ASIP (internal) | Token, proof. Out: the **BSN** | The ASIP first verifies the token: signature, issuer, `aud`, expiry, DPoP binding and replay, and scope. The BSN comes only from the token. No log line holds the BSN. |
 | 5 | ASIP (internal) | The request | Schema against the contract: 400. Attributes outside `authorization_details`: 401. `mandate`: 501. An attribute the source does not describe: 404. |
 | 6 | ASIP (internal) | The `asi` description from the active release | The ASIP reads the active release every 5 s with the reader role. It derives one query with only the fields of the requested attributes ([REQ-92](../requirements/asi.md#req-92), [ADR-0039](../decisions/0039-asi-source-described-attributes.md)). |
-| 7 | ASIP → asip-outway | `POST /brp/graphql` (grant link `/brp`): `{query, variables: {bsn}}` with the **BSN**, `Fsc-Transaction-Id`, `traceparent` | One FSC transaction per request. The span names the source, the transaction ID and the attribute identifiers, never the BSN or a value ([REQ-55](../requirements/logging-audit.md#req-55)). |
-| 8 | asip-outway → bd-inway | FSC, mTLS, with the body and the **BSN** | The hop uses the contract of the ASIP peer `…1200` for service `brp` on `…0200` ([FSC peers](../deployment.md#fsc-peers)). |
-| 9 to 10 | bd-inway ↔ PDP | AuthZEN: actor `…1200`, service `brp`, the query with the **BSN** | ASI0001 grants the ASIP peer the BRP fields behind the attributes, on `brp` only. It does not check the token or the QTSP ([REQ-97](../requirements/authorization.md#req-97)). The PDP never sees the QTSP or the citizen. The ADL holds the BSN ([REQ-60](../requirements/logging-audit.md#req-60), [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)). |
-| 11 to 12 | bd-inway → gateway → BRP mock | The judged query | If the query has no consent token, the gateway passes it through. The BRP logs its own processing. In demo v0.9.0, the ASIP writes no LDV records. |
-| 13 | BRP mock → ASIP | **fields of the person**, or `null` | The answer goes back through the same FSC chain. |
+| 7 | ASIP → Outway | `POST /brp/graphql` (grant link `/brp`): `{query, variables: {bsn}}` with the **BSN**, `Fsc-Transaction-Id`, `traceparent` | One FSC transaction per request. The span names the source, the transaction ID and the attribute identifiers, never the BSN or a value ([REQ-55](../requirements/logging-audit.md#req-55)). |
+| 8 | Outway → BRP Inway | FSC, mTLS, with the body and the **BSN** | The hop uses the contract of the ASIP for service `brp`. |
+| 9 to 10 | BRP Inway ↔ PDP | AuthZEN: actor the ASIP peer, service `brp`, the query with the **BSN** | ASI0001 grants the ASIP peer the BRP fields behind the attributes, on `brp` only. It does not check the token or the QTSP ([REQ-97](../requirements/authorization.md#req-97)). The PDP never sees the QTSP or the citizen. The BSN is in the PDP input, so the ADL holds it. How to keep it out is open ([REQ-60](../requirements/logging-audit.md#req-60), [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)). |
+| 11 to 12 | BRP Inway → gateway → BRP | The judged query | If the query has no consent token, the gateway passes it through. The BRP logs its own processing. LDV records by the ASIP are open ([REQ-72](../requirements/logging-audit.md#req-72)). |
+| 13 | BRP → ASIP | **fields of the person**, or `null` | The answer goes back through the same FSC chain. |
 | 14 | ASIP (internal) | Fields. Out: a result per attribute | `pointer`, `join`, `const`, and `each` build the attribute from the fields. The result is `Match`, `MatchWithVariation`, `NoMatch`, or `Unknown`. `Unknown` means only that the source holds no value ([REQ-84](../requirements/asi.md#req-84)). Fuzzy matching applies only to strings without a `format` ([REQ-113](../requirements/asi.md#req-113)). |
 | 15 | ASIP → QTSP | results, `provider`, `authenticSource` (legal name from the description), header `X-JWS-Signature` | A verify response holds no source value ([REQ-85](../requirements/asi.md#req-85)). One authentic source per response ([REQ-94](../requirements/asi.md#req-94)). The seal is a detached JWS, ES256, with `x5c`, over the exact body. The ASIP does not seal errors ([REQ-83](../requirements/asi.md#req-83), [ADR-0041](../decisions/0041-asi-seal-format.md)). |
-| 16 | QTSP (internal) | The seal | The chain must lead to `QTSP_SEAL_TRUST_ANCHORS`. If it does not, the QTSP does not accept the result. |
+| 16 | QTSP (internal) | The seal | The chain must lead to a trust anchor of the QTSP. If it does not, the QTSP does not accept the result. |
 
 The retrieve operation runs the same way at `POST /brp/authsrc-api/retrieve`
 with scope `retrieve`. The request names attribute identifiers, without
@@ -269,68 +262,24 @@ values. The sealed 200 carries the values of every requested attribute. If
 the source holds no value for one of them, the answer is 404. Retrieve
 gives no partial result ([REQ-101](../requirements/asi.md#req-101)).
 
-## Test statement to the wallet
-
-After an accepted result, the reference QTSP issues a test statement to
-the wallet of the citizen who logged in at the QTSP. The QTSP uses the central
-issuance server of the EUDI route, with its own use case and its own
-certificates ([EUDI issuance](eudi-issuance.md)).
-
-```mermaid
-sequenceDiagram
-    autonumber
-    box rgb(221,235,247) Citizen
-      actor C as Citizen<br/>(browser)
-    end
-    box rgb(241,239,232) QTSP
-      participant Q as QTSP
-    end
-    box rgb(255,237,213) EUDI
-      participant IS as Issuance server<br/>(nl-wallet)
-    end
-    box rgb(241,239,232) Wallet
-      participant W as NL Wallet<br/>(phone)
-    end
-
-    Q->>Q: Accepted result: pending statement<br/>with the login identity
-    Q-->>C: Result page with a QR code<br/>for use case qtsp-attestation
-    W->>IS: Fetch the request, signed with<br/>the reader certificate of the QTSP
-    W->>IS: PID: family_name, given_name,<br/>birthdate, nationalities, no BSN
-    IS->>Q: Callback over internal HTTPS,<br/>secret path, the shared attributes
-    Q->>Q: Same as the login identity?
-    Q-->>IS: Statement: subject, outcome per attribute,<br/>source, date, test and not qualified
-    IS-->>W: SD-JWT VC over OpenID4VCI, signed<br/>with the issuer certificate of the QTSP
-```
-
-Each hop of the test statement carries the following data:
-
-| # | From → To | Data | Notes |
-|---|---|---|---|
-| 1 to 2 | QTSP → browser | The result and a fixed link per use case | This hop occurs only after `Match`, `MatchWithVariation`, or a retrieved value. The pending statement lives 10 minutes in memory and is used once. A later request of the same citizen replaces it. |
-| 3 to 4 | Wallet → issuance server | **PID** without the BSN | A QTSP is not allowed to process the BSN. |
-| 5 | Issuance server → QTSP | **name, birth date, nationalities** | The QTSP gets no session, only the shared attributes. The callback uses a secret path over CA-pinned HTTPS, without client authentication. |
-| 6 | QTSP (internal) | The identity | The link to the login uses only these personal data. This link is a demo binding and does not check a unique identity ([F-93](../traceability/findings.md#f-93)). |
-| 7 to 8 | QTSP → issuance server → wallet | **statement** | The statement is valid for 30 days, has `attestation_qualification = "EAA"`, and carries a clear test marking. It is not a QEAA. For `MatchWithVariation`, the statement records the value that the QTSP sent. It does not record a source value. |
-
 ## Error paths
 
 The ASI route has the following error paths:
 
 | Trigger | Outcome |
 |---|---|
-| No data service provides all requested attributes | The QTSP stops before the authorization server. Request API: 422. |
+| No data service provides all requested attributes | The QTSP stops before the authorization server. |
 | No active source description | Records, verify, and retrieve answer 503. The contract stays published. |
 | Software statement invalid: signature, chain, expiry, or no `organizationIdentifier` | `invalid_software_statement` |
 | No `QEAA_Provider`, or the identifier is not in the register entry | `unapproved_software_statement` ([REQ-88](../requirements/asi.md#req-88)) |
 | Register unreachable at registration | 503 `temporarily_unavailable` |
 | Entitlement withdrawn in the register | The next re-check deactivates the client: `invalid_client`. Issued tokens stay valid for up to 10 min ([Q-41](../traceability/open-questions.md#q-41)). |
-| Register unreachable at re-check | The client stays active (demo choice, [Q-34](../traceability/open-questions.md#q-34)) |
+| Register unreachable at re-check | Open ([Q-34](../traceability/open-questions.md#q-34)) |
 | Unknown client or `redirect_uri` | Error page, no redirect |
 | `resource` missing or not exactly one data service | `invalid_target` ([REQ-95](../requirements/asi.md#req-95)) |
 | The citizen refuses | `access_denied`, without login |
-| DigiD mock: BSN is not nine digits | The page stays open with an error |
 | Wallet declines or the session expires | Back to the request page. The transaction stays. |
-| Verifier unreachable, also after DONE | 503 page. The transaction stays for the DigiD mock. |
+| Verifier unreachable, also after DONE | 503 page. The transaction stays for DigiD. |
 | Same-device return in another browser or for another session | Refused before the authorization server calls the verifier |
 | Same-device return without the right nonce | Back to the request page with a message |
 | Wrong `code_verifier`, or a code that is used twice, expired, or of another client | `invalid_grant` |
@@ -352,20 +301,14 @@ The ASI route has the following error paths:
 | PDP: a consent token, or no BSN in the root argument | `PID_NOT_PRESENT` |
 | PDP: another service than `brp`, or another BRP field | Rule not bound, or the field falls to the closed world |
 | Seal from an unknown anchor | The QTSP does not accept the result |
-| Test statement: `NoMatch` or `Unknown` | No pending statement |
-| Test statement: another PID, or a statement that is expired or used | Empty document list, nothing issued |
 
-The conformance matrix gives each ETSI requirement ID a status and named
-tests. At v0.9.0, the matrix has 55 passed, 4 stub, 21 not applicable, and
-1 failing. If an ID or a test is missing, a CI job fails.
+## Properties and open points
 
-## Main observations
-
-The ASI route in gbo-demo v0.9.0 has these properties and gaps:
+The ASI route has these properties and open points:
 
 - **The QTSP is outside FSC.** Its admission is a certificate and a
   register entitlement at the authorization server. The source and the PDP
-  see only the ASIP peer `…1200`. The ASIP passes nothing about the QTSP
+  see only the ASIP peer. The ASIP passes nothing about the QTSP
   into the chain ([F-87](../traceability/findings.md#f-87),
   [Trust boundary](../building-blocks/components.md#trust-boundary)).
 - **Two logins, no link.** The citizen logs in at the QTSP and at the
@@ -374,13 +317,14 @@ The ASI route in gbo-demo v0.9.0 has these properties and gaps:
   ([F-93](../traceability/findings.md#f-93),
   [Q-40](../traceability/open-questions.md#q-40),
   [E6](../traceability/standards-feedback.md#e6)).
-- **The BSN travels in two places where it is not needed.** The QTSP can read the BSN
-  in the token ([F-86](../traceability/findings.md#f-86)). The PDP input and
-  the ADL also hold the BSN
+- **The BSN travels in two places where it is not needed.** The QTSP can
+  read the BSN in the token. Protection of the BSN in the token is open
+  ([F-86](../traceability/findings.md#f-86)). The PDP input and the ADL
+  also hold the BSN
   ([REQ-60](../requirements/logging-audit.md#req-60),
   [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)).
 - **Approval is a login, not a consent.** The citizen approves one request.
-  The demo stores no approval, and the citizen cannot revoke one
+  No approval is stored, so the citizen has nothing to revoke
   ([REQ-90](../requirements/asi.md#req-90),
   [Wallet approval is not a legal basis](../concepts/authorization.md#wallet-approval-is-not-a-legal-basis)).
 - **One token per source.** A QTSP that needs attributes of two sources
@@ -388,64 +332,54 @@ The ASI route in gbo-demo v0.9.0 has these properties and gaps:
   ([ADR-0038](../decisions/0038-asi-data-service-per-source.md),
   [F-89](../traceability/findings.md#f-89),
   [E3](../traceability/standards-feedback.md#e3)).
+- **The data services come from the source descriptions.** The
+  authorization server takes its list of data services from the source
+  descriptions ([REQ-64](../requirements/sources-identity.md#req-64),
+  [Q-38](../traceability/open-questions.md#q-38)).
 - **Per-attribute binding is optional.** If the request has no
   `authorization_details`, the token binds only per operation, as in ETSI.
   A configuration option makes the detail required ([ADR-0042](../decisions/0042-asi-attribute-token-binding.md),
   [F-95](../traceability/findings.md#f-95),
   [Q-33](../traceability/open-questions.md#q-33)).
-- **No value with a variation.** `MatchWithVariation` returns no value. The
-  conformance matrix records that row as failing
+- **No value with a variation.** `MatchWithVariation` returns no value.
+  Whether the ASIP must return the stored value on a fuzzy match is open
   ([F-92](../traceability/findings.md#f-92),
   [Q-29](../traceability/open-questions.md#q-29),
   [E2](../traceability/standards-feedback.md#e2)).
 - **The seal format is a GBO choice.** ETSI defines no seal format
   ([Q-32](../traceability/open-questions.md#q-32),
-  [E4](../traceability/standards-feedback.md#e4)). The demo seals with a
-  development certificate.
+  [E4](../traceability/standards-feedback.md#e4)).
 - **Identification data is incomplete.** The NL PID has no place of birth.
-  The DigiD mock gives only the BSN
+  DigiD gives only the BSN
   ([F-88](../traceability/findings.md#f-88),
   [F-94](../traceability/findings.md#f-94),
   [Q-36](../traceability/open-questions.md#q-36)).
-
-## Not built in demo v0.9.0
-
-Demo v0.9.0 does not build these parts of the ASI route:
-
-- A resource list from the source descriptions. The authorization server
-  takes its resource list from `AZSP_RESOURCES`. The rest of the `asi`
-  capability is built ([Q-38](../traceability/open-questions.md#q-38)).
-- A deployment in the simulation environment, and a connection of an
-  external QTSP.
-- Protection of the BSN in the access token
-  ([F-86](../traceability/findings.md#f-86)).
-- A same-device wallet login on a real phone. It is built and tested, and
-  waits for #594.
-- `iss` in the authorization response, RFC 9207
-  ([F-96](../traceability/findings.md#f-96),
-  [E9](../traceability/standards-feedback.md#e9)). The effect of a
+- **Open in the authorization server.** `iss` in the authorization
+  response, RFC 9207 ([F-96](../traceability/findings.md#f-96),
+  [E9](../traceability/standards-feedback.md#e9)), and the effect of a
   withdrawn entitlement on issued tokens
   ([Q-41](../traceability/open-questions.md#q-41),
   [E10](../traceability/standards-feedback.md#e10)).
-- LDV records by the ASIP and the authorization server
+- **LDV records by the ASIP and the authorization server are open**
   ([REQ-72](../requirements/logging-audit.md#req-72)).
-- Clause 6.2 (ISO 15000) and deferred answers
+- **Clause 6.2 is open.** Clause 6.2 (ISO 15000) and deferred answers
   ([REQ-112](../requirements/asi.md#req-112),
-  [Q-64](../traceability/open-questions.md#q-64)). Requests on behalf of
-  another person ([Q-65](../traceability/open-questions.md#q-65)).
-- A production register, access certificates per ETSI TS 119 411-8, real
-  DigiD, and a qualified seal certificate
-  ([F-80](../traceability/findings.md#f-80),
+  [Q-64](../traceability/open-questions.md#q-64)), and requests on behalf
+  of another person ([Q-65](../traceability/open-questions.md#q-65)).
+- **The trust infrastructure is open.** A register of relying parties,
+  access certificates per ETSI TS 119 411-8, and a qualified seal
+  certificate ([F-80](../traceability/findings.md#f-80),
   [F-85](../traceability/findings.md#f-85),
   [Q-28](../traceability/open-questions.md#q-28),
   [Q-37](../traceability/open-questions.md#q-37)).
-- Registration of the data services in the Discover Interface
+- **Registration in the Discover Interface is open**
   ([Q-31](../traceability/open-questions.md#q-31),
   [Q-67](../traceability/open-questions.md#q-67)).
 
 ## Traceability
 
 - Requirements: [REQ-55](../requirements/logging-audit.md#req-55),
+  [REQ-64](../requirements/sources-identity.md#req-64),
   [REQ-60](../requirements/logging-audit.md#req-60),
   [REQ-72](../requirements/logging-audit.md#req-72),
   [REQ-83](../requirements/asi.md#req-83),

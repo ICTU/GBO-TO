@@ -1,9 +1,9 @@
-# Design-level scenarios
+# Outline scenarios
 
-The scenarios on this page have no implementation in gbo-demo v0.9.0.
-Each section gives the intended sequence, the behavior of v0.9.0 for such
-a request, and the open points. The first two scenarios go through the
-same chain as every built data-plane scenario, in this order:
+The scenarios on this page are outlines. Each section gives the intended
+sequence, the behavior of the current design for such a request, and the
+open points. The first two scenarios go through the same chain as every
+other data-plane scenario, in this order:
 
 1. the Outway,
 2. the Inway of the source, as PEP,
@@ -27,8 +27,8 @@ can process the BSN. The design makes two decisions:
 - The PDP evaluates the legal basis locally from policy data, with no
   PIP call ([ADR-0004](../decisions/0004-federated-authorization.md)).
 
-Demo v0.9.0 has no rule set, no evidence format, and no legal-basis data.
-This gap is risk R3 in [Risks and technical debt](../risks.md).
+A rule set, an evidence format, and legal-basis data are open. This gap is
+risk [R3](../risks.md#r3).
 
 ```mermaid
 sequenceDiagram
@@ -67,18 +67,19 @@ Each hop of the Gov-to-Gov request carries the following data:
 |---|---|---|---|
 | 1 | Consumer → Outway | Query and variables, the BSN as subject, the legal-basis evidence | The form of the evidence is open. ADR-0031 rules out declarations, such as a header, a grant property, or a default |
 | 2 to 3 | Outway ↔ provider Manager | FSC token | The contract first passes [contract admission](admission.md#contract-admission) |
-| 4 to 7 | Inway → PDP → Inway | PDP input with the BSN | The BSN is in the PDP input and in the decision logs, as in the EUDI and ASI routes of demo v0.9.0 ([REQ-60](../requirements/logging-audit.md#req-60), [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)) |
+| 4 to 7 | Inway → PDP → Inway | PDP input with the BSN | The BSN is in the PDP input and in the decision logs, as in the EUDI and ASI routes ([REQ-60](../requirements/logging-audit.md#req-60), [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md)) |
 | 8 to 10 | Inway → gateway → source | Query with the BSN, then the requested fields | The gateway passes a request without a consent token through ([ADR-0033](../decisions/0033-gateway-decrypts-after-allow.md)). Each controller logs its own processing ([ADR-0026](../decisions/0026-ldv-integration.md)) |
 
-### What v0.9.0 does
+### Behavior without a rule set
 
-Demo v0.9.0 handles a Gov-to-Gov request as follows:
+Without a Gov-to-Gov rule set, the chain handles a Gov-to-Gov request as
+follows:
 
-| Request | Result | Evidence |
-|---|---|---|
-| Government peer without an admission for the source | Contract refused: `PARTY_NOT_IN_REGISTRY` or `SOURCE_NOT_ALLOWED` | [Admission](admission.md#contract-admission) |
-| Admitted peer, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) | |
-| Service without a rule for the field | denied: `NO_APPLICABLE_RULE` | |
+| Request | Result |
+|---|---|
+| Government peer without an admission for the source | Contract refused: `PARTY_NOT_IN_REGISTRY` or `SOURCE_NOT_ALLOWED` ([Admission](admission.md#contract-admission)) |
+| Admitted peer, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) |
+| Service without a rule for the field | denied: `NO_APPLICABLE_RULE` |
 
 The chain fails closed. Until a rule set with its own evidence exists, a
 government consumer gets no data.
@@ -158,13 +159,10 @@ Each hop of the OOTS request carries the following data:
 | 5 to 10 | Adapter → source | GraphQL query and FSC token, then source data | The same chain as every FSC consumer. The adapter translates the protocol. The decision stays with the PDP of the source ([REQ-44](../requirements/authorization.md#req-44), [REQ-46](../requirements/sources-identity.md#req-46)) |
 | 11 to 13 | Adapter → requester | OOTS-EDM evidence | The mapping version must be traceable, as for issuance ([REQ-124](../requirements/eudi-issuance.md#req-124)) |
 
-### What v0.9.0 does
+### Behavior without an OOTS rule
 
-The demo does not touch OOTS. It has no adapter, no access point, and no
-rule for OOTS. If an adapter peer sends a request without a consent token, the request
-enters the PID regime and fails the actor check, as in
-[Gov-to-Gov](#gov-to-gov). The gap is risk R2 in
-[Risks and technical debt](../risks.md).
+Without an OOTS rule, an adapter request without a consent token enters
+the PID regime. It fails the actor check, as in [Gov-to-Gov](#gov-to-gov). The gap is risk [R2](../risks.md#r2).
 
 ### Open points
 
@@ -229,18 +227,6 @@ Each hop of the presentation carries the following data:
 | 5 | Relying party → trust list | Trust anchor of the PuB-EAA issuer | It is open which list applies: a List of Trusted Entities or the trusted lists ([Q-30](../traceability/open-questions.md#q-30)) |
 | 7 to 8 | Relying party → issuance facility | Status list per attestation type, Type Metadata | Static publications. The relying party fetches the whole list, so the issuer does not learn which attestation the relying party checks. No PDP, no FSC, and no source take part |
 
-### What v0.9.0 does
-
-For this scenario, demo v0.9.0 has these limits:
-
-- The demo has no relying party for GBO attestations. The ASI wallet
-  verifier asks only for the PID.
-- Trust uses the development CA chain. The test wallet and the demo
-  verifiers trust the development issuer CA.
-- Every attestation is valid for 365 days. A status list exists per type,
-  but revocation on instruction of the bronhouder is not built
-  ([REQ-77](../requirements/eudi-issuance.md#req-77)).
-
 ### Open points
 
 The relying-party scenario has these open points:
@@ -256,7 +242,9 @@ The relying-party scenario has these open points:
 - Freshness. The attestation shows the source data at issuance. GBO only
   reads the source on request. If the data change, GBO gets no signal.
   Long-lived attestations need a change feed and revocation
-  ([F-82](../traceability/findings.md#f-82)).
+  ([F-82](../traceability/findings.md#f-82)). Validity and revocation per
+  type, set by the bronhouder, are open
+  ([REQ-77](../requirements/eudi-issuance.md#req-77)).
 
 ## Traceability
 

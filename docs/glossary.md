@@ -37,12 +37,12 @@ These terms follow the [building block view](building-blocks/index.md):
 | ASI | — | Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e). | — |
 | ASI provider | ASI-provider | The GBO block of the EUDI wallet channel that offers the ASI. It consists of the ASIP and the ASI authorization server ([ASI provider](building-blocks/eudi/asi.md)). | — |
 | OOTS adapter | OOTS-adapter | The GBO block of the OOTS channel that answers EU evidence requests. Design only ([OOTS channel](building-blocks/oots.md)). | — |
-| Source gateway | — | The component in front of a source API (code name `bron-sidecar`). After the allow decision, it decrypts the value for its own OIN ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). | sidecar |
+| Source gateway | — | The component in front of a source API. After the allow decision, it decrypts the value for its own OIN ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). | sidecar |
 | Decryption component | — | The component of a source that reads the VI or VP for that source with its own keys. The source gateway calls it after the allow decision. | — |
 | Admission register | toelatingsregister | The register of admitted participants and integrator mandates. The PDP pulls it as a PIP (code name `dvtp-onboarding-register`). | onboarding register |
 | Source registry | — | The store of source descriptions: candidates, immutable releases, and the active release. | — |
 | Source metadata | — | The description that a source publishes of its own services, at `/.well-known/gbo` ([Source configuration](building-blocks/gbo-basis/source-configuration.md)). | — |
-| EUDI adapter | — | The component between the issuance server and the FSC chain. In the demo, its FSC peer is called "EDI issuer" (`edi-…`). | — |
+| EUDI adapter | — | The component between the issuance server and the FSC chain. | — |
 | Wallet verifier | — | The nl-wallet verification server that the ASI authorization server uses for a login with the NL Wallet. | — |
 | Integrator | integrator | A software party that calls a source on behalf of a consumer, under an FSC delegated grant and a registered mandate ([ADR-0034](decisions/0034-integrator-delegation.md)). | — |
 
@@ -106,7 +106,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | AZSP | The ASI authorization server. It registers QTSPs, lets the citizen approve by logging in, and issues DPoP-bound access tokens. |
 | BSN | Burgerservicenummer. The citizen identification number, restricted to authorized parties. |
 | BSNk PP | BSN-koppelregister polymorphic pseudonymization. The Logius facility that turns a BSN into encrypted values per recipient. GBO uses it only at consent time ([ADR-0005](decisions/0005-bsnk-pp.md)). |
-| DIP | Discover Interface Provider. The party that publishes the data service records of ASIPs. The demo has a stub. |
+| DIP | Discover Interface Provider. The party that publishes the data service records of ASIPs. |
 | DPoP | Demonstrating Proof of Possession (RFC 9449). It binds an access token to a key of the client. |
 | DvTP | Delen van gegevens via Toestemming met Private dienstverleners. The consent-based channel. |
 | EUDI wallet | European Digital Identity wallet (eIDAS2). |
@@ -139,9 +139,9 @@ These terms follow the [building block view](building-blocks/index.md):
 |---|---|
 | BSNk precondition (BSNK-NN) | A fact about BSNk PP that the design must respect. It is not a requirement on GBO ([BSNk preconditions](requirements/pseudonymization.md#bsnk-preconditions)). |
 | Connection condition (AV-NN) | A demand on a party that connects to GBO, not on GBO. The TO holds candidates for the management organization ([connection conditions](requirements/admission.md#connection-conditions)). |
-| Finding (F-NN) | An observation from building the demo: a design gap, an exposed design choice, an implicit requirement, or an erratum ([findings](traceability/findings.md)). |
+| Finding (F-NN) | An observation from building a prototype: a design gap, an exposed design choice, an implicit requirement, or an erratum ([findings](traceability/findings.md)). |
 | Guideline (RL-NN) | A recommendation to bronhouders, for example on policy management. Not a demand on GBO ([policy management](requirements/authorization.md#policy-management)). |
-| Open question (Q-NN) | A question that the demo cannot answer, with the forum that must answer it and the working assumption until then ([open questions](traceability/open-questions.md)). |
+| Open question (Q-NN) | A question that the design cannot settle on its own, with the forum that must answer it and the working assumption until then ([open questions](traceability/open-questions.md)). |
 | Quality scenario (QS-NN) | A testable scenario for a quality goal ([quality requirements](quality.md)). |
 | Requirement (REQ-NN) | A testable demand on what GBO builds or on its interfaces ([requirements](requirements/index.md)). |
 

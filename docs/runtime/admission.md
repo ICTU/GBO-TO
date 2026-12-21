@@ -27,8 +27,8 @@ A consumer, an integrator, or a GBO component (the issuance facility, the
 ASIP, the PDP itself) wants to connect to an FSC service of a bronhouder. The party creates a contract proposal in its own FSC Manager. The
 FSC Manager of the provider does not sign on a flag. It sends every proposal
 to the OpenFTV PDP as an AuthZEN evaluation and signs only on allow.
-The FSC Managers of the BRP peer and the consent register (toestemmingsregister) peer use the
-same policy.
+The FSC Manager of every provider uses the same policy, and this includes
+the consent register (toestemmingsregister).
 
 ```mermaid
 sequenceDiagram
@@ -37,7 +37,7 @@ sequenceDiagram
       actor ADM as Register administrator
     end
     box rgb(237,233,254) Admission register
-      participant REG as Admission register<br/>(dvtp-onboarding-register)
+      participant REG as Admission register
     end
     box rgb(220,252,231) GBO Basis
       participant PDP as OpenFTV PDP<br/>(autosign.rego)
@@ -45,7 +45,7 @@ sequenceDiagram
       participant PM as FSC Manager<br/>of the provider
     end
     box rgb(237,233,254) Records
-      participant ADL as ADL<br/>(postgres-ftv)
+      participant ADL as ADL
     end
 
     ADM->>REG: Admit party: Peer ID, name, active, admitted sources
@@ -74,11 +74,11 @@ Each hop of contract admission carries the following data:
 
 | # | From → to | Interface | Data | Notes |
 |---|---|---|---|---|
-| 1 | Administrator → register | Register UI (`localhost:9415`), CSRF-protected forms | FSC Peer ID (20 characters), display name, `active`, Peer IDs of the admitted bronhouders | The register has no accounts. Anyone who reaches the UI locally is administrator. Integrations (`acts_for`) and technical participants are part of the deployment configuration. The UI does not manage them |
-| 2 to 3 | PDP → register | `GET /internal/openftv/participants`, interval 5 s, timeout 2 s | `data.entities.dvtp_participant`, keyed by Peer ID: `name`, `active`, `allowed_source_peer_ids`, `acts_for` | The pull uses a network that only the register and the PDP share. Every entry carries `acts_for`. If the party acts for nobody, `acts_for` is empty. As a result, a withdrawn mandate replaces the old entity |
+| 1 | Administrator → register | Register management interface | FSC Peer ID (20 characters), display name, `active`, Peer IDs of the admitted bronhouders | The register also holds the mandates of integrators (`acts_for`) ([ADR-0034](../decisions/0034-integrator-delegation.md)). Who can change the register, and how it records changes, is open ([REQ-123](../requirements/admission.md#req-123), [Q-74](../traceability/open-questions.md#q-74)) |
+| 2 to 3 | PDP → register | `GET /internal/openftv/participants`, every 5 s | `data.entities.dvtp_participant`, keyed by Peer ID: `name`, `active`, `allowed_source_peer_ids`, `acts_for` | The pull uses a network that only the register and the PDP share. Every entry carries `acts_for`. If the party acts for nobody, `acts_for` is empty. As a result, a withdrawn mandate replaces the old entity |
 | 4 | Consumer → own FSC Manager | `POST /v1/contracts`, internal API, mTLS | Contract content: grant (type and service), validity, the peers | FSC grants carry no properties ([ADR-0031](../decisions/0031-regime-from-evidence.md)) |
-| 5 | Consumer Manager → provider Manager | FSC Manager interface, mTLS with the organization certificate (demo CA) | Signed contract proposal | The contract hash identifies the proposal. A new submission is a new proposal with a new hash |
-| 6 | Provider Manager → PDP | AuthZEN, `https://openftv-pdp:8443/authzen/v1`, the Manager pins the PDP CA | `subject` (`self_peer_id`, `peer_ids`), `action` `autosign_contract`, `resource` (contract hash, `grant_types`), `context.doelbinding` = `auto_sign_contract` | The input has no service name and no delegation direction. The PDP judges who connects. It does not judge to which service ([F-56](../traceability/findings-closed.md#f-56)) |
+| 5 | Consumer Manager → provider Manager | FSC Manager interface, mTLS with the organization certificate | Signed contract proposal | The contract hash identifies the proposal. A new submission is a new proposal with a new hash |
+| 6 | Provider Manager → PDP | AuthZEN evaluation, the Manager pins the PDP CA | `subject` (`self_peer_id`, `peer_ids`), `action` `autosign_contract`, `resource` (contract hash, `grant_types`), `context.doelbinding` = `auto_sign_contract` | The input has no service name and no delegation direction. The PDP judges who connects. It does not judge to which service ([F-56](../traceability/findings-closed.md#f-56)) |
 | 7 to 8 | PDP | Package `doelbinding.auto_sign_contract`, separate from the request policy ([REQ-62](../requirements/admission.md#req-62)) | Decision record in the ADL, next to the request decisions | The purpose limitation (doelbinding) selects the package. A renamed package resolves to nothing |
 | 9 to 11 | PDP → provider Manager → consumer Manager | AuthZEN response, then FSC signature | Allow: `FSC_AUTOSIGN_ADMITTED_PARTY`, counterparties, source Peer ID. Deny: first failing code, counterparties, grant types | The response holds only Peer IDs and no personal data |
 
@@ -107,8 +107,8 @@ refuses the whole contract.
 A refusal leaves the proposal at *proposed*. The party can correct its
 admission and submit again. The new submission gets a new assessment
 ([REQ-63](../requirements/admission.md#req-63)). This behavior is product
-behavior of the FSC Manager. No automated test covers it. If a setup
-configures an automatic refusal, the setup breaks the requirement.
+behavior of the FSC Manager. If a setup configures an automatic refusal,
+the setup breaks the requirement.
 
 ### Delegated grant (integrator) {#delegated-grant}
 
@@ -140,7 +140,7 @@ Each hop of the delegated grant carries the following data:
 
 | # | Data | Notes |
 |---|---|---|
-| 1 to 2 | Delegated grant with the Peer IDs of the integrator, the represented party, and the provider | The FSC Manager of the represented party has no autosign. In the demo, the seed script accepts on its behalf. The script does what the operator does in the Controller UI |
+| 1 to 2 | Delegated grant with the Peer IDs of the integrator, the represented party, and the provider | The FSC Manager of the represented party has no autosign. Its operator accepts the proposal |
 | 4 to 6 | `peer_ids` with the two counterparties, `grant_types` `[3]` | The integrator must be admitted in its own right. A mandate does not replace the admission of either party |
 
 The contract check admits the pair of counterparties. It does not check
@@ -178,8 +178,7 @@ different meaning:
 | `dvtp_participant` is `{}` | The register is available and admits nobody | `PARTY_NOT_IN_REGISTRY` |
 
 Both states lead to a refusal. The two codes tell the operator whether
-the pull or the admission needs a repair. The readiness script of the demo waits for the first
-successful pull before it seeds contracts.
+the pull or the admission needs a repair.
 
 The OpenFTV pull adds and replaces entities. If an entity disappears
 from a later response, the pull does not remove it. For this reason, the
@@ -187,9 +186,9 @@ register deactivates a participant and never deletes it. A deleted
 record leaves the old admission in the PDP
 ([REQ-61](../requirements/admission.md#req-61)).
 
-### Main observations
+### Properties and open points
 
-Contract admission in gbo-demo v0.9.0 has these properties and gaps:
+Contract admission has these properties and open points:
 
 - **Admission is register data**
   ([F-55](../traceability/findings-closed.md#f-55)). No policy rule holds the
@@ -208,8 +207,9 @@ Contract admission in gbo-demo v0.9.0 has these properties and gaps:
   also with a valid consent
   ([REQ-110](../requirements/admission.md#req-110),
   [Q-53](../traceability/open-questions.md#q-53)).
-- **Changes are not traceable.** The register has no accounts and no
-  change log ([REQ-123](../requirements/admission.md#req-123)). The task
+- **Traceable register changes are open.** REQ-123 asks for a record of
+  who changed which admission
+  ([REQ-123](../requirements/admission.md#req-123)). The task
   to run the register is assigned to the management organization
   ([Q-22](../traceability/answered-questions.md#q-22)). It is open who builds
   the facility ([Q-74](../traceability/open-questions.md#q-74)).
@@ -251,7 +251,7 @@ sequenceDiagram
       participant SRC as Source<br/>(Inway, PDP, /.well-known/gbo)
     end
     box rgb(237,233,254) Source Registry
-      participant SR as Source Registry<br/>(PostgreSQL)
+      participant SR as Source Registry
     end
     box rgb(255,237,213) EUDI channel
       participant AD as EUDI adapter
@@ -271,14 +271,14 @@ sequenceDiagram
         Note over SRC: PDP rule SOURCE_METADATA_FSC
         SRC-->>REC: 200 document + ETag, or 304
     else Transport file
-        REC->>REC: Read the document from --metadata-dir
+        REC->>REC: Read the document from a file
     end
     REC->>REC: Validate, and bind to the data contract
     REC->>SR: Write candidate, state rollout_required
-    alt Demo: --auto-promote
+    alt Explicit promotion (default)
+        OP->>SR: Promote: immutable release + active_release_id
+    else Automatic promotion (off by default)
         REC->>SR: Promote: immutable release + active_release_id
-    else Production: explicit promotion
-        OP->>SR: Promote, or activate-source-release --release-id
     end
     loop Every 5 s
         AD->>SR: Read the active release (reader role)
@@ -287,7 +287,7 @@ sequenceDiagram
     loop Every 5 s
         ASIP->>SR: Read the active release (reader role)
     end
-    OP->>ISS: make eudi-config: write issuance_server.toml, restart
+    OP->>ISS: Write the configuration, controlled restart
 ```
 
 ### Data per hop
@@ -297,15 +297,15 @@ Each hop of source activation carries the following data:
 | # | From → to | Interface | Data | Notes |
 |---|---|---|---|---|
 | 1 | Operator → reconciler | One file per source in `sources/configured/` | `source_id` (file name), transport per leg, metadata locator, `provider_peer_id` | The file holds no OIN and no organization name. Those values come from the certificate |
-| 2 to 4 | Operator → store → reconciler | Public certificate store (`--certificate-store=public-filesystem`) | Issuer, reader and status-list leaf certificates of the source | The reconciler gets only public leaves. Only the issuance init container gets the private keys ([REQ-58](../requirements/eudi-issuance.md#req-58)) |
+| 2 to 4 | Operator → store → reconciler | Public certificate store | Issuer, reader and status-list leaf certificates of the source | The reconciler gets only public leaves. Only the issuance server gets the private keys ([REQ-58](../requirements/eudi-issuance.md#req-58)) |
 | 5 to 6 | Reconciler → FSC Manager | Internal Manager API, mTLS | Contract snapshot: per provider Peer ID and service, the grant hash | A contract without a source file activates nothing |
 | 7 to 9 | Reconciler → Outway → source | `GET /.well-known/gbo` with `Fsc-Grant-Hash` and `If-None-Match` | Source metadata document (`gbo-source-metadata-v1`, version 1.0 or 1.1), `ETag` | The PDP of the source allows only known peers, on the metadata services, on exactly this path. The document is public and holds no citizen data. A `304` extends only the freshness |
 | 10 | Reconciler | Validation | Schema, `source_oin` against the certificate, version, validity window, one read operation, mapping, offers, claims, the `asi` capability | The data service that the document names must have a valid data contract |
 | 11 | Reconciler → registry | Writer role | Candidate per source, with state | The registry refuses private key material |
-| 12 | Reconciler or operator → registry | One database transaction | Release (identified by the SHA-256 of its content) and the singleton `active_release_id` | A release never changes. Automatic promotion is off by default. Compose turns it on |
+| 12 | Reconciler or operator → registry | One database transaction | Release (identified by the SHA-256 of its content) and the singleton `active_release_id` | A release never changes. Automatic promotion is off by default |
 | 13 to 14 | Adapter → registry | Reader role, every 5 s | Source snapshots, Type Metadata, offer catalog | The adapter loads the full material only when the release ID changes |
-| 15 | ASIP → registry | Reader role, `ASIP_SOURCE_REGISTRY_REFRESH` = 5 s | Per data service: query, attribute mapping, legal name of the authentic source, discovery records | |
-| 16 | Operator → issuance server | Init container writes `issuance_server.toml` | Offers, disclosure, certificates, trust anchors | The issuance server reads its configuration only at start, so a new release needs a controlled restart |
+| 15 | ASIP → registry | Reader role, every 5 s | Per data service: query, attribute mapping, legal name of the authentic source, discovery records | |
+| 16 | Operator → issuance server | Configuration of the issuance server | Offers, disclosure, certificates, trust anchors | The issuance server reads its configuration only at start, so a new release needs a controlled restart |
 
 For the document structure, the transports, and the release readers, see
 [Source onboarding](../concepts/source-onboarding.md#lifecycle).
@@ -333,21 +333,20 @@ Source activation handles each failure as follows:
 | Lower version, or the same version with other content | Not activated |
 | Registry write fails | `blocked`: `ACTIVATION_FAILED` |
 | Promotion fails | The previous release stays active |
-| One configured source without a valid version | No new release for any source. The active release stays (deviation) |
 | Operator rolls back to a stored release | The stored release becomes active. Automatic promotion keeps the rollback until new content arrives |
 | Rollback to a release the adapter cannot load | Refused. The pointer does not change |
-| Active version of a source past grace | Issuance for that source answers HTTP 503. The offer list `/eudi-offers.json` answers 503 for all sources (deviation, #606) |
+| Active version of a source past grace | Issuance for that source answers HTTP 503 |
 | Adapter refresh fails | The previous complete snapshot stays in use |
 | ASIP reads the release | The ASIP reads per data service from the active release |
 
-### Main observations
+### Properties and open points
 
-Source activation in gbo-demo v0.9.0 has these properties and gaps:
+Source activation has these properties and open points:
 
 - **A valid contract is not activation**
   ([F-58](../traceability/findings-closed.md#f-58)). The source file is the
   management action. Transport and mandate are two decisions with two
-  owners. Two parts are not built: the rule for who can take the action,
+  owners. Two parts are open: the rule for who can take the action,
   and the way GBO records the admission decision. These parts are PSA
   B-09 in the
   [decision register](https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister)
@@ -357,7 +356,7 @@ Source activation in gbo-demo v0.9.0 has these properties and gaps:
   the description. Its origin is the authenticated FSC transport plus the
   OIN from the certificate. The document itself has no signature. The
   `file` transport is a visible, temporary exception for a source without
-  an endpoint. The demo does not record the agreement of the bronhouder
+  an endpoint. Recording the agreement of the bronhouder is open
   ([F-71](../traceability/findings.md#f-71),
   [AV-08](../requirements/admission.md#av-08)).
 - **Releases have a full lifecycle**
@@ -365,9 +364,6 @@ Source activation in gbo-demo v0.9.0 has these properties and gaps:
   validation before activation, bounded staleness, atomic promotion, and
   rollback. Policy bundles do not have this lifecycle. For a comparison,
   see [Policy distribution](policy-distribution.md).
-- **Isolation is incomplete.** One failing source freezes new releases
-  for all sources, and the offer list fails for all sources at the same
-  time.
 - **DvTP is not covered.** For DvTP, the GBO rules hold the offer of a
   source. A publication of the source does not hold it
   ([REQ-64](../requirements/sources-identity.md#req-64)). The question of

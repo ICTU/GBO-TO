@@ -10,10 +10,9 @@ these parts:
 - the main observations, with links to requirements, findings, and open
   questions.
 
-A *built* scenario is a scenario that gbo-demo v0.9.0 implements, with the
-error paths that its page lists. A *design-level* scenario has no
-implementation. A design-level page describes the intended sequence and
-names the open points.
+A *detailed* scenario has a page with the data on each hop and the error
+paths. An *outline* scenario has only the intended sequence and the open
+points.
 
 ## Two planes
 
@@ -39,16 +38,16 @@ The scenarios fall into two planes:
 
 | Scenario | Page | Route | Actor | Status | Main ADRs |
 |---|---|---|---|---|---|
-| Citizen grants consent | [DvTP consent](dvtp-consent.md) | DvTP | Citizen at a service provider (dienstverlener) | built | [0032](../decisions/0032-consent-proof.md), [0005](../decisions/0005-bsnk-pp.md), [0040](../decisions/0040-route-d-citizen-recognition.md) |
-| Consumer requests data under consent, directly or through an integrator | [DvTP query](dvtp-query.md) | DvTP | Consumer or integrator | built | [0031](../decisions/0031-regime-from-evidence.md), [0032](../decisions/0032-consent-proof.md), [0033](../decisions/0033-gateway-decrypts-after-allow.md), [0034](../decisions/0034-integrator-delegation.md), [0013](../decisions/0013-pdp-request-mapper.md) |
-| Citizen views and revokes consents | [DvTP citizen access](dvtp-citizen-access.md) | DvTP | Citizen | built | [0032](../decisions/0032-consent-proof.md), [0040](../decisions/0040-route-d-citizen-recognition.md) |
-| Citizen receives an attestation (PuB-EAA route) | [EUDI issuance](eudi-issuance.md) | EUDI issuance | Citizen with a wallet | built | [0018](../decisions/0018-eudi-disclosure-issuance.md), [0016](../decisions/0016-source-owned-metadata.md), [0017](../decisions/0017-gbo-simple-v1.md), [0028](../decisions/0028-pubeaa-productization.md) |
-| QTSP verifies or retrieves attributes | [ASI verification](asi-verification.md) | ASI verification | QTSP, citizen | built | [0037](../decisions/0037-asi-oauth-front-door.md), [0038](../decisions/0038-asi-data-service-per-source.md), [0039](../decisions/0039-asi-source-described-attributes.md), [0041](../decisions/0041-asi-seal-format.md) |
-| Contract admission and source activation | [Admission and activation](admission.md) | all (management plane) | Consumer, FSC Manager of the provider, operator | built | [0015](../decisions/0015-contract-acceptance-by-policy.md), [0034](../decisions/0034-integrator-delegation.md), [0016](../decisions/0016-source-owned-metadata.md), [0023](../decisions/0023-identity-convergence.md) |
-| Policy distribution | [Policy distribution](policy-distribution.md) | all (management plane) | Operator of the bronhouder | built (bundle mode is opt-in) | [0021](../decisions/0021-central-pap-signed-bundles.md), [0002](../decisions/0002-opa-rego-authzen.md) |
-| Government consumer requests data under a legal basis | [Gov-to-Gov](design-level.md#gov-to-gov) | Gov-to-Gov | Government consumer | design-level | [0031](../decisions/0031-regime-from-evidence.md), [0004](../decisions/0004-federated-authorization.md) |
-| Cross-border evidence request | [SDG-OOTS](design-level.md#sdg-oots) | SDG-OOTS | Competent authority in another member state | design-level | [0020](../decisions/0020-as4-bridge-for-oots.md), [0031](../decisions/0031-regime-from-evidence.md) |
-| Citizen presents an attestation to a relying party | [Relying-party presentation](design-level.md#relying-party-presentation) | EUDI presentation | Citizen, relying party | design-level (no GBO runtime) | [0018](../decisions/0018-eudi-disclosure-issuance.md), [0028](../decisions/0028-pubeaa-productization.md), [0023](../decisions/0023-identity-convergence.md) |
+| Citizen grants consent | [DvTP consent](dvtp-consent.md) | DvTP | Citizen at a service provider (dienstverlener) | detailed | [0032](../decisions/0032-consent-proof.md), [0005](../decisions/0005-bsnk-pp.md), [0040](../decisions/0040-route-d-citizen-recognition.md) |
+| Consumer requests data under consent, directly or through an integrator | [DvTP query](dvtp-query.md) | DvTP | Consumer or integrator | detailed | [0031](../decisions/0031-regime-from-evidence.md), [0032](../decisions/0032-consent-proof.md), [0033](../decisions/0033-gateway-decrypts-after-allow.md), [0034](../decisions/0034-integrator-delegation.md), [0013](../decisions/0013-pdp-request-mapper.md) |
+| Citizen views and revokes consents | [DvTP citizen access](dvtp-citizen-access.md) | DvTP | Citizen | detailed | [0032](../decisions/0032-consent-proof.md), [0040](../decisions/0040-route-d-citizen-recognition.md) |
+| Citizen receives an attestation (PuB-EAA route) | [EUDI issuance](eudi-issuance.md) | EUDI issuance | Citizen with a wallet | detailed | [0018](../decisions/0018-eudi-disclosure-issuance.md), [0016](../decisions/0016-source-owned-metadata.md), [0017](../decisions/0017-gbo-simple-v1.md), [0028](../decisions/0028-pubeaa-productization.md) |
+| QTSP verifies or retrieves attributes | [ASI verification](asi-verification.md) | ASI verification | QTSP, citizen | detailed | [0037](../decisions/0037-asi-oauth-front-door.md), [0038](../decisions/0038-asi-data-service-per-source.md), [0039](../decisions/0039-asi-source-described-attributes.md), [0041](../decisions/0041-asi-seal-format.md) |
+| Contract admission and source activation | [Admission and activation](admission.md) | all (management plane) | Consumer, FSC Manager of the provider, operator | detailed | [0015](../decisions/0015-contract-acceptance-by-policy.md), [0034](../decisions/0034-integrator-delegation.md), [0016](../decisions/0016-source-owned-metadata.md), [0023](../decisions/0023-identity-convergence.md) |
+| Policy distribution | [Policy distribution](policy-distribution.md) | all (management plane) | Operator of the bronhouder | detailed | [0021](../decisions/0021-central-pap-signed-bundles.md), [0002](../decisions/0002-opa-rego-authzen.md) |
+| Government consumer requests data under a legal basis | [Gov-to-Gov](design-level.md#gov-to-gov) | Gov-to-Gov | Government consumer | outline | [0031](../decisions/0031-regime-from-evidence.md), [0004](../decisions/0004-federated-authorization.md) |
+| Cross-border evidence request | [SDG-OOTS](design-level.md#sdg-oots) | SDG-OOTS | Competent authority in another member state | outline | [0020](../decisions/0020-as4-bridge-for-oots.md), [0031](../decisions/0031-regime-from-evidence.md) |
+| Citizen presents an attestation to a relying party | [Relying-party presentation](design-level.md#relying-party-presentation) | EUDI presentation | Citizen, relying party | outline (no GBO runtime) | [0018](../decisions/0018-eudi-disclosure-issuance.md), [0028](../decisions/0028-pubeaa-productization.md), [0023](../decisions/0023-identity-convergence.md) |
 
 ## Routes {#trajectories}
 
@@ -58,7 +57,7 @@ the request selects the regime
 ([ADR-0031](../decisions/0031-regime-from-evidence.md),
 [Authorization](../concepts/authorization.md#regime-selection)).
 
-Three routes are built in gbo-demo v0.9.0:
+Three routes are detailed:
 
 - **DvTP.** A private consumer reads source data with the consent of the
   citizen. The request carries a signed consent proof, so the PDP uses
@@ -74,14 +73,14 @@ Three routes are built in gbo-demo v0.9.0:
   regime. The QTSP itself is not an FSC participant
   ([F-87](../traceability/findings.md#f-87)).
 
-Three routes exist only at design level:
+Three routes are outlines:
 
 - **Gov-to-Gov.** A government consumer reads source data under a legal
-  basis. The regime needs its own positive evidence. No rule set for this
-  regime exists.
+  basis. The regime needs its own positive evidence. A rule set for this
+  regime is open.
 - **SDG-OOTS.** A competent authority in another member state requests
   evidence through the Once-Only Technical System. AS4 exists only at the
-  edge. No implementation exists.
+  edge.
 - **Relying-party presentation.** The citizen presents a wallet
   attestation to a relying party. No GBO decision component and no source
   take part.
