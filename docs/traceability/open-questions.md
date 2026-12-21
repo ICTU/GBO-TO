@@ -971,6 +971,15 @@ The issuer can refuse the request, issue up to the batch size, or issue
 one credential per key. The working assumption is that the issuer
 refuses the request.
 
+The choice also decides what a wallet gets that reads only
+`batch_credential_issuance` and not the reuse policy. Such a wallet
+offers keys up to the issuer-wide batch size, which can exceed a type's
+policy. If the issuer refuses, that wallet gets no credential of the
+type. If it issues up to the batch size, the wallet gets as many as the
+policy allows. ETSI TS 119 472-3 has a wallet that reads the policy
+ignore `batch_credential_issuance`. CIR (EU) 2026/1731 (TR_KA-2.2) asks
+that a key attestation holds no more keys than the policy's batch size.
+
 Forum, options, working assumption and links: [issue #141](https://github.com/ICTU/GBO-TO/issues/141).
 
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
