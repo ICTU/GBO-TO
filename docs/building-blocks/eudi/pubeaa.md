@@ -279,9 +279,9 @@ error path:
 - A missing or incomplete certificate set blocks only that source
   ([REQ-58](../../requirements/eudi-issuance.md#req-58)).
 
-The offer list is an exception to the isolation per source. If one source
-is past its grace period, `/eudi-offers.json` answers 503 for every source. For all
-triggers, see [Error paths](../../runtime/eudi-issuance.md#error-paths).
+The offer list leaves out a source past its grace period. The other sources
+stay in the list ([REQ-66](../../requirements/sources-identity.md#req-66)). For
+all triggers, see [Error paths](../../runtime/eudi-issuance.md#error-paths).
 
 ## The callback gap
 
