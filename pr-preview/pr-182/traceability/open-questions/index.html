@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -6028,7 +6028,7 @@ There is no working assumption, because the demo has no <abbr title="Once-Only T
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/81">issue #81</a>.</p>
 <h3 id="q-93">Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen?<a class="headerlink" href="#q-93" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open</li>
+<li><strong>Status</strong>: partly answered</li>
 </ul>
 <p>A wallet asks for a new batch of an attestation without the citizen
 (<a href="https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_42">ARF v3.0.0 Annex 2, ISSU_42</a>).
@@ -6039,8 +6039,13 @@ At a renewal, the provider checks that the attributes are still valid
 <p><a href="../../requirements/authorization/#req-11">REQ-11</a> forbids that a <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
 component stores source data. It is open what the issuance facility
 keeps until the last re-issuance. The options are the attribute values,
-only a sealed subject identifier to query the source again, or nothing.
-There is no working assumption yet.</p>
+only a sealed subject identifier to query the source again, or nothing.</p>
+<p>One part is answered: the facility keeps only the original source
+request, sealed, while the refresh token is valid. Each re-issuance sends
+that request to the source again, and the facility revokes the previous
+batch. Still open is a legal assessment of the kept identifier and its
+longest retention period. In the working assumption, that period is at
+most 30 days.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/175">issue #175</a>.</p>
 <h3 id="q-94">Q-94: What is the scope of an integrator's mandate: the service provider, a service, or a use case?<a class="headerlink" href="#q-94" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6124,10 +6129,10 @@ consent facility no longer renews the proof of such a consent.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "content.code.copy", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Let op: er wordt alleen gezocht binnen dit documentatie-onderdeel. Om in andere onderdelen te zoeken: ga via het hoofdmenu eerst naar het onderdeel en voer dan de zoekterm in.", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": {"alias": true, "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "content.code.copy", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Let op: er wordt alleen gezocht binnen dit documentatie-onderdeel. Om in andere onderdelen te zoeken: ga via het hoofdmenu eerst naar het onderdeel en voer dan de zoekterm in.", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": {"alias": true, "provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
