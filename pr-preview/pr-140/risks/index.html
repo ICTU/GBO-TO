@@ -1592,6 +1592,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1711,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -3676,7 +3704,7 @@
   <a href="#r1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R1: The ASI exists at demo grade only
+        R1: The ASI obligation applies before its dependencies exist
       
     </span>
   </a>
@@ -3687,7 +3715,7 @@
   <a href="#r2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R2: The SDG-OOTS bridge is design-level only
+        R2: The SDG-OOTS bridge is an outline only
       
     </span>
   </a>
@@ -3737,7 +3765,7 @@
   <a href="#r5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R5: The EUDI adapter accepts unauthenticated issuance callbacks
+        R5: The issuance callback is not bound to the verified disclosure
       
     </span>
   </a>
@@ -3792,7 +3820,7 @@
   <a href="#r25" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R25: Source isolation is incomplete
+        R25: Source isolation depends on the network
       
     </span>
   </a>
@@ -3964,7 +3992,7 @@
   <a href="#r31" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R31: The backend revokes a revoked consent again
+        R31: Withdrawn
       
     </span>
   </a>
@@ -4025,7 +4053,7 @@
   <a href="#r36" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R36: Attestations are valid 365 days without a change feed
+        R36: Attestations have no change feed
       
     </span>
   </a>
@@ -4053,7 +4081,7 @@
   <a href="#r9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R9: Demo-grade shared services
+        R9: Withdrawn
       
     </span>
   </a>
@@ -4075,7 +4103,7 @@
   <a href="#r11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R11: The demo runs one PDP for all providers
+        R11: Withdrawn
       
     </span>
   </a>
@@ -4097,7 +4125,7 @@
   <a href="#r13" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R13: The PDP mapper is a patch on OpenFTV
+        R13: The PDP mapper is not part of OpenFTV
       
     </span>
   </a>
@@ -4169,7 +4197,7 @@
   <a href="#r18" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R18: Integrator mandates have no validity and no governance
+        R18: Integrator admission has no governance
       
     </span>
   </a>
@@ -4748,62 +4776,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -5033,12 +5005,11 @@
 
 
 <h1 id="risks-and-technical-debt">Risks and technical debt<a class="headerlink" href="#risks-and-technical-debt" title="Permanent link">&para;</a></h1>
-<p>The design and gbo-demo
-<a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0">v0.9.0</a> have known risks
-and technical debt. The risk list carries forward the gap analysis of the
-archived reference architecture v0.6.2, with updates from the demo
-findings. Every entry names its follow-up: a decision, a hardening action,
-a demo issue, or an open question. Each entry links the findings (F), open
+<p>The design has known risks and technical debt. The risk list carries
+forward the gap analysis of the archived reference architecture v0.6.2,
+with updates from the findings. Every entry names its follow-up: a
+decision, a hardening action, or an open question. A withdrawn entry keeps
+its ID, so links to it stay valid. Each entry links the findings (F), open
 questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Each risk belongs to one group:</p>
@@ -5053,12 +5024,12 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <tbody>
 <tr>
 <td><a href="#r1">R1</a></td>
-<td>The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> exists at demo grade only</td>
+<td>The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> obligation applies before its dependencies exist</td>
 <td>Routes</td>
 </tr>
 <tr>
 <td><a href="#r2">R2</a></td>
-<td>The SDG-<abbr title="Once-Only Technical System">OOTS</abbr> bridge is design-level only</td>
+<td>The SDG-<abbr title="Once-Only Technical System">OOTS</abbr> bridge is an outline only</td>
 <td>Routes</td>
 </tr>
 <tr>
@@ -5073,7 +5044,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r5">R5</a></td>
-<td>The EUDI adapter accepts unauthenticated issuance callbacks</td>
+<td>The issuance callback is not bound to the verified disclosure</td>
 <td>Security</td>
 </tr>
 <tr>
@@ -5093,7 +5064,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r9">R9</a></td>
-<td>Demo-grade shared services</td>
+<td>Withdrawn</td>
 <td>Production readiness</td>
 </tr>
 <tr>
@@ -5103,7 +5074,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r11">R11</a></td>
-<td>The demo runs one <abbr title="Policy Decision Point">PDP</abbr> for all providers</td>
+<td>Withdrawn</td>
 <td>Production readiness</td>
 </tr>
 <tr>
@@ -5113,7 +5084,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r13">R13</a></td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> mapper is a patch on <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr></td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> mapper is not part of <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr></td>
 <td>Production readiness</td>
 </tr>
 <tr>
@@ -5138,7 +5109,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r18">R18</a></td>
-<td>Integrator mandates have no validity and no governance</td>
+<td>Integrator admission has no governance</td>
 <td>Governance</td>
 </tr>
 <tr>
@@ -5173,7 +5144,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r25">R25</a></td>
-<td>Source isolation is incomplete</td>
+<td>Source isolation depends on the network</td>
 <td>Security</td>
 </tr>
 <tr>
@@ -5203,7 +5174,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r31">R31</a></td>
-<td>The backend revokes a revoked consent again</td>
+<td>Withdrawn</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 </tr>
 <tr>
@@ -5228,7 +5199,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r36">R36</a></td>
-<td>Attestations are valid 365 days without a change feed</td>
+<td>Attestations have no change feed</td>
 <td>EUDI</td>
 </tr>
 <tr>
@@ -5239,29 +5210,26 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tbody>
 </table>
 <h2 id="trajectories">Routes<a class="headerlink" href="#trajectories" title="Permanent link">&para;</a></h2>
-<h3 id="r1">R1: The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> exists at demo grade only<a class="headerlink" href="#r1" title="Permanent link">&para;</a></h3>
+<h3 id="r1">R1: The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> obligation applies before its dependencies exist<a class="headerlink" href="#r1" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The Authentic Source Interface is built
-  (<a href="../decisions/0037-asi-oauth-front-door/">ADR-0037</a>), but only as a
-  local demo stack. From January 1, 2027, the interface of CIR 2026/1735
-  Annex IV and the seal obligation apply
-  (<a href="../traceability/findings/#f-80">F-80</a>).</li>
-<li><strong>Impact</strong>: Production needs these parts, which the demo does not have:<ul>
+<li><strong>Risk</strong>: From January 1, 2027, the interface of CIR 2026/1735 Annex IV
+  and the seal obligation apply
+  (<a href="../traceability/findings/#f-80">F-80</a>). The design of the Authentic
+  Source Interface (<a href="../decisions/0037-asi-oauth-front-door/">ADR-0037</a>)
+  depends on parts that do not exist.</li>
+<li><strong>Impact</strong>: Production needs these parts:<ul>
 <li>a qualified seal certificate and its holder
   (<a href="../traceability/open-questions/#q-17">Q-17</a>,
   <a href="../traceability/open-questions/#q-28">Q-28</a>,
   <a href="../traceability/open-questions/#q-32">Q-32</a>)</li>
 <li>the national register of relying parties and access certificates
   (<a href="#r27">R27</a>)</li>
-<li>real identification means: the DigiD route is a mock, and the wallet
-  verifier also trusts the development issuer CA
+<li>identification means with a trusted list for the wallet verifier
   (<a href="../traceability/open-questions/#q-36">Q-36</a>)</li>
 <li>a decision on the role of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
   (<a href="../traceability/open-questions/#q-37">Q-37</a>) and on catalog
   registration (<a href="../traceability/open-questions/#q-31">Q-31</a>,
   <a href="../traceability/open-questions/#q-67">Q-67</a>)</li>
-<li>a simulation deployment
-  (<a href="https://github.com/ICTU/GBO-demo/issues/594">#594</a>)</li>
 </ul>
 </li>
 <li><strong>Follow-up</strong>: Three items track this risk:<ul>
@@ -5275,10 +5243,9 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-80">F-80</a>,
   <a href="../traceability/findings/#f-84">F-84</a>,
   <a href="../traceability/findings/#f-87">F-87</a>,
-  <a href="../requirements/asi/#req-112">REQ-112</a>,
-  <a href="../traceability/increments/#sl-28">SL-28</a>.</li>
+  <a href="../requirements/asi/#req-112">REQ-112</a>.</li>
 </ul>
-<h3 id="r2">R2: The SDG-<abbr title="Once-Only Technical System">OOTS</abbr> bridge is design-level only<a class="headerlink" href="#r2" title="Permanent link">&para;</a></h3>
+<h3 id="r2">R2: The SDG-<abbr title="Once-Only Technical System">OOTS</abbr> bridge is an outline only<a class="headerlink" href="#r2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: The AS4 bridge for SDG-<abbr title="Once-Only Technical System">OOTS</abbr> has no implementation.</li>
 <li><strong>Impact</strong>: Until the bridge is built, the EU obligation is not met.</li>
@@ -5315,44 +5282,28 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Related</strong>: <a href="../requirements/consent/#req-68">REQ-68</a>,
   <a href="../concepts/consent/#bearer-token">Bearer token</a>.</li>
 </ul>
-<h3 id="r5">R5: The EUDI adapter accepts unauthenticated issuance callbacks<a class="headerlink" href="#r5" title="Permanent link">&para;</a></h3>
+<h3 id="r5">R5: The issuance callback is not bound to the verified disclosure<a class="headerlink" href="#r5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The issuance server verifies the <abbr title="Person Identification Data">PID</abbr> disclosure. The gap is
-  behind it: the adapter route <code>POST /attestations/{source}/{type}</code> has
-  no caller authentication
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L69-L81"><code>source_release_runtime.go#L69-L81</code></a>,
-  plain <code>ListenAndServe</code> at
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L700"><code>main.go#L700</code></a>).
-  The developer portal shows the gap: its playground posts a typed <abbr title="Burgerservicenummer">BSN</abbr>
-  straight to the adapter through <code>/eudi-api/</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/developer-portal/src/components/EudiQrPanel.tsx#L36-L51"><code>EudiQrPanel.tsx#L36-L51</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/developer-portal/nginx.conf#L36-L42"><code>nginx.conf#L36-L42</code></a>).</li>
-<li><strong>Impact</strong>: Any caller that reaches the adapter can post an arbitrary
-  <abbr title="Burgerservicenummer">BSN</abbr>. The adapter calls the source over <abbr title="Federated Service Connectivity">FSC</abbr> as the designated issuer. As
-  a result, the <abbr title="Policy Decision Point">PDP</abbr> allows the request, and the adapter returns the claims
-  without any wallet. Two more gaps add to this risk:<ul>
-<li>nothing binds the <abbr title="Burgerservicenummer">BSN</abbr> in the source query to the verified
-  disclosure</li>
-<li>the <abbr title="Person Identification Data">PID</abbr> trust list of the issuance server also holds non-<abbr title="Person Identification Data">PID</abbr>
-  anchors, including the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> development issuer CA.</li>
-</ul>
-</li>
+<li><strong>Risk</strong>: The issuance server verifies the <abbr title="Person Identification Data">PID</abbr> disclosure. The adapter
+  callback that carries the <abbr title="Burgerservicenummer">BSN</abbr> must be authenticated, and the disclosure
+  must be bound to the source query
+  (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>). The choice between
+  the two fixes that REQ-45 names is open.</li>
+<li><strong>Impact</strong>: Without that binding, the source query rests on a <abbr title="Burgerservicenummer">BSN</abbr> that
+  no one in the chain verified. The <abbr title="Policy Decision Point">PDP</abbr> checks only that the caller is a
+  designated issuer (<a href="../traceability/findings/#f-70">F-70</a>).</li>
 <li><strong>Follow-up</strong>: Authenticate the callback (mTLS or a signed request from
   the issuance server), or let the adapter verify the SD-JWT itself. Bind
-  the disclosure to the request. Restrict the <abbr title="Person Identification Data">PID</abbr> trust list to <abbr title="Person Identification Data">PID</abbr>
-  issuers (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>). The <abbr title="Qualified Trust Service Provider">QTSP</abbr> callback
-  already uses a secret path and CA-pinned TLS.</li>
+  the disclosure to the request. The <abbr title="Person Identification Data">PID</abbr> trust list holds <abbr title="Person Identification Data">PID</abbr> providers
+  only (<a href="../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-70">F-70</a>,
   <a href="../traceability/open-questions/#q-18">Q-18</a>,
-  <a href="../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>,
-  <a href="../traceability/increments/#sl-25">SL-25</a> (dropped),
   <a href="../runtime/eudi-issuance/#the-callback-gap">the callback gap</a>.</li>
 </ul>
 <h3 id="r6">R6: No rate limiting or quota<a class="headerlink" href="#r6" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: Authorization concern ⑤ exists only as structural checks:
-  parse, depth, size, and coverage. Rate limiting and quota are not built.</li>
+  parse, depth, size, and coverage. Rate limiting and quota are open.</li>
 <li><strong>Impact</strong>: Only the <abbr title="Federated Service Connectivity">FSC</abbr> contracts limit enumeration and abuse.</li>
 <li><strong>Follow-up</strong>: Define limits per grant. Enforce them at the Inway or
   the <abbr title="Policy Decision Point">PDP</abbr> (<a href="../decisions/0004-federated-authorization/">ADR-0004</a>).</li>
@@ -5362,9 +5313,9 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <ul>
 <li><strong>Risk</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> and EUDI source responses carry no qualified electronic
   seal. <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification results carry a seal: a detached JWS (ES256,
-  <code>x5c</code>) over the exact body. The <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> certificate is a development
-  certificate and is not qualified
-  (<a href="../requirements/asi/#req-83">REQ-83</a>).</li>
+  <code>x5c</code>) over the exact body. A qualified seal certificate for the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is
+  open (<a href="../requirements/asi/#req-83">REQ-83</a>,
+  <a href="../traceability/open-questions/#q-28">Q-28</a>).</li>
 <li><strong>Impact</strong>: Non-repudiation of a data-chain response rests on the <abbr title="Federated Service Connectivity">FSC</abbr>
   transaction log and the <abbr title="Authorization Decision Log">ADL</abbr>. No seal supports it.</li>
 <li><strong>Follow-up</strong>: Decide whether every source response gets one seal,
@@ -5388,20 +5339,16 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </ul>
 <h3 id="r21">R21: The absence of a consent proof selects the <abbr title="Person Identification Data">PID</abbr> regime<a class="headerlink" href="#r21" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: A request without a consent proof is in the <abbr title="Person Identification Data">PID</abbr> regime
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L168-L181"><code>engine.rego#L168-L181</code></a>).
+<li><strong>Risk</strong>: A request without a consent proof is in the <abbr title="Person Identification Data">PID</abbr> regime.
   The only control is the list of designated issuers per EUDI rule. A
   consumer on that list can skip consent: it leaves out the consent
   proof.</li>
 <li><strong>Impact</strong>: The <abbr title="Person Identification Data">PID</abbr> regime rests on an identifier whose origin no one
-  in the chain checks. A test keeps the issuer list disjoint from the
-  <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consumers, but the test knows only the local consumers. For the
-  simulation consumer, only an inspection shows that it is disjoint.</li>
+  in the chain checks. The issuer list must stay disjoint from the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+  consumers in every environment.</li>
 <li><strong>Follow-up</strong>: Make positive <abbr title="Person Identification Data">PID</abbr> evidence at the point where the wallet
   presentation is verified. Bind this evidence to the subject of the
-  query (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/381">#381</a>). Until then, test
+  query (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>). Until then, test
   the disjointness per environment.</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-70">F-70</a>,
   <a href="../requirements/authorization/#req-74">REQ-74</a>,
@@ -5409,25 +5356,18 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../traceability/answered-questions/#q-22">Q-22</a>,
   <a href="../decisions/0031-regime-from-evidence/">ADR-0031</a>.</li>
 </ul>
-<h3 id="r25">R25: Source isolation is incomplete<a class="headerlink" href="#r25" title="Permanent link">&para;</a></h3>
+<h3 id="r25">R25: Source isolation depends on the network<a class="headerlink" href="#r25" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: The rule "Decrypt only after the allow" depends on one
   condition: only the <abbr title="Federated Service Connectivity">FSC</abbr> Inway reaches the source gateway
-  (<a href="../requirements/pseudonymization/#req-81">REQ-81</a>). In Docker Compose,
-  the gateways publish no port and are only on <code>source-gateways</code> and
-  <code>sources</code>. However, the source APIs (<code>graphql-server</code>,
-  <code>brp-graphql-server</code>, <code>lvg-graphql-server</code>) are also on <code>backend</code> and
-  <code>fsc-infra</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L631-L636"><code>docker-compose.yml#L631-L636</code></a>),
-  together with the consumer backend
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L1080-L1082"><code>#L1080-L1082</code></a>).</li>
-<li><strong>Impact</strong>: A party on those networks can reach a source API without
-  the Inway, the <abbr title="Policy Decision Point">PDP</abbr>, and the gateway. The Helm chart has no
-  NetworkPolicy. The decrypted value is not bound to one consent (no
-  nonce).</li>
-<li><strong>Follow-up</strong>: Take the source APIs off the shared networks. Outside
-  Compose, add a NetworkPolicy or an equal control. Add the nonce as a
-  second safeguard
+  (<a href="../requirements/pseudonymization/#req-81">REQ-81</a>). A source API that
+  other parties can reach is also outside the Inway, the <abbr title="Policy Decision Point">PDP</abbr>, and the
+  gateway.</li>
+<li><strong>Impact</strong>: Network placement is the only control. The decrypted value
+  is not bound to one consent (no nonce).</li>
+<li><strong>Follow-up</strong>: Limit a source API to its gateway and its metadata path.
+  In Kubernetes, add a NetworkPolicy or an equal control. Add the nonce as
+  a second safeguard
   (<a href="../requirements/pseudonymization/#spec-extras">BSNk preconditions</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-79">F-79</a>,
   <a href="../requirements/pseudonymization/#req-21">REQ-21</a>,
@@ -5438,9 +5378,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <ul>
 <li><strong>Risk</strong>: The register listener for create, list, read, and revoke has
   no caller authentication. The consent portal (toestemmingsportaal) backend is its only
-  intended caller (<a href="../requirements/consent/#req-39">REQ-39</a>). In
-  Compose, the register is on <code>backend</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L737-L740"><code>docker-compose.yml#L737-L740</code></a>).</li>
+  intended caller (<a href="../requirements/consent/#req-39">REQ-39</a>).</li>
 <li><strong>Impact</strong>: Any party that reaches the register directly can create or
   revoke consents for every citizen.</li>
 <li><strong>Follow-up</strong>: Decide between authentication of the backend and network
@@ -5457,8 +5395,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   source in the consent.</li>
 <li><strong>Impact</strong>: A connected peer with a <code>consent_id</code> learns its status.</li>
 <li><strong>Follow-up</strong>: Restrict the status answer to the PDPs of the sources in
-  the consent (<a href="../requirements/consent/#req-76">REQ-76</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/382">#382</a>).</li>
+  the consent (<a href="../requirements/consent/#req-76">REQ-76</a>).</li>
 <li><strong>Related</strong>: <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
 <h2 id="privacy-and-audit">Privacy and audit<a class="headerlink" href="#privacy-and-audit" title="Permanent link">&para;</a></h2>
@@ -5466,16 +5403,12 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <ul>
 <li><strong>Risk</strong>: In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, the query names the citizen with
   the plain <abbr title="Burgerservicenummer">BSN</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> input, the <abbr title="Authorization Decision Log">ADL</abbr>, and the console decision log hold
-  it. Nothing masks the <abbr title="Burgerservicenummer">BSN</abbr>, and the mapper stopped pseudonymizing it.</li>
+  it.</li>
 <li><strong>Impact</strong>: <a href="../requirements/logging-audit/#req-60">REQ-60</a> is not met
   for these routes. Masking alone also does not meet the requirement.</li>
 <li><strong>Follow-up</strong>: Keep identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input
-  (<a href="../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, proposed).
-  The decision is made in
-  <a href="https://github.com/ICTU/GBO-demo/issues/368">#368</a>.</li>
+  (<a href="../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a>, proposed).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-54">F-54</a>,
-  <a href="../traceability/increments/#sl-29">SL-29</a> (reversed by
-  <a href="https://github.com/ICTU/GBO-demo/pull/370">PR #370</a>),
   <a href="../concepts/pseudonymization/#exception-the-bsn-in-the-eudi-and-asi-routes">the <abbr title="Burgerservicenummer">BSN</abbr> exception</a>.</li>
 </ul>
 <h3 id="r23">R23: The <abbr title="Authorization Decision Log">ADL</abbr> record is incomplete behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway<a class="headerlink" href="#r23" title="Permanent link">&para;</a></h3>
@@ -5484,8 +5417,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   (<a href="../decisions/0036-adl-decision-record/">ADR-0036</a>). Three parts are
   missing:<ul>
 <li>Behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway, the record has its own random trace and no
-  transaction ID. The Inway passes neither to the <abbr title="Policy Decision Point">PDP</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/issues/369">#369</a>).</li>
+  transaction ID. The Inway passes neither to the <abbr title="Policy Decision Point">PDP</abbr>.</li>
 <li>The record does not name the policy version
   (<a href="../requirements/logging-audit/#req-59">REQ-59</a>).</li>
 <li>The record holds only the allow and the reason. It does not hold the
@@ -5504,13 +5436,11 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <h3 id="r26">R26: The <abbr title="Qualified Trust Service Provider">QTSP</abbr> can read the <abbr title="Burgerservicenummer">BSN</abbr> in the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> token<a class="headerlink" href="#r26" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: ETSI requires the identification data in the access token.
-  In the demo, a token claim holds the <abbr title="Burgerservicenummer">BSN</abbr> in readable form
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/tokens.go#L29"><code>tokens.go#L29</code></a>).</li>
+  A token claim holds the <abbr title="Burgerservicenummer">BSN</abbr> in readable form.</li>
 <li><strong>Impact</strong>: The <abbr title="Qualified Trust Service Provider">QTSP</abbr> holds the token. It can read a <abbr title="Burgerservicenummer">BSN</abbr> that it is not
   allowed to process
   (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>).</li>
-<li><strong>Follow-up</strong>: Encrypt the identification data for the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/issues/595">#595</a>). Send the gap to
+<li><strong>Follow-up</strong>: Encrypt the identification data for the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Send the gap to
   ETSI (<a href="../traceability/standards-feedback/#e7">E7</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-86">F-86</a>,
   <a href="../requirements/asi/#req-86">REQ-86</a>,
@@ -5522,12 +5452,10 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Risk</strong>: The authorization server admits a <abbr title="Qualified Trust Service Provider">QTSP</abbr> on the entitlement
   <code>QEAA_Provider</code> in the national register of relying parties. That
   register and its API do not exist. It is not fixed which identifier
-  links the <abbr title="Qualified Trust Service Provider">QTSP</abbr> certificate to its entry. The demo uses a stub register
-  file.</li>
-<li><strong>Impact</strong>: QTSPs cannot be admitted in production. If the register is
-  unreachable during a re-check, the demo keeps the client active
-  (fail-open). Issued tokens stay valid up to 10 minutes after a
-  withdrawal.</li>
+  links the <abbr title="Qualified Trust Service Provider">QTSP</abbr> certificate to its entry.</li>
+<li><strong>Impact</strong>: QTSPs cannot be admitted in production. The behavior when
+  the register is unreachable during a re-check is open. Issued tokens
+  stay valid up to 10 minutes after a withdrawal.</li>
 <li><strong>Follow-up</strong>: <a href="../traceability/open-questions/#q-34">Q-34</a> (outage
   behavior), <a href="../traceability/open-questions/#q-35">Q-35</a> (identifier),
   <a href="../traceability/open-questions/#q-41">Q-41</a> (tokens after withdrawal).</li>
@@ -5570,8 +5498,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <ul>
 <li><strong>Risk</strong>: The <abbr title="Authentic Source Interface Provider">ASIP</abbr> gives <code>MatchWithVariation</code> and never returns the
   stored value. Annex IV of CIR 2026/1735 makes the value optional but
-  keeps the fuzzy-matching requirement. The conformance matrix marks
-  that requirement <code>failing</code>.</li>
+  keeps the fuzzy-matching requirement.</li>
 <li><strong>Impact</strong>: In a literal reading of the annex, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not
   conform.</li>
 <li><strong>Follow-up</strong>: Decide whether the <abbr title="Authentic Source Interface Provider">ASIP</abbr> returns the value on a match
@@ -5601,17 +5528,11 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>,
   <a href="../concepts/consent/#the-proof-freezes-at-consent">the proof freezes at consent</a>.</li>
 </ul>
-<h3 id="r31">R31: The backend revokes a revoked consent again<a class="headerlink" href="#r31" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Risk</strong>: A direct revoke of an expired or already revoked consent
-  returns HTTP 200, sets <code>REVOKED</code> again, and writes a new <abbr title="Logboek Dataverwerkingen">LDV</abbr> record
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282-L299"><code>main.go#L282-L299</code></a>).</li>
-<li><strong>Impact</strong>: The status history and the logbook get false entries.</li>
-<li><strong>Follow-up</strong>: Refuse the revoke with <code>CONSENT_NOT_REVOCABLE</code>
-  (<a href="../requirements/consent/#req-109">REQ-109</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/600">#600</a>).</li>
-<li><strong>Related</strong>: <a href="../traceability/findings/#f-97">F-97</a>.</li>
-</ul>
+<h3 id="r31">R31: Withdrawn<a class="headerlink" href="#r31" title="Permanent link">&para;</a></h3>
+<p>This entry described a prototype that accepted a second revocation.
+REQ-109 requires a refusal with <code>CONSENT_NOT_REVOCABLE</code>
+(<a href="../requirements/consent/#req-109">REQ-109</a>,
+<a href="../traceability/findings/#f-97">F-97</a>).</p>
 <h3 id="r33">R33: A suspended consumer keeps access<a class="headerlink" href="#r33" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: The request policy does not read the admission status of a
@@ -5626,8 +5547,8 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </ul>
 <h3 id="r35">R35: The consumer sets the consent validity<a class="headerlink" href="#r35" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The consumer sends the validity period. The default is one
-  year, with no upper limit. The citizen cannot change it.</li>
+<li><strong>Risk</strong>: The consumer sends the validity period, with no upper limit.
+  The citizen cannot change it.</li>
 <li><strong>Impact</strong>: A proof can live longer than the purpose needs. This makes
   <a href="#r4">R4</a> and <a href="#r24">R24</a> worse.</li>
 <li><strong>Follow-up</strong>: Decide who sets the validity period
@@ -5641,8 +5562,8 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Risk</strong>: Only a recognized party can activate and transform
   (<a href="../requirements/pseudonymization/#bsnk-01">BSNK-01</a>). It is open
   whether the consent facility can be that party, and in which role. The
-  demo assumes route D: the backend derives and activates, and the
-  register stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr>.</li>
+  working assumption is route D: the backend derives and activates, and
+  the register stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr>.</li>
 <li><strong>Impact</strong>: Route D works only under one condition: the backend and the
   register are one BSNk participant. The rotation of the reference key
   (<a href="../traceability/open-questions/#q-56">Q-56</a>) and the protection of
@@ -5654,12 +5575,14 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../requirements/pseudonymization/#req-69">REQ-69</a>.</li>
 </ul>
 <h2 id="eudi-issuance">EUDI issuance<a class="headerlink" href="#eudi-issuance" title="Permanent link">&para;</a></h2>
-<h3 id="r36">R36: Attestations are valid 365 days without a change feed<a class="headerlink" href="#r36" title="Permanent link">&para;</a></h3>
+<h3 id="r36">R36: Attestations have no change feed<a class="headerlink" href="#r36" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: Every attestation type gets a fixed validity of 365 days. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
-  only queries sources and has no change feed.</li>
+<li><strong>Risk</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> only queries sources and has no change feed. Validity and
+  revocation per type are open
+  (<a href="../requirements/eudi-issuance/#req-77">REQ-77</a>).</li>
 <li><strong>Impact</strong>: If the source data changes, an issuer must revoke an
-  attestation that is valid for 24 hours or more. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> cannot do that.</li>
+  attestation that is valid for 24 hours or more. Without a change feed,
+  <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> cannot do that.</li>
 <li><strong>Follow-up</strong>: Per type, choose short-lived attestations or a change
   feed with revocation
   (<a href="../requirements/eudi-issuance/#req-77">REQ-77</a>).</li>
@@ -5669,21 +5592,12 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../decisions/0028-pubeaa-productization/">ADR-0028</a>.</li>
 </ul>
 <h2 id="production-readiness">Production readiness<a class="headerlink" href="#production-readiness" title="Permanent link">&para;</a></h2>
-<h3 id="r9">R9: Demo-grade shared services<a class="headerlink" href="#r9" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Risk</strong>: The shared services are demo grade: the consent register runs
-  in memory by default, DigiD is a mock, and the PKI is self-generated.
-  The BSNk mock follows the BSNk interface (as JSON), but it encrypts
-  nothing. The three demo sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr> and one decryption
-  component.</li>
-<li><strong>Impact</strong>: None of these services carries production trust or
-  availability. The demo does not demonstrate unlinkability per source.</li>
-<li><strong>Follow-up</strong>: <a href="../decisions/0023-identity-convergence/">ADR-0023</a>,
-  <a href="../decisions/0005-bsnk-pp/">ADR-0005</a>, a replicated register store
-  (<a href="../traceability/increments/#sl-12">SL-12</a>), and a DigiD connection.</li>
-<li><strong>Related</strong>: <a href="../traceability/open-questions/#q-54">Q-54</a>,
-  <a href="../concepts/pseudonymization/#demo-mock-and-production-bsnk">demo mock and production BSNk</a>.</li>
-</ul>
+<h3 id="r9">R9: Withdrawn<a class="headerlink" href="#r9" title="Permanent link">&para;</a></h3>
+<p>This entry described the shared services of a prototype. The production
+dependencies are BSNk (<a href="../decisions/0005-bsnk-pp/">ADR-0005</a>), DigiD, and
+PKIoverheid (<a href="../decisions/0023-identity-convergence/">ADR-0023</a>). For the
+properties of BSNk, see
+<a href="../concepts/pseudonymization/#bsnk-properties">BSNk properties</a>.</p>
 <h3 id="r10">R10: The consent register is a dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision<a class="headerlink" href="#r10" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Risk</strong>: For every request, the policy asks for the consent status
@@ -5696,23 +5610,16 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
-<h3 id="r11">R11: The demo runs one <abbr title="Policy Decision Point">PDP</abbr> for all providers<a class="headerlink" href="#r11" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Risk</strong>: The target model has a <abbr title="Policy Administration Point">PAP</abbr> and a <abbr title="Policy Decision Point">PDP</abbr> at each bronhouder
-  (<a href="../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>). The demo
-  runs one shared <abbr title="Policy Decision Point">PDP</abbr>.</li>
-<li><strong>Impact</strong>: The demo does not show policy separation between bronhouders.</li>
-<li><strong>Follow-up</strong>: Run a <abbr title="Policy Decision Point">PDP</abbr> per provider in the simulation deployment.</li>
-<li><strong>Related</strong>: <a href="../traceability/answered-questions/#q-21">Q-21</a> (answered).</li>
-</ul>
+<h3 id="r11">R11: Withdrawn<a class="headerlink" href="#r11" title="Permanent link">&para;</a></h3>
+<p>This entry described a prototype with one <abbr title="Policy Decision Point">PDP</abbr>. The design has a <abbr title="Policy Administration Point">PAP</abbr> and a
+<abbr title="Policy Decision Point">PDP</abbr> at each bronhouder
+(<a href="../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>,
+<a href="../traceability/answered-questions/#q-21">Q-21</a>).</p>
 <h3 id="r12">R12: Policy distribution has no integrity chain and no visible fallback<a class="headerlink" href="#r12" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: By default, the <abbr title="Policy Decision Point">PDP</abbr> loads policies from a bind mount. Bundle
-  distribution through the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager is opt-in. Bundles are not
-  signed. Signing is not planned while bundles stay inside one
-  organization (<a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a>).
-  The policy store is cumulative, and one broken module stops every
-  decision.</li>
+<li><strong>Risk</strong>: Bundles are not signed. Signing is not planned while bundles
+  stay inside one organization. The policy store is cumulative, and one
+  broken module stops every decision.</li>
 <li><strong>Impact</strong>: There is no integrity chain from author to runtime. There
   is no visible fallback to the last valid policy set.</li>
 <li><strong>Follow-up</strong>: Guidelines <a href="../requirements/authorization/#rl-01">RL-01</a>
@@ -5723,12 +5630,13 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../traceability/findings/#f-52">F-52</a>,
   <a href="../traceability/answered-questions/#q-21">Q-21</a>.</li>
 </ul>
-<h3 id="r13">R13: The <abbr title="Policy Decision Point">PDP</abbr> mapper is a patch on <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr><a class="headerlink" href="#r13" title="Permanent link">&para;</a></h3>
+<h3 id="r13">R13: The <abbr title="Policy Decision Point">PDP</abbr> mapper is not part of <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr><a class="headerlink" href="#r13" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The <abbr title="Policy Decision Point">PDP</abbr> is built from <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> tag v0.1.0, with the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL
-  mapper patched in.</li>
-<li><strong>Impact</strong>: Upstream changes can break the build. The patch steps fail
-  loudly, but the maintenance cost stays.</li>
+<li><strong>Risk</strong>: The design needs the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper in the <abbr title="Policy Decision Point">PDP</abbr>. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>
+  v0.1.0 has no extension point for it, so the mapper is a patch on an
+  <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> release.</li>
+<li><strong>Impact</strong>: Upstream changes can break the build, and the maintenance
+  cost stays.</li>
 <li><strong>Follow-up</strong>: Contribute the mapper extension point to <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>
   upstream (<a href="../decisions/0013-pdp-request-mapper/">ADR-0013</a>).</li>
 <li><strong>Related</strong>: <a href="../requirements/authorization/#req-42">REQ-42</a>.</li>
@@ -5737,7 +5645,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <ul>
 <li><strong>Risk</strong>: The issuance server reads its configuration at startup.</li>
 <li><strong>Impact</strong>: Source activation needs a controlled restart.</li>
-<li><strong>Follow-up</strong>: Accepted in demo v0.9.0
+<li><strong>Follow-up</strong>: Accepted
   (<a href="../decisions/0016-source-owned-metadata/">ADR-0016</a>). If the issuance
   server supports reload, revisit this decision.</li>
 <li><strong>Related</strong>: <a href="../requirements/sources-identity/#req-64">REQ-64</a>.</li>
@@ -5772,42 +5680,42 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   covers.</li>
 <li><strong>Follow-up</strong>: <a href="../decisions/0025-graphql-fds-datadienst/">ADR-0025</a>.</li>
 </ul>
-<h3 id="r18">R18: Integrator mandates have no validity and no governance<a class="headerlink" href="#r18" title="Permanent link">&para;</a></h3>
+<h3 id="r18">R18: Integrator admission has no governance<a class="headerlink" href="#r18" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: Three points of the integrator route are open. A mandate has
-  no validity period, and the integrator is not in the proof
-  (<a href="../traceability/open-questions/#q-46">Q-46</a>). The upstream <code>act.sub</code>
-  deviates from RFC 8693. The route itself is built (opt-in) and has three
-  parts (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):<ul>
+<li>
+<p><strong>Risk</strong>: The integrator route has three parts
+  (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):</p>
+<ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
 <li>a mandate per integrator, provider, and rule in the admission
-  register</li>
+  register, with a validity
+  (<a href="../requirements/consent/#req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-</li>
-<li><strong>Impact</strong>: A mandate stays valid until someone removes it. It is not
-  set who admits integrators and on which terms
-  (<a href="../requirements/admission/#av-06">AV-06</a>).</li>
-<li><strong>Follow-up</strong>: Three items are open: mandate validity, the governance
-  of admission (<a href="../traceability/open-questions/#q-74">Q-74</a>), and a
-  change log for admissions
-  (<a href="../requirements/admission/#req-123">REQ-123</a>).</li>
-<li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-73">F-73</a> (closed),
+<p>Two points are open: whether the integrator is in the proof
+(<a href="../traceability/open-questions/#q-46">Q-46</a>), and the upstream
+<code>act.sub</code>, which deviates from RFC 8693.
+- <strong>Impact</strong>: It is not set who admits integrators and on which terms
+  (<a href="../requirements/admission/#av-06">AV-06</a>).
+- <strong>Follow-up</strong>: Two items are open: the governance of admission
+  (<a href="../traceability/open-questions/#q-74">Q-74</a>), and a change log for
+  admissions (<a href="../requirements/admission/#req-123">REQ-123</a>).
+- <strong>Related</strong>: <a href="../traceability/findings-closed/#f-73">F-73</a> (closed),
   <a href="../requirements/consent/#req-106">REQ-106</a>,
-  <a href="../traceability/answered-questions/#q-12">Q-12</a>.</li>
+  <a href="../traceability/answered-questions/#q-12">Q-12</a>.</p>
+</li>
 </ul>
 <h3 id="r19">R19: <abbr title="Logboek Dataverwerkingen">LDV</abbr> gaps: citizen view, activity register, <abbr title="Authentic Source Interface Provider">ASIP</abbr><a class="headerlink" href="#r19" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: <abbr title="Logboek Dataverwerkingen">LDV</abbr> is built: each controller logs its own processings in its
-  own logbook (<a href="../decisions/0026-ldv-integration/">ADR-0026</a>). These
-  gaps remain:<ul>
-<li>the citizen view of processings per consent is not built
+<li><strong>Risk</strong>: Each controller logs its own processings in its own logbook
+  (<a href="../decisions/0026-ldv-integration/">ADR-0026</a>). These gaps remain:<ul>
+<li>the citizen view of processings per consent is open
   (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-13</a>)</li>
-<li>the register of processing activities is a stand-in
+<li>the register of processing activities is open
   (<a href="../traceability/open-questions/#q-08">Q-08</a>)</li>
 <li>the local <code>dpl.gbo.*</code> extension is not agreed
   (<a href="../traceability/open-questions/#q-72">Q-72</a>)</li>
-<li>the <abbr title="Authentic Source Interface Provider">ASIP</abbr> writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr> records</li>
+<li><abbr title="Logboek Dataverwerkingen">LDV</abbr> records by the <abbr title="Authentic Source Interface Provider">ASIP</abbr> are open</li>
 <li>no pointer leads from the <abbr title="Authorization Decision Log">ADL</abbr> to the consent logbook
   (<a href="../traceability/open-questions/#q-25">Q-25</a>)</li>
 <li>no retention, access model, or tamper evidence exists for the <abbr title="Authorization Decision Log">ADL</abbr>
@@ -5822,8 +5730,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../decisions/0026-ldv-integration/">ADR-0026</a>, and the consumer
   obligation (<a href="../requirements/admission/#av-02">AV-02</a>).</li>
 <li><strong>Related</strong>: <a href="../requirements/logging-audit/#req-72">REQ-72</a>,
-  <a href="../traceability/findings-closed/#f-64">F-64</a>,
-  <a href="../traceability/increments/#sl-50">SL-50</a>.</li>
+  <a href="../traceability/findings-closed/#f-64">F-64</a>.</li>
 </ul>
 <h3 id="r20">R20: Onboarding cost for small bronhouders<a class="headerlink" href="#r20" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5840,12 +5747,10 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   (<a href="../decisions/0017-gbo-simple-v1/">ADR-0017</a>).</li>
 <li>Attestations have no nested claims
   (<a href="../requirements/eudi-issuance/#req-78">REQ-78</a>).</li>
-<li>The <code>unsecured</code> source transport exists for local development. The
-  mount policy excludes it from deployments. The code does not exclude
-  it.</li>
-<li>The demo works around <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> upstream quirks and documents them: the
-  policy language flag, the missing policy-data APIs, and the broken
-  policy DELETE (the demo retires a policy instead).</li>
+<li>The design works around three behaviors of <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> v0.1.0: the policy
+  language flag, the missing policy-data APIs, and the policy DELETE. A
+  DELETE fails on a foreign key to the audit trail, so publication retires
+  a policy instead.</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5887,12 +5792,6 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../traceability/open-questions/#q-49">Q-49</a>,
   <a href="../traceability/open-questions/#q-58">Q-58</a>,
   <a href="../traceability/open-questions/#q-75">Q-75</a> (all open unless marked)</li>
-<li>Demo increments: <a href="../traceability/increments/#sl-12">SL-12</a> (planned),
-  <a href="../traceability/increments/#sl-25">SL-25</a> (dropped),
-  <a href="../traceability/increments/#sl-28">SL-28</a> (done),
-  <a href="../traceability/increments/#sl-29">SL-29</a> (done, reversed by PR #370),
-  <a href="../traceability/increments/#sl-50">SL-50</a> (done),
-  <a href="../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

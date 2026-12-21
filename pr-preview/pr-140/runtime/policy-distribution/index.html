@@ -1594,6 +1594,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../eudi-issuance/" class="md-nav__link">
         
   
@@ -1738,37 +1766,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#two-modes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Two modes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mount-mode" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scenario 1: mount mode (default)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#bundle-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scenario 2: bundle mode (OpenFTV Manager)
+        Scenario: publish and pull a bundle
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Scenario 2: bundle mode (OpenFTV Manager)">
+    <nav class="md-nav" aria-label="Scenario: publish and pull a bundle">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1783,10 +1789,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#components-and-ports" class="md-nav__link">
+  <a href="#components" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Components and ports
+        Components
       
     </span>
   </a>
@@ -1810,10 +1816,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#main-observations" class="md-nav__link">
+  <a href="#properties-and-open-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main observations
+        Properties and open points
       
     </span>
   </a>
@@ -1854,7 +1860,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4268,62 +4274,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4604,141 +4554,51 @@ two planes are separate (<a href="../../traceability/findings/#f-51">F-51</a>).<
 Inway of the bronhouder, and the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager serves exactly that
 <abbr title="Policy Decision Point">PDP</abbr>. Policy management stays with each bronhouder
 (<a href="../../traceability/answered-questions/#q-21">Q-21</a>,
-<a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>). In the demo,
-everything runs in one compose stack. This setup is a demo artifact and
-makes no statement about the architecture.</p>
+<a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>).</p>
 <p>For the concept, see <a href="../../concepts/policy-lifecycle/">Policy lifecycle</a>.</p>
 <p>Two components have the name Manager. The <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager manages policy
 (<abbr title="Policy Administration Point">PAP</abbr>). The <abbr title="Federated Service Connectivity">FSC</abbr> Manager manages contracts and issues access tokens. This
 page covers only the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager.</p>
-<h2 id="two-modes">Two modes<a class="headerlink" href="#two-modes" title="Permanent link">&para;</a></h2>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> gets its policy in one of two modes:</p>
-<table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>Where the <abbr title="Policy Decision Point">PDP</abbr> gets its policy</th>
-<th>Started by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mount (default)</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> image carries <code>policies/</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/Dockerfile#L62-L67"><code>Dockerfile#L62-L67</code></a>). Compose bind-mounts <code>./policies</code> over that copy (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L157"><code>docker-compose.yml#L157</code></a>). The <abbr title="Policy Decision Point">PDP</abbr> hot-reloads at each edit</td>
-<td>every <code>make demo*</code> target</td>
-</tr>
-<tr>
-<td>Bundle (opt-in)</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> pulls bundle <code>gbo-pdp</code> from the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager at start, because <code>PDP_BUNDLE_MANAGER</code> is set (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L145-L149"><code>docker-compose.yml#L145-L149</code></a>)</td>
-<td><code>make demo-manager</code>, then <code>make manager-seed</code> after each change (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L151-L177"><code>Makefile#L151-L177</code></a>)</td>
-</tr>
-</tbody>
-</table>
-<p>The demo runs <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> release v0.1.0. The <abbr title="Policy Decision Point">PDP</abbr> builds from the tag with
-the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper patched in. The Manager and its management
-interface are the published v0.1.0 images
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L245"><code>docker-compose.yml#L245</code></a>).
-If the three versions differ, or if the version is not a release tag, CI
-fails
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L355-L373"><code>ci.yml#L355-L373</code></a>).</p>
-<h2 id="mount-mode">Scenario 1: mount mode (default)<a class="headerlink" href="#mount-mode" title="Permanent link">&para;</a></h2>
-<div class="mermaid">sequenceDiagram
-    autonumber
-    box rgb(241,239,232) Author
-      actor DEV as Policy author
-    end
-    box rgb(237,233,254) Version control
-      participant GIT as policies/ in version control
-    end
-    box rgb(241,239,232) Build
-      participant MK as make policy-check
-    end
-    box rgb(220,252,231) GBO Basis
-      participant PDP as OpenFTV PDP
-    end
-    box rgb(237,233,254) Records
-      participant ADL as ADL (postgres-ftv)
-    end
-
-    DEV-&gt;&gt;GIT: Edit a .rego file
-    DEV-&gt;&gt;MK: Any make target that starts the PDP
-    MK-&gt;&gt;GIT: Refuse non-Rego files and duplicate file names
-    MK-&gt;&gt;MK: opa check policies
-    MK--&gt;&gt;DEV: Pass, or stop before the PDP starts
-    PDP-&gt;&gt;GIT: Load /policies (bind mount), recursive
-    Note over PDP: Hot reload on every edit
-    PDP-&gt;&gt;ADL: Decision records</div>
-<p>Each hop in mount mode carries the following data:</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>From → to</th>
-<th>Data</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Author → version control</td>
-<td>Rego source with tests next to the rules</td>
-<td>Version control is the source of the content</td>
-</tr>
-<tr>
-<td>2 to 5</td>
-<td><code>make</code> → <code>policies/</code></td>
-<td>File list, compile result</td>
-<td><code>policy-check</code> runs before every target that starts the <abbr title="Policy Decision Point">PDP</abbr> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L92-L106"><code>Makefile#L92-L106</code></a>). <code>make policy-test</code> adds <code>opa fmt --diff</code> and <code>opa test</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L115-L117"><code>#L115-L117</code></a>)</td>
-</tr>
-<tr>
-<td>6 to 7</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> → mount</td>
-<td>Every file under <code>/policies</code> as a Rego module (<code>PDP_POLICIES_LANGUAGE=rego</code>, <code>PDP_POLICIES_STORE_RECURSE=true</code>)</td>
-<td>The reload log line <code>policy added/replaced</code> does not prove that the new rules decide (<a href="https://github.com/ICTU/GBO-demo/issues/151">#151</a>)</td>
-</tr>
-<tr>
-<td>8</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> → <abbr title="Authorization Decision Log">ADL</abbr></td>
-<td>Decision records</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> does not start without the <abbr title="Authorization Decision Log">ADL</abbr> database (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L125"><code>docker-compose.yml#L117-L125</code></a>)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="bundle-mode">Scenario 2: bundle mode (<abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager)<a class="headerlink" href="#bundle-mode" title="Permanent link">&para;</a></h2>
+<h2 id="bundle-mode">Scenario: publish and pull a bundle<a class="headerlink" href="#bundle-mode" title="Permanent link">&para;</a></h2>
+<p>The bronhouder delivers policy to its <abbr title="Policy Decision Point">PDP</abbr> as a versioned bundle
+(<a href="../../requirements/authorization/#rl-01">RL-01</a>). The check runs before
+publication:</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(237,233,254) Version control
       participant GIT as policies/ in version control
     end
     box rgb(241,239,232) Deployment
-      participant SEED as seed-openftv-manager.py&lt;br/&gt;(deployment identity)
-      participant IDP as Keycloak (realm gbo)
+      participant CHK as Check and test
+      participant SEED as Publication&lt;br/&gt;(deployment identity)
+      participant IDP as Identity provider
     end
     box rgb(220,252,231) GBO Basis
-      participant MGR as OpenFTV Manager v0.1.0&lt;br/&gt;(PAP)
-      participant PDP as OpenFTV PDP v0.1.0
+      participant MGR as OpenFTV Manager&lt;br/&gt;(PAP)
+      participant PDP as OpenFTV PDP
     end
     box rgb(237,233,254) Records
-      participant PG as postgres-ftv&lt;br/&gt;(ftv_manager, ftv_adl)
+      participant PG as Policy store and ADL
     end
 
-    SEED-&gt;&gt;IDP: POST /protocol/openid-connect/token&lt;br/&gt;(password grant, user deployment)
-    IDP--&gt;&gt;SEED: Access token, role admin (30 min)
+    CHK-&gt;&gt;GIT: Refuse non-Rego files and duplicate file names
+    CHK-&gt;&gt;CHK: opa check, opa fmt --diff, opa test
+    SEED-&gt;&gt;IDP: Token request (deployment identity)
+    IDP--&gt;&gt;SEED: Short-lived access token
     SEED-&gt;&gt;GIT: Read policies/**/*.rego (not *_test.rego)
-    SEED-&gt;&gt;MGR: POST or PUT /v1/policy/{uuid5(path)}&lt;br/&gt;tag gbo-authz, Bearer token
+    SEED-&gt;&gt;MGR: POST or PUT /v1/policy/{id}&lt;br/&gt;tag gbo-authz, Bearer token
     MGR-&gt;&gt;MGR: Cedar: may this principal write?
     MGR-&gt;&gt;PG: Store the policy and the audit trail
     SEED-&gt;&gt;MGR: GET /v1/policies: which policy left version control?
     SEED-&gt;&gt;MGR: PUT /v1/policy/{id}, tag gbo-retired
-    Note over SEED,PDP: make demo-manager and make manager-seed restart the PDP
-    PDP-&gt;&gt;MGR: GET /v1/bundle/gbo-pdp (internal port 9443)
+    Note over SEED,PDP: the PDP restarts
+    PDP-&gt;&gt;MGR: GET /v1/bundle/gbo-pdp (internal port)
     MGR-&gt;&gt;MGR: Cedar: pdp-bundle.cedar permits GET on this path
-    MGR--&gt;&gt;PDP: Gzipped bundle {version, policies with tag gbo-authz, data}
+    MGR--&gt;&gt;PDP: Bundle {version, policies with tag gbo-authz, data}
     PDP-&gt;&gt;PDP: Compile the whole set and activate it
-    PDP-&gt;&gt;PG: Decision records to the ADL (ftv_adl)</div>
+    PDP-&gt;&gt;PG: Decision records to the ADL</div>
 <h3 id="data-per-hop">Data per hop<a class="headerlink" href="#data-per-hop" title="Permanent link">&para;</a></h3>
-<p>Each hop in bundle mode carries the following data:</p>
+<p>Each hop carries the following data:</p>
 <table>
 <thead>
 <tr>
@@ -4752,207 +4612,196 @@ fails
 <tbody>
 <tr>
 <td>1 to 2</td>
-<td>Seed → Keycloak</td>
-<td><code>POST /realms/gbo/protocol/openid-connect/token</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L83-L113"><code>seed-openftv-manager.py#L83-L113</code></a>)</td>
-<td>Client <code>openftv-manager-ui</code>, user <code>deployment</code>, password from <code>FTV_MANAGER_DEPLOY_PASSWORD</code></td>
-<td>Publishing token: non-personal deployment identity, role <code>admin</code>, token lifespan 1800 s, and no long-lived API key (<a href="../../requirements/authorization/#rl-03">RL-03</a>)</td>
+<td>Check → version control</td>
+<td>File system</td>
+<td>File list, compile and test result</td>
+<td>A failed check stops the publication. A test passes even when two files have the same name, so the file-name check comes first (<a href="../../traceability/findings/#f-52">F-52</a>)</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Seed → version control</td>
+<td>3 to 4</td>
+<td>Publication → identity provider</td>
+<td>Token request</td>
+<td>Non-personal deployment identity</td>
+<td>Short-lived publishing token, and no long-lived API key (<a href="../../requirements/authorization/#rl-03">RL-03</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Publication → version control</td>
 <td>File system</td>
 <td><code>policies/**/*.rego</code> without tests, repo-relative path</td>
 <td>Version control is canonical for the content. The Manager is the distribution mechanism (<a href="../../requirements/authorization/#rl-01">RL-01</a>)</td>
 </tr>
 <tr>
-<td>4 to 6</td>
-<td>Seed → Manager → Postgres</td>
-<td><code>POST /v1/policy/{id}</code>, on conflict <code>PUT</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L171-L211"><code>#L171-L211</code></a>)</td>
+<td>6 to 8</td>
+<td>Publication → Manager → policy store</td>
+<td><code>POST /v1/policy/{id}</code>, on conflict <code>PUT</code></td>
 <td>Rego source, title, tag <code>gbo-authz</code></td>
-<td><code>id</code> is uuid5 of the repo-relative path, so a new run updates the policy instead of making a duplicate. The Manager has no file store: policy enters only through the API, the same path as the management interface</td>
+<td>The ID is stable per repo-relative path, so a new publication updates the policy instead of adding a duplicate. Policy enters the Manager only through the API, the same path as the management interface</td>
 </tr>
 <tr>
-<td>7 to 8</td>
-<td>Seed → Manager</td>
-<td><code>GET /v1/policies</code>, then <code>PUT /v1/policy/{id}</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L116-L168"><code>#L116-L168</code></a>)</td>
-<td>Policies with <code>gbo-authz</code> that are not in version control get tag <code>gbo-retired</code> and title prefix <code>RETIRED</code></td>
-<td>Reconciliation (<a href="../../requirements/authorization/#rl-04">RL-04</a>). <code>DELETE</code> fails upstream on a foreign key to the audit trail, so the script retires policies and never deletes them</td>
+<td>9 to 10</td>
+<td>Publication → Manager</td>
+<td><code>GET /v1/policies</code>, then <code>PUT /v1/policy/{id}</code></td>
+<td>Policies with <code>gbo-authz</code> that are not in version control get tag <code>gbo-retired</code></td>
+<td>Reconciliation (<a href="../../requirements/authorization/#rl-04">RL-04</a>). A delete fails upstream on a foreign key to the audit trail, so publication retires policies and never deletes them</td>
 </tr>
 <tr>
-<td>9 to 11</td>
+<td>11 to 13</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> → Manager</td>
-<td><code>GET /v1/bundle/gbo-pdp</code> on the internal port (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml"><code>gbo-pdp.yaml</code></a>)</td>
-<td>Gzipped bundle: <code>version</code>, the policies with tag <code>gbo-authz</code>, design-time data</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> pulls the bundle. The Manager has no push targets (<code>targets: []</code>). The <abbr title="Policy Decision Point">PDP</abbr> presents no identity. <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/pdp-bundle.cedar#L13-L17"><code>pdp-bundle.cedar</code></a> permits only <code>can_read</code> on this one path (<a href="../../requirements/authorization/#rl-02">RL-02</a>)</td>
+<td><code>GET /v1/bundle/gbo-pdp</code> on the internal port</td>
+<td>Bundle: <code>version</code>, the policies with tag <code>gbo-authz</code>, design-time data</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> pulls the bundle. The Manager has no push targets. The <abbr title="Policy Decision Point">PDP</abbr> presents no identity. <code>pdp-bundle.cedar</code> permits only a read on this one path (<a href="../../requirements/authorization/#rl-02">RL-02</a>)</td>
 </tr>
 <tr>
-<td>12</td>
+<td>14</td>
 <td><abbr title="Policy Decision Point">PDP</abbr></td>
 <td>—</td>
 <td>The active policy set</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> compiles the set as a whole. If one package is duplicated, every request fails (<a href="../../traceability/findings/#f-52">F-52</a>, <a href="../../requirements/authorization/#rl-05">RL-05</a>)</td>
 </tr>
 <tr>
-<td>13</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> → Postgres</td>
+<td>15</td>
+<td><abbr title="Policy Decision Point">PDP</abbr> → <abbr title="Authorization Decision Log">ADL</abbr></td>
 <td><abbr title="Authorization Decision Log">ADL</abbr></td>
 <td>Decision records for data requests and contract proposals</td>
-<td>The <abbr title="Authorization Decision Log">ADL</abbr> is the authoritative record (<a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>). The <abbr title="Authorization Decision Log">ADL</abbr> records no policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>). The <abbr title="Authorization Decision Log">ADL</abbr> can hold OINs. In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, it can also hold the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../requirements/logging-audit/#req-60">REQ-60</a>)</td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> is the authoritative record (<a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>). The decision record must name the policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>). The <abbr title="Authorization Decision Log">ADL</abbr> can hold OINs. In the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes, it can also hold the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../requirements/logging-audit/#req-60">REQ-60</a>)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="components-and-ports">Components and ports<a class="headerlink" href="#components-and-ports" title="Permanent link">&para;</a></h3>
-<p>The Ports column gives each port as host:container. The host ports are
-the compose defaults. Policy distribution uses the following components:</p>
+<h3 id="components">Components<a class="headerlink" href="#components" title="Permanent link">&para;</a></h3>
+<p>Policy distribution uses the following components:</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>Ports</th>
 <th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>openftv-manager</code></td>
-<td><code>9280:8443</code> management API · <code>9281:9443</code> internal (bundle) · <code>9282:8080</code> health</td>
-<td><abbr title="Policy Administration Point">PAP</abbr>. The Manager stores policy and builds bundles. Cedar policies from <code>/authz</code> authorize its own API (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/admin.cedar"><code>admin.cedar</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/auditor.cedar"><code>auditor.cedar</code></a>, <code>pdp-bundle.cedar</code>). The Manager fails closed on an empty store (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L266-L269"><code>docker-compose.yml#L266-L269</code></a>)</td>
+<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> Manager</td>
+<td><abbr title="Policy Administration Point">PAP</abbr>. The Manager stores policy and builds bundles. Cedar policies authorize its own API. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> v0.1.0 switches authorization off while its Cedar store is empty. RL-02 asks for a deny (<a href="../../requirements/authorization/#rl-02">RL-02</a>)</td>
 </tr>
 <tr>
-<td><code>openftv-manager-ui</code></td>
-<td><code>9283:8080</code></td>
-<td>Management interface: policies, deployments, and the <abbr title="Authorization Decision Log">ADL</abbr> (shown as "Logboek")</td>
+<td>Management interface</td>
+<td>Policies, deployments, and the <abbr title="Authorization Decision Log">ADL</abbr></td>
 </tr>
 <tr>
-<td><code>keycloak</code></td>
-<td><code>9284:8080</code></td>
-<td>Demo identity provider of the management plane. Realm <code>gbo</code> with roles <code>admin</code>, <code>author</code>, and <code>auditor</code>. The Manager reads the roles from the <code>roles</code> claim (<code>MANAGER_OIDC_ROLES_CLAIM</code>)</td>
+<td>Identity provider</td>
+<td>Management-plane identities with the roles <code>admin</code>, <code>author</code>, and <code>auditor</code></td>
 </tr>
 <tr>
-<td><code>postgres-ftv</code></td>
-<td>internal</td>
-<td>Two databases: <code>ftv_manager</code> (policy and audit trail) and <code>ftv_adl</code> (decision log). They are separate because their migration bookkeeping conflicts. The component runs in every profile</td>
+<td>Policy store</td>
+<td>Policy and audit trail</td>
 </tr>
 <tr>
-<td><code>openftv-pdp</code></td>
-<td><code>9181:8443</code> <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> · <code>9180:8080</code> health</td>
-<td>Decides. The <abbr title="Policy Decision Point">PDP</abbr> gets its policy set from the mount. If <code>PDP_BUNDLE_MANAGER</code> is set, the <abbr title="Policy Decision Point">PDP</abbr> gets the set as a bundle</td>
+<td><abbr title="Authorization Decision Log">ADL</abbr></td>
+<td>Decision log, in a store of its own</td>
+</tr>
+<tr>
+<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr></td>
+<td>Decides. The <abbr title="Policy Decision Point">PDP</abbr> gets its policy set as a bundle</td>
 </tr>
 </tbody>
 </table>
-<p>Only the Manager, its interface, and Keycloak are opt-in (profile
-<code>manager</code>).</p>
+<p>The <abbr title="Policy Decision Point">PDP</abbr>, the Manager, and the management interface run the same <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>
+release. The bundle format and the API differ between releases.</p>
 <h2 id="failures">Failures<a class="headerlink" href="#failures" title="Permanent link">&para;</a></h2>
-<p>Each fault in the following table has an effect and a guard in v0.9.0:</p>
+<p>Each fault in the following table has an effect and a guard:</p>
 <table>
 <thead>
 <tr>
 <th>Fault</th>
 <th>Effect</th>
-<th>Guard in v0.9.0</th>
-<th>Evidence</th>
+<th>Guard</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>A non-Rego file under <code>policies/</code></td>
 <td>The loader reads every file as Rego. A file that does not parse drops every policy after it in walk order. The paths of those policies answer HTTP 500</td>
-<td><code>make policy-check</code>, CI step</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L93-L98"><code>Makefile#L93-L98</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L143-L154"><code>ci.yml#L143-L154</code></a></td>
+<td>The check before publication</td>
 </tr>
 <tr>
 <td>The same file name twice</td>
 <td>The loader keys policies by file name, so the second file replaces the first. Every decision fails, while <code>opa test</code> passes</td>
-<td><code>make policy-check</code>, CI step</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L99-L104"><code>Makefile#L99-L104</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L155-L162"><code>ci.yml#L155-L162</code></a></td>
+<td>The check before publication</td>
 </tr>
 <tr>
-<td>A module that does not compile, at hot reload</td>
+<td>A module that does not compile reaches the <abbr title="Policy Decision Point">PDP</abbr></td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> reports the module as loaded. The previous rules keep deciding</td>
-<td><code>opa check</code> before start. No runtime signal: a visible fallback is not built in demo v0.9.0 (<a href="../../requirements/authorization/#rl-05">RL-05</a>)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/issues/151">#151</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L234-L238"><code>docker-compose.yml#L234-L238</code></a></td>
+<td><code>opa check</code> before publication. A visible fallback at activation is open (<a href="../../requirements/authorization/#rl-05">RL-05</a>)</td>
 </tr>
 <tr>
-<td>A policy renamed or removed in version control (bundle mode)</td>
+<td>A policy renamed or removed in version control</td>
 <td>The store is cumulative: the old policy stays in the bundle. A duplicate package breaks the whole set, and every request gets HTTP 500 instead of a deny</td>
-<td><code>retire_stale</code> at every seed. A failed retirement fails the seed</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L116-L168"><code>seed-openftv-manager.py#L116-L168</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/test_seed_openftv_manager.py#L63"><code>test_seed_openftv_manager.py#L63</code></a></td>
+<td>Reconciliation at every publication. A failed retirement fails the publication</td>
 </tr>
 <tr>
 <td>Delete a policy</td>
 <td>The delete fails upstream on a foreign key to the audit trail</td>
 <td>Retire (tag <code>gbo-retired</code>)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L119-L123"><code>#L119-L123</code></a></td>
 </tr>
 <tr>
 <td>Push a bundle from the Manager</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> authorizes its own management endpoints with the decision policy. That policy denies every request that is not a data request, with HTTP 403 (<a href="../../traceability/findings/#f-51">F-51</a>)</td>
-<td>No push targets. The <abbr title="Policy Decision Point">PDP</abbr> pulls at start. The make targets restart the <abbr title="Policy Decision Point">PDP</abbr> after a seed</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/bundles/gbo-pdp.yaml#L18-L32"><code>gbo-pdp.yaml#L18-L32</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/Makefile#L164-L165"><code>Makefile#L164-L165</code></a></td>
+<td>No push targets. The <abbr title="Policy Decision Point">PDP</abbr> pulls at start, so a new publication needs a <abbr title="Policy Decision Point">PDP</abbr> restart</td>
 </tr>
 <tr>
 <td>Bundle pull without a Cedar permit</td>
-<td>Since v0.1.0, the bundle endpoint uses the same authorizer as the API. Cedar denies by default. Every pull gets HTTP 403, and the <abbr title="Policy Decision Point">PDP</abbr> gets no bundle</td>
+<td>Since <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> v0.1.0, the bundle endpoint uses the same authorizer as the API. Cedar denies by default. Every pull gets HTTP 403, and the <abbr title="Policy Decision Point">PDP</abbr> gets no bundle</td>
 <td><code>pdp-bundle.cedar</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-manager/authz/pdp-bundle.cedar"><code>pdp-bundle.cedar</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L737-L742">CHANGELOG</a></td>
 </tr>
 <tr>
-<td>A changed Cedar file on an existing volume</td>
-<td>The Manager seeds <code>/authz</code> only into an empty store, then treats the store as the truth. The change does not arrive</td>
-<td>Add the policy through the API, or recreate the volume</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/CHANGELOG.md#L743-L747">CHANGELOG</a></td>
+<td>A changed Cedar file on an existing store</td>
+<td>The Manager seeds its Cedar policies only into an empty store, then treats the store as the truth. The change does not arrive</td>
+<td>Change Cedar policies through the API</td>
 </tr>
 <tr>
-<td><code>MANAGER_POLICIES_LANGUAGE=rego</code></td>
-<td>Then the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> <code>package authz</code> governs the Manager API. From the next restart, the API answers HTTP 403</td>
-<td>Not set. The compose file explains why</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L254-L263"><code>docker-compose.yml#L254-L263</code></a></td>
+<td>The Manager evaluates its own API with Rego</td>
+<td>The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> decision policy then governs the Manager API. From the next restart, the API answers HTTP 403</td>
+<td>The Manager API keeps its own Cedar set (<a href="../../requirements/authorization/#rl-02">RL-02</a>)</td>
 </tr>
 <tr>
-<td><code>PDP_POLICIES_LANGUAGE=OPA</code> (the documented value)</td>
-<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> skips every policy file without a signal</td>
-<td>Set to <code>rego</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L106-L114"><code>docker-compose.yml#L106-L114</code></a></td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> policy language is set to <code>OPA</code></td>
+<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> v0.1.0 skips every policy file without a signal</td>
+<td>Set the language to <code>rego</code></td>
 </tr>
 <tr>
-<td>No deployment password, or the token request fails</td>
-<td>The seed stops. The Manager does not change</td>
-<td>Required variable</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/seed-openftv-manager.py#L236-L250"><code>seed-openftv-manager.py#L236-L250</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/test_seed_openftv_manager.py#L44"><code>test_seed_openftv_manager.py#L44</code></a></td>
+<td>The publication gets no token</td>
+<td>Publication stops. The Manager does not change</td>
+<td>—</td>
 </tr>
 <tr>
-<td><abbr title="Policy Decision Point">PDP</abbr>, Manager, and interface on different <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> versions</td>
+<td><abbr title="Policy Decision Point">PDP</abbr>, Manager, and interface on different <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> releases</td>
 <td>The bundle format and the API differ</td>
-<td>CI check</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/.github/workflows/ci.yml#L355-L373"><code>ci.yml#L355-L373</code></a></td>
+<td>One release for all three</td>
 </tr>
 <tr>
 <td>The contract policy package is renamed</td>
 <td>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager finds no policy. Every contract stays pending, without a signal</td>
-<td>None (comment only)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L8-L10"><code>autosign.rego#L8-L10</code></a></td>
+<td>None</td>
 </tr>
 <tr>
-<td>The <abbr title="Authorization Decision Log">ADL</abbr> database is missing</td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> store is missing</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> exits at start</td>
-<td><code>postgres-ftv</code> in every profile</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L117-L125"><code>docker-compose.yml#L117-L125</code></a></td>
+<td>The <abbr title="Authorization Decision Log">ADL</abbr> store is a precondition of the <abbr title="Policy Decision Point">PDP</abbr></td>
 </tr>
 </tbody>
 </table>
-<h2 id="main-observations">Main observations<a class="headerlink" href="#main-observations" title="Permanent link">&para;</a></h2>
-<p>Policy distribution in gbo-demo v0.9.0 has these properties and gaps:</p>
+<h2 id="properties-and-open-points">Properties and open points<a class="headerlink" href="#properties-and-open-points" title="Permanent link">&para;</a></h2>
+<p>Policy distribution has these properties and open points:</p>
 <ul>
 <li><strong>Two planes, two policy sets.</strong> Cedar policies authorize the Manager
   API. These policies are separate from the Rego decision policy. On the
   <abbr title="Policy Decision Point">PDP</abbr> side, this separation is missing. The <abbr title="Policy Decision Point">PDP</abbr> guards its own management
   endpoints with the decision policy. As a result, push works only if that
-  policy opens up. The demo pulls instead
+  policy opens up. The <abbr title="Policy Decision Point">PDP</abbr> pulls instead
   (<a href="../../traceability/findings/#f-51">F-51</a>,
   <a href="../../requirements/authorization/#rl-02">RL-02</a>).</li>
-<li><strong>Write and publish are not separate.</strong> The realm defines <code>author</code>, but
-  no Cedar policy in v0.9.0 grants it an action. Only <code>admin</code> writes and
-  publishes. The deployment identity is that non-personal <code>admin</code>
+<li><strong>Writing and publishing are separate only with their own permits.</strong>
+  The Manager authorizes per Cedar policy. A role such as <code>author</code> can do
+  nothing until a Cedar policy grants it an action
   (<a href="../../requirements/authorization/#rl-03">RL-03</a>).</li>
 <li><strong>Version control is canonical.</strong> The <abbr title="Policy Administration Point">PAP</abbr> distributes the policy.
   Manual API changes are possible. As a result, reconciliation at every
@@ -4960,8 +4809,7 @@ the compose defaults. Policy distribution uses the following components:</p>
   (<a href="../../requirements/authorization/#rl-04">RL-04</a>).</li>
 <li><strong>The policy set fails as a whole.</strong> The policy set is one availability
   object. If one rule is faulty, the whole set fails, and every request
-  gets HTTP 500 instead of a deny. Since
-  <a href="../../traceability/increments/#sl-45">SL-45</a>, the same set also holds
+  gets HTTP 500 instead of a deny. The same set also holds
   the contract policy (<code>policies/fsc/</code>). As a result, one broken module
   stops the data exchange and also the admission of new participants
   (<a href="../../traceability/findings/#f-52">F-52</a>,
@@ -4969,28 +4817,24 @@ the compose defaults. Policy distribution uses the following components:</p>
 <li><strong>No signing, by decision.</strong> The bundle has an ID and a version, but no
   signature. A bundle gets a signature only when it crosses an
   organization boundary. Inside one organization, signing is not planned
-  (<a href="https://github.com/ICTU/GBO-demo/issues/426">#426</a>, closed as not
-  planned, <a href="../../traceability/findings-closed/#f-09">F-09</a>,
+  (<a href="../../traceability/findings-closed/#f-09">F-09</a>,
   <a href="../../decisions/0021-central-pap-signed-bundles/">ADR-0021</a>).</li>
-<li><strong>Source metadata has a fuller lifecycle.</strong> Source releases get
-  validation before activation, atomic promotion of immutable releases,
-  and rollback (<a href="../../requirements/sources-identity/#req-66">REQ-66</a>,
-  <a href="../admission/#source-activation">Source activation</a>). The policy bundle
-  has none of these steps. For this reason, RL-05 is a backlog item and
-  more than a wish (<a href="../../traceability/findings-closed/#f-59">F-59</a>).</li>
-<li><strong>Read access to the <abbr title="Authorization Decision Log">ADL</abbr> is open.</strong> Read access to the decision log is
-  an authorization question. The <code>auditor</code> role reads the <abbr title="Authorization Decision Log">ADL</abbr> through
-  the management interface. The <abbr title="Authorization Decision Log">ADL</abbr> can hold OINs, and in the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
-  routes also the <abbr title="Burgerservicenummer">BSN</abbr>. It is open who can read the <abbr title="Authorization Decision Log">ADL</abbr>
+<li><strong>Validation before activation is open for policy.</strong> Source releases
+  get validation before activation, atomic promotion of immutable
+  releases, and rollback (<a href="../../requirements/sources-identity/#req-66">REQ-66</a>,
+  <a href="../admission/#source-activation">Source activation</a>). For policy, this
+  lifecycle is open (<a href="../../traceability/findings/#f-52">F-52</a>,
+  <a href="../../requirements/authorization/#rl-05">RL-05</a>).</li>
+<li><strong>Read access to the <abbr title="Authorization Decision Log">ADL</abbr> is open.</strong> The <abbr title="Authorization Decision Log">ADL</abbr> can hold OINs, and in the
+  EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes also the <abbr title="Burgerservicenummer">BSN</abbr>. It is open who can read the <abbr title="Authorization Decision Log">ADL</abbr>
   (<a href="../../traceability/open-questions/#q-08">Q-08</a>,
   <a href="../../traceability/findings-closed/#f-53">F-53</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/authorization/#rl-01">RL-01</a>, <a href="../../requirements/authorization/#rl-02">RL-02</a>, <a href="../../requirements/authorization/#rl-03">RL-03</a>, <a href="../../requirements/authorization/#rl-04">RL-04</a>, <a href="../../requirements/authorization/#rl-05">RL-05</a>, <a href="../../requirements/logging-audit/#req-59">REQ-59</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/sources-identity/#req-66">REQ-66</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-09">F-09</a> (open), <a href="../../traceability/findings/#f-51">F-51</a> (open), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-53">F-53</a> (resolved in demo), <a href="../../traceability/findings-closed/#f-59">F-59</a> (closed)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-09">F-09</a> (closed), <a href="../../traceability/findings/#f-51">F-51</a> (open), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-53">F-53</a> (closed), <a href="../../traceability/findings-closed/#f-59">F-59</a> (closed)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-21">Q-21</a> (answered), <a href="../../traceability/answered-questions/#q-02">Q-02</a> (answered), <a href="../../traceability/open-questions/#q-08">Q-08</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-44">SL-44</a> (done), <a href="../../traceability/increments/#sl-45">SL-45</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

@@ -1575,6 +1575,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1694,7 +1722,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4102,62 +4130,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4391,15 +4363,7 @@
 <li>Status: accepted</li>
 <li>Date: 2026-11-23</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">S09</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">S02</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-12</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-13</a></li>
-<li>Deliberation: <a href="../../traceability/answered-questions/#q-42">Q-42</a>, <a href="../../traceability/findings/#f-19">F-19</a>, <a href="../../traceability/findings/#f-68">F-68</a>, <a href="../0026-ldv-integration/">ADR-0026</a>, and demo <a href="https://github.com/ICTU/GBO-demo/issues/686">#686</a>, <a href="https://github.com/ICTU/GBO-demo/issues/687">#687</a>, <a href="https://github.com/ICTU/GBO-demo/issues/689">#689</a>, <a href="https://github.com/ICTU/GBO-demo/pull/704">PR #704</a>, <a href="https://github.com/ICTU/GBO-demo/pull/705">PR #705</a>, <a href="https://github.com/ICTU/GBO-demo/pull/706">PR #706</a>, <a href="https://github.com/ICTU/GBO-demo/pull/707">PR #707</a></li>
-<li>Implemented in:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/data-usage-index/README.md">services/data-usage-index</a>: the index, with one <abbr title="Federated Service Connectivity">FSC</abbr> service to register and one to look up.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/bron-sidecar/main.go#L170-L240">bron-sidecar/main.go</a>: the reference implementation at the source, which registers and records a delivery.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/ldv-logboek/README.md#the-read-api-for-the-consent-register-over-fsc-686">ldv-logboek</a>: the delivery logbooks and their read API over <abbr title="Federated Service Connectivity">FSC</abbr>.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/policies/authz.rego#L31-L79">authz.rego</a>: the rule <code>LDV_READ_FSC</code> in the <abbr title="Policy Decision Point">PDP</abbr> of the source.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/088eb2b07393b0f136247a6e109d78f568c282ae/services/consent-register/uses/uses.go">uses/uses.go</a>: the register looks up, reads back and shows the uses.</li>
-</ul>
-</li>
+<li>Deliberation: <a href="../../traceability/answered-questions/#q-42">Q-42</a>, <a href="../../traceability/findings/#f-19">F-19</a>, <a href="../../traceability/findings/#f-68">F-68</a>, <a href="../0026-ldv-integration/">ADR-0026</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>FR-11 and FR-22 (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9) ask the consent register to show whether
@@ -4440,8 +4404,12 @@ for a person.</p>
    record. A registration without a record gives no use. If the register cannot reach the index or a logbook, it tells the
    citizen that the list is incomplete. It does not show an empty list.</li>
 <li>The obligation lies with the source
-   (<a href="../../requirements/admission/#av-17">AV-17</a>). <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> offers the source
-   gateway (bron-sidecar) as a reference implementation. A source can also build the same behavior itself.</li>
+   (<a href="../../requirements/admission/#av-17">AV-17</a>). <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> offers a reference
+   component: the source gateway, a delivery logbook with
+   the <abbr title="Logboek Dataverwerkingen">LDV</abbr> read extension, and a reference rule for its <abbr title="Policy Decision Point">PDP</abbr>. A
+   source can use the component, and it can also build the same behavior
+   itself. The source runs and owns the delivery logbook as its own
+   controller.</li>
 </ol>
 <p>This decision does not settle four points:</p>
 <ul>
@@ -4492,8 +4460,7 @@ for a person.</p>
   time the citizen asks (<a href="../../traceability/findings/#f-19">F-19</a>).</li>
 <li>The overview depends on the sources. A source that cannot answer
   makes the overview incomplete, and the register says so. The read
-  extension has no paging. The demo cuts an answer off at 500 records
-  and marks it in a local header
+  extension has no paging and no standard signal for a cut-off answer
   (<a href="../../traceability/findings/#f-103">F-103</a>).</li>
 <li>The register finds uses by trace. If a consumer uses one trace ID
   under two consents, each delivery shows as a use of both. A span ID in the registration fixes this.</li>
@@ -4502,19 +4469,30 @@ for a person.</p>
   step from the source to the register. It does not answer the pointer
   from the decision at the source to the logbook of the register
   (<a href="../../traceability/open-questions/#q-25">Q-25</a>).</li>
-<li>In the demo, the source gateway registers first and records second,
-  so a record exists only for a delivery that the index accepted. It
-  withholds the data if either step fails, and it uses no outbox. This
+<li>The source gateway registers first and records second, so a record
+  exists only for a delivery that the index accepted. In the working
+  assumption, it withholds the data if either step fails, and it uses no
+  outbox. This
   deviates from part 4 of <a href="../0026-ldv-integration/">ADR-0026</a>. Whether
   that deviation stays is <a href="../../traceability/open-questions/#q-86">Q-86</a>.</li>
 <li>The name allows legal bases other than consent. Today the index
   accepts only <code>consent</code>.</li>
+<li>With the reference component, the citizen sees only the deliveries
+  that pass through the source gateway. The other processings of the
+  source stay in its own logbook, and the index does not point to them.</li>
+<li><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships a logbook for the deliveries. This is an exception to the
+  rule in <a href="../0026-ldv-integration/">ADR-0026</a> that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships only the
+  client. Each controller still owns its logbooks.</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> of the source checks only the peer of the register and a
+  single trace ID. The source cannot tell which consent a trace belongs
+  to. It relies on the register and on the ownership check of the
+  consent portal (<a href="../../traceability/open-questions/#q-97">Q-97</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/admission/#av-17">AV-17</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-19">F-19</a> (open), <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-103">F-103</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-08">Q-08</a> (open), <a href="../../traceability/open-questions/#q-25">Q-25</a> (open), <a href="../../traceability/answered-questions/#q-42">Q-42</a> (answered), <a href="../../traceability/open-questions/#q-72">Q-72</a> (open), <a href="../../traceability/open-questions/#q-86">Q-86</a> (open), <a href="../../traceability/open-questions/#q-87">Q-87</a> (open), <a href="../../traceability/open-questions/#q-88">Q-88</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-08">Q-08</a> (open), <a href="../../traceability/open-questions/#q-25">Q-25</a> (open), <a href="../../traceability/answered-questions/#q-42">Q-42</a> (answered), <a href="../../traceability/open-questions/#q-72">Q-72</a> (open), <a href="../../traceability/open-questions/#q-86">Q-86</a> (open), <a href="../../traceability/open-questions/#q-87">Q-87</a> (open), <a href="../../traceability/open-questions/#q-88">Q-88</a> (open), <a href="../../traceability/open-questions/#q-97">Q-97</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

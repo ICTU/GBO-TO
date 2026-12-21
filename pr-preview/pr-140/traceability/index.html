@@ -1583,6 +1583,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1702,7 +1730,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4220,62 +4248,6 @@
   
   
     <li class="md-nav__item">
-      <a href="matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="findings/" class="md-nav__link">
         
   
@@ -4558,7 +4530,7 @@
 <h1 id="how-to-trace">How to trace<a class="headerlink" href="#how-to-trace" title="Permanent link">&para;</a></h1>
 <p>This TO is the reference for what <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> builds, the reasons for it, and the
 points that are open. From any kind of information in the TO, you can
-follow the chain to the other kinds. The TO connects five kinds of
+follow the chain to the other kinds. The TO connects four kinds of
 information:</p>
 <table>
 <thead>
@@ -4583,15 +4555,9 @@ information:</p>
 <td><a href="../requirements/">Requirements</a></td>
 </tr>
 <tr>
-<td>Demo increment</td>
-<td>SL-NN</td>
-<td>Which demo work proved it, and with which PRs?</td>
-<td><a href="increments/">Demo increments</a></td>
-</tr>
-<tr>
 <td>Finding</td>
 <td>F-NN</td>
-<td>What did the demo build show about the design?</td>
+<td>What did building or reviewing show about the design?</td>
 <td><a href="findings/">Open findings</a>, <a href="findings-closed/">closed findings</a></td>
 </tr>
 <tr>
@@ -4602,25 +4568,18 @@ information:</p>
 </tr>
 </tbody>
 </table>
-<p>Two more pages support the chain:</p>
-<ul>
-<li>The <a href="matrix/">design to demo matrix</a> takes each element of the GO,
-  the PSA, FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9, and the EUDI regulation. For each element, it
-  records whether the demo covers it.</li>
-<li><a href="standards-feedback/">Standards feedback</a> lists the open points in
-  ETSI TS 119 478 (E1 to E10) that the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route found.</li>
-</ul>
+<p>One more page supports the chain:
+<a href="standards-feedback/">Standards feedback</a> lists the open points in
+  ETSI TS 119 478 (E1 to E10) that the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route found.</p>
 <h2 id="the-chain">The chain<a class="headerlink" href="#the-chain" title="Permanent link">&para;</a></h2>
 <div class="mermaid">graph LR
     ADR[Architecture decision&lt;br/&gt;ADR-NNNN] --&gt;|serves| REQ[Requirement&lt;br/&gt;REQ / RL / AV / BSNK]
-    REQ --&gt;|proved by| SL[Demo increment&lt;br/&gt;SL-NN + demo PRs]
-    SL --&gt;|exposed| F[Finding&lt;br/&gt;F-NN]
-    F --&gt;|lands in| REQ
+    F[Finding&lt;br/&gt;F-NN] --&gt;|lands in| REQ
     F --&gt;|lands in| ADR
     F --&gt;|needs a decision| Q[Open question&lt;br/&gt;Q-NN]
     Q --&gt;|blocks| ADR
     ARC[arc42 section&lt;br/&gt;building blocks, runtime, concepts] --&gt;|explains| ADR
-    ARC --&gt;|explains| SL
+    ARC --&gt;|explains| REQ
 
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
@@ -4633,20 +4592,19 @@ information:</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-    class ADR,REQ,SL,F,Q store
+    class ADR,REQ,F,Q store
     class ARC ext</div>
 <p>Each kind of item in the chain carries these links:</p>
 <ul>
-<li>A decision serves one or more requirements. An accepted decision has
-  evidence in the demo. A <em>proposed</em> decision waits for an open question.</li>
-<li>A requirement names its source, its addressee, and its evidence in the
-  demo. The source is the GO, the PSA, FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or the demo itself.</li>
-<li>A demo increment is a bounded piece of demo work. It names its demo PRs
-  and the requirements, findings, and questions that it produced.</li>
+<li>A decision serves one or more requirements. A <em>proposed</em> decision waits
+  for an open question.</li>
+<li>A requirement names its source, its addressee, and its verification.
+  The source is the GO, the PSA, FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or a finding. The evidence is a
+  test in the build that refers to a case of the requirement.</li>
 <li>A finding names its trigger, what it showed, and where it landed: a
   requirement, a decision, a risk, or an open question.</li>
 <li>An open question names the forum that must answer it. It also names the
-  working assumption that the demo and this TO use until then.</li>
+  working assumption that this TO uses until then.</li>
 </ul>
 <p>Every arc42 page and every ADR ends with a <em>Traceability</em> section. That
 section lists the IDs that the page explains or depends on.</p>
@@ -4661,12 +4619,8 @@ section lists the IDs that the page explains or depends on.</p>
 </thead>
 <tbody>
 <tr>
-<td>A part of the demo</td>
-<td>Find the component in the <a href="../building-blocks/components/">building block view</a> or the flow in the <a href="../runtime/">runtime view</a>. Its <em>Traceability</em> section names the decisions, requirements, and increments.</td>
-</tr>
-<tr>
-<td>A demo increment</td>
-<td>Open its entry in <a href="increments/">Demo increments</a>. <em>Explained in</em> links the TO section. <em>Produced</em> links the requirements, findings, and questions.</td>
+<td>A component or a flow</td>
+<td>Find the component in the <a href="../building-blocks/components/">building block view</a> or the flow in the <a href="../runtime/">runtime view</a>. Its <em>Traceability</em> section names the decisions and requirements.</td>
 </tr>
 <tr>
 <td>An open finding</td>
@@ -4682,12 +4636,12 @@ section lists the IDs that the page explains or depends on.</p>
 </tr>
 <tr>
 <td>A requirement</td>
-<td>Open it from the <a href="../requirements/">list of all requirements</a>. <em>Evidence</em> links the demo test or code. <a href="coverage/#requirements">Coverage</a> lists the pages that explain the requirement.</td>
+<td>Open it from the <a href="../requirements/">list of all requirements</a>. <a href="coverage/#requirements">Coverage</a> lists the pages that explain the requirement.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="example-the-consumer-has-no-citizen-identifier">Example: the consumer has no citizen identifier<a class="headerlink" href="#example-the-consumer-has-no-citizen-identifier" title="Permanent link">&para;</a></h3>
-<p>The chain for this example has six steps:</p>
+<p>The chain for this example has five steps:</p>
 <ol>
 <li>The runtime page <a href="../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a> shows that the
    consumer sends a placeholder. After the allow, the source gateway puts
@@ -4697,8 +4651,6 @@ section lists the IDs that the page explains or depends on.</p>
 <li>The decision serves <a href="../requirements/pseudonymization/#req-21">REQ-21</a>,
    <a href="../requirements/pseudonymization/#req-79">REQ-79</a>, and
    <a href="../requirements/pseudonymization/#req-80">REQ-80</a>.</li>
-<li>The demo work is increment <a href="increments/#sl-51">SL-51</a>, with its
-   demo PRs.</li>
 <li>Three findings are open against the decision:<ul>
 <li><a href="findings/#f-76">F-76</a>: what the consumer records about "this
   person".</li>
@@ -4715,22 +4667,13 @@ section lists the IDs that the page explains or depends on.</p>
 </ol>
 <h2 id="baseline-and-maintenance">Baseline and maintenance<a class="headerlink" href="#baseline-and-maintenance" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Demo baseline</strong>: <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0">gbo-demo v0.9.0</a>
-  (November 2, 2026). Links to demo code use this tag. A few historical
-  evidence links pin an earlier demo commit.</li>
 <li><strong>Status of the registers</strong>: November 2, 2026. On that date, 34 findings
   and 61 open questions are open or partly answered.</li>
 <li><strong>Numbers</strong>: numbers are never reused. A withdrawn or removed
   requirement keeps its line in the
   <a href="../requirements/">list of removed numbers</a>.</li>
-<li><strong>When the demo changes</strong>: make these four updates:<ol>
-<li>Update the requirement <em>Evidence</em>.</li>
-<li>Add or close findings.</li>
-<li>Update the increment.</li>
-<li>Update the <em>Traceability</em> section of the pages that explain the
-   change.</li>
-</ol>
-</li>
+<li><strong>When the design changes</strong>: add or close findings, and update the
+  <em>Traceability</em> section of the pages that explain the change.</li>
 <li><strong>Generated page</strong>: <code>scripts/gen_traceability.py</code> generates
   <a href="coverage/">Coverage</a>. CI runs the script with <code>--check</code>. The script
   fails in two cases:<ul>

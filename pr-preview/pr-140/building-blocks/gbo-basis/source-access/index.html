@@ -1122,10 +1122,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#three-demo-sources" class="md-nav__link">
+  <a href="#example-sources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Three demo sources
+        Example sources
       
     </span>
   </a>
@@ -1764,6 +1764,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1883,7 +1911,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4297,62 +4325,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4666,7 +4638,7 @@ detail and the links to the code.</p>
     end
     subgraph acc["Generic source access"]
       direction TB
-      gw("Source gateway&lt;br/&gt;bron-sidecar")
+      gw("Source gateway")
       dec("Decryption&lt;br/&gt;component")
     end
     api[("Source API&lt;br/&gt;GraphQL")]
@@ -4748,8 +4720,8 @@ request and does not store the answer
 (<a href="../../../requirements/authorization/#req-11">REQ-11</a>).</p>
 <h2 id="the-transport-subset">The transport subset<a class="headerlink" href="#the-transport-subset" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> judges one form of request. The source gateway accepts only that
-form, so a request that the <abbr title="Policy Decision Point">PDP</abbr> never judged cannot run. In demo v0.9.0,
-the gateway refuses a request in these cases:</p>
+form, so a request that the <abbr title="Policy Decision Point">PDP</abbr> never judged cannot run. The gateway
+refuses a request in these cases:</p>
 <table>
 <thead>
 <tr>
@@ -4781,8 +4753,7 @@ the gateway refuses a request in these cases:</p>
 </tbody>
 </table>
 <p>The path check compares the raw request target byte for byte. It does not
-clean or decode the path
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport.go"><code>transport.go</code></a>).
+clean or decode the path.
 The <abbr title="Policy Decision Point">PDP</abbr> refuses the same forms. The second check at the gateway covers a
 request that reaches the gateway by another route.</p>
 <h2 id="placeholder-substitution-under-consent">Placeholder substitution under consent<a class="headerlink" href="#placeholder-substitution-under-consent" title="Permanent link">&para;</a></h2>
@@ -4867,9 +4838,8 @@ further:</p>
 </ul>
 <p>Substitution works only on query variables. If the query text holds a
 literal placeholder, the <abbr title="Policy Decision Point">PDP</abbr> allows it, the gateway leaves it, and the
-query finds nobody. In demo v0.9.0, no rule accepts <code>consent:pseudonym</code>,
-and no source API answers on a pseudonym
-(<a href="https://github.com/ICTU/GBO-demo/issues/474">#474</a>).</p>
+query finds nobody. A source API that answers on a pseudonym is open
+(<a href="../../../traceability/open-questions/#q-01">Q-01</a>).</p>
 <h2 id="pass-through-without-consent">Pass-through without consent<a class="headerlink" href="#pass-through-without-consent" title="Permanent link">&para;</a></h2>
 <p>The evidence decides what the gateway does, as it decides the regime at
 the <abbr title="Policy Decision Point">PDP</abbr>. The gateway reads no grant property:</p>
@@ -4923,18 +4893,11 @@ the gateway (<a href="../../../requirements/pseudonymization/#req-81">REQ-81</a>
     api[("Source API")]
     log[("Source logbook")]
   end
-  subgraph other["Networks backend and fsc-infra"]
-    direction TB
-    meta("FSC metadata&lt;br/&gt;service")
-    any["Other&lt;br/&gt;containers"]
-  end
   out -- "mTLS" --&gt; pep
   pep -- "after allow" --&gt; gw
   gw --&gt; dec
   gw --&gt; api
   gw -.-&gt; log
-  meta -. "direct, demo limit" .-&gt; api
-  any -. "can reach the API,&lt;br/&gt;demo limit" .-&gt; api
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
   classDef dvtp fill:#FEDCD8,stroke:#E28F80,color:#1E293B
@@ -4946,31 +4909,26 @@ the gateway (<a href="../../../requirements/pseudonymization/#req-81">REQ-81</a>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class out,any ext
-  class pep,gw,dec,meta basis
+  class out ext
+  class pep,gw,dec basis
   class api source
   class log store
   class gw zoom
   style sg fill:#F0FDF4,stroke:#16A34A
   style src fill:#F4F5F7,stroke:#6F94B8
-  style other fill:#FFF1F0,stroke:#E28F80,stroke-dasharray:4 3
   click gw "../../../deployment/#deployment-units-and-network-zones" "Network zones"</div>
-<p class="caption"><em>Figure 3: Network zones around the source gateway in demo v0.9.0. Red:
-the limits of the isolation.</em></p>
-<p>In the demo, the gateways publish no port. They are on two Docker
-networks only. The source Inways share <code>source-gateways</code> with them. The
-source APIs, the decryption component, and the source logbooks share
-<code>sources</code>. No consumer is on either network.</p>
+<p class="caption"><em>Figure 3: Network zones around the source gateway.</em></p>
+<p>The gateways publish no port. Only the source Inways share a zone with
+them. The source APIs, the decryption component, and the source logbooks
+share a second zone. No consumer is in either zone
+(<a href="../../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
 <p>The isolation has three limits
 (<a href="../../../traceability/findings/#f-79">F-79</a>):</p>
 <ul>
-<li>The source APIs are also on <code>backend</code> and <code>fsc-infra</code>, because the <abbr title="Federated Service Connectivity">FSC</abbr>
-  metadata services point at them directly. A container on those networks
-  can reach a source API without the <abbr title="Policy Decision Point">PDP</abbr>.</li>
-<li>The Helm chart has no NetworkPolicy. A Kubernetes deployment needs one,
-  or an equivalent control.</li>
-<li>A nonce that binds a value to one consent, as a second line, is not
-  built.</li>
+<li>The isolation holds only if nothing other than the Inway reaches the
+  gateway or a source API.</li>
+<li>A Kubernetes deployment needs a NetworkPolicy or an equivalent.</li>
+<li>A nonce that binds a value to one consent is open.</li>
 </ul>
 <h2 id="the-pdp-copy-of-the-schema">The <abbr title="Policy Decision Point">PDP</abbr> copy of the schema<a class="headerlink" href="#the-pdp-copy-of-the-schema" title="Permanent link">&para;</a></h2>
 <p>The source owns its GraphQL schema. The <abbr title="Policy Decision Point">PDP</abbr> needs the schema to give each
@@ -5031,12 +4989,12 @@ keep the judged request equal to the executed request:</p>
 <tr>
 <td>Schema pins</td>
 <td>The policy bundle pins the digest of each copy. An evaluation against a schema that is not pinned gets <code>CONFIG_ERROR SCHEMA_MISMATCH</code>.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/graphql_schemas.rego"><code>graphql_schemas.rego</code></a></td>
+<td></td>
 </tr>
 <tr>
 <td>Drift check</td>
 <td>A CI job compares each copy with the schema that the source runs.</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/check-schema-drift.sh"><code>check-schema-drift.sh</code></a></td>
+<td></td>
 </tr>
 <tr>
 <td>Transport subset</td>
@@ -5045,15 +5003,14 @@ keep the judged request equal to the executed request:</p>
 </tr>
 </tbody>
 </table>
-<p>The copy has no directives. In demo v0.9.0, the copies are <code>bd.graphql</code>
-for <code>bri</code>, <code>eudi/brp.graphql</code> for <code>brp</code>, and <code>lvg.graphql</code> for <code>lvg</code>. The
+<p>The copy has no directives. The
 year selector is an argument in the schema. As a result, the <abbr title="Policy Decision Point">PDP</abbr> can check
 consent per year. A change to a source schema needs a new copy, new pins,
 and a new policy bundle.</p>
 <h2 id="invariants-that-stay-at-the-source">Invariants that stay at the source<a class="headerlink" href="#invariants-that-stay-at-the-source" title="Permanent link">&para;</a></h2>
 <p>Some rules depend on data that only the source sees. The <abbr title="Policy Decision Point">PDP</abbr> cannot check
 them, so the source holds them and their tests.</p>
-<p>The death certificate (akte van overlijden) is the example in the demo. A surviving partner
+<p>The death certificate (akte van overlijden) is the example. A surviving partner
 discloses her own <abbr title="Person Identification Data">PID</abbr> and gets an attestation about her deceased partner.
 The BRP source offers the flat view <code>akteVanOverlijden(bsn)</code>. The source
 picks the marriage and the deceased partner. The <abbr title="Policy Decision Point">PDP</abbr> sees only the output
@@ -5062,12 +5019,10 @@ fields of the view
 <p><a href="../../../requirements/eudi-issuance/#req-57">REQ-57</a> asks for more. The
 source records the relation in its service description, and the
 reference policy denies another entry point. A filter that the schema
-cannot express stays a tested invariant of the source. The test for the
-death certificate is not built
-(<a href="https://github.com/ICTU/GBO-demo/issues/425">#425</a>).</p>
-<h2 id="three-demo-sources">Three demo sources<a class="headerlink" href="#three-demo-sources" title="Permanent link">&para;</a></h2>
-<p>Demo v0.9.0 has three sources. Each source has its own API, its own
-gateway, and its own logbook:</p>
+cannot express stays a tested invariant of the source.</p>
+<h2 id="example-sources">Example sources<a class="headerlink" href="#example-sources" title="Permanent link">&para;</a></h2>
+<p>The examples in this TO use three sources. Each source has its own API,
+its own gateway, and its own logbook:</p>
 <table>
 <thead>
 <tr>
@@ -5075,50 +5030,41 @@ gateway, and its own logbook:</p>
 <th>Source</th>
 <th>Offers</th>
 <th>Rules</th>
-<th>Logbook</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>bri</code></td>
-<td>Belastingdienst profile (<code>graphql-server</code>, <code>bron-sidecar</code>)</td>
+<td>Belastingdienst</td>
 <td>Income declarations per year</td>
 <td>DVT0001, EUD0001</td>
-<td><code>logboek-bd</code></td>
 </tr>
 <tr>
 <td><code>brp</code></td>
-<td>BRP profile of RvIG (<code>brp-graphql-server</code>, <code>brp-sidecar</code>)</td>
+<td>RvIG (BRP)</td>
 <td>Personal record (persoonslijst) and the death certificate view</td>
 <td>EUD0002, ASI0001</td>
-<td><code>logboek-brp</code></td>
 </tr>
 <tr>
 <td><code>lvg</code></td>
-<td>LVG mock (<code>lvg-graphql-server</code>, <code>lvg-sidecar</code>)</td>
+<td>LVG</td>
 <td>The ownership check <code>vbo(bsn, vboId) { vboId }</code></td>
 <td>LVG0001</td>
-<td><code>logboek-lvg</code></td>
 </tr>
 </tbody>
 </table>
-<p>The demo takes two shortcuts in this part:</p>
-<ul>
-<li>The three sources share one decryption component.</li>
-<li>The three sources share one <abbr title="Organisatie-identificatienummer">OIN</abbr>.</li>
-</ul>
-<p>Production needs one decryption component per source, each with its own
-<abbr title="Organisatie-identificatienummer">OIN</abbr>. Because of the shortcuts, the demo cannot show that the values of
-two sources are not linkable.</p>
+<p>Each source has its own decryption component and its own <abbr title="Organisatie-identificatienummer">OIN</abbr>, so the
+values of two sources are not linkable
+(<a href="../../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows the Globaal Ontwerp in the use of GraphQL for selective
+<p>The TO follows the Globaal Ontwerp in the use of GraphQL for selective
 queries. It differs in three places:</p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5130,7 +5076,7 @@ queries. It differs in three places:</p>
 <tr>
 <td>Source without GraphQL</td>
 <td>A <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> translation layer turns an existing API into a GraphQL source</td>
-<td>Not built. All three sources run GraphQL (<a href="../../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, proposed)</td>
+<td>Open (<a href="../../../decisions/0027-onboarding-toolkit/">ADR-0027</a>, proposed)</td>
 </tr>
 <tr>
 <td>From proof to <abbr title="Burgerservicenummer">BSN</abbr></td>
@@ -5142,8 +5088,7 @@ queries. It differs in three places:</p>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
 <p>The main open points in generic source access are these:</p>
 <ul>
-<li>The isolation of the gateway outside Docker Compose, and a nonce as a
-  second line (<a href="../../../traceability/findings/#f-79">F-79</a>).</li>
+<li>The isolation of the gateway, and a nonce as a second line (<a href="../../../traceability/findings/#f-79">F-79</a>).</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> checks that the subject comes from the proof. It does not check
   who the subject is (<a href="../../../traceability/findings/#f-77">F-77</a>).</li>
 <li>A relation to another person stays an invariant of the source that the
@@ -5168,8 +5113,6 @@ queries. It differs in three places:</p>
   <a href="../../../traceability/findings/#f-77">F-77</a> (open),
   <a href="../../../traceability/findings/#f-79">F-79</a> (open)</li>
 <li>Open questions: <a href="../../../traceability/open-questions/#q-14">Q-14</a> (open)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-22">SL-22</a> (done),
-  <a href="../../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

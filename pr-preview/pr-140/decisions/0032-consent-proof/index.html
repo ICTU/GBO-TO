@@ -1592,6 +1592,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1711,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4281,62 +4309,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4632,15 +4604,7 @@
 <li>Date: 2026-11-02</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a></li>
 <li>Supersedes: <a href="../0007-consent-signed-token/">ADR-0007</a></li>
-<li>Deliberation: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../traceability/findings-closed/#f-44">F-44</a>, <a href="../../traceability/findings-closed/#f-61">F-61</a>, and demo <a href="https://github.com/ICTU/GBO-demo/pull/238">PR #238</a>, <a href="https://github.com/ICTU/GBO-demo/pull/371">PR #371</a> (<a href="https://github.com/ICTU/GBO-demo/issues/330">#330</a>), <a href="https://github.com/ICTU/GBO-demo/pull/390">PR #390</a>, <a href="https://github.com/ICTU/GBO-demo/pull/469">PR #469</a>, <a href="https://github.com/ICTU/GBO-demo/issues/383">#383</a>, <a href="https://github.com/ICTU/GBO-demo/issues/473">#473</a></li>
-<li>Implemented in:<ul>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/consent_token.go#L20-L36">consent_token.go</a>: the proof.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego">consent.rego</a>: the verification and the status check in policy.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/status.go">status.go</a>: the status listener behind the register Inway.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L43-L53">lib.rego</a>: the placeholders.</li>
-<li><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L141-L142">docker-compose.yml</a>: the status call over the <abbr title="Policy Decision Point">PDP</abbr> Outway.</li>
-</ul>
-</li>
+<li>Deliberation: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../traceability/findings-closed/#f-44">F-44</a>, <a href="../../traceability/findings-closed/#f-61">F-61</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>In <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the consent of the citizen is the access basis. The <abbr title="Policy Decision Point">PDP</abbr> at the
@@ -4741,7 +4705,7 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
    requester only (<a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>).
    BSNk transforms only while the citizen is logged in
    (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>).</li>
-<li>Consent verification in the Go request mapper (the earlier demo). <abbr title="Federatieve Toegangsverlening">FTV</abbr>
+<li>Consent verification in the Go request mapper (an earlier prototype). <abbr title="Federatieve Toegangsverlening">FTV</abbr>
    puts attribute retrieval inside the <abbr title="Policy Decision Point">PDP</abbr>. With verification in the
    mapper, the decision rests on facts that the policy did not establish
    (<a href="../../requirements/authorization/#req-18">REQ-18</a>).</li>
@@ -4757,9 +4721,8 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
 <li>The status check is a processing at the register. The register
   answers only an <abbr title="Federated Service Connectivity">FSC</abbr> peer that its Inway authenticated. The register
   logs that peer as the processor
-  (<a href="../../requirements/consent/#req-76">REQ-76</a>). Any connected peer can
-  still ask the status of any consent whose ID it holds. A restriction
-  to the own <abbr title="Policy Decision Point">PDP</abbr> of the source is not built in demo v0.9.0.</li>
+  (<a href="../../requirements/consent/#req-76">REQ-76</a>). Only the <abbr title="Policy Decision Point">PDP</abbr> of a source
+  of that service gets the status.</li>
 <li>A replay from (input, policy, data) is not possible. The policy
   fetches the status during the evaluation. The engine copies the
   resolved consent into its response for the console log. The <abbr title="Authorization Decision Log">ADL</abbr>
@@ -4781,8 +4744,7 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
 <li>The consumer holds no citizen identifier
   (<a href="../../traceability/findings/#f-76">F-76</a>). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the
-  consumer itself is not built
-  (<a href="https://github.com/ICTU/GBO-demo/issues/478">#478</a>).</li>
+  consumer itself is open (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
 </ul>
 <p>These points are open:</p>
 <ul>
@@ -4797,19 +4759,15 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
 </ul>
 <p>The design came in three steps:</p>
 <ol>
-<li>A consent <abbr title="Policy Information Point">PIP</abbr> through a <abbr title="Policy Enforcement Point">PEP</abbr> pre-fetch
-   (<a href="../../traceability/increments/#sl-08">SL-08</a>).</li>
-<li>A signed, actor-bound proof
-   (<a href="../../traceability/increments/#sl-47">SL-47</a>).</li>
-<li>An encrypted value per source and a placeholder
-   (<a href="../../traceability/increments/#sl-51">SL-51</a>).</li>
+<li>A consent <abbr title="Policy Information Point">PIP</abbr> through a <abbr title="Policy Enforcement Point">PEP</abbr> pre-fetch.</li>
+<li>A signed, actor-bound proof.</li>
+<li>An encrypted value per source and a placeholder.</li>
 </ol>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/admission/#av-05">AV-05</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-44">F-44</a> (resolved in demo), <a href="../../traceability/findings-closed/#f-61">F-61</a> (closed), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-44">F-44</a> (closed), <a href="../../traceability/findings-closed/#f-61">F-61</a> (closed), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-05">Q-05</a> (answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-08">SL-08</a> (done), <a href="../../traceability/increments/#sl-23">SL-23</a> (done), <a href="../../traceability/increments/#sl-47">SL-47</a> (done), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

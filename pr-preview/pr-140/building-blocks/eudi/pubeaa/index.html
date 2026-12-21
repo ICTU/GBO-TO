@@ -1753,6 +1753,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1872,7 +1900,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4286,62 +4314,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4647,12 +4619,12 @@ and the links to the code.</p>
 <div class="mermaid">flowchart LR
   subgraph front["Citizen side"]
     direction TB
-    portal["Developer portal&lt;br/&gt;QR panel"]
+    portal["Website with&lt;br/&gt;the offer"]
     wallet["NL Wallet"]
   end
   subgraph fac["Issuance facility"]
     direction TB
-    is("Issuance server&lt;br/&gt;nl-wallet v0.5.0")
+    is("Issuance server&lt;br/&gt;nl-wallet")
     init("Issuance init&lt;br/&gt;writes the server&lt;br/&gt;configuration")
     certs[("Certificate set&lt;br/&gt;per source")]
     subgraph ad["EUDI adapter"]
@@ -4695,8 +4667,7 @@ and the links to the code.</p>
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class wallet ext
-  class portal mock
+  class wallet,portal ext
   class is,init,off,cb,tm,rt eudi
   class certs,lb,reg store
   class rec,pdp basis
@@ -4762,8 +4733,8 @@ these steps:</p>
 <div class="mermaid">sequenceDiagram
   autonumber
   actor B as Citizen
-  box rgb(241,239,232) Wallet and demo portal
-    participant P as Developer portal
+  box rgb(241,239,232) Wallet and offer page
+    participant P as Offer page
     participant W as NL Wallet
   end
   box rgb(255,237,213) PuB-EAA provider
@@ -4876,9 +4847,9 @@ schema in the Type Metadata always matches what the projection fills.</p>
 <p>The URL of the Type Metadata is the <abbr title="Verifiable credential type identifier">VCT</abbr> of the type version. A change to
 the claims or the display changes the bytes behind that URL, so the change
 needs a new <code>type_version</code>. The profile gbo-simple-v1 allows only scalar
-claims. Nested claims are not built
+claims. Issuance must also issue nested claims
 (<a href="../../../requirements/eudi-issuance/#req-78">REQ-78</a>).</p>
-<p>The demo has two attestation types:</p>
+<p>The examples in this TO use two attestation types:</p>
 <table>
 <thead>
 <tr>
@@ -4962,10 +4933,9 @@ error path:</p>
 <li>A missing or incomplete certificate set blocks only that source
   (<a href="../../../requirements/eudi-issuance/#req-58">REQ-58</a>).</li>
 </ul>
-<p>The offer list is an exception to the isolation per source. If one source
-is past its grace period, <code>/eudi-offers.json</code> answers 503 for every source
-(<a href="https://github.com/ICTU/GBO-demo/issues/606">#606</a>). For all
-triggers, see <a href="../../../runtime/eudi-issuance/#error-paths">Error paths</a>.</p>
+<p>The offer list leaves out a source past its grace period. The other sources
+stay in the list (<a href="../../../requirements/sources-identity/#req-66">REQ-66</a>). For
+all triggers, see <a href="../../../runtime/eudi-issuance/#error-paths">Error paths</a>.</p>
 <h2 id="the-callback-gap">The callback gap<a class="headerlink" href="#the-callback-gap" title="Permanent link">&para;</a></h2>
 <p>The issuance server checks the <abbr title="Person Identification Data">PID</abbr>. The adapter does not know that a
 callback comes from the issuance server:</p>
@@ -4997,27 +4967,21 @@ callback comes from the issuance server:</p>
   classDef zoom stroke-width:3px
 
   class wallet ext
-  class x mock
+  class x ext
   class is,cb eudi
   class pdp basis
   class src source
   class f1,f2 planned</div>
-<p class="caption"><em>Figure 5: The callback gap. Dashed: the two fixes that REQ-45 names. Demo
-v0.9.0 builds neither.</em></p>
+<p class="caption"><em>Figure 5: The callback gap. Dashed: the two fixes that REQ-45 names. The
+choice is open.</em></p>
 <p>No mechanism binds the <abbr title="Burgerservicenummer">BSN</abbr> in the callback to a checked disclosure
 (<a href="../../../requirements/eudi-issuance/#req-45">REQ-45</a>,
-<a href="../../../traceability/open-questions/#q-18">Q-18</a>,
-<a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>). The <abbr title="Policy Decision Point">PDP</abbr> sees the
+<a href="../../../traceability/open-questions/#q-18">Q-18</a>). The <abbr title="Policy Decision Point">PDP</abbr> sees the
 designated issuer peer and a <abbr title="Burgerservicenummer">BSN</abbr>, so it allows. The list of designated
 issuers is the only gate of the <abbr title="Person Identification Data">PID</abbr> regime
-(<a href="../../../traceability/findings/#f-70">F-70</a>). The demo uses the gap
-itself: a playground in the developer portal posts a typed <abbr title="Burgerservicenummer">BSN</abbr> to the
-adapter.</p>
-<p>The demo dropped a <abbr title="Person Identification Data">PID</abbr> check in the adapter, because the issuance server
-checks the signature (<a href="../../../traceability/increments/#sl-25">SL-25</a>).
-The <abbr title="Person Identification Data">PID</abbr> trust list of the issuance server is also too broad. Next to the
-<abbr title="Person Identification Data">PID</abbr> provider, it trusts the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> development CA and the issuer CA of every
-source. Both fixes of REQ-45 need a binding of the disclosure to the
+(<a href="../../../traceability/findings/#f-70">F-70</a>).</p>
+<p>The <abbr title="Person Identification Data">PID</abbr> trust list of the issuance server must hold only <abbr title="Person Identification Data">PID</abbr> providers
+(<a href="../../../decisions/0018-eudi-disclosure-issuance/">ADR-0018</a>). Both fixes of REQ-45 need a binding of the disclosure to the
 request.</p>
 <h2 id="related-person-attestation">Related-person attestation<a class="headerlink" href="#related-person-attestation" title="Permanent link">&para;</a></h2>
 <p>The death certificate holds data about the deceased partner of the
@@ -5062,9 +5026,7 @@ requester and the living parents
 (<a href="../../../requirements/admission/#av-10">AV-10</a>).</p>
 <p>The preferred design puts the relation in filter arguments of the
 published schema. The policy then requires these arguments with fixed
-values (<a href="https://github.com/ICTU/GBO-demo/issues/425">#425</a>,
-<a href="../../../traceability/open-questions/#q-14">Q-14</a>). In demo v0.9.0, a
-caller can ask for the death certificate of any <abbr title="Burgerservicenummer">BSN</abbr>, because of the callback gap.</p>
+values (<a href="../../../traceability/open-questions/#q-14">Q-14</a>).</p>
 <h2 id="trust-roles-and-the-pub-eaa-provider">Trust roles and the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider<a class="headerlink" href="#trust-roles-and-the-pub-eaa-provider" title="Permanent link">&para;</a></h2>
 <p>Each bronhouder needs its own certificate per role, and one certificate
 never fills two roles. The following figure shows the roles around one
@@ -5081,7 +5043,7 @@ bronhouder:</p>
     iss[("Issuer certificate&lt;br/&gt;production: qualified seal&lt;br/&gt;in a QSCD")]
     rdr[("Reader certificate&lt;br/&gt;production: access certificate")]
     stl[("Status-list certificate")]
-    regc("Registration certificate&lt;br/&gt;&lt;i&gt;not in the demo&lt;/i&gt;")
+    regc[("Registration certificate")]
   end
   subgraph open["Open decisions"]
     direction TB
@@ -5107,16 +5069,15 @@ bronhouder:</p>
 
   class bh source
   class fac eudi
-  class iss,rdr,stl store
-  class regc,q28,q30,q17 planned
+  class iss,rdr,stl,regc store
+  class q28,q30,q17 planned
   class fac zoom
   style legal fill:#FFFFFF,stroke:#6F94B8,stroke-dasharray:4 3
   style tech fill:#F4F5F7,stroke:#EA580C
   style certs fill:#F4F5F7,stroke:#7C3AED
   style open fill:#FFFFFF,stroke:#9CA3AF,stroke-dasharray:6 4
   click fac "../../../concepts/identity-trust/#eudi-trust-roles" "EUDI trust roles"</div>
-<p class="caption"><em>Figure 7: Trust roles in <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuance. Dashed: not built or not
-decided.</em></p>
+<p class="caption"><em>Figure 7: Trust roles in <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> issuance. Dashed: no accepted decision.</em></p>
 <p><a href="../../../decisions/0028-pubeaa-productization/">ADR-0028</a> (proposed)
 divides the roles. The bronhouder is the <abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> provider and stays
 legally responsible for content, validity and revocation. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> operates the
@@ -5132,21 +5093,20 @@ for these parts:</p>
 <li>A qualified seal in a QSCD.</li>
 <li>Conformity with ETSI TS 119 471 and TS 119 472-3.</li>
 </ul>
-<p>Demo v0.9.0 is not checked against this frame. One development CA fills
-all roles. Three decisions are open: who designates the issuer
+<p>Three decisions are open: who designates the issuer
 (<a href="../../../traceability/open-questions/#q-28">Q-28</a>), on which trust list
 the providers appear (<a href="../../../traceability/open-questions/#q-30">Q-30</a>),
 and who holds the keys (<a href="../../../traceability/open-questions/#q-17">Q-17</a>).
 For the certificate roles, see
 <a href="../../../concepts/identity-trust/#eudi-trust-roles">EUDI trust roles</a>.</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows flow A of pattern A. It differs in three points:</p>
+<p>The TO follows flow A of pattern A. It differs in three points:</p>
 <table>
 <thead>
 <tr>
 <th>Point</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5212,10 +5172,6 @@ For the certificate roles, see
   <a href="../../../traceability/open-questions/#q-28">Q-28</a> (open),
   <a href="../../../traceability/open-questions/#q-30">Q-30</a> (open),
   <a href="../../../traceability/open-questions/#q-93">Q-93</a> (partly answered)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-25">SL-25</a> (dropped),
-  <a href="../../../traceability/increments/#sl-26">SL-26</a> (done),
-  <a href="../../../traceability/increments/#sl-43">SL-43</a> (done),
-  <a href="../../../traceability/increments/#sl-46">SL-46</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

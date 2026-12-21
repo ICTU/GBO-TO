@@ -1696,6 +1696,34 @@
   
   
     <li class="md-nav__item">
+      <a href="data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="eudi-issuance/" class="md-nav__link">
         
   
@@ -1815,7 +1843,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4229,62 +4257,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4563,15 +4535,13 @@ these parts:</p>
 <ul>
 <li>a sequence diagram with numbered steps,</li>
 <li>the data that each hop carries,</li>
-<li>the error and failure paths, with links to the tests in gbo-demo
-  <a href="https://github.com/ICTU/GBO-demo/tree/v0.9.0">v0.9.0</a>,</li>
+<li>the error and failure paths,</li>
 <li>the main observations, with links to requirements, findings, and open
   questions.</li>
 </ul>
-<p>A <em>built</em> scenario is a scenario that gbo-demo v0.9.0 implements, with the
-error paths that its page lists. A <em>design-level</em> scenario has no
-implementation. A design-level page describes the intended sequence and
-names the open points.</p>
+<p>A <em>detailed</em> scenario has a page with the data on each hop and the error
+paths. An <em>outline</em> scenario has only the intended sequence and the open
+points.</p>
 <h2 id="two-planes">Two planes<a class="headerlink" href="#two-planes" title="Permanent link">&para;</a></h2>
 <p>The scenarios fall into two planes:</p>
 <ul>
@@ -4613,7 +4583,7 @@ names the open points.</p>
 <td><a href="dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent</a></td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Citizen at a service provider (dienstverlener)</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0005-bsnk-pp/">0005</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a></td>
 </tr>
 <tr>
@@ -4621,7 +4591,7 @@ names the open points.</p>
 <td><a href="dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a></td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Consumer or integrator</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0031-regime-from-evidence/">0031</a>, <a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0033-gateway-decrypts-after-allow/">0033</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0013-pdp-request-mapper/">0013</a></td>
 </tr>
 <tr>
@@ -4629,15 +4599,23 @@ names the open points.</p>
 <td><a href="dvtp-citizen-access/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> citizen access</a></td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Citizen</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a></td>
+</tr>
+<tr>
+<td>Source registers a delivery, and the citizen sees the uses of a consent</td>
+<td><a href="data-usage/">Data usage</a></td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td>Source, citizen</td>
+<td>detailed (the overview per citizen is an outline)</td>
+<td><a href="../decisions/0046-data-usage-index/">0046</a>, <a href="../decisions/0026-ldv-integration/">0026</a></td>
 </tr>
 <tr>
 <td>Citizen receives an attestation (<abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route)</td>
 <td><a href="eudi-issuance/">EUDI issuance</a></td>
 <td>EUDI issuance</td>
 <td>Citizen with a wallet</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0018-eudi-disclosure-issuance/">0018</a>, <a href="../decisions/0016-source-owned-metadata/">0016</a>, <a href="../decisions/0017-gbo-simple-v1/">0017</a>, <a href="../decisions/0028-pubeaa-productization/">0028</a></td>
 </tr>
 <tr>
@@ -4645,7 +4623,7 @@ names the open points.</p>
 <td><a href="asi-verification/"><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</a></td>
 <td><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification</td>
 <td><abbr title="Qualified Trust Service Provider">QTSP</abbr>, citizen</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0037-asi-oauth-front-door/">0037</a>, <a href="../decisions/0038-asi-data-service-per-source/">0038</a>, <a href="../decisions/0039-asi-source-described-attributes/">0039</a>, <a href="../decisions/0041-asi-seal-format/">0041</a></td>
 </tr>
 <tr>
@@ -4653,7 +4631,7 @@ names the open points.</p>
 <td><a href="admission/">Admission and activation</a></td>
 <td>all (management plane)</td>
 <td>Consumer, <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the provider, operator</td>
-<td>built</td>
+<td>detailed</td>
 <td><a href="../decisions/0015-contract-acceptance-by-policy/">0015</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0016-source-owned-metadata/">0016</a>, <a href="../decisions/0023-identity-convergence/">0023</a></td>
 </tr>
 <tr>
@@ -4661,7 +4639,7 @@ names the open points.</p>
 <td><a href="policy-distribution/">Policy distribution</a></td>
 <td>all (management plane)</td>
 <td>Operator of the bronhouder</td>
-<td>built (bundle mode is opt-in)</td>
+<td>detailed</td>
 <td><a href="../decisions/0021-central-pap-signed-bundles/">0021</a>, <a href="../decisions/0002-opa-rego-authzen/">0002</a></td>
 </tr>
 <tr>
@@ -4669,7 +4647,7 @@ names the open points.</p>
 <td><a href="design-level/#gov-to-gov"><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr></a></td>
 <td><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr></td>
 <td>Government consumer</td>
-<td>design-level</td>
+<td>outline</td>
 <td><a href="../decisions/0031-regime-from-evidence/">0031</a>, <a href="../decisions/0004-federated-authorization/">0004</a></td>
 </tr>
 <tr>
@@ -4677,7 +4655,7 @@ names the open points.</p>
 <td><a href="design-level/#sdg-oots">SDG-<abbr title="Once-Only Technical System">OOTS</abbr></a></td>
 <td>SDG-<abbr title="Once-Only Technical System">OOTS</abbr></td>
 <td>Competent authority in another member state</td>
-<td>design-level</td>
+<td>outline</td>
 <td><a href="../decisions/0020-as4-bridge-for-oots/">0020</a>, <a href="../decisions/0031-regime-from-evidence/">0031</a></td>
 </tr>
 <tr>
@@ -4685,7 +4663,7 @@ names the open points.</p>
 <td><a href="design-level/#relying-party-presentation">Relying-party presentation</a></td>
 <td>EUDI presentation</td>
 <td>Citizen, relying party</td>
-<td>design-level (no <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> runtime)</td>
+<td>outline (no <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> runtime)</td>
 <td><a href="../decisions/0018-eudi-disclosure-issuance/">0018</a>, <a href="../decisions/0028-pubeaa-productization/">0028</a>, <a href="../decisions/0023-identity-convergence/">0023</a></td>
 </tr>
 </tbody>
@@ -4696,7 +4674,7 @@ names the open points.</p>
 the request selects the regime
 (<a href="../decisions/0031-regime-from-evidence/">ADR-0031</a>,
 <a href="../concepts/authorization/#regime-selection">Authorization</a>).</p>
-<p>Three routes are built in gbo-demo v0.9.0:</p>
+<p>Three routes are detailed:</p>
 <ul>
 <li><strong><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>.</strong> A private consumer reads source data with the consent of the
   citizen. The request carries a signed consent proof, so the <abbr title="Policy Decision Point">PDP</abbr> uses
@@ -4712,14 +4690,14 @@ the request selects the regime
   regime. The <abbr title="Qualified Trust Service Provider">QTSP</abbr> itself is not an <abbr title="Federated Service Connectivity">FSC</abbr> participant
   (<a href="../traceability/findings/#f-87">F-87</a>).</li>
 </ul>
-<p>Three routes exist only at design level:</p>
+<p>Three routes are outlines:</p>
 <ul>
 <li><strong><abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr>.</strong> A government consumer reads source data under a legal
-  basis. The regime needs its own positive evidence. No rule set for this
-  regime exists.</li>
+  basis. The regime needs its own positive evidence. A rule set for this
+  regime is open.</li>
 <li><strong>SDG-<abbr title="Once-Only Technical System">OOTS</abbr>.</strong> A competent authority in another member state requests
   evidence through the Once-Only Technical System. AS4 exists only at the
-  edge. No implementation exists.</li>
+  edge.</li>
 <li><strong>Relying-party presentation.</strong> The citizen presents a wallet
   attestation to a relying party. No <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> decision component and no source
   take part.</li>
@@ -4740,7 +4718,6 @@ coarse code (<a href="../requirements/authorization/#req-06">REQ-06</a>,
 <li>Requirements: <a href="../requirements/authorization/#req-06">REQ-06</a>, <a href="../requirements/authorization/#req-74">REQ-74</a></li>
 <li>Findings: <a href="../traceability/findings/#f-70">F-70</a> (open), <a href="../traceability/findings/#f-87">F-87</a> (open)</li>
 <li>Open questions: <a href="../traceability/open-questions/#q-30">Q-30</a> (open), <a href="../traceability/open-questions/#q-79">Q-79</a> (open)</li>
-<li>Demo increments: <a href="../traceability/increments/#sl-48">SL-48</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

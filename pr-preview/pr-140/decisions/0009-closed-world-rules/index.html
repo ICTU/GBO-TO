@@ -1592,6 +1592,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1711,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4220,62 +4248,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4571,8 +4543,7 @@
 <li>Date: 2026-08-24 (updated 2026-11-02: plain-Rego rules bound by regime and service)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-02</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
 <li>Supersedes: <a href="../0008-dienstencatalogus-ceiling/">ADR-0008</a></li>
-<li>Deliberation: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego">engine.rego</a> (design notes in comments), <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a>, <a href="../../traceability/findings-closed/#f-90">F-90</a>, demo commit <a href="https://github.com/ICTU/GBO-demo/commit/80af776"><code>80af776</code></a> (rules as plain Rego), <a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a> (service binding)</li>
-<li>Implemented in: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo">policies/gbo</a>: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L168-L192">engine.rego</a> (regime and service binding), <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L1-L7">lib.rego</a> (reads the request only), <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules">rules/</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L497-L501">engine_test.rego</a> (every rule names its services)</li>
+<li>Deliberation: <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a>, <a href="../../traceability/findings-closed/#f-90">F-90</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>For each requested field, the <abbr title="Policy Decision Point">PDP</abbr> must decide whether an authorization basis
@@ -4617,7 +4588,7 @@ and the scope itself (<a href="../../requirements/authorization/#req-48">REQ-48<
   request (<a href="../../requirements/authorization/#req-17">REQ-17</a>,
   <a href="../0013-pdp-request-mapper/">ADR-0013</a>).</li>
 </ul>
-<p>The demo has five rules, as the following table shows:</p>
+<p>The reference policy has five rules, as the following table shows:</p>
 <table>
 <thead>
 <tr>
@@ -4685,15 +4656,14 @@ and the scope itself (<a href="../../requirements/authorization/#req-48">REQ-48<
   <a href="../0008-dienstencatalogus-ceiling/">ADR-0008</a> stays an open governance
   question. <a href="../../risks/">Risks and technical debt</a> tracks it.</p>
 </li>
-<li>gbo-demo v0.9.0 has no test that makes sure that every rule checks the
-  actor itself (<a href="https://github.com/ICTU/GBO-demo/issues/604">#604</a>).</li>
+<li>A test must make sure that every rule checks the actor itself
+  (<a href="../../requirements/authorization/#req-48">REQ-48</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-06">REQ-06</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/authorization/#req-08">REQ-08</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-21">F-21</a> (closed), <a href="../../traceability/findings-closed/#f-23">F-23</a> (closed), <a href="../../traceability/findings-closed/#f-90">F-90</a> (resolved in demo)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-21">F-21</a> (closed), <a href="../../traceability/findings-closed/#f-23">F-23</a> (closed), <a href="../../traceability/findings-closed/#f-90">F-90</a> (closed)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-14">Q-14</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-03b">SL-03b</a> (done), <a href="../../traceability/increments/#sl-13">SL-13</a> (done), <a href="../../traceability/increments/#sl-33">SL-33</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

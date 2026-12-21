@@ -14,7 +14,7 @@
         <link rel="prev" href="../dvtp-query/">
       
       
-        <link rel="next" href="../eudi-issuance/">
+        <link rel="next" href="../data-usage/">
       
       
         
@@ -1659,10 +1659,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#main-observations" class="md-nav__link">
+  <a href="#properties-and-open-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main observations
+        Properties and open points
       
     </span>
   </a>
@@ -1684,6 +1684,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1815,7 +1843,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4229,62 +4257,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4586,16 +4558,16 @@ the requirements, see <a href="../../requirements/consent/#citizen-access">Citiz
       participant PDP as OpenFTV PDP
     end
 
-    B-&gt;&gt;PF: Log in (DigiD mock) and open My consents
-    PF-&gt;&gt;PB: GET /portal/consents (portal token)
-    PB-&gt;&gt;PB: subject_ref = HMAC of the BSN (SUBJECT_REF_KEY)
+    B-&gt;&gt;PF: Log in (DigiD through MijnOverheid) and open My consents
+    PF-&gt;&gt;PB: GET /portal/consents (portal session)
+    PB-&gt;&gt;PB: subject_ref = HMAC of the BSN (own versioned key)
     PB-&gt;&gt;LB: LDV record bsn-pseudonimisering,&lt;br/&gt;reason toestemmingen-inzien
     PB-&gt;&gt;CR: GET /consents?subject_ref={subject_ref}
     CR--&gt;&gt;PB: Consents of this subject_ref
     PB--&gt;&gt;PF: List with effective_status per consent
     PF--&gt;&gt;B: Overview with active, expired, and revoked
     B-&gt;&gt;PF: Revoke consent {id}
-    PF-&gt;&gt;PB: DELETE /portal/consents/{id} (portal token)
+    PF-&gt;&gt;PB: DELETE /portal/consents/{id} (portal session)
     PB-&gt;&gt;PB: subject_ref = HMAC of the BSN
     PB-&gt;&gt;LB: LDV record bsn-pseudonimisering,&lt;br/&gt;reason toestemming-intrekken
     PB-&gt;&gt;CR: GET /consents/{id}
@@ -4630,17 +4602,17 @@ carries the following data:</p>
 <td>1</td>
 <td>Citizen → portal frontend</td>
 <td>(UI)</td>
-<td>DigiD mock login</td>
-<td>Portal token, <code>sub</code> = <abbr title="Burgerservicenummer">BSN</abbr></td>
-<td>The same as hops 3 to 5 of <a href="../dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent</a>. In production, the identity comes from the MijnOverheid login (<a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../traceability/open-questions/#q-50">Q-50</a>)</td>
+<td>Login with DigiD through MijnOverheid</td>
+<td>Portal session</td>
+<td>The same as hops 3 to 5 of <a href="../dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent</a> (<a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../traceability/open-questions/#q-50">Q-50</a>)</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Portal frontend → portal backend</td>
 <td><code>GET /portal/consents</code></td>
-<td>Portal token in <code>Authorization</code></td>
+<td>Portal session</td>
 <td>—</td>
-<td>The <strong><abbr title="Burgerservicenummer">BSN</abbr></strong> travels only inside the signed portal token. The citizen sends no reference and no <abbr title="Burgerservicenummer">BSN</abbr> as a parameter (<a href="../../requirements/consent/#req-40">REQ-40</a>)</td>
+<td>The backend takes the citizen from the session. The citizen sends no reference and no <abbr title="Burgerservicenummer">BSN</abbr> as a parameter (<a href="../../requirements/consent/#req-40">REQ-40</a>)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -4648,7 +4620,7 @@ carries the following data:</p>
 <td>—</td>
 <td><abbr title="Burgerservicenummer">BSN</abbr></td>
 <td><code>subject_ref</code></td>
-<td>The portal computes an HMAC with its own secret, versioned key (<a href="../../requirements/pseudonymization/#route-d">route D</a>). The portal does not call BSNk (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L423"><code>TestListingAndRevokingDoNotCallBSNk</code></a>)</td>
+<td>The portal computes an HMAC with its own secret, versioned key (<a href="../../requirements/pseudonymization/#route-d">route D</a>). The portal does not call BSNk</td>
 </tr>
 <tr>
 <td>4</td>
@@ -4656,7 +4628,7 @@ carries the following data:</p>
 <td><abbr title="Logboek Dataverwerkingen">LDV</abbr> write</td>
 <td><code>dataverwerking.bsn-pseudonimisering</code> under <code>subject_ref</code>, with attribute <code>dpl.gbo.pseudonimiseringAanleiding</code> = <code>toestemmingen-inzien</code></td>
 <td>—</td>
-<td>The derivation is a separate processing (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L323-L340"><code>portal.go#L323-L340</code></a>). The record holds no <abbr title="Burgerservicenummer">BSN</abbr></td>
+<td>The derivation is a separate processing (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>). The record holds no <abbr title="Burgerservicenummer">BSN</abbr></td>
 </tr>
 <tr>
 <td>5</td>
@@ -4664,7 +4636,7 @@ carries the following data:</p>
 <td><code>GET /consents?subject_ref={subject_ref}</code></td>
 <td><code>subject_ref</code></td>
 <td>—</td>
-<td>Medium. The register refuses a listing without <code>subject_ref</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/ldv_test.go#L253"><code>TestAnUnscopedListingIsRefused</code></a>). Only the network keeps other callers out (<a href="../../requirements/consent/#req-39">REQ-39</a>, <a href="../../traceability/open-questions/#q-58">Q-58</a>)</td>
+<td>Medium. The register refuses a listing without <code>subject_ref</code>. Only the network keeps other callers out (<a href="../../requirements/consent/#req-39">REQ-39</a>, <a href="../../traceability/open-questions/#q-58">Q-58</a>)</td>
 </tr>
 <tr>
 <td>6</td>
@@ -4672,7 +4644,7 @@ carries the following data:</p>
 <td>—</td>
 <td>—</td>
 <td>Records with <code>consent_id</code>, <code>subject_ref</code>, <code>dienstverlener_oin</code>, <code>scopes</code>, <code>use_case</code>, <code>status</code>, <code>valid_until</code></td>
-<td>The records hold no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr>, and no proof values (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/polymorphic_test.go#L85"><code>TestNoConsentAnswerCarriesThePolymorphicValues</code></a>). The register logs <code>dataverwerking.toestemming-inzage</code></td>
+<td>The records hold no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr>, and no proof values (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). The register logs <code>dataverwerking.toestemming-inzage</code></td>
 </tr>
 <tr>
 <td>7</td>
@@ -4680,7 +4652,7 @@ carries the following data:</p>
 <td>—</td>
 <td>—</td>
 <td>Records plus <code>effective_status</code></td>
-<td>The backend derives Revoked from the register status, Expired from <code>valid_until</code>, and otherwise Active (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/consent.go#L135-L146"><code>consent.go#L135-L146</code></a>). The payload holds no <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../requirements/pseudonymization/#req-20">REQ-20</a>)</td>
+<td>The backend derives Revoked from the register status, Expired from <code>valid_until</code>, and otherwise Active. The payload holds no <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../requirements/pseudonymization/#req-20">REQ-20</a>)</td>
 </tr>
 <tr>
 <td>8</td>
@@ -4688,7 +4660,7 @@ carries the following data:</p>
 <td>(UI)</td>
 <td>—</td>
 <td>Overview</td>
-<td>The overview shows the statuses active (shown as "Actief"), expired (shown as "Verlopen"), and revoked (shown as "Ingetrokken") (<a href="../../requirements/consent/#req-38">REQ-38</a>). The status retrieved (shown as "Opgehaald") is not built in demo v0.9.0 (<a href="../../traceability/open-questions/#q-87">Q-87</a>, <a href="../../traceability/findings/#f-97">F-97</a>). The overview has no export (<a href="../../requirements/consent/#req-108">REQ-108</a>, <a href="../../traceability/open-questions/#q-52">Q-52</a>)</td>
+<td>The overview shows the statuses active (shown as "Actief"), expired (shown as "Verlopen"), and revoked (shown as "Ingetrokken") (<a href="../../requirements/consent/#req-38">REQ-38</a>). Instead of a status retrieved (shown as "Opgehaald"), the overview shows the uses of a consent (<a href="../../decisions/0046-data-usage-index/">ADR-0046</a>, <a href="../data-usage/">Data usage</a>). What counts as a use is open (<a href="../../traceability/open-questions/#q-87">Q-87</a>, <a href="../../traceability/findings/#f-97">F-97</a>). The citizen can export the overview (<a href="../../requirements/consent/#req-108">REQ-108</a>). The form of the export is open (<a href="../../traceability/open-questions/#q-52">Q-52</a>)</td>
 </tr>
 <tr>
 <td>9</td>
@@ -4696,13 +4668,13 @@ carries the following data:</p>
 <td>(UI)</td>
 <td>Revoke on <code>consent_id</code></td>
 <td>—</td>
-<td>The UI shows the button only for an active consent (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/toestemmingsportaal-frontend/src/pages/MijnToestemmingenDetail.tsx#L127"><code>MijnToestemmingenDetail.tsx#L127</code></a>)</td>
+<td>The UI shows the button only for an active or retrieved consent (<a href="../../requirements/consent/#req-109">REQ-109</a>)</td>
 </tr>
 <tr>
 <td>10</td>
 <td>Portal frontend → portal backend</td>
 <td><code>DELETE /portal/consents/{id}</code></td>
-<td><code>consent_id</code>, portal token</td>
+<td><code>consent_id</code>, portal session</td>
 <td>—</td>
 <td>Revocation changes the status of the record. The register keeps the record</td>
 </tr>
@@ -4720,7 +4692,7 @@ carries the following data:</p>
 <td><abbr title="Logboek Dataverwerkingen">LDV</abbr> write</td>
 <td>As hop 4, with <code>dpl.gbo.pseudonimiseringAanleiding</code> = <code>toestemming-intrekken</code></td>
 <td>—</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/logbook_test.go#L141"><code>TestListAndRevokeLogTheirPseudonymisation</code></a></td>
+<td></td>
 </tr>
 <tr>
 <td>13</td>
@@ -4743,8 +4715,8 @@ carries the following data:</p>
 <td>Portal backend (internal)</td>
 <td>Ownership check</td>
 <td><code>consent.subject_ref</code>, <code>subject_ref</code></td>
-<td>Allow or <code>ErrNotOwned</code></td>
-<td>The check runs on the server side. The register cannot see who calls, so the portal backend does the check (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L268-L296"><code>portal.go#L268-L296</code></a>)</td>
+<td>Allow or not found</td>
+<td>The check runs on the server side. The register cannot see who calls, so the portal backend does the check</td>
 </tr>
 <tr>
 <td>16</td>
@@ -4752,7 +4724,7 @@ carries the following data:</p>
 <td><code>DELETE /consents/{id}</code></td>
 <td><code>consent_id</code></td>
 <td>—</td>
-<td>The register sets <code>REVOKED</code>, keeps the record, and stores <code>dataverwerking.toestemming-intrekken</code> in the same transaction (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L585-L596"><code>main.go#L585-L596</code></a>). It stores no revocation time (<a href="../../traceability/open-questions/#q-48">Q-48</a>)</td>
+<td>The register sets <code>REVOKED</code>, keeps the record, and stores <code>dataverwerking.toestemming-intrekken</code> in the same transaction. It stores no revocation time (<a href="../../traceability/open-questions/#q-48">Q-48</a>)</td>
 </tr>
 <tr>
 <td>17</td>
@@ -4768,7 +4740,7 @@ carries the following data:</p>
 <td>—</td>
 <td>—</td>
 <td><code>{"status": "REVOKED"}</code>, badge</td>
-<td>The answer holds no pointer to the rights of the citizen at the consumer (<a href="../../requirements/consent/#req-120">REQ-120</a>)</td>
+<td>After the revocation, the portal points the citizen to their rights at the consumer (<a href="../../requirements/consent/#req-120">REQ-120</a>)</td>
 </tr>
 <tr>
 <td>20</td>
@@ -4797,105 +4769,80 @@ carries the following data:</p>
 </tbody>
 </table>
 <h2 id="error-paths">Error paths<a class="headerlink" href="#error-paths" title="Permanent link">&para;</a></h2>
-<p>Each error path shows the citizen an HTTP status and gives the
-administrator a reason, as follows:</p>
+<p>The citizen-access flow has the following error paths:</p>
 <table>
 <thead>
 <tr>
 <th>Trigger</th>
 <th>What the citizen sees</th>
-<th>Administrator reason</th>
-<th>Pinned by (v0.9.0)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>No portal token, or an invalid one</td>
-<td>The portal shows and changes nothing. HTTP 401</td>
-<td><code>invalid token: …</code></td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L138-L147"><code>portalhttp.go#L138-L147</code></a></td>
+<td>No portal session, or an invalid one</td>
+<td>The portal shows and changes nothing</td>
 </tr>
 <tr>
 <td>The consent belongs to another citizen</td>
-<td>HTTP 403 with <code>reason: consent_not_owned_by_caller</code>. The consent does not change. <a href="../../requirements/consent/#req-40">REQ-40</a> asks for 404 <code>CONSENT_NOT_FOUND</code>, the same answer as for an unknown consent</td>
-<td><code>consent does not belong to authenticated citizen</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L232"><code>TestRevokeDeniedForOtherCitizen</code></a></td>
+<td>Not found (<code>CONSENT_NOT_FOUND</code>), the same answer as for an unknown consent. The consent does not change (<a href="../../requirements/consent/#req-40">REQ-40</a>)</td>
 </tr>
 <tr>
 <td>The consent does not exist</td>
-<td>HTTP 404</td>
-<td><code>consent not found</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L266"><code>TestRevokeUnknownConsentIsNotFound</code></a></td>
+<td>Not found (<code>CONSENT_NOT_FOUND</code>)</td>
 </tr>
 <tr>
 <td>A direct backend call revokes an expired or already revoked consent</td>
-<td>HTTP 200, status <code>REVOKED</code> again, with a new <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. <a href="../../requirements/consent/#req-109">REQ-109</a> asks for a refusal with <code>CONSENT_NOT_REVOCABLE</code> (<a href="https://github.com/ICTU/GBO-demo/issues/600">#600</a>)</td>
-<td>None: the backend checks only ownership</td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/main.go#L282-L299"><code>main.go#L282-L299</code></a></td>
+<td>Refused with <code>CONSENT_NOT_REVOCABLE</code>. The status does not change, and no new record is made (<a href="../../requirements/consent/#req-109">REQ-109</a>)</td>
 </tr>
 <tr>
 <td>The portal cannot write its <abbr title="Logboek Dataverwerkingen">LDV</abbr> record for the derivation</td>
-<td>The portal shows and changes nothing. HTTP 502</td>
-<td><code>log pseudonymisation: …</code></td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal.go#L323-L340"><code>portal.go#L323-L340</code></a></td>
+<td>The portal shows and changes nothing</td>
 </tr>
 <tr>
-<td>The register cannot build its <abbr title="Logboek Dataverwerkingen">LDV</abbr> record for the listing or the read</td>
-<td>The portal shows nothing. The register answers 500, and the portal answers 502</td>
-<td><code>the operation could not be logged; refusing it</code></td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-register/ldv_consent.go#L176-L180"><code>ldv_consent.go#L176-L180</code></a></td>
+<td>The register cannot log the listing or the read</td>
+<td>The portal shows nothing</td>
 </tr>
 <tr>
 <td>The register is unreachable</td>
-<td>The portal shows and changes nothing. HTTP 502</td>
-<td><code>list consents: …</code> or <code>revoke: …</code></td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/portalhttp/portalhttp.go#L94-L106"><code>portalhttp.go#L94-L106</code></a></td>
+<td>The portal shows and changes nothing</td>
 </tr>
 <tr>
-<td>The operator replaced <code>SUBJECT_REF_KEY</code></td>
-<td>An empty overview, because older consents have the old reference. These consents stay valid for the consumer</td>
-<td>None</td>
-<td>Code only: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/subjectref.go#L40-L52"><code>subjectref.go#L40-L52</code></a></td>
+<td>The operator replaced the reference key</td>
+<td>An empty overview, because older consents have the old reference. These consents stay valid for the consumer (<a href="../../traceability/open-questions/#q-56">Q-56</a>)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="main-observations">Main observations<a class="headerlink" href="#main-observations" title="Permanent link">&para;</a></h2>
-<p>The citizen-access flow in gbo-demo v0.9.0 has these properties and gaps:</p>
+<h2 id="properties-and-open-points">Properties and open points<a class="headerlink" href="#properties-and-open-points" title="Permanent link">&para;</a></h2>
+<p>The citizen-access flow has these properties and open points:</p>
 <ul>
 <li><strong>The server derives the reference.</strong> The portal derives <code>subject_ref</code>
-  from the <abbr title="Burgerservicenummer">BSN</abbr> in the signed portal token. As a result, a citizen cannot
+  from the <abbr title="Burgerservicenummer">BSN</abbr> of the authenticated session. As a result, a citizen cannot
   list or revoke the consents of another citizen
-  (<a href="../../requirements/consent/#req-40">REQ-40</a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/portal_test.go#L327"><code>TestListIsolatesByCitizen</code></a>).</li>
+  (<a href="../../requirements/consent/#req-40">REQ-40</a>).</li>
 <li><strong>Viewing and revoking need no BSNk.</strong> The reference is an HMAC that the
   portal computes itself (route D,
   <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, proposed).
   A new key gives every citizen a new reference. Migration to a new key is
-  not built (<a href="../../traceability/open-questions/#q-56">Q-56</a>). It is open
+  open (<a href="../../traceability/open-questions/#q-56">Q-56</a>). It is open
   whether the register and the portal backend are one system
   (<a href="../../traceability/open-questions/#q-49">Q-49</a>).</li>
 <li><strong>Revocation keeps the record.</strong> The status becomes <code>REVOKED</code> and the
   record stays. The effect reaches the consumer at its next request,
   through the online status lookup
   (<a href="../../requirements/consent/#req-14">REQ-14</a>,
-  <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>). The demo has no status cache, so the
+  <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>). The <abbr title="Policy Decision Point">PDP</abbr> looks up the status live, so the
   propagation time is one request. The norm for the propagation time is
   open (<a href="../../requirements/consent/#req-75">REQ-75</a>,
   <a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
 <li><strong>Every step is a logged processing.</strong> The portal logs each derivation
   of the reference with its reason. The register logs each read and the
   revocation under <code>subject_ref</code>. No record holds a <abbr title="Burgerservicenummer">BSN</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/consent-portal-backend/consent/logbook_test.go#L188"><code>TestNoBSNInAnyRecordedProcessing</code></a>,
-  <a href="../../concepts/logging/#processing-records-ldv">Logging</a>).</li>
-<li><strong>The demo does not meet all requirements.</strong> A revocation of the
-  consent of another citizen gives 403, where
-  <a href="../../requirements/consent/#req-40">REQ-40</a> asks for 404. The demo
-  accepts a second revocation
-  (<a href="../../requirements/consent/#req-109">REQ-109</a>). The demo has no
-  export (<a href="../../requirements/consent/#req-108">REQ-108</a>), no rights
-  notice (<a href="../../requirements/consent/#req-120">REQ-120</a>), no
-  "retrieved" status (<a href="../../traceability/open-questions/#q-87">Q-87</a>), and
-  no revocation time (<a href="../../traceability/open-questions/#q-48">Q-48</a>).</li>
+  (<a href="../../concepts/logging/#processing-records-ldv">Logging</a>).</li>
+<li><strong>Three points are open.</strong> What counts as a use
+  (<a href="../../traceability/open-questions/#q-87">Q-87</a>), the form of the export
+  (<a href="../../traceability/open-questions/#q-52">Q-52</a>), and whether the register
+  records the revocation time
+  (<a href="../../traceability/open-questions/#q-48">Q-48</a>).</li>
 <li><strong>The register trusts its caller.</strong> The register serves list, read, and
   revoke to every caller on its network. Only network placement limits this
   to the portal backend (<a href="../../requirements/consent/#req-39">REQ-39</a>,
@@ -4906,7 +4853,6 @@ administrator a reason, as follows:</p>
 <li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../requirements/consent/#req-38">REQ-38</a>, <a href="../../requirements/consent/#req-39">REQ-39</a>, <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-108">REQ-108</a>, <a href="../../requirements/consent/#req-109">REQ-109</a>, <a href="../../requirements/consent/#req-120">REQ-120</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-97">F-97</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-87">Q-87</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-48">Q-48</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-52">Q-52</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-58">Q-58</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-06b">SL-06b</a> (done), <a href="../../traceability/increments/#sl-11">SL-11</a> (done), <a href="../../traceability/increments/#sl-51">SL-51</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

@@ -1753,6 +1753,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1872,7 +1900,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4286,62 +4314,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../traceability/findings/" class="md-nav__link">
         
   
@@ -4634,8 +4606,8 @@
 <h1 id="source-configuration">Source configuration<a class="headerlink" href="#source-configuration" title="Permanent link">&para;</a></h1>
 <p>The Globaal Ontwerp gives each bronhouder a decentral configuration
 component ("decentraal configuratiecomponent"): the source configures what the central <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
-facilities offer for it. In the demo, the source describes its own
-services in one document. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates that description and activates
+facilities offer for it. The source describes its own services in one
+document. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates that description and activates
 it as an immutable release. The EUDI adapter, the issuance server and the
 <abbr title="Authentic Source Interface Provider">ASIP</abbr> read only the active release. The
 <a href="../../../concepts/source-onboarding/">Source onboarding</a> concept page has
@@ -4784,8 +4756,7 @@ to the part of the bronhouder
   style opr fill:#F4F5F7,stroke:#D1D5DB
   style gbo fill:#F4F5F7,stroke:#EA580C</div>
 <p class="caption"><em>Figure 2: The owners of the parts that describe one source.</em></p>
-<p>The source file is small. This is the file for the Belastingdienst in
-demo v0.9.0:</p>
+<p>The source file is small. This is an example file for the Belastingdienst:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">metadata_endpoint</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">transport</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fsc</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">provider_peer_id</span><span class="p">:</span><span class="w"> </span><span class="s">"99999999900000000200"</span>
@@ -4825,7 +4796,7 @@ transports:</p>
 <td><code>unsecured</code></td>
 <td>An absolute HTTP or HTTPS URL, without <abbr title="Federated Service Connectivity">FSC</abbr> headers or redirects</td>
 <td>An absolute URL</td>
-<td>Local demonstrations only</td>
+<td>Not admissible in a deployment</td>
 </tr>
 </tbody>
 </table>
@@ -4872,9 +4843,8 @@ again at <code>pending</code>.</em></p>
 <li>The readers poll the active pointer and swap the new release in
    memory.</li>
 </ol>
-<p>In the demo, the reconciler promotes by itself (<code>--auto-promote</code>).
-Automatic promotion is off by default. Compose and the Helm example turn
-it on, and then the source file is the management action.</p>
+<p>Promotion is a separate management action. The reconciler can promote by
+itself, but that option is off by default.</p>
 <h2 id="a-contract-is-not-activation">A contract is not activation<a class="headerlink" href="#a-contract-is-not-activation" title="Permanent link">&para;</a></h2>
 <p>A valid <abbr title="Federated Service Connectivity">FSC</abbr> contract does not take a source into use. It also does not put
 the offer of the source in the wallet
@@ -4911,15 +4881,15 @@ are two decisions with two owners. Each situation has a fixed result:</p>
 </tr>
 </tbody>
 </table>
-<p>Demo v0.9.0 does not build two things. No control decides who can add a
-source file. No record keeps the admission decision
+<p>Two points are open: who can add a source file, and the record that keeps
+the admission decision
 (<a href="../../../requirements/admission/#req-123">REQ-123</a>, PSA B-09 in the
 <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister">decision register</a>).</p>
 <h2 id="freshness-versions-and-rollback">Freshness, versions and rollback<a class="headerlink" href="#freshness-versions-and-rollback" title="Permanent link">&para;</a></h2>
 <p>Source metadata fails closed for each source, ages within fixed bounds,
 and can be rolled back
-(<a href="../../../requirements/sources-identity/#req-66">REQ-66</a>). The bounds in
-demo v0.9.0 are these:</p>
+(<a href="../../../requirements/sources-identity/#req-66">REQ-66</a>). The bounds are
+these:</p>
 <table>
 <thead>
 <tr>
@@ -4950,8 +4920,7 @@ demo v0.9.0 are these:</p>
 versioning rules are these:</p>
 <ul>
 <li>Activation refuses a lower <code>version</code> than the last validated candidate.
-  It also refuses the same version with other content. This rule has no
-  test (<a href="https://github.com/ICTU/GBO-demo/issues/610">#610</a>).</li>
+  It also refuses the same version with other content.</li>
 <li>A change to <code>claims</code> or <code>display</code> needs a new <code>type_version</code>, because
   <code>vct#integrity</code> covers the exact bytes of the Type Metadata. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> never
   deletes a published type version automatically.</li>
@@ -4959,12 +4928,6 @@ versioning rules are these:</p>
   command refuses a release that the adapter cannot load. An auto-promoter
   keeps the rollback until new content arrives.</li>
 </ul>
-<p>Demo v0.9.0 has two deviations from the isolation rule
-(<a href="https://github.com/ICTU/GBO-demo/issues/606">#606</a>). Promotion needs a
-valid version of every configured source, so one broken source freezes new
-releases for all sources. The offer list <code>/eudi-offers.json</code> takes the
-shortest grace of all sources, so it fails for all sources at the same
-time.</p>
 <p>Policy bundles do not have this lifecycle of validation, bounded
 staleness, atomic promotion and rollback
 (<a href="../../../traceability/findings-closed/#f-59">F-59</a>). For the policy
@@ -5037,7 +5000,7 @@ It also holds no access decision: the rules decide which fields a channel
 gets. The source does not sign the document. Its origin rests on the
 authenticated <abbr title="Federated Service Connectivity">FSC</abbr> transport and the <abbr title="Organisatie-identificatienummer">OIN</abbr> in the certificate set.</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
-<p>The demo follows the idea of the Globaal Ontwerp: the bronhouder
+<p>The TO follows the idea of the Globaal Ontwerp: the bronhouder
 configures, and the central facilities read that configuration. It differs
 in three places:</p>
 <table>
@@ -5045,7 +5008,7 @@ in three places:</p>
 <tr>
 <th>Topic</th>
 <th>Globaal Ontwerp</th>
-<th>Demo v0.9.0</th>
+<th>TO design</th>
 </tr>
 </thead>
 <tbody>
@@ -5100,9 +5063,6 @@ in three places:</p>
   <a href="../../../traceability/answered-questions/#q-19">Q-19</a> (answered),
   <a href="../../../traceability/open-questions/#q-31">Q-31</a> (open),
   <a href="../../../traceability/open-questions/#q-38">Q-38</a> (partly answered)</li>
-<li>Demo increments: <a href="../../../traceability/increments/#sl-32">SL-32</a> (done),
-  <a href="../../../traceability/increments/#sl-46">SL-46</a> (done),
-  <a href="../../../traceability/increments/#sl-49">SL-49</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

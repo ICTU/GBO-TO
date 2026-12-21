@@ -1594,6 +1594,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../eudi-issuance/" class="md-nav__link">
         
   
@@ -1766,10 +1794,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#main-observations" class="md-nav__link">
+  <a href="#properties-and-open-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main observations
+        Properties and open points
       
     </span>
   </a>
@@ -1816,10 +1844,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#main-observations_1" class="md-nav__link">
+  <a href="#properties-and-open-points_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main observations
+        Properties and open points
       
     </span>
   </a>
@@ -1893,7 +1921,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4307,62 +4335,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4658,19 +4630,16 @@ and <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>.</p>
 <p>A consumer, an integrator, or a <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component (the issuance facility, the
 <abbr title="Authentic Source Interface Provider">ASIP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> itself) wants to connect to an <abbr title="Federated Service Connectivity">FSC</abbr> service of a bronhouder. The party creates a contract proposal in its own <abbr title="Federated Service Connectivity">FSC</abbr> Manager. The
 <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the provider does not sign on a flag. It sends every proposal
-to the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr> as an <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> evaluation and signs only on allow
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L701-L702"><code>fsc-infra/docker-compose.yml#L701-L702</code></a>).
-The <abbr title="Federated Service Connectivity">FSC</abbr> Managers of the BRP peer and the consent register (toestemmingsregister) peer use the
-same policy
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L892-L893"><code>#L892-L893</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L1079-L1080"><code>#L1079-L1080</code></a>).</p>
+to the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr> as an <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> evaluation and signs only on allow.
+The <abbr title="Federated Service Connectivity">FSC</abbr> Manager of every provider uses the same policy, and this includes
+the consent register (toestemmingsregister).</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Administrator
       actor ADM as Register administrator
     end
     box rgb(237,233,254) Admission register
-      participant REG as Admission register&lt;br/&gt;(dvtp-onboarding-register)
+      participant REG as Admission register
     end
     box rgb(220,252,231) GBO Basis
       participant PDP as OpenFTV PDP&lt;br/&gt;(autosign.rego)
@@ -4678,7 +4647,7 @@ same policy
       participant PM as FSC Manager&lt;br/&gt;of the provider
     end
     box rgb(237,233,254) Records
-      participant ADL as ADL&lt;br/&gt;(postgres-ftv)
+      participant ADL as ADL
     end
 
     ADM-&gt;&gt;REG: Admit party: Peer ID, name, active, admitted sources
@@ -4715,36 +4684,36 @@ same policy
 <tr>
 <td>1</td>
 <td>Administrator → register</td>
-<td>Register UI (<code>localhost:9415</code>), CSRF-protected forms</td>
+<td>Register management interface</td>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (20 characters), display name, <code>active</code>, Peer IDs of the admitted bronhouders</td>
-<td>The register has no accounts. Anyone who reaches the UI locally is administrator (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dvtp-onboarding-register/README.md">README</a>). Integrations (<code>acts_for</code>) and technical participants are part of the deployment configuration. The UI does not manage them</td>
+<td>The register also holds the mandates of integrators (<code>acts_for</code>) (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). Who can change the register, and how it records changes, is open (<a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-74">Q-74</a>)</td>
 </tr>
 <tr>
 <td>2 to 3</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> → register</td>
-<td><code>GET /internal/openftv/participants</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dvtp-onboarding-register/internal/httpapi/handler.go#L63"><code>handler.go#L63</code></a>), interval 5 s, timeout 2 s</td>
-<td><code>data.entities.dvtp_participant</code>, keyed by Peer ID: <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>, <code>acts_for</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml#L1-L31"><code>dvtp-onboarding.yaml</code></a>)</td>
+<td><code>GET /internal/openftv/participants</code>, every 5 s</td>
+<td><code>data.entities.dvtp_participant</code>, keyed by Peer ID: <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>, <code>acts_for</code></td>
 <td>The pull uses a network that only the register and the <abbr title="Policy Decision Point">PDP</abbr> share. Every entry carries <code>acts_for</code>. If the party acts for nobody, <code>acts_for</code> is empty. As a result, a withdrawn mandate replaces the old entity</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Consumer → own <abbr title="Federated Service Connectivity">FSC</abbr> Manager</td>
-<td><code>POST /v1/contracts</code>, internal API, mTLS (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-connection-hv.sh#L113-L135"><code>seed-bri-connection-hv.sh#L113-L135</code></a>)</td>
+<td><code>POST /v1/contracts</code>, internal API, mTLS</td>
 <td>Contract content: grant (type and service), validity, the peers</td>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> grants carry no properties (<a href="../../decisions/0031-regime-from-evidence/">ADR-0031</a>)</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Consumer Manager → provider Manager</td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> Manager interface, mTLS with the organization certificate (demo CA)</td>
+<td><abbr title="Federated Service Connectivity">FSC</abbr> Manager interface, mTLS with the organization certificate</td>
 <td>Signed contract proposal</td>
 <td>The contract hash identifies the proposal. A new submission is a new proposal with a new hash</td>
 </tr>
 <tr>
 <td>6</td>
 <td>Provider Manager → <abbr title="Policy Decision Point">PDP</abbr></td>
-<td><abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>, <code>https://openftv-pdp:8443/authzen/v1</code>, the Manager pins the <abbr title="Policy Decision Point">PDP</abbr> CA</td>
-<td><code>subject</code> (<code>self_peer_id</code>, <code>peer_ids</code>), <code>action</code> <code>autosign_contract</code>, <code>resource</code> (contract hash, <code>grant_types</code>), <code>context.doelbinding</code> = <code>auto_sign_contract</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L12-L15"><code>autosign.rego#L12-L15</code></a>)</td>
+<td><abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> evaluation, the Manager pins the <abbr title="Policy Decision Point">PDP</abbr> CA</td>
+<td><code>subject</code> (<code>self_peer_id</code>, <code>peer_ids</code>), <code>action</code> <code>autosign_contract</code>, <code>resource</code> (contract hash, <code>grant_types</code>), <code>context.doelbinding</code> = <code>auto_sign_contract</code></td>
 <td>The input has no service name and no delegation direction. The <abbr title="Policy Decision Point">PDP</abbr> judges who connects. It does not judge to which service (<a href="../../traceability/findings-closed/#f-56">F-56</a>)</td>
 </tr>
 <tr>
@@ -4752,21 +4721,20 @@ same policy
 <td><abbr title="Policy Decision Point">PDP</abbr></td>
 <td>Package <code>doelbinding.auto_sign_contract</code>, separate from the request policy (<a href="../../requirements/admission/#req-62">REQ-62</a>)</td>
 <td>Decision record in the <abbr title="Authorization Decision Log">ADL</abbr>, next to the request decisions</td>
-<td>The purpose limitation (doelbinding) selects the package. A renamed package resolves to nothing (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L8-L10"><code>autosign.rego#L8-L10</code></a>)</td>
+<td>The purpose limitation (doelbinding) selects the package. A renamed package resolves to nothing</td>
 </tr>
 <tr>
 <td>9 to 11</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> → provider Manager → consumer Manager</td>
 <td><abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> response, then <abbr title="Federated Service Connectivity">FSC</abbr> signature</td>
-<td>Allow: <code>FSC_AUTOSIGN_ADMITTED_PARTY</code>, counterparties, source Peer ID. Deny: first failing code, counterparties, grant types (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L184-L202"><code>autosign.rego#L184-L202</code></a>)</td>
+<td>Allow: <code>FSC_AUTOSIGN_ADMITTED_PARTY</code>, counterparties, source Peer ID. Deny: first failing code, counterparties, grant types</td>
 <td>The response holds only Peer IDs and no personal data</td>
 </tr>
 </tbody>
 </table>
 <h3 id="ordered-refusal-codes">Ordered refusal codes<a class="headerlink" href="#ordered-refusal-codes" title="Permanent link">&para;</a></h3>
 <p>The policy runs eight checks in a fixed order. The first check that fails
-names the refusal
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L165-L175"><code>autosign.rego#L165-L175</code></a>).
+names the refusal.
 Each check defaults to false, so malformed input leads to a refusal
 instead of an undefined check. The policy refuses a contract for one of
 eight reasons, in this order:</p>
@@ -4776,7 +4744,6 @@ eight reasons, in this order:</p>
 <th>#</th>
 <th>Code</th>
 <th>Refuses when</th>
-<th>Tests (v0.9.0)</th>
 </tr>
 </thead>
 <tbody>
@@ -4784,69 +4751,55 @@ eight reasons, in this order:</p>
 <td>1</td>
 <td><code>NOT_AN_AUTOSIGN_REQUEST</code></td>
 <td>The action is not <code>autosign_contract</code>, the resource is not a contract, or attributes are missing</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L223"><code>autosign_test.rego#L223</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L230"><code>#L230</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L239"><code>#L239</code></a></td>
 </tr>
 <tr>
 <td>2</td>
 <td><code>GRANT_TYPE_NOT_ALLOWED</code></td>
 <td>The grants are not all type 2 (service connection) and not all type 3 (delegated service connection): a publication, a mix, or no grant</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L149"><code>#L149</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L205"><code>#L205</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L209"><code>#L209</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L213"><code>#L213</code></a></td>
 </tr>
 <tr>
 <td>3</td>
 <td><code>NO_COUNTERPARTY</code></td>
 <td>The contract names no party other than the provider</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L219"><code>#L219</code></a></td>
 </tr>
 <tr>
 <td>4</td>
 <td><code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
 <td>The <abbr title="Policy Information Point">PIP</abbr> pull supplied no register</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L86"><code>#L86</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L91"><code>#L91</code></a></td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>PARTY_NOT_IN_REGISTRY</code></td>
 <td>A counterparty is not in the register. This also applies when the register is empty</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L130"><code>#L130</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L96"><code>#L96</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L190"><code>#L190</code></a></td>
 </tr>
 <tr>
 <td>6</td>
 <td><code>PARTY_NOT_ACTIVE</code></td>
 <td>A counterparty is suspended (<code>active</code> is not <code>true</code>)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L138"><code>#L138</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L185"><code>#L185</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L195"><code>#L195</code></a></td>
 </tr>
 <tr>
 <td>7</td>
 <td><code>SOURCE_NOT_ALLOWED</code></td>
 <td>A counterparty is not admitted for the Peer ID of this source</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L109"><code>#L109</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L113"><code>#L113</code></a></td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>DELEGATION_NOT_REGISTERED</code></td>
 <td>The contract has a delegated grant, but no integration between the two counterparties is registered</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L176"><code>#L176</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L180"><code>#L180</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L201"><code>#L201</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>The tests
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L74"><code>#L74</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L117"><code>#L117</code></a>,
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L171"><code>#L171</code></a>
-cover the allow paths. If the policy refuses one party among several, it
-refuses the whole contract
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign_test.rego#L143"><code>#L143</code></a>).</p>
+<p>If the policy refuses one party among several, it
+refuses the whole contract.</p>
 <p>A refusal leaves the proposal at <em>proposed</em>. The party can correct its
 admission and submit again. The new submission gets a new assessment
 (<a href="../../requirements/admission/#req-63">REQ-63</a>). This behavior is product
-behavior of the <abbr title="Federated Service Connectivity">FSC</abbr> Manager. No automated test covers it. If a setup
-configures an automatic refusal, the setup breaks the requirement.</p>
+behavior of the <abbr title="Federated Service Connectivity">FSC</abbr> Manager. If a setup configures an automatic refusal,
+the setup breaks the requirement.</p>
 <h3 id="delegated-grant">Delegated grant (integrator)<a class="headerlink" href="#delegated-grant" title="Permanent link">&para;</a></h3>
 <p>An integrator connects on behalf of a consumer (the represented party).
 The integrator uses one contract that holds a delegated service
-connection grant (type 3). The contract has three signatures
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-delegation-int.sh#L1-L17"><code>seed-bri-delegation-int.sh#L1-L17</code></a>):</p>
+connection grant (type 3). The contract has three signatures:</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(220,252,231) GBO Basis: FSC and PDP
@@ -4877,7 +4830,7 @@ connection grant (type 3). The contract has three signatures
 <tr>
 <td>1 to 2</td>
 <td>Delegated grant with the Peer IDs of the integrator, the represented party, and the provider</td>
-<td>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the represented party has no autosign. In the demo, the seed script accepts on its behalf. The script does what the operator does in the Controller UI (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/scripts/seed-bri-delegation-int.sh#L147-L167"><code>#L147-L167</code></a>)</td>
+<td>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the represented party has no autosign. Its operator accepts the proposal</td>
 </tr>
 <tr>
 <td>4 to 6</td>
@@ -4887,58 +4840,48 @@ connection grant (type 3). The contract has three signatures
 </tbody>
 </table>
 <p>The contract check admits the pair of counterparties. It does not check
-the direction
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L119-L139"><code>autosign.rego#L119-L139</code></a>).
+the direction.
 The input does not say which party delegates. The check refuses a third
 counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.</p>
 <p>At request time, the provider Manager puts the represented party in the
 <code>act</code> claim of the access token. The engine then requires a mandate for
 the represented party and for the granting rule
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>,
-<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). The engine
+(<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). The engine
 decides as follows:</p>
 <table>
 <thead>
 <tr>
 <th>Situation at request time</th>
 <th>Code</th>
-<th>Tests (v0.9.0)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Registered integrator, mandate for the represented party and the rule</td>
 <td>allow</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L613"><code>engine_test.rego#L613</code></a></td>
 </tr>
 <tr>
 <td>No mandate for the represented party or the rule</td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L621"><code>#L621</code></a></td>
 </tr>
 <tr>
 <td>The integrator is suspended</td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L706"><code>#L706</code></a></td>
 </tr>
 <tr>
 <td>The register is missing from the <abbr title="Policy Decision Point">PDP</abbr> data</td>
 <td><code>INTEGRATOR_REGISTER_UNAVAILABLE</code> in the trace, request code <code>PIP_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L631"><code>#L631</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>The register attaches the mandates to the entry of the integrator
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dvtp-onboarding-register/internal/onboarding/service_test.go#L245"><code>service_test.go#L245</code></a>).
+<p>The register attaches the mandates to the entry of the integrator.
 The consent binds the represented party. It does not bind the integrator
 (<a href="../../requirements/consent/#req-106">REQ-106</a>). For the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with
 an integrator, see <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>.</p>
 <h3 id="register-missing-against-register-empty">Register missing against register empty<a class="headerlink" href="#register-missing-against-register-empty" title="Permanent link">&para;</a></h3>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> data can be in two states that look the same but have a
-different meaning
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L43-L59"><code>autosign.rego#L43-L59</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/pull/579">PR #579</a>):</p>
+different meaning:</p>
 <table>
 <thead>
 <tr>
@@ -4961,16 +4904,14 @@ different meaning
 </tbody>
 </table>
 <p>Both states lead to a refusal. The two codes tell the operator whether
-the pull or the admission needs a repair. The readiness script of the demo waits for the first
-successful pull before it seeds contracts
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/wait-openftv-admission.sh"><code>wait-openftv-admission.sh</code></a>).</p>
+the pull or the admission needs a repair.</p>
 <p>The <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pull adds and replaces entities. If an entity disappears
 from a later response, the pull does not remove it. For this reason, the
 register deactivates a participant and never deletes it. A deleted
 record leaves the old admission in the <abbr title="Policy Decision Point">PDP</abbr>
 (<a href="../../requirements/admission/#req-61">REQ-61</a>).</p>
-<h3 id="main-observations">Main observations<a class="headerlink" href="#main-observations" title="Permanent link">&para;</a></h3>
-<p>Contract admission in gbo-demo v0.9.0 has these properties and gaps:</p>
+<h3 id="properties-and-open-points">Properties and open points<a class="headerlink" href="#properties-and-open-points" title="Permanent link">&para;</a></h3>
+<p>Contract admission has these properties and open points:</p>
 <ul>
 <li><strong>Admission is register data</strong>
   (<a href="../../traceability/findings-closed/#f-55">F-55</a>). No policy rule holds the
@@ -4989,8 +4930,9 @@ record leaves the old admission in the <abbr title="Policy Decision Point">PDP</
   also with a valid consent
   (<a href="../../requirements/admission/#req-110">REQ-110</a>,
   <a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
-<li><strong>Changes are not traceable.</strong> The register has no accounts and no
-  change log (<a href="../../requirements/admission/#req-123">REQ-123</a>). The task
+<li><strong>Traceable register changes are open.</strong> REQ-123 asks for a record of
+  who changed which admission
+  (<a href="../../requirements/admission/#req-123">REQ-123</a>). The task
   to run the register is assigned to the management organization
   (<a href="../../traceability/answered-questions/#q-22">Q-22</a>). It is open who builds
   the facility (<a href="../../traceability/open-questions/#q-74">Q-74</a>).</li>
@@ -5028,7 +4970,7 @@ in the admission register (toelatingsregister).</p>
       participant SRC as Source&lt;br/&gt;(Inway, PDP, /.well-known/gbo)
     end
     box rgb(237,233,254) Source Registry
-      participant SR as Source Registry&lt;br/&gt;(PostgreSQL)
+      participant SR as Source Registry
     end
     box rgb(255,237,213) EUDI channel
       participant AD as EUDI adapter
@@ -5048,14 +4990,14 @@ in the admission register (toelatingsregister).</p>
         Note over SRC: PDP rule SOURCE_METADATA_FSC
         SRC--&gt;&gt;REC: 200 document + ETag, or 304
     else Transport file
-        REC-&gt;&gt;REC: Read the document from --metadata-dir
+        REC-&gt;&gt;REC: Read the document from a file
     end
     REC-&gt;&gt;REC: Validate, and bind to the data contract
     REC-&gt;&gt;SR: Write candidate, state rollout_required
-    alt Demo: --auto-promote
+    alt Explicit promotion (default)
+        OP-&gt;&gt;SR: Promote: immutable release + active_release_id
+    else Automatic promotion (off by default)
         REC-&gt;&gt;SR: Promote: immutable release + active_release_id
-    else Production: explicit promotion
-        OP-&gt;&gt;SR: Promote, or activate-source-release --release-id
     end
     loop Every 5 s
         AD-&gt;&gt;SR: Read the active release (reader role)
@@ -5064,7 +5006,7 @@ in the admission register (toelatingsregister).</p>
     loop Every 5 s
         ASIP-&gt;&gt;SR: Read the active release (reader role)
     end
-    OP-&gt;&gt;ISS: make eudi-config: write issuance_server.toml, restart</div>
+    OP-&gt;&gt;ISS: Write the configuration, controlled restart</div>
 <h3 id="data-per-hop_1">Data per hop<a class="headerlink" href="#data-per-hop_1" title="Permanent link">&para;</a></h3>
 <p>Each hop of source activation carries the following data:</p>
 <table>
@@ -5081,21 +5023,21 @@ in the admission register (toelatingsregister).</p>
 <tr>
 <td>1</td>
 <td>Operator → reconciler</td>
-<td>One file per source in <code>sources/configured/</code> (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_configuration.go#L16-L28"><code>source_configuration.go#L16-L28</code></a>)</td>
+<td>One file per source in <code>sources/configured/</code></td>
 <td><code>source_id</code> (file name), transport per leg, metadata locator, <code>provider_peer_id</code></td>
 <td>The file holds no <abbr title="Organisatie-identificatienummer">OIN</abbr> and no organization name. Those values come from the certificate</td>
 </tr>
 <tr>
 <td>2 to 4</td>
 <td>Operator → store → reconciler</td>
-<td>Public certificate store (<code>--certificate-store=public-filesystem</code>)</td>
+<td>Public certificate store</td>
 <td>Issuer, reader and status-list leaf certificates of the source</td>
-<td>The reconciler gets only public leaves. Only the issuance init container gets the private keys (<a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>)</td>
+<td>The reconciler gets only public leaves. Only the issuance server gets the private keys (<a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>)</td>
 </tr>
 <tr>
 <td>5 to 6</td>
 <td>Reconciler → <abbr title="Federated Service Connectivity">FSC</abbr> Manager</td>
-<td>Internal Manager API, mTLS (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L1846-L1865"><code>docker-compose.yml#L1846-L1865</code></a>)</td>
+<td>Internal Manager API, mTLS</td>
 <td>Contract snapshot: per provider Peer ID and service, the grant hash</td>
 <td>A contract without a source file activates nothing</td>
 </tr>
@@ -5104,12 +5046,12 @@ in the admission register (toelatingsregister).</p>
 <td>Reconciler → Outway → source</td>
 <td><code>GET /.well-known/gbo</code> with <code>Fsc-Grant-Hash</code> and <code>If-None-Match</code></td>
 <td>Source metadata document (<code>gbo-source-metadata-v1</code>, version 1.0 or 1.1), <code>ETag</code></td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> of the source allows only known peers, on the metadata services, on exactly this path (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L14-L36"><code>authz.rego#L14-L36</code></a>). The document is public and holds no citizen data. A <code>304</code> extends only the freshness</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> of the source allows only known peers, on the metadata services, on exactly this path. The document is public and holds no citizen data. A <code>304</code> extends only the freshness</td>
 </tr>
 <tr>
 <td>10</td>
 <td>Reconciler</td>
-<td>Validation (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L399-L416"><code>service.go#L399-L416</code></a>)</td>
+<td>Validation</td>
 <td>Schema, <code>source_oin</code> against the certificate, version, validity window, one read operation, mapping, offers, claims, the <code>asi</code> capability</td>
 <td>The data service that the document names must have a valid data contract</td>
 </tr>
@@ -5123,28 +5065,28 @@ in the admission register (toelatingsregister).</p>
 <tr>
 <td>12</td>
 <td>Reconciler or operator → registry</td>
-<td>One database transaction (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/postgresregistry/store.go#L300-L390"><code>store.go#L300-L390</code></a>)</td>
+<td>One database transaction</td>
 <td>Release (identified by the SHA-256 of its content) and the singleton <code>active_release_id</code></td>
-<td>A release never changes. Automatic promotion is off by default (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/reconcile_command.go#L197"><code>reconcile_command.go#L197</code></a>). Compose turns it on</td>
+<td>A release never changes. Automatic promotion is off by default</td>
 </tr>
 <tr>
 <td>13 to 14</td>
 <td>Adapter → registry</td>
-<td>Reader role, every 5 s (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime.go#L59-L63"><code>source_release_runtime.go#L59-L63</code></a>)</td>
+<td>Reader role, every 5 s</td>
 <td>Source snapshots, Type Metadata, offer catalog</td>
 <td>The adapter loads the full material only when the release ID changes</td>
 </tr>
 <tr>
 <td>15</td>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr> → registry</td>
-<td>Reader role, <code>ASIP_SOURCE_REGISTRY_REFRESH</code> = 5 s (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L101"><code>asi-provider/main.go#L101</code></a>)</td>
+<td>Reader role, every 5 s</td>
 <td>Per data service: query, attribute mapping, legal name of the authentic source, discovery records</td>
 <td></td>
 </tr>
 <tr>
 <td>16</td>
 <td>Operator → issuance server</td>
-<td>Init container writes <code>issuance_server.toml</code></td>
+<td>Configuration of the issuance server</td>
 <td>Offers, disclosure, certificates, trust anchors</td>
 <td>The issuance server reads its configuration only at start, so a new release needs a controlled restart</td>
 </tr>
@@ -5155,128 +5097,101 @@ in the admission register (toelatingsregister).</p>
 <h3 id="failure-per-source">Failure per source<a class="headerlink" href="#failure-per-source" title="Permanent link">&para;</a></h3>
 <p>A source that fails gets the state <code>stale</code> or <code>blocked</code>. The other
 sources keep their state
-(<a href="../../requirements/sources-identity/#req-66">REQ-66</a>). For the reason
-codes, see
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L141-L152"><code>service.go#L141-L152</code></a>.
+(<a href="../../requirements/sources-identity/#req-66">REQ-66</a>).
 Source activation handles each failure as follows:</p>
 <table>
 <thead>
 <tr>
 <th>Trigger</th>
 <th>Result</th>
-<th>Tests (v0.9.0)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Valid metadata contract, no source file</td>
 <td>Nothing is activated</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L143"><code>fsc_contract_discovery_test.go#L143</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L89"><code>#L89</code></a></td>
 </tr>
 <tr>
 <td>Certificate set missing</td>
 <td>That source gets <code>blocked</code>: <code>CERTIFICATE_SET_NOT_FOUND</code>. The reconciler checks this before any network call. The other sources continue</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L172"><code>#L172</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L278"><code>#L278</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L130"><code>service_test.go#L130</code></a></td>
 </tr>
 <tr>
 <td>Certificate without <abbr title="Organisatie-identificatienummer">OIN</abbr> or organization name</td>
 <td><code>blocked</code>: <code>CERTIFICATE_SET_INVALID</code></td>
-<td>code (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L283-L297"><code>service.go#L283-L297</code></a>)</td>
 </tr>
 <tr>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> Manager unreachable</td>
 <td><abbr title="Federated Service Connectivity">FSC</abbr> sources get <code>FSC_MANAGER_UNAVAILABLE</code>, and the candidate stays within grace. Sources without <abbr title="Federated Service Connectivity">FSC</abbr> continue</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L159"><code>service_test.go#L159</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L319"><code>#L319</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L599"><code>fsc_contract_discovery_test.go#L599</code></a></td>
 </tr>
 <tr>
 <td>Source file, no metadata contract</td>
 <td><code>blocked</code>: <code>METADATA_CONTRACT_NOT_FOUND</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L201"><code>#L201</code></a></td>
 </tr>
 <tr>
 <td>Fetch fails, previous candidate within grace</td>
 <td><code>stale</code>. Issuance continues on the previous version</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L549"><code>#L549</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L519"><code>#L519</code></a></td>
 </tr>
 <tr>
 <td>Fetch fails, no candidate, or file missing</td>
 <td><code>blocked</code>: <code>METADATA_FETCH_FAILED</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/fsc_contract_discovery_test.go#L851"><code>#L851</code></a></td>
 </tr>
 <tr>
 <td>Document invalid: schema error, <abbr title="Organisatie-identificatienummer">OIN</abbr> differs from the certificate, more or less than one read operation, or valid for less than one hour</td>
 <td><code>METADATA_INVALID</code>. The last complete candidate stays</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main_test.go#L628"><code>main_test.go#L628</code></a></td>
 </tr>
 <tr>
 <td><code>asi</code> capability invalid, or a document with only <code>asi</code></td>
 <td>The whole source gets <code>METADATA_INVALID</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/asi_onboarding_test.go#L152"><code>asi_onboarding_test.go#L152</code></a></td>
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> attribute catalogue unreadable</td>
 <td>Only sources with <code>asi</code> are refused</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/asi_onboarding_test.go#L227"><code>asi_onboarding_test.go#L227</code></a></td>
 </tr>
 <tr>
 <td>No contract for the data service in the document</td>
 <td><code>DATA_CONTRACT_NOT_FOUND</code></td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service_test.go#L295"><code>service_test.go#L295</code></a></td>
 </tr>
 <tr>
 <td>Lower version, or the same version with other content</td>
 <td>Not activated</td>
-<td>none, code only (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_backend.go#L163-L175"><code>source_registry_backend.go#L163-L175</code></a>, <a href="https://github.com/ICTU/GBO-demo/issues/610">#610</a>)</td>
 </tr>
 <tr>
 <td>Registry write fails</td>
 <td><code>blocked</code>: <code>ACTIVATION_FAILED</code></td>
-<td>code (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/service.go#L418-L421"><code>service.go#L418-L421</code></a>)</td>
 </tr>
 <tr>
 <td>Promotion fails</td>
 <td>The previous release stays active</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/postgresregistry/store_test.go#L94"><code>store_test.go#L94</code></a></td>
-</tr>
-<tr>
-<td>One configured source without a valid version</td>
-<td>No new release for any source. The active release stays (deviation, <a href="https://github.com/ICTU/GBO-demo/issues/606">#606</a>)</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/registry_test.go#L91"><code>registry_test.go#L91</code></a></td>
 </tr>
 <tr>
 <td>Operator rolls back to a stored release</td>
 <td>The stored release becomes active. Automatic promotion keeps the rollback until new content arrives</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/onboarding/registry_test.go#L116"><code>registry_test.go#L116</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/source-registry/postgresregistry/store_test.go#L147"><code>store_test.go#L147</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_command_test.go#L47"><code>source_registry_command_test.go#L47</code></a></td>
 </tr>
 <tr>
 <td>Rollback to a release the adapter cannot load</td>
 <td>Refused. The pointer does not change</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_registry_command_test.go#L72"><code>source_registry_command_test.go#L72</code></a></td>
 </tr>
 <tr>
 <td>Active version of a source past grace</td>
-<td>Issuance for that source answers HTTP 503. The offer list <code>/eudi-offers.json</code> answers 503 for all sources (deviation, #606)</td>
-<td>code only (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/main.go#L221-L225"><code>main.go#L221-L225</code></a>)</td>
+<td>Issuance for that source answers HTTP 503</td>
 </tr>
 <tr>
 <td>Adapter refresh fails</td>
 <td>The previous complete snapshot stays in use</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime_test.go#L125"><code>source_release_runtime_test.go#L125</code></a>, <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/source_release_runtime_test.go#L89"><code>#L89</code></a></td>
 </tr>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr> reads the release</td>
 <td>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> reads per data service from the active release</td>
-<td><a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/eudi-adapter/asi_onboarding_test.go#L323"><code>asi_onboarding_test.go#L323</code></a></td>
 </tr>
 </tbody>
 </table>
-<h3 id="main-observations_1">Main observations<a class="headerlink" href="#main-observations_1" title="Permanent link">&para;</a></h3>
-<p>Source activation in gbo-demo v0.9.0 has these properties and gaps:</p>
+<h3 id="properties-and-open-points_1">Properties and open points<a class="headerlink" href="#properties-and-open-points_1" title="Permanent link">&para;</a></h3>
+<p>Source activation has these properties and open points:</p>
 <ul>
 <li><strong>A valid contract is not activation</strong>
   (<a href="../../traceability/findings-closed/#f-58">F-58</a>). The source file is the
   management action. Transport and mandate are two decisions with two
-  owners. Two parts are not built: the rule for who can take the action,
+  owners. Two parts are open: the rule for who can take the action,
   and the way <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> records the admission decision. These parts are PSA
   B-09 in the
   <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister">decision register</a>
@@ -5286,7 +5201,7 @@ Source activation handles each failure as follows:</p>
   the description. Its origin is the authenticated <abbr title="Federated Service Connectivity">FSC</abbr> transport plus the
   <abbr title="Organisatie-identificatienummer">OIN</abbr> from the certificate. The document itself has no signature. The
   <code>file</code> transport is a visible, temporary exception for a source without
-  an endpoint. The demo does not record the agreement of the bronhouder
+  an endpoint. Recording the agreement of the bronhouder is open
   (<a href="../../traceability/findings/#f-71">F-71</a>,
   <a href="../../requirements/admission/#av-08">AV-08</a>).</li>
 <li><strong>Releases have a full lifecycle</strong>
@@ -5294,9 +5209,6 @@ Source activation handles each failure as follows:</p>
   validation before activation, bounded staleness, atomic promotion, and
   rollback. Policy bundles do not have this lifecycle. For a comparison,
   see <a href="../policy-distribution/">Policy distribution</a>.</li>
-<li><strong>Isolation is incomplete.</strong> One failing source freezes new releases
-  for all sources, and the offer list fails for all sources at the same
-  time (<a href="https://github.com/ICTU/GBO-demo/issues/606">#606</a>).</li>
 <li><strong><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> is not covered.</strong> For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules hold the offer of a
   source. A publication of the source does not hold it
   (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>). The question of
@@ -5308,7 +5220,6 @@ Source activation handles each failure as follows:</p>
 <li>Requirements: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/sources-identity/#req-65">REQ-65</a>, <a href="../../requirements/sources-identity/#req-66">REQ-66</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../requirements/admission/#av-08">AV-08</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-55">F-55</a> (closed), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-73">F-73</a> (closed), <a href="../../traceability/findings/#f-57">F-57</a> (open), <a href="../../traceability/findings-closed/#f-58">F-58</a> (closed), <a href="../../traceability/findings-closed/#f-59">F-59</a> (closed), <a href="../../traceability/findings/#f-71">F-71</a> (open)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-74">Q-74</a> (open), <a href="../../traceability/open-questions/#q-38">Q-38</a> (partly answered)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-45">SL-45</a> (done), <a href="../../traceability/increments/#sl-46">SL-46</a> (done), <a href="../../traceability/increments/#sl-09">SL-09</a> (partly covered)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

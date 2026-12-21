@@ -1583,6 +1583,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1702,7 +1730,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4473,62 +4501,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4833,10 +4805,6 @@ topics:</p>
 </ul>
 <p><a href="../../traceability/findings/#f-80">F-80</a> describes the legal frame. <a href="../../traceability/findings/#f-84">F-84</a> to <a href="../../traceability/findings/#f-89">F-89</a>
 describe the open design choices.</p>
-<p>Evidence links to gbo-demo point at two versions. A link at <code>v0.9.0</code>
-shows the code of demo v0.9.0. A link at commit <code>819f3eb</code> shows the code
-at the time of the review of the requirement. Use that link as historical
-evidence, because the file changed or moved after that commit.</p>
 <h2 id="asi-profile"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> profile on ETSI TS 119 478<a class="headerlink" href="#asi-profile" title="Permanent link">&para;</a></h2>
 <p>The specification for a Dutch <abbr title="Authentic Source Interface Provider">ASIP</abbr> is ETSI TS 119 478 V1.1.1, as Annex IV
 of Implementing Regulation (EU) 2026/1735 adapts it (Implementing
@@ -4849,12 +4817,8 @@ text. For each clause, the profile records two things:</p>
 </ul>
 <p>A requirement that the profile does not name follows ETSI unchanged.</p>
 <p>The profile is for the build of the <abbr title="Authentic Source Interface Provider">ASIP</abbr> and its authorization server.
-That build does not reuse the code of the demo <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The content for each
-requirement comes from two documents of the demo: the conformance matrix
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml"><code>etsi-ts-119478.yaml</code></a>) and the
-documentation of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/asi-route.md"><code>asi-route.md</code></a>).
-If nobody decided on a choice of the demo, the profile records it as an
-open question and does not make it a requirement.</p>
+If nobody decided on a choice, the profile records it as an open
+question and does not make it a requirement.</p>
 <ul>
 <li><strong>Source</strong>: design. The source is the line on ETSI TS 119 478 in the
   section on agreements and standards ("Afspraken en standaarden") of <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte">PSA S11</a>. The profile fills the open
@@ -5140,8 +5104,7 @@ category, the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> choice
 </tbody>
 </table>
 <h3 id="external-dependencies">External dependencies<a class="headerlink" href="#external-dependencies" title="Permanent link">&para;</a></h3>
-<p>Some parts are a stub in the demo. For the build, each of these parts is
-a facility that must come from outside. They are not requirements on the
+<p>Some parts are a facility that must come from outside. They are not requirements on the
 <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The profile needs these external facilities to apply in full:</p>
 <ul>
 <li>the register of relying parties, and the API to look up the entitlement
@@ -5176,17 +5139,17 @@ the designated intermediary.</p>
 <tr>
 <td>1</td>
 <td>verify, 200</td>
-<td>sealed (code)</td>
+<td>sealed</td>
 </tr>
 <tr>
 <td>2</td>
 <td>retrieve, 200</td>
-<td>sealed (code)</td>
+<td>sealed</td>
 </tr>
 <tr>
 <td>3</td>
 <td>error response (400, 401, 404, 500, 501, 503)</td>
-<td>not sealed (code, design choice)</td>
+<td>not sealed (design choice)</td>
 </tr>
 </tbody>
 </table>
@@ -5195,7 +5158,7 @@ the designated intermediary.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design for verify, and derived for retrieve. The
   requirement has these sources:<ul>
@@ -5214,21 +5177,6 @@ the designated intermediary.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement:
   the form of the seal, for every <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/498">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#498</a>, <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>. Code and tests:<ul>
-<li>The seal is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/seal/seal.go#L18-L57"><code>seal.go#L18-L57</code></a>.</li>
-<li>Only a successful response gets the seal, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L393-L408"><code>handler.go#L393-L408</code></a>.
-  Errors get no seal, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L410-L420"><code>#L410-L420</code></a>.</li>
-<li>The header is an addition to the contract, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/openapi/completions.json#L25-L33"><code>completions.json#L25-L33</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L240-L254"><code>handler_test.go#L240-L254</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L310-L312"><code>#L310-L312</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/contract_test.go#L120-L121"><code>contract_test.go#L120-L121</code></a>.</li>
-<li>Code at v0.9.0: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L402-L417"><code>handler.go#L402-L417</code></a>,
-  tested in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L238-L252"><code>handler_test.go#L238-L252</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-94">REQ-94</a>, <a href="#req-112">REQ-112</a>, <a href="../../traceability/findings/#f-80">F-80</a>,
   <a href="../../traceability/open-questions/#q-17">Q-17</a>, <a href="../../traceability/open-questions/#q-28">Q-28</a>, <a href="../../traceability/open-questions/#q-32">Q-32</a>,
   <a href="../../decisions/0041-asi-seal-format/">ADR 0041</a>.</li>
@@ -5240,7 +5188,7 @@ the designated intermediary.</p>
 <li>ETSI TS 119 478 defines no seal on the response. The format must be
   the same for all ASIPs (<a href="../../traceability/open-questions/#q-32">Q-32</a>, <a href="../../traceability/standards-feedback/#e4">E4</a>).</li>
 <li>An error response is not a verification result, so it gets no seal.</li>
-<li>The demo seals with a development certificate. Who holds the
+<li>Who holds the
   qualified seal certificate is <a href="../../traceability/open-questions/#q-17">Q-17</a>. Who the intermediary
   is, is <a href="../../traceability/open-questions/#q-28">Q-28</a>.</li>
 </ul>
@@ -5267,37 +5215,37 @@ source that does not answer MUST NOT get <code>Unknown</code> either (<a href="#
 <tr>
 <td>1</td>
 <td>The source has an equal value</td>
-<td><code>Match</code> (code)</td>
+<td><code>Match</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td>The source has a different value</td>
-<td><code>NoMatch</code> (code)</td>
+<td><code>NoMatch</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>The source does not know the <abbr title="Burgerservicenummer">BSN</abbr></td>
-<td><code>Unknown</code> (code)</td>
+<td><code>Unknown</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td>The source has no value for this citizen, for example no residential address because he is not a resident</td>
-<td><code>Unknown</code> (code)</td>
+<td><code>Unknown</code></td>
 </tr>
 <tr>
 <td>5</td>
 <td>The source has an incomplete value: an address without street, house number, postal code, or town</td>
-<td><code>Unknown</code> (code)</td>
+<td><code>Unknown</code></td>
 </tr>
 <tr>
 <td>6</td>
 <td>An attribute that this data service does not deliver</td>
-<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
+<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source</td>
 </tr>
 <tr>
 <td>7</td>
 <td>The source is unreachable, or the chain refuses</td>
-<td>503 or 500, see <a href="#req-93">REQ-93</a> (code)</td>
+<td>503 or 500, see <a href="#req-93">REQ-93</a></td>
 </tr>
 </tbody>
 </table>
@@ -5306,7 +5254,7 @@ source that does not answer MUST NOT get <code>Unknown</code> either (<a href="#
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li>
 <ul>
@@ -5326,40 +5274,12 @@ interprets an incomplete value as no value.</p>
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr> and its source connection.</p>
 </li>
 <li>
-<ul>
-<li>No value gives <code>Unknown</code> in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L169-L206"><code>service.go#L169-L206</code></a>.</li>
-<li>The source gives no value in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source.go#L74-L108"><code>source.go#L74-L108</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source.go#L147-L161"><code>#L147-L161</code></a>.</li>
-<li>An attribute of another source is not in the catalogue
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/catalogue.go#L8-L10"><code>catalogue.go#L8-L10</code></a>).</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L144-L165"><code>handler_test.go#L144-L165</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L252-L258"><code>token_test.go#L252-L258</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source_test.go#L98-L120"><code>source_test.go#L98-L120</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source_test.go#L219-L226"><code>#L219-L226</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L66-L80"><code>service_test.go#L66-L80</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L133-L148"><code>#L133-L148</code></a>.</li>
-</ul>
-<p><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>, <a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a>, <a href="https://github.com/ICTU/GBO-demo/pull/529">PR #529</a>.
-  Historical code and tests:</p>
-<p>Code at v0.9.0: steps 1 to 5 of <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a> removed the
-BRP code adapter (<a href="https://github.com/ICTU/GBO-demo/pull/611">PR #611</a>, <a href="https://github.com/ICTU/GBO-demo/pull/613">PR #613</a>, <a href="https://github.com/ICTU/GBO-demo/pull/620">PR #620</a>,
-<a href="https://github.com/ICTU/GBO-demo/pull/622">PR #622</a>, <a href="https://github.com/ICTU/GBO-demo/pull/623">PR #623</a>, <a href="https://github.com/ICTU/GBO-demo/pull/624">PR #624</a>). The <abbr title="Authentic Source Interface Provider">ASIP</abbr> builds
-each attribute from the <code>asi</code> description that the source publishes.
-An attribute without a value gets <code>Unknown</code> in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L166-L179"><code>service.go#L166-L179</code></a>. An
-attribute that the description does not name gets 404 in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L238-L251"><code>#L238-L251</code></a>. The test is in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L140-L161"><code>handler_test.go#L140-L161</code></a>.</p>
-</li>
-<li>
 <p><strong>Related</strong>: <a href="#req-93">REQ-93</a>, <a href="#req-94">REQ-94</a>, <a href="#req-101">REQ-101</a>,
   <a href="#req-113">REQ-113</a>, <a href="../../traceability/findings/#f-80">F-80</a>, <a href="../../traceability/open-questions/#q-38">Q-38</a>.</p>
 </li>
 <li><strong>Notes</strong>: the value schema of the attribute defines what a complete
   value is. Until the EU catalogue of attributes exists, the source
-  describes it (<a href="../../traceability/open-questions/#q-38">Q-38</a>, <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a>). <code>Unknown</code>
+  describes it (<a href="../../traceability/open-questions/#q-38">Q-38</a>). <code>Unknown</code>
   also tells something about the person, for example that he has no Dutch
   residential address. The citizen approved the request himself
   (<a href="#req-90">REQ-90</a>).</li>
@@ -5375,7 +5295,7 @@ learns whether its value is correct.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-02</a>
@@ -5390,18 +5310,6 @@ learns whether its value is correct.</p>
 </li>
 <li><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/498">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#498</a>, <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>. Code and tests:<ul>
-<li>The response has no value field
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L177-L192"><code>handler.go#L177-L192</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L100-L103"><code>service.go#L100-L103</code></a>).</li>
-<li>The test is in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L112-L136"><code>handler_test.go#L112-L136</code></a>,
-  with <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L418-L425"><code>#L418-L425</code></a>.</li>
-<li>The conformance matrix has the rows
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml#L173-L181"><code>etsi-ts-119478.yaml#L173-L181</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml#L132-L135"><code>#L132-L135</code></a>.</li>
-<li>Code at v0.9.0: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L186-L201"><code>handler.go#L186-L201</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-113">REQ-113</a>, <a href="../../traceability/findings/#f-80">F-80</a>, <a href="../../traceability/findings/#f-92">F-92</a>,
   <a href="../../traceability/open-questions/#q-29">Q-29</a>.</li>
 <li><strong>Notes</strong>: sub-questions 2 and 3 of <a href="../../traceability/open-questions/#q-29">Q-29</a> are open.<ul>
@@ -5442,24 +5350,24 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Logged in with DigiD (mock)</td>
-<td>the <abbr title="Burgerservicenummer">BSN</abbr>, with <code>acr</code> and <code>amr</code> set to <code>digid-mock</code>, and no <abbr title="Person Identification Data">PID</abbr> attributes (code)</td>
+<td>5</td>
+<td>Logged in with DigiD</td>
+<td>the <abbr title="Burgerservicenummer">BSN</abbr>, with <code>acr</code> and <code>amr</code> naming DigiD, and no <abbr title="Person Identification Data">PID</abbr> attributes</td>
 </tr>
 <tr>
 <td>2</td>
 <td>A <abbr title="Qualified Trust Service Provider">QTSP</abbr> without <abbr title="Burgerservicenummer">BSN</abbr> authority reads the token</td>
-<td>no readable <abbr title="Burgerservicenummer">BSN</abbr>. <em>This is a proposal. In the demo, the <abbr title="Burgerservicenummer">BSN</abbr> in the token is readable.</em></td>
+<td>no readable <abbr title="Burgerservicenummer">BSN</abbr> <em>(proposal)</em></td>
 </tr>
 <tr>
-<td>3</td>
+<td>6</td>
 <td>Logged in with the NL Wallet</td>
-<td>the <abbr title="Burgerservicenummer">BSN</abbr>, <code>family_name</code>, <code>given_name</code>, <code>birthdate</code>, and <code>nationalities</code>, with <code>acr</code> and <code>amr</code> set to <code>nl-wallet</code>. No place of birth (<a href="../../traceability/findings/#f-94">F-94</a>) (code).</td>
+<td>the <abbr title="Burgerservicenummer">BSN</abbr>, <code>family_name</code>, <code>given_name</code>, <code>birthdate</code>, and <code>nationalities</code>, with <code>acr</code> and <code>amr</code> naming the NL Wallet. No place of birth (<a href="../../traceability/findings/#f-94">F-94</a>).</td>
 </tr>
 <tr>
 <td>4</td>
 <td>The means delivers no <abbr title="Burgerservicenummer">BSN</abbr></td>
-<td>no authorization code. The citizen sees the request page again, and the transaction stays (code).</td>
+<td>no authorization code. The citizen sees the request page again, and the transaction stays.</td>
 </tr>
 </tbody>
 </table>
@@ -5468,7 +5376,7 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> REQ-<abbr title="The ASI authorization server">AZSP</abbr>-6.1.3.1-06 (token binding), -08 (JWT
@@ -5495,29 +5403,6 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.
   Interface agreement: the content of the token between the authorization
   server and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/605">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#605</a> is not built in demo v0.9.0. A <abbr title="Burgerservicenummer">BSN</abbr> that
-  only the <abbr title="Authentic Source Interface Provider">ASIP</abbr> can read is not built either:
-  <a href="https://github.com/ICTU/GBO-demo/issues/595">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#595</a> (open). The built parts come from
-  <a href="https://github.com/ICTU/GBO-demo/issues/503">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#503</a>, <a href="https://github.com/ICTU/GBO-demo/issues/544">#544</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/546">#546</a>, <a href="https://github.com/ICTU/GBO-demo/pull/504">PR #504</a>, <a href="https://github.com/ICTU/GBO-demo/pull/524">PR #524</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/545">PR #545</a>, and <a href="https://github.com/ICTU/GBO-demo/pull/552">PR #552</a> (with a run with the real NL
-  Wallet). Code and tests:<ul>
-<li>The issuance is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/tokens.go#L53-L85"><code>tokens.go#L53-L85</code></a>.</li>
-<li>The <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr> binding at the token request is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L326"><code>service.go#L326</code></a>.</li>
-<li>The core establishes the means, and allows no identification without
-  a <abbr title="Burgerservicenummer">BSN</abbr>, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L45-L51"><code>identification.go#L45-L51</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L358-L363"><code>#L358-L363</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler_test.go#L62-L122"><code>handler_test.go#L62-L122</code></a>
-  (DigiD), <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L243-L268"><code>wallet_test.go#L243-L268</code></a>
-  (NL Wallet), and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler_test.go#L138-L149"><code>handler_test.go#L138-L149</code></a>
-  (<code>sub</code>).</li>
-<li>The conformance claim is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml#L371-L377"><code>etsi-ts-119478.yaml#L371-L377</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-87">REQ-87</a>, <a href="#req-95">REQ-95</a>, <a href="#req-102">REQ-102</a>,
   <a href="#req-103">REQ-103</a>, <a href="../../traceability/findings/#f-84">F-84</a>, <a href="../../traceability/findings/#f-86">F-86</a>, <a href="../../traceability/findings/#f-88">F-88</a>,
   <a href="../../traceability/findings/#f-94">F-94</a>, <a href="../../traceability/open-questions/#q-33">Q-33</a>, <a href="../../traceability/open-questions/#q-36">Q-36</a>, <a href="../../traceability/open-questions/#q-66">Q-66</a>.</li>
@@ -5534,10 +5419,8 @@ without <abbr title="Burgerservicenummer">BSN</abbr> authority that holds the to
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> interprets -08 so that the token with DigiD carries only the <abbr title="Burgerservicenummer">BSN</abbr>
 (<a href="../../traceability/findings/#f-88">F-88</a>, <a href="../../traceability/open-questions/#q-36">Q-36</a>). How the claims become readable only for
 the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is a design choice, for example encryption for the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
-(RFC 9068 §6). See <a href="https://github.com/ICTU/GBO-demo/issues/595">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#595</a> and <a href="../../traceability/findings/#f-86">F-86</a>. With the NL
-Wallet, the demo puts <code>place_of_birth</code> as an empty object in the token
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/tokens.go#L73-L78"><code>tokens.go#L73-L78</code></a>).
-The requirement asks to leave it out.</p>
+(RFC 9068 §6). See <a href="../../traceability/findings/#f-86">F-86</a>. With the NL
+Wallet, the token leaves out <code>place_of_birth</code>.</p>
 </li>
 </ul>
 </details>
@@ -5566,42 +5449,42 @@ give 503.</p>
 <tr>
 <td>1</td>
 <td>No token</td>
-<td>401, challenge without an error code (code)</td>
+<td>401, challenge without an error code</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Signature, issuer, audience, expiry, or <code>typ</code> is wrong, or the token has no <code>cnf</code> or no <abbr title="Burgerservicenummer">BSN</abbr></td>
-<td>401 <code>invalid_token</code> (code)</td>
+<td>401 <code>invalid_token</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>No proof</td>
-<td>401 <code>invalid_request</code> (code)</td>
+<td>401 <code>invalid_request</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Proof invalid, reused, or with another key than <code>cnf.jkt</code></td>
-<td>401 <code>invalid_dpop_proof</code> (code)</td>
+<td>401 <code>invalid_dpop_proof</code></td>
 </tr>
 <tr>
 <td>5</td>
 <td>The scope does not cover the operation</td>
-<td>401 <code>insufficient_scope</code>, with the scope in the challenge (code)</td>
+<td>401 <code>insufficient_scope</code>, with the scope in the challenge</td>
 </tr>
 <tr>
 <td>6</td>
 <td>The token names attributes and the request asks another attribute</td>
-<td>401 <code>insufficient_scope</code> (<a href="#req-103">REQ-103</a>) (code)</td>
+<td>401 <code>insufficient_scope</code> (<a href="#req-103">REQ-103</a>)</td>
 </tr>
 <tr>
 <td>7</td>
 <td>An invalid token and an invalid request</td>
-<td>401: the token comes first (code)</td>
+<td>401: the token comes first</td>
 </tr>
 <tr>
 <td>8</td>
 <td>Keys of the authorization server not available</td>
-<td>503 (code)</td>
+<td>503</td>
 </tr>
 </tbody>
 </table>
@@ -5610,7 +5493,7 @@ give 503.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.2-12 (401 "due to an
@@ -5632,20 +5515,6 @@ give 503.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement:
   every <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/503">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#503</a>, <a href="https://github.com/ICTU/GBO-demo/pull/504">PR #504</a>. Code and tests:<ul>
-<li>The check is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/accesstoken.go#L112-L175"><code>accesstoken.go#L112-L175</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/dpop.go#L35-L80"><code>dpop.go#L35-L80</code></a>.</li>
-<li>The citizen from the token, the 401, and the 503 are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L211-L249"><code>handler.go#L211-L249</code></a>.</li>
-<li>The 503 is an addition to the contract, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/openapi/completions.json#L86-L95"><code>completions.json#L86-L95</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L34-L109"><code>token_test.go#L34-L109</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L158-L231"><code>#L158-L231</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L233-L250"><code>#L233-L250</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L260-L296"><code>#L260-L296</code></a>.</li>
-<li>Code at v0.9.0: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L220-L258"><code>handler.go#L220-L258</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-86">REQ-86</a>, <a href="#req-95">REQ-95</a>, <a href="#req-103">REQ-103</a>,
   <a href="../../traceability/findings/#f-84">F-84</a>, <a href="../../traceability/open-questions/#q-41">Q-41</a>, <a href="../../traceability/open-questions/#q-66">Q-66</a>.</li>
 <li><strong>Notes</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> interprets ETSI so that <code>insufficient_scope</code> is also 401.
@@ -5682,47 +5551,47 @@ know clients outside this registration.</p>
 <tr>
 <td>1</td>
 <td>Valid statement, and an entry with <code>QEAA_Provider</code> and the organization of the certificate</td>
-<td>client registered, <code>private_key_jwt</code> with the certificate key (code)</td>
+<td>client registered, <code>private_key_jwt</code> with the certificate key</td>
 </tr>
 <tr>
 <td>2</td>
 <td>No statement, <code>alg none</code>, signed with another key, or no <code>x5c</code></td>
-<td><code>invalid_software_statement</code> (code)</td>
+<td><code>invalid_software_statement</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>The chain reaches no trusted anchor, or the certificate is expired, has no <code>organizationIdentifier</code>, or has no digitalSignature</td>
-<td><code>invalid_software_statement</code> (code)</td>
+<td><code>invalid_software_statement</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td>The statement is expired, has <code>iat</code> in the future, or has no <code>iss</code>, <code>iat</code>, <code>exp</code> or <code>registryURI</code></td>
-<td><code>invalid_software_statement</code> (code)</td>
+<td><code>invalid_software_statement</code></td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>registryURI</code> unknown in the register</td>
-<td><code>unapproved_software_statement</code> (code)</td>
+<td><code>unapproved_software_statement</code></td>
 </tr>
 <tr>
 <td>6</td>
 <td>Entry without <code>QEAA_Provider</code></td>
-<td><code>unapproved_software_statement</code> (code)</td>
+<td><code>unapproved_software_statement</code></td>
 </tr>
 <tr>
 <td>7</td>
 <td>The organization of the certificate is not in the entry</td>
-<td><code>unapproved_software_statement</code> (code)</td>
+<td><code>unapproved_software_statement</code></td>
 </tr>
 <tr>
 <td>8</td>
 <td>The registration names <code>jwks</code> or <code>jwks_uri</code></td>
-<td><code>invalid_client_metadata</code> (code)</td>
+<td><code>invalid_client_metadata</code></td>
 </tr>
 <tr>
 <td>9</td>
 <td>The register cannot be consulted</td>
-<td>503 <code>temporarily_unavailable</code> (code)</td>
+<td>503 <code>temporarily_unavailable</code></td>
 </tr>
 </tbody>
 </table>
@@ -5731,7 +5600,7 @@ know clients outside this registration.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>Article 9(5) of Implementing Regulation (EU)
@@ -5747,35 +5616,17 @@ know clients outside this registration.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/607">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#607</a> is not built in demo v0.9.0. The
-  built parts come from <a href="https://github.com/ICTU/GBO-demo/issues/503">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#503</a> and
-  <a href="https://github.com/ICTU/GBO-demo/pull/522">PR #522</a>. Code and tests:<ul>
-<li>Registration and approval are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L154-L215"><code>registration.go#L154-L215</code></a>.</li>
-<li>The statement and the certificate are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L253-L303"><code>#L253-L303</code></a>.</li>
-<li>The client has no key of its own, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L345-L354"><code>#L345-L354</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L41-L83"><code>registration_test.go#L41-L83</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L105-L169"><code>#L105-L169</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L173-L220"><code>#L173-L220</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L323-L329"><code>#L323-L329</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-89">REQ-89</a>, <a href="#req-91">REQ-91</a>, <a href="../../traceability/findings/#f-85">F-85</a>,
   <a href="../../traceability/answered-questions/#q-07">Q-07</a>, <a href="../../traceability/open-questions/#q-35">Q-35</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The register with its API does not exist. The access certificates
-  according to ETSI TS 119 411-8 do not exist either. The demo uses a
-  file and certificates of the development CA (<a href="../../traceability/findings/#f-85">F-85</a>).</li>
+  according to ETSI TS 119 411-8 do not exist either
+  (<a href="../../traceability/findings/#f-85">F-85</a>).</li>
 <li>Which identifier links the certificate and the entry is
-  <a href="../../traceability/open-questions/#q-35">Q-35</a>. The demo uses <code>organizationIdentifier</code>.</li>
+  <a href="../../traceability/open-questions/#q-35">Q-35</a>.</li>
 <li>What the <abbr title="Qualified Trust Service Provider">QTSP</abbr> must deliver (REQ-TSP-6.1.3.2-01 to -03) is a
   requirement on the <abbr title="Qualified Trust Service Provider">QTSP</abbr>. It belongs in a candidate connection
   condition.</li>
-<li>A client from the configuration file of the demo
-  (<code>AZSP_CLIENTS_FILE</code>) bypasses this admission. A production setup
-  does not have that entry point.</li>
-<li>The demo keeps registrations in memory only.</li>
 </ul>
 </li>
 </ul>
@@ -5801,17 +5652,17 @@ authorizations and no more tokens.</p>
 <tr>
 <td>1</td>
 <td>Entitlement unchanged</td>
-<td>the client stays active, and the authorization server takes over the name from the entry (<a href="#req-91">REQ-91</a>) (code)</td>
+<td>the client stays active, and the authorization server takes over the name from the entry (<a href="#req-91">REQ-91</a>)</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Entitlement withdrawn</td>
-<td>client deactivated. A token request gets <code>invalid_client</code>. An authorization request gets an error page without redirect (code).</td>
+<td>client deactivated. A token request gets <code>invalid_client</code>. An authorization request gets an error page without redirect.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>The register cannot be consulted</td>
-<td>the client stays active until the next check (code, demo choice, <a href="../../traceability/open-questions/#q-34">Q-34</a>)</td>
+<td>the client stays active until the next check (<a href="../../traceability/open-questions/#q-34">Q-34</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -5820,7 +5671,7 @@ authorizations and no more tokens.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> clause 6.1.3.2, figure 2, step 2 ("verified
@@ -5834,26 +5685,13 @@ authorizations and no more tokens.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/522">PR #522</a>. Code and tests:<ul>
-<li>The re-check is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L222-L244"><code>registration.go#L222-L244</code></a>.</li>
-<li>The interval is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main.go#L101-L104"><code>main.go#L101-L104</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main.go#L155-L169"><code>#L155-L169</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L224-L242"><code>registration_test.go#L224-L242</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L273-L304"><code>#L273-L304</code></a>
-  (through the stub register), and
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L306-L321"><code>#L306-L321</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-88">REQ-88</a>, <a href="#req-91">REQ-91</a>, <a href="../../traceability/findings/#f-85">F-85</a>,
   <a href="../../traceability/open-questions/#q-34">Q-34</a>, <a href="../../traceability/open-questions/#q-41">Q-41</a>.</li>
 <li><strong>Notes</strong>: the interval is policy. The operator can configure it with
   <code>AZSP_ENTITLEMENT_RECHECK_INTERVAL</code>, and the default is one hour. What
   happens when the register is unreachable, and how often to check, is
   <a href="../../traceability/open-questions/#q-34">Q-34</a>. Tokens issued before the deactivation stay valid until
-  they expire, at most ten minutes (<a href="../../traceability/open-questions/#q-41">Q-41</a>). The stub register of
-  the demo reads its file on every lookup, so a withdrawal works without
-  a restart.</li>
+  they expire, at most ten minutes (<a href="../../traceability/open-questions/#q-41">Q-41</a>). A withdrawal works without a restart.</li>
 </ul>
 </details>
 <h2 id="req-90">REQ-90: The citizen approves the request by logging in, or refuses<a class="headerlink" href="#req-90" title="Permanent link">&para;</a></h2>
@@ -5882,37 +5720,37 @@ stay open for a new attempt or another means.</p>
 <tr>
 <td>1</td>
 <td>The citizen refuses, before or instead of a login</td>
-<td><code>access_denied</code> to the <abbr title="Qualified Trust Service Provider">QTSP</abbr>, without a login (code)</td>
+<td><code>access_denied</code> to the <abbr title="Qualified Trust Service Provider">QTSP</abbr>, without a login</td>
 </tr>
 <tr>
 <td>2</td>
 <td>The citizen logs in and the means identifies him</td>
-<td>authorization code to the <abbr title="Qualified Trust Service Provider">QTSP</abbr> (code)</td>
+<td>authorization code to the <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
 </tr>
 <tr>
 <td>3</td>
-<td>The means does not identify him: DigiD (mock) gets no <abbr title="Burgerservicenummer">BSN</abbr> of nine digits, or the wallet gives no usable <abbr title="Person Identification Data">PID</abbr></td>
-<td>the page again, with the reason. The transaction stays (code).</td>
+<td>The means does not identify him: DigiD delivers no valid <abbr title="Burgerservicenummer">BSN</abbr>, or the wallet gives no usable <abbr title="Person Identification Data">PID</abbr></td>
+<td>the page again, with the reason. The transaction stays.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Refused in the wallet, or the session expired</td>
-<td>the request page again, with the reason. The transaction stays (code).</td>
+<td>the request page again, with the reason. The transaction stays.</td>
 </tr>
 <tr>
 <td>5</td>
 <td>The means is unreachable. This includes the case where the shared attributes cannot be fetched after a completed session.</td>
-<td>error page (503). The transaction stays for another means (code).</td>
+<td>error page (503). The transaction stays for another means.</td>
 </tr>
 <tr>
 <td>6</td>
 <td>A decision without a transaction cookie, with the cookie of another transaction, or for an unknown, used, or expired transaction</td>
-<td>error page (400), no redirect (code)</td>
+<td>error page (400), no redirect</td>
 </tr>
 <tr>
 <td>7</td>
 <td>A wallet session of another transaction, or a session token from the browser</td>
-<td>no identification (code)</td>
+<td>no identification</td>
 </tr>
 </tbody>
 </table>
@@ -5921,7 +5759,7 @@ stay open for a new attempt or another means.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>eIDAS <a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">article 45e(1)</a> ("at the request of the user").</li>
@@ -5937,29 +5775,6 @@ stay open for a new attempt or another means.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/523">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#523</a>, <a href="https://github.com/ICTU/GBO-demo/issues/544">#544</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/546">#546</a>, <a href="https://github.com/ICTU/GBO-demo/issues/548">#548</a>, <a href="https://github.com/ICTU/GBO-demo/pull/524">PR #524</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/545">PR #545</a>, <a href="https://github.com/ICTU/GBO-demo/pull/552">PR #552</a>, <a href="https://github.com/ICTU/GBO-demo/pull/573">PR #573</a>. Code and tests:<ul>
-<li>The transaction is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L210-L231"><code>service.go#L210-L231</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L107-L120"><code>identification.go#L107-L120</code></a>.
-  It is single-use and bound to the browser in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L195-L207"><code>#L195-L207</code></a>.</li>
-<li>Refuse and log in are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L275-L317"><code>#L275-L317</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L358-L371"><code>#L358-L371</code></a>.</li>
-<li>The decision and the wallet are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler.go#L81-L116"><code>handler.go#L81-L116</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler.go#L158-L190"><code>#L158-L190</code></a>.</li>
-<li>The page and the cookie are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/pages.go#L206-L229"><code>pages.go#L206-L229</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/login_test.go#L60-L188"><code>login_test.go#L60-L188</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L148-L173"><code>wallet_test.go#L148-L173</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L270-L354"><code>#L270-L354</code></a>.</li>
-<li>The trade-off is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md#L21"><code>security-considerations.md#L21</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/security-considerations.md#L77-L79"><code>#L77-L79</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-86">REQ-86</a>, <a href="#req-91">REQ-91</a>, <a href="#req-102">REQ-102</a>,
   <a href="../../traceability/open-questions/#q-36">Q-36</a>, <a href="../../traceability/open-questions/#q-40">Q-40</a>.</li>
 <li>
@@ -5970,8 +5785,7 @@ stay open for a new attempt or another means.</p>
 </ul>
 <p><strong>Notes</strong>: design choices:</p>
 <p>The choice of a means starts the approval. Approval and identification
-are one step, as in ETSI figure 3 step 9. DigiD (mock) is a stub that
-only checks the form of the <abbr title="Burgerservicenummer">BSN</abbr>. Which means a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> accepts is
+are one step, as in ETSI figure 3 step 9. Which means a Dutch <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> accepts is
 <a href="../../traceability/open-questions/#q-36">Q-36</a>. <a href="../../traceability/open-questions/#q-40">Q-40</a> asks whether the citizen who logs in here is the
 same as the citizen who logged in at the <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</p>
 </li>
@@ -6005,27 +5819,22 @@ name any.</p>
 <tr>
 <td>1</td>
 <td>Registered <abbr title="Qualified Trust Service Provider">QTSP</abbr></td>
-<td>the legal name from the entry. A changed name shows after the next re-check (code).</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Client from the configuration without a name</td>
-<td>the <code>client_id</code> (code, demo glue)</td>
+<td>the legal name from the entry. A changed name shows after the next re-check.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Data service without a source name in the configuration</td>
-<td>the authorization server does not start (code)</td>
+<td>the authorization server does not start</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Request with <code>authorization_details</code></td>
-<td>the attributes, and what the <abbr title="Qualified Trust Service Provider">QTSP</abbr> gets to see (code)</td>
+<td>the attributes, and what the <abbr title="Qualified Trust Service Provider">QTSP</abbr> gets to see</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Request without <code>authorization_details</code></td>
-<td>no attributes and no promise about them (code)</td>
+<td>no attributes and no promise about them</td>
 </tr>
 </tbody>
 </table>
@@ -6034,7 +5843,7 @@ name any.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>eIDAS <a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">article 45e(1)</a> ("at the request of the user"), with
@@ -6053,43 +5862,20 @@ name any.</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>, <a href="https://github.com/ICTU/GBO-demo/issues/544">#544</a>,
-  <a href="https://github.com/ICTU/GBO-demo/issues/547">#547</a>, <a href="https://github.com/ICTU/GBO-demo/pull/529">PR #529</a>, <a href="https://github.com/ICTU/GBO-demo/pull/545">PR #545</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/559">PR #559</a>, <a href="https://github.com/ICTU/GBO-demo/pull/591">PR #591</a>. Code and tests:<ul>
-<li>The request page is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/pages.go#L94-L123"><code>pages.go#L94-L123</code></a>.</li>
-<li>The name from the entry is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L185"><code>registration.go#L185</code></a>,
-  and at the re-check in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/registration.go#L228-L244"><code>#L228-L244</code></a>.</li>
-<li>The name and the source in the transaction are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L225-L229"><code>service.go#L225-L229</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L286-L293"><code>#L286-L293</code></a>.</li>
-<li>The source name is mandatory in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main.go#L190-L210"><code>main.go#L190-L210</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/login_test.go#L17-L58"><code>login_test.go#L17-L58</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/style_test.go#L105-L163"><code>style_test.go#L105-L163</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L67-L83"><code>registration_test.go#L67-L83</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/registration_test.go#L244-L271"><code>#L244-L271</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main_test.go#L5-L17"><code>main_test.go#L5-L17</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-88">REQ-88</a>, <a href="#req-89">REQ-89</a>, <a href="#req-90">REQ-90</a>,
   <a href="#req-95">REQ-95</a>, <a href="#req-102">REQ-102</a>, <a href="#req-103">REQ-103</a>,
   <a href="../../traceability/open-questions/#q-36">Q-36</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The page has other texts: why, what the <abbr title="Qualified Trust Service Provider">QTSP</abbr> learns, only this
-  request, and where the citizen logs in. These texts are a text
-  choice of the demo and are not a requirement.</li>
+  request, and where the citizen logs in. These texts are not a
+  requirement.</li>
 <li>The NL Wallet shows the authorization server and not the <abbr title="Qualified Trust Service Provider">QTSP</abbr>,
   because a fixed reader certificate cannot carry a name for each
   <abbr title="Qualified Trust Service Provider">QTSP</abbr>. The page and the purpose in that certificate explain the
-  relation (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision.go#L109"><code>provision.go#L109</code></a>,
-  <a href="#req-102">REQ-102</a>).</li>
+  relation (<a href="#req-102">REQ-102</a>).</li>
 <li>The chosen safeguard is that the server does not start without a
-  source name. In v0.9.0, the authorization server takes its data
-  services and source names from <code>AZSP_RESOURCES</code> and not from the
-  source descriptions. <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a> stays open.</li>
+  source name. The data services and source names come from the
+  source descriptions.</li>
 <li>This requirement absorbs the former REQ-96.</li>
 </ul>
 </li>
@@ -6115,17 +5901,17 @@ not deliver, before it asks the source anything.</p>
 <tr>
 <td>1</td>
 <td>Verify with three attributes and a fragment</td>
-<td>one query to the source, with the fields of each attribute once (code)</td>
+<td>one query to the source, with the fields of each attribute once</td>
 </tr>
 <tr>
 <td>2</td>
 <td>An attribute outside the catalogue next to a valid attribute</td>
-<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
+<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source</td>
 </tr>
 <tr>
 <td>3</td>
 <td>An attribute for which the <abbr title="Authentic Source Interface Provider">ASIP</abbr> knows no fields</td>
-<td>error, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
+<td>error, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source</td>
 </tr>
 </tbody>
 </table>
@@ -6134,7 +5920,7 @@ not deliver, before it asks the source anything.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-02</a>
@@ -6143,34 +5929,8 @@ not deliver, before it asks the source anything.</p>
   asks more fields than the <abbr title="Qualified Trust Service Provider">QTSP</abbr> needs, it processes data without a
   purpose. <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> clause 4.3 leaves open how an <abbr title="Authentic Source Interface Provider">ASIP</abbr>
   that is "an intermediary acting on its behalf" queries its source.</li>
-<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
 <li>
-<ul>
-<li>The fields for each attribute, and the one query, are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source.go#L37-L46"><code>source.go#L37-L46</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source.go#L74-L108"><code>#L74-L108</code></a>.</li>
-<li>The check against the catalogue comes first, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L110-L118"><code>service.go#L110-L118</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L150-L199"><code>service_test.go#L150-L199</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source_test.go#L122-L146"><code>source_test.go#L122-L146</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source_test.go#L186-L217"><code>#L186-L217</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/trace_test.go#L45-L81"><code>trace_test.go#L45-L81</code></a>.</li>
-</ul>
-<p><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>, <a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/530">PR #530</a>. Historical code and tests:</p>
-<p>Code at v0.9.0: since steps 1 to 5 of <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a> (up to
-<a href="https://github.com/ICTU/GBO-demo/pull/624">PR #624</a>), the <abbr title="Authentic Source Interface Provider">ASIP</abbr> derives one query from the <code>asi</code> description
-of the source. It does this in two steps:</p>
-<ol>
-<li>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> checks that the description names every attribute
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L238-L251"><code>service.go#L238-L251</code></a>).</li>
-<li>The <abbr title="Authentic Source Interface Provider">ASIP</abbr> makes one plan for all requested attributes
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L253-L268"><code>#L253-L268</code></a>,
-   <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-mapping/plan.go#L22-L35"><code>plan.go#L22-L35</code></a>), with the <abbr title="Burgerservicenummer">BSN</abbr> as a variable
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L94"><code>source.go#L94</code></a>).</li>
-</ol>
-<p>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source_test.go#L102"><code>source_test.go#L102</code></a>
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/trace_test.go#L59"><code>trace_test.go#L59</code></a>.</p>
+<p><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
 </li>
 <li>
 <p><strong>Related</strong>: <a href="../authorization/#req-08">REQ-08</a>,
@@ -6182,13 +5942,11 @@ and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/
 <li>The design uses one query per request. As a result, there is one
   <abbr title="Federated Service Connectivity">FSC</abbr> transaction and one decision of the <abbr title="Policy Decision Point">PDP</abbr>. The <abbr title="Burgerservicenummer">BSN</abbr> is a variable
   and is not in the query text. The source enforces the limit itself
-  with its own rule (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/asi/asi0001.rego"><code>asi0001.rego</code></a>).</li>
-<li>In v0.9.0, the source describes which fields belong to an
-  attribute. It does this in the <code>asi</code> capability of its source
-  metadata. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates the description against its attribute
-  catalogue (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json"><code>schemas/asi-attributes.json</code></a>). The open points of
-  that direction are in <a href="../../traceability/open-questions/#q-38">Q-38</a> and
-  <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a>.</li>
+  with its own rule.</li>
+<li>The source describes which fields belong to an attribute. It does
+  this in the <code>asi</code> capability of its source metadata. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates
+  the description against its attribute catalogue. The open points of
+  that direction are in <a href="../../traceability/open-questions/#q-38">Q-38</a>.</li>
 </ul>
 </li>
 </ul>
@@ -6214,22 +5972,22 @@ excludes <code>Unknown</code>.</p>
 <tr>
 <td>1</td>
 <td>Outway not reachable</td>
-<td>503 (code)</td>
+<td>503</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Outway answers with a 5xx (for example 502, source unreachable)</td>
-<td>503 (code)</td>
+<td>503</td>
 </tr>
 <tr>
 <td>3</td>
 <td>The <abbr title="Policy Decision Point">PDP</abbr> of the source refuses (the Inway gives 401)</td>
-<td>500 (code)</td>
+<td>500</td>
 </tr>
 <tr>
 <td>4</td>
 <td>The source answers with GraphQL errors, or with something other than JSON</td>
-<td>500 (code)</td>
+<td>500</td>
 </tr>
 </tbody>
 </table>
@@ -6238,7 +5996,7 @@ excludes <code>Unknown</code>.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. For verify, the requirement serves
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte">PSA S11</a>. <code>Unknown</code> says that the source has no data
@@ -6246,40 +6004,19 @@ excludes <code>Unknown</code>.</p>
   failure as <code>Unknown</code>, the <abbr title="Qualified Trust Service Provider">QTSP</abbr> gets a wrong verification result. The
   <abbr title="Qualified Trust Service Provider">QTSP</abbr> can then refuse the citizen, or let him fill in the value himself.
   Annex B has no 500 and no 503, so these codes are an addition.</li>
-<li><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
-  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
 <li>
-<ul>
-<li>The status codes are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L353-L375"><code>handler.go#L353-L375</code></a>.</li>
-<li>Unreachable or refused is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source.go#L211-L240"><code>source.go#L211-L240</code></a>.</li>
-<li>The addition to the contract is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/openapi/completions.json#L76-L95"><code>completions.json#L76-L95</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/source_test.go#L74-L97"><code>source_test.go#L74-L97</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/brpsource/source_test.go#L148-L177"><code>brpsource/source_test.go#L148-L177</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L201-L217"><code>service_test.go#L201-L217</code></a>.</li>
-</ul>
-<p><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>, <a href="https://github.com/ICTU/GBO-demo/pull/527">PR #527</a>.
-  Historical code and tests:</p>
-<p>Code at v0.9.0: the status codes are in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L362-L384"><code>handler.go#L362-L384</code></a>. Unreachable or
-refused is in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L107-L138"><code>source.go#L107-L138</code></a>.
-The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/source_test.go#L141"><code>source_test.go#L141</code></a>
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source_test.go#L157"><code>graphqlsource/source_test.go#L157</code></a>.</p>
+<p><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
+  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
 </li>
 <li>
 <p><strong>Related</strong>: <a href="../logging-audit/#req-60">REQ-60</a>, <a href="#req-84">REQ-84</a>,
   <a href="#req-101">REQ-101</a>.</p>
 </li>
-<li><strong>Notes</strong>: only unit tests show the 500 on a refusal by the <abbr title="Policy Decision Point">PDP</abbr>. The
-  stack does not show it. A refusal by the chain is a fault in the setup
+<li><strong>Notes</strong>: a refusal by the chain is a fault in the setup
   and not a property of the citizen. Error messages name the
   <code>Fsc-Transaction-Id</code> and not the <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../logging-audit/#req-60">REQ-60</a>).
-  In v0.9.0, if the source has no up-to-date <code>asi</code> description, the <abbr title="Authentic Source Interface Provider">ASIP</abbr>
-  also gives 503
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/graphqlsource/source.go#L60-L68"><code>source.go#L60-L68</code></a>).</li>
+  If the source has no up-to-date <code>asi</code> description, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> also
+  gives 503.</li>
 </ul>
 </details>
 <h2 id="req-94">REQ-94: Every <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> response names the one authentic source responsible for it<a class="headerlink" href="#req-94" title="Permanent link">&para;</a></h2>
@@ -6304,17 +6041,17 @@ any source anything.</p>
 <tr>
 <td>1</td>
 <td>Data service with an authentic source behind the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
-<td><code>provider</code> and <code>authenticSource</code> in every response (code)</td>
+<td><code>provider</code> and <code>authenticSource</code> in every response</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Data service of which the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is itself the source</td>
-<td><code>provider</code>, no <code>authenticSource</code>. This is historical code, in unit tests only. In v0.9.0, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> always takes <code>authenticSource</code> from the source description.</td>
+<td><code>provider</code>, no <code>authenticSource</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Attribute of another data service</td>
-<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> asks no source (code)</td>
+<td>404, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> asks no source</td>
 </tr>
 </tbody>
 </table>
@@ -6323,7 +6060,7 @@ any source anything.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>Article 9(4) of Implementing Regulation (EU)
@@ -6340,33 +6077,9 @@ any source anything.</p>
 <li><a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>.</li>
 </ul>
 </li>
-<li><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
-  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
 <li>
-<ul>
-<li>The data services come from the configuration in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/dataservice/dataservice.go#L52-L106"><code>dataservice.go#L52-L106</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/main.go#L86-L105"><code>main.go#L86-L105</code></a>.</li>
-<li>Each data service has a base URL, a contract, and records in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L89-L113"><code>handler.go#L89-L113</code></a>.</li>
-<li>The source in the response is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L37-L53"><code>#L37-L53</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L187-L192"><code>#L187-L192</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/dataservices_test.go#L32-L48"><code>dataservices_test.go#L32-L48</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L153-L159"><code>handler_test.go#L153-L159</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L329-L349"><code>#L329-L349</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L133-L148"><code>service_test.go#L133-L148</code></a>.</li>
-</ul>
-<p><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>, <a href="https://github.com/ICTU/GBO-demo/pull/529">PR #529</a>.
-  Historical code and tests:</p>
-<p>Code at v0.9.0: the data services are in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/config/dataservices.json"><code>dataservices.json</code></a>
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L115-L125"><code>main.go#L115-L125</code></a>. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> takes <code>authenticSource</code>
-from the source description in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L304"><code>handler.go#L304</code></a>
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L339"><code>#L339</code></a>. The tests are in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/dataservices_test.go#L35"><code>dataservices_test.go#L35</code></a>
-and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L151-L155"><code>handler_test.go#L151-L155</code></a>.</p>
+<p><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
+  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</p>
 </li>
 <li>
 <p><strong>Related</strong>: <a href="#req-83">REQ-83</a>, <a href="#req-84">REQ-84</a>, <a href="#req-95">REQ-95</a>,
@@ -6375,8 +6088,7 @@ and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/
 </li>
 <li><strong>Notes</strong>: the design has one data service per source
   (<a href="../../decisions/0038-asi-data-service-per-source/">ADR 0038</a>). Each data service has its own base URL, contract,
-  catalogue, and token audience. The demo has one data service (<code>brp</code>,
-  source <code>rvig</code>). A second data service exists only in unit tests. Whether
+  catalogue, and token audience. Whether
   an <abbr title="Authentic Source Interface Provider">ASIP</abbr> for several sources makes <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> an intermediary is <a href="../../traceability/open-questions/#q-37">Q-37</a>.</li>
 </ul>
 </details>
@@ -6400,22 +6112,22 @@ unknown one. The authorization server MUST then refuse it with
 <tr>
 <td>1</td>
 <td>One known <code>resource</code></td>
-<td>token with its base URL as <code>aud</code> (code)</td>
+<td>token with its base URL as <code>aud</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td>No <code>resource</code>, two, or an unknown one</td>
-<td><code>invalid_target</code> (code)</td>
+<td><code>invalid_target</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Token request with another <code>resource</code> than the one of the code</td>
-<td><code>invalid_target</code> (code)</td>
+<td><code>invalid_target</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Token for data service A at data service B</td>
-<td>401 <code>invalid_token</code> (code)</td>
+<td>401 <code>invalid_token</code></td>
 </tr>
 </tbody>
 </table>
@@ -6424,7 +6136,7 @@ unknown one. The authorization server MUST then refuse it with
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: derived. The requirement serves eIDAS
   <a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">article 45e(1)</a> ("at the request of the user") and
@@ -6434,22 +6146,6 @@ unknown one. The authorization server MUST then refuse it with
   specify the reach of a token for each data service.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server and
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/525">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#525</a>, <a href="https://github.com/ICTU/GBO-demo/pull/529">PR #529</a>. Code and tests:<ul>
-<li>The authorization server is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L201-L204"><code>service.go#L201-L204</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L255-L276"><code>#L255-L276</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L341-L343"><code>#L341-L343</code></a>.</li>
-<li>The audience at the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/accesstoken.go#L148"><code>accesstoken.go#L148</code></a>,
-  and for each data service in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/main.go#L102"><code>main.go#L102</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler_test.go#L151-L182"><code>handler_test.go#L151-L182</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/dataservices_test.go#L15-L30"><code>dataservices_test.go#L15-L30</code></a>.</li>
-<li>Code at v0.9.0: the audience for each data service is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/main.go#L121"><code>main.go#L121</code></a>, tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/dataservices_test.go#L16"><code>dataservices_test.go#L16</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-86">REQ-86</a>, <a href="#req-87">REQ-87</a>, <a href="#req-91">REQ-91</a>,
   <a href="#req-94">REQ-94</a>, <a href="#req-99">REQ-99</a>, <a href="#req-103">REQ-103</a>, <a href="../../traceability/findings/#f-89">F-89</a>,
   <a href="../../decisions/0038-asi-data-service-per-source/">ADR 0038</a>.</li>
@@ -6485,17 +6181,17 @@ addresses of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.<
 <tr>
 <td>1</td>
 <td>Data service <code>brp</code> with three attributes</td>
-<td>three records, each with endpoint, contract, provider, and country. The records conform to the ETSI schema (code).</td>
+<td>three records, each with endpoint, contract, provider, and country. The records conform to the ETSI schema.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Record → contract</td>
-<td><code>servers</code> is the endpoint of the record. The contract names the metadata of the authorization server (code).</td>
+<td><code>servers</code> is the endpoint of the record. The contract names the metadata of the authorization server.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Unknown data service</td>
-<td>no records, 404 (code)</td>
+<td>no records, 404</td>
 </tr>
 </tbody>
 </table>
@@ -6504,7 +6200,7 @@ addresses of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.<
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> clause 5.3.3, REQ-<abbr title="Discover Interface Provider">DIP</abbr>-5.3.3-03 (the content
@@ -6522,38 +6218,12 @@ addresses of the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.<
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement:
   the record and the contract.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/533">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#533</a>, <a href="https://github.com/ICTU/GBO-demo/pull/534">PR #534</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/535">PR #535</a>. Code and tests:<ul>
-<li>The records for each data service are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L104-L111"><code>handler.go#L104-L111</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L138-L156"><code>#L138-L156</code></a>.</li>
-<li>A test checks the records against the ETSI schema
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/discovery_test.go#L62"><code>discovery_test.go#L62</code></a>).
-  Another test follows the path from record to contract
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/discovery_test.go#L101"><code>discovery_test.go#L101</code></a>).</li>
-<li>The stub of the <abbr title="Discover Interface Provider">DIP</abbr> checks the records
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-discovery-stub/directory.go#L101-L134"><code>directory.go#L101-L134</code></a>)
-  and finds them for each attribute
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-discovery-stub/handler_test.go#L97"><code>handler_test.go#L97</code></a>).</li>
-<li>The reference <abbr title="Qualified Trust Service Provider">QTSP</abbr> follows the record, the contract, and the
-  metadata
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/qtsp-reference/internal/qtsp/qtsp.go#L119-L202"><code>qtsp.go#L119-L202</code></a>).</li>
-<li>Code at v0.9.0: the records follow the up-to-date description of
-  the source. Without an up-to-date description, the <abbr title="Authentic Source Interface Provider">ASIP</abbr> gives 503
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L131-L165"><code>handler.go#L131-L165</code></a>).
-  The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/discovery_test.go#L66"><code>discovery_test.go#L66</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/discovery_test.go#L105"><code>#L105</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/discovery_test.go#L169"><code>#L169</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-94">REQ-94</a>, <a href="#req-95">REQ-95</a>, <a href="#req-100">REQ-100</a>,
   <a href="../../traceability/findings/#f-89">F-89</a>, <a href="../../traceability/open-questions/#q-67">Q-67</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>How the records get into the Data Service Directory of <abbr title="Once-Only Technical System">OOTS</abbr>, and who
   registers them, is open (<a href="../../traceability/open-questions/#q-67">Q-67</a>).</li>
-<li>The demo offers the records for each data service at
-  <code>/&lt;dataservice&gt;/dataservices</code>. A stub of the <abbr title="Discover Interface Provider">DIP</abbr> fetches them.</li>
-<li>In demo v0.9.0, the provider carries no <code>identifiers</code>.
+<li>The provider carries no <code>identifiers</code>.
   REQ-<abbr title="Discover Interface Provider">DIP</abbr>-5.3.3-03-04-04 is only a recommendation, and there is no EU
   identifier type for an <abbr title="Organisatie-identificatienummer">OIN</abbr>.</li>
 <li>The search of a <abbr title="Qualified Trust Service Provider">QTSP</abbr> through the Discover Interface is behavior of
@@ -6585,12 +6255,12 @@ issuer.</p>
 <tr>
 <td>1</td>
 <td>Issuer <code>https://host</code></td>
-<td><code>https://host/.well-known/oauth-authorization-server</code> (code)</td>
+<td><code>https://host/.well-known/oauth-authorization-server</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td>Issuer with path <code>https://host/issuer1</code></td>
-<td><code>https://host/.well-known/oauth-authorization-server/issuer1</code> (code)</td>
+<td><code>https://host/.well-known/oauth-authorization-server/issuer1</code></td>
 </tr>
 </tbody>
 </table>
@@ -6599,7 +6269,7 @@ issuer.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> REQ-<abbr title="Discover Interface Provider">DIP</abbr>-5.3.3-03-02-01. The contract "shall
@@ -6613,17 +6283,6 @@ issuer.</p>
 </li>
 <li><strong>Addressee</strong>: interface agreement: the contract of every <abbr title="Authentic Source Interface Provider">ASIP</abbr>.
   <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/534">PR #534</a>, <a href="https://github.com/ICTU/GBO-demo/pull/537">PR #537</a>. Code and tests:<ul>
-<li>The contract is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/contract.go#L102-L110"><code>contract.go#L102-L110</code></a>.</li>
-<li>The URL is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/asmetadata/asmetadata.go#L45-L53"><code>asmetadata.go#L45-L53</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/asmetadata/asmetadata_test.go#L84"><code>asmetadata_test.go#L84</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/asmetadata/asmetadata_test.go#L103"><code>#L103</code></a>
-  (issuer with a path), and
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/discovery_test.go#L101"><code>discovery_test.go#L101</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-99">REQ-99</a>, <a href="../../traceability/findings/#f-91">F-91</a>, <a href="../../traceability/open-questions/#q-39">Q-39</a>,
   <a href="../../traceability/open-questions/#q-67">Q-67</a>, <a href="../../traceability/standards-feedback/#e1">E1</a>.</li>
 <li><strong>Notes</strong>: the extension <code>x-oauth-authorization-server</code> in the <code>oauth2</code>
@@ -6631,8 +6290,7 @@ issuer.</p>
   ETSI gives no field (<a href="../../traceability/standards-feedback/#e1">E1</a>). Until <a href="../../traceability/open-questions/#q-39">Q-39</a> has a decision,
   each <abbr title="Authentic Source Interface Provider">ASIP</abbr> chooses for itself. RFC 8414 §3.3 already requires the client
   to check the <code>issuer</code> in the metadata against the URL. The reference
-  <abbr title="Qualified Trust Service Provider">QTSP</abbr> does exactly this
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/qtsp-reference/internal/qtsp/qtsp.go#L196-L200"><code>qtsp.go#L196-L200</code></a>).</li>
+  <abbr title="Qualified Trust Service Provider">QTSP</abbr> does exactly this.</li>
 </ul>
 </details>
 <h2 id="req-101">REQ-101: A retrieve for which the source lacks a requested attribute is not found and gives no partial result<a class="headerlink" href="#req-101" title="Permanent link">&para;</a></h2>
@@ -6654,22 +6312,22 @@ requested attribute. Verify still gives <code>Unknown</code> (<a href="#req-84">
 <tr>
 <td>1</td>
 <td>The source has a value for every requested attribute</td>
-<td>200 with every attribute, sealed (code)</td>
+<td>200 with every attribute, sealed</td>
 </tr>
 <tr>
 <td>2</td>
 <td>The source has no value for one attribute, also next to an attribute with a value</td>
-<td>404 without a seal. The reason names the attribute (code).</td>
+<td>404 without a seal. The reason names the attribute.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Attribute not in the catalogue of the data service</td>
-<td>404 (<a href="#req-94">REQ-94</a>) (code)</td>
+<td>404 (<a href="#req-94">REQ-94</a>)</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Verify, the source has no value</td>
-<td><code>Unknown</code> (<a href="#req-84">REQ-84</a>) (code)</td>
+<td><code>Unknown</code> (<a href="#req-84">REQ-84</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -6678,7 +6336,7 @@ requested attribute. Verify still gives <code>Unknown</code> (<a href="#req-84">
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. The source is <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a>
   REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.2.2-06 ("404 … at least one of the requested attributes …
@@ -6687,17 +6345,6 @@ requested attribute. Verify still gives <code>Unknown</code> (<a href="#req-84">
   found.</li>
 <li><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr>. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component:
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/541">PR #541</a>, <a href="https://github.com/ICTU/GBO-demo/pull/542">PR #542</a>. Code and tests:<ul>
-<li>Historical code:
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L152-L158"><code>service.go#L152-L158</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L366-L367"><code>handler.go#L366-L367</code></a>.
-  The test for one and two attributes is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L291-L319"><code>handler_test.go#L291-L319</code></a>.</li>
-<li>Code at v0.9.0: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L198-L236"><code>service.go#L198-L236</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L375-L376"><code>handler.go#L375-L376</code></a>.
-  The test is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L291-L315"><code>handler_test.go#L291-L315</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-84">REQ-84</a>, <a href="#req-90">REQ-90</a>, <a href="#req-93">REQ-93</a>,
   <a href="#req-94">REQ-94</a>.</li>
 <li><strong>Notes</strong>: a missing value also tells something about the person, for
@@ -6726,22 +6373,22 @@ NOT lead to an identification.</p>
 <tr>
 <td>1</td>
 <td><abbr title="Person Identification Data">PID</abbr> <code>urn:eudi:pid:nl:1</code> with <abbr title="Burgerservicenummer">BSN</abbr>, from a trusted issuer</td>
-<td>identified. The <abbr title="Burgerservicenummer">BSN</abbr> and the <abbr title="Person Identification Data">PID</abbr> attributes go into the token (<a href="#req-86">REQ-86</a>) (code).</td>
+<td>identified. The <abbr title="Burgerservicenummer">BSN</abbr> and the <abbr title="Person Identification Data">PID</abbr> attributes go into the token (<a href="#req-86">REQ-86</a>).</td>
 </tr>
 <tr>
 <td>2</td>
 <td><abbr title="Person Identification Data">PID</abbr> without <abbr title="Burgerservicenummer">BSN</abbr>, another type, another query ID, or no presentation</td>
-<td>not identified (code)</td>
+<td>not identified</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Return on the same device with the session of another browser, or without a valid nonce</td>
-<td>not identified (code)</td>
+<td>not identified</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Verifier not reachable</td>
-<td>means not available. The transaction stays (<a href="#req-90">REQ-90</a>) (code).</td>
+<td>means not available. The transaction stays (<a href="#req-90">REQ-90</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -6750,7 +6397,7 @@ NOT lead to an identification.</p>
 <li><strong>Status</strong>: ready for review</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> REQ-<abbr title="The ASI authorization server">AZSP</abbr>-6.1.3.1-02 and -03 ("with the
@@ -6766,54 +6413,21 @@ NOT lead to an identification.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server of the
   <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/546">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#546</a>, <a href="https://github.com/ICTU/GBO-demo/pull/550">PR #550</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/552">PR #552</a>, <a href="https://github.com/ICTU/GBO-demo/pull/573">PR #573</a>. Code and tests:<ul>
-<li>The request for the <abbr title="Person Identification Data">PID</abbr> is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/client.go#L39-L48"><code>client.go#L39-L48</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision.go#L36-L40"><code>provision.go#L36-L40</code></a>.</li>
-<li>The registration with only those attributes is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision.go#L106-L112"><code>provision.go#L106-L112</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision.go#L189-L195"><code>#L189-L195</code></a>, tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision_test.go#L115-L117"><code>provision_test.go#L115-L117</code></a>.</li>
-<li>The trusted issuers are in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/provision.go#L139-L150"><code>provision.go#L139-L150</code></a>.</li>
-<li>The code accepts only a <abbr title="Person Identification Data">PID</abbr> of the right type with a <abbr title="Burgerservicenummer">BSN</abbr>, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/client.go#L157-L175"><code>client.go#L157-L175</code></a>, tested in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/client_test.go#L174-L192"><code>client_test.go#L174-L192</code></a>.</li>
-<li>Return on the same device works only for the session of this
-  transaction and browser, in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/identification.go#L318-L341"><code>identification.go#L318-L341</code></a>.
-  The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L88"><code>wallet_test.go#L88</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L123"><code>#L123</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L177"><code>#L177</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/wallet_test.go#L205"><code>#L205</code></a>.</li>
-<li>PR #552 records a run with the real NL Wallet (cross-device).</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-86">REQ-86</a>, <a href="#req-90">REQ-90</a>, <a href="#req-91">REQ-91</a>,
   <a href="../../traceability/findings/#f-93">F-93</a>, <a href="../../traceability/findings/#f-94">F-94</a>, <a href="../../traceability/open-questions/#q-36">Q-36</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The choice of verifier is a design choice of the demo. The verifier
-  is the <code>verification_server</code> of nl-wallet v0.5.0. It checks the
-  signature of the issuer and the binding to the wallet. Another
-  verifier is allowed.</li>
+<li>The verifier checks the signature of the issuer and the binding to
+  the wallet. The choice of verifier is free.</li>
 <li>The reader certificate of the NL Wallet carries the registration
-  (purpose and allowed attributes). In the demo, this certificate
-  comes from a development CA and is not a registered access
-  certificate.</li>
+  (purpose and allowed attributes).</li>
 <li>The NL <abbr title="Person Identification Data">PID</abbr> has no place of birth (<a href="../../traceability/findings/#f-94">F-94</a>).</li>
 <li>The wallet shows the authorization server and not the <abbr title="Qualified Trust Service Provider">QTSP</abbr>. The
   purpose in the registration explains the relation
   (<a href="#req-91">REQ-91</a>).</li>
-<li>The same-device route runs only in tests. A real run needs the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
-  route on https in the simulation environment
-  (<a href="https://github.com/ICTU/GBO-demo/issues/594">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#594</a>, <a href="https://github.com/ICTU/GBO-demo/issues/596">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#596</a>).</li>
 <li>Which means come next to the wallet is <a href="../../traceability/open-questions/#q-36">Q-36</a>.</li>
-<li>The verifier accepts a <abbr title="Person Identification Data">PID</abbr> whose revocation status cannot be
-  established
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/walletverifier/config.go#L45"><code>config.go#L45</code></a>).
-  A sub-question of <a href="../../traceability/open-questions/#q-36">Q-36</a> asks whether a <abbr title="Person Identification Data">PID</abbr> with an unknown
-  revocation status, or a revoked <abbr title="Person Identification Data">PID</abbr>, can lead to an identification.</li>
+<li>Whether a <abbr title="Person Identification Data">PID</abbr> with an unknown revocation status, or a revoked <abbr title="Person Identification Data">PID</abbr>,
+  can lead to an identification is open
+  (<a href="../../traceability/open-questions/#q-36">Q-36</a>).</li>
 </ul>
 </li>
 </ul>
@@ -6846,27 +6460,27 @@ of the data service is then the limit.</p>
 <tr>
 <td>1</td>
 <td>No list</td>
-<td>authorization per operation, a page without attributes, and a token without a list. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> allows every attribute from the catalogue (code).</td>
+<td>authorization per operation, a page without attributes, and a token without a list. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> allows every attribute from the catalogue.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>No list, list made mandatory</td>
-<td><code>invalid_request</code> (code)</td>
+<td><code>invalid_request</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>The list is empty, of an unknown type, or for another data service. Or the list has other operations than the scope, no attributes, or invalid or duplicate attributes.</td>
-<td><code>invalid_request</code> (code)</td>
+<td><code>invalid_request</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Valid list</td>
-<td>attributes on the page and unchanged in the token (code)</td>
+<td>attributes on the page and unchanged in the token</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Token with a list, and the request names another attribute</td>
-<td>401 <code>insufficient_scope</code>. The reason names the attribute (code).</td>
+<td>401 <code>insufficient_scope</code>. The reason names the attribute.</td>
 </tr>
 </tbody>
 </table>
@@ -6875,7 +6489,7 @@ of the data service is then the limit.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li>Implementing Regulation (EU) <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a> article 9(5). A member
@@ -6896,31 +6510,6 @@ of the data service is then the limit.</p>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the authorization server and
   the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement: with the <abbr title="Qualified Trust Service Provider">QTSP</abbr>.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/559">PR #559</a>, <a href="https://github.com/ICTU/GBO-demo/issues/571">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#571</a>,
-  <a href="https://github.com/ICTU/GBO-demo/pull/572">PR #572</a>. Code and tests:<ul>
-<li>The check at the authorization server is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/authorization_details.go#L31-L79"><code>authorization_details.go#L31-L79</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service.go#L205-L209"><code>service.go#L205-L209</code></a>.</li>
-<li>The page shows the attributes in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/pages.go#L109-L111"><code>pages.go#L109-L111</code></a>.</li>
-<li>The token is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/tokens.go#L70-L72"><code>tokens.go#L70-L72</code></a>.</li>
-<li>The configuration that makes the list mandatory is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/main.go#L109"><code>main.go#L109</code></a>.</li>
-<li>The check at the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/accesstoken/accesstoken.go#L177-L197"><code>accesstoken.go#L177-L197</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L337-L347"><code>handler.go#L337-L347</code></a>.</li>
-<li>The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service_test.go#L85-L125"><code>service_test.go#L85-L125</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/authorization/service_test.go#L151-L160"><code>#L151-L160</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler_test.go#L62"><code>handler_test.go#L62</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/handler_test.go#L124"><code>#L124</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-authorization-server/internal/httpapi/style_test.go#L145"><code>style_test.go#L145</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L111"><code>token_test.go#L111</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/token_test.go#L233"><code>#L233</code></a>.</li>
-<li>Code at v0.9.0 for the <abbr title="Authentic Source Interface Provider">ASIP</abbr>:
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L346-L356"><code>handler.go#L346-L356</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-86">REQ-86</a>, <a href="#req-87">REQ-87</a>, <a href="#req-91">REQ-91</a>,
   <a href="../../traceability/findings/#f-95">F-95</a>, <a href="../../traceability/open-questions/#q-33">Q-33</a>, <a href="../../traceability/standards-feedback/#e5">E5</a>,
   <a href="../../decisions/0042-asi-attribute-token-binding/">ADR 0042</a>.</li>
@@ -6935,9 +6524,7 @@ of the data service is then the limit.</p>
   <code>https://gbo.example/authorization-details/authentic-source-attributes</code>.
   It has these fields:</p>
 <p>Only parties that know that type can use the binding. A <abbr title="Qualified Trust Service Provider">QTSP</abbr> that
-implements only ETSI connects without a list. In the demo,
-<code>AZSP_REQUIRE_AUTHORIZATION_DETAILS=true</code> makes the list mandatory.
-Whether the Netherlands imposes the binding is <a href="../../traceability/open-questions/#q-33">Q-33</a>. ETSI does
+implements only ETSI connects without a list. Whether the Netherlands imposes the binding is <a href="../../traceability/open-questions/#q-33">Q-33</a>. ETSI does
 not provide the binding (<a href="../../traceability/standards-feedback/#e5">E5</a>).</p>
 </li>
 </ul>
@@ -6953,7 +6540,7 @@ clause 6.2 (ISO 15000).</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
 <li><a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-4.3-04. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> chooses clause 6.1,
@@ -6967,13 +6554,6 @@ clause 6.2 (ISO 15000).</p>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>, <a href="https://github.com/ICTU/GBO-demo/pull/540">PR #540</a>, <a href="https://github.com/ICTU/GBO-demo/pull/574">PR #574</a>.
-  The demo <abbr title="Authentic Source Interface Provider">ASIP</abbr> offers only clause 6.1
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/asi-route.md#L98"><code>asi-route.md#L98</code></a>). The conformance matrix
-  marks clause 6.2 as a group that is not applicable
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml#L9-L11"><code>etsi-ts-119478.yaml#L9-L11</code></a>).
-  It marks REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-4.3-04 as passed
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/conformance/etsi-ts-119478.yaml#L38-L42"><code>#L38-L42</code></a>).</li>
 <li><strong>Related</strong>: <a href="../../traceability/findings/#f-80">F-80</a>, <a href="../../traceability/open-questions/#q-64">Q-64</a>,
   <a href="../../decisions/0037-asi-oauth-front-door/">ADR 0037</a>.</li>
 <li><strong>Notes</strong>: this requirement is a choice within REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-4.3-04. The
@@ -7000,12 +6580,12 @@ to dates, codes, and numbers. It MUST publish the rules that it applies. A
 <tr>
 <td>1</td>
 <td>A name that differs only in case, diacritics, hyphens, or white space</td>
-<td><code>MatchWithVariation</code> (code)</td>
+<td><code>MatchWithVariation</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td>A date or code that differs only in this way, for example <code>1990-01-01</code> and <code>1990 01 01</code></td>
-<td><code>NoMatch</code>. For dates, the demo does this since v0.9.0 (code). For codes, see the notes.</td>
+<td><code>NoMatch</code>. For codes, see the notes.</td>
 </tr>
 </tbody>
 </table>
@@ -7014,7 +6594,7 @@ to dates, codes, and numbers. It MUST publish the rules that it applies. A
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. The source is <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a>
   REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-10. It leaves fuzzy matching free. It names
@@ -7024,37 +6604,18 @@ to dates, codes, and numbers. It MUST publish the rules that it applies. A
   makes that stricter.</li>
 <li><strong>Addressee</strong>: interface agreement: every <abbr title="Authentic Source Interface Provider">ASIP</abbr> that offers fuzzy
   matching.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>. Code and tests:<ul>
-<li>Historical code: the rules are documented
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/README.md#L143">README <code>asi-provider</code>#L143</a>)
-  and built
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/match.go#L110-L131"><code>match.go#L110-L131</code></a>).
-  The test is in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L119-L136"><code>handler_test.go#L119-L136</code></a>.
-  At that commit, the demo normalized every string
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/match.go#L44-L48"><code>match.go#L44-L48</code></a>).</li>
-<li>Code at v0.9.0: since step 5 of <a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a>
-  (<a href="https://github.com/ICTU/GBO-demo/pull/624">PR #624</a>), a string with a <code>format</code> in the value schema
-  matches exactly or not. An example is the birth date
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/match.go#L27-L54"><code>match.go#L27-L54</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/schemas/asi-attributes.json"><code>asi-attributes.json</code></a>). The rules are in the
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/README.md#L158">README <code>asi-provider</code>#L158</a>. The test is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service_test.go#L330-L348"><code>service_test.go#L330-L348</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-84">REQ-84</a>, <a href="#req-85">REQ-85</a>, <a href="../../traceability/open-questions/#q-38">Q-38</a>,
   <a href="../../traceability/open-questions/#q-70">Q-70</a> (normalization for each kind of value),
   <a href="../../decisions/0039-asi-source-described-attributes/">ADR 0039</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The value schema of an attribute marks what free text is. The
-  source metadata define this (<a href="https://github.com/ICTU/GBO-demo/issues/592">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#592</a>: "fuzzy matching
-  follows the type", through <code>value_schema</code>). In v0.9.0, the marker
-  is the JSON Schema <code>format</code>.</li>
-<li>The demo still normalizes a code without a <code>format</code>. Nationality
-  <code>nl</code> against <code>NL</code> gives <code>MatchWithVariation</code>. A postal code in
-  another way of writing also gives <code>MatchWithVariation</code>. For codes,
-  demo v0.9.0 does not meet the requirement.</li>
-<li>The rules of the demo itself (ICAO Doc 9303, diacritics, hyphens,
-  white space, case) are not a requirement.</li>
+<li>The source metadata give each attribute a value schema
+  (<code>value_schema</code>). The JSON Schema <code>format</code> in it marks a value that
+  is not free text, such as a date.</li>
+<li>A code has no <code>format</code>. How the <abbr title="Authentic Source Interface Provider">ASIP</abbr> tells a code apart from free
+  text is open
+  (<a href="../../traceability/open-questions/#q-70">Q-70</a>).</li>
+<li>Normalization rules (ICAO Doc 9303, diacritics, hyphens, white
+  space, case) are not a requirement.</li>
 </ul>
 </li>
 </ul>
@@ -7077,17 +6638,17 @@ answer them with 501, without asking the source anything.</p>
 <tr>
 <td>1</td>
 <td>Verify with <code>mandate</code></td>
-<td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
+<td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Retrieve with <code>mandate</code></td>
-<td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source (code)</td>
+<td>501, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Malformed request with <code>mandate</code></td>
-<td>400 comes first (code)</td>
+<td>400 comes first</td>
 </tr>
 </tbody>
 </table>
@@ -7096,28 +6657,13 @@ answer them with 501, without asking the source anything.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. The source is <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a>
   REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-12, which leaves support of <code>mandate</code> free. The 501
   then follows from REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-13. ETSI leaves the content of
   <code>mandate</code> outside the specification (NOTE 3).</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>, <a href="https://github.com/ICTU/GBO-demo/pull/542">PR #542</a>. Code and tests:<ul>
-<li>Historical code: the demo refuses before it asks the source
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L107-L109"><code>service.go#L107-L109</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L140-L142"><code>#L140-L142</code></a>),
-  with 501
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler.go#L364-L365"><code>handler.go#L364-L365</code></a>).
-  The test is in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L190-L203"><code>handler_test.go#L190-L203</code></a>.
-  The test for the order is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L90"><code>service_test.go#L90</code></a>.</li>
-<li>Code at v0.9.0: <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L133-L135"><code>service.go#L133-L135</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L205-L207"><code>#L205-L207</code></a>,
-  and <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler.go#L373-L374"><code>handler.go#L373-L374</code></a>.
-  The test is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L186-L199"><code>handler_test.go#L186-L199</code></a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-112">REQ-112</a>,
   <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>
   (representation), <a href="../../traceability/open-questions/#q-65">Q-65</a>.</li>
@@ -7145,17 +6691,17 @@ fragment.</p>
 <tr>
 <td>1</td>
 <td>Fragment with an expression from the supported subset</td>
-<td><code>Match</code>, <code>MatchWithVariation</code>, or <code>NoMatch</code> (code)</td>
+<td><code>Match</code>, <code>MatchWithVariation</code>, or <code>NoMatch</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td>Expression that selects nothing in the source value</td>
-<td><code>Unknown</code> (code)</td>
+<td><code>Unknown</code></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Expression outside the subset</td>
-<td>400 (code). There is no decision whether this must be 400 or 501.</td>
+<td>400. There is no decision whether this must be 400 or 501.</td>
 </tr>
 </tbody>
 </table>
@@ -7164,7 +6710,7 @@ fragment.</p>
 <li><strong>Status</strong>: draft</li>
 </ul>
 <details class="note">
-<summary>Source, evidence and notes</summary>
+<summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design. <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119478/01.01.01_60/ts_119478v010101p.pdf">ETSI TS 119 478</a> leaves fragments free
   (REQ-<abbr title="Authentic Source Interface Provider">ASIP</abbr>-6.1.1.1-08-01). If the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not support fragments, it
@@ -7172,35 +6718,12 @@ fragment.</p>
   part of an attribute verified without sending the rest. An example is
   the town of an address.</li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. Interface agreement.</li>
-<li><strong>Evidence</strong>: <a href="https://github.com/ICTU/GBO-demo/issues/608">ICTU/<abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-demo#608</a> is not built in demo v0.9.0. The
-  built part comes from <a href="https://github.com/ICTU/GBO-demo/pull/499">PR #499</a>. Code and tests:<ul>
-<li>Historical code: the demo supports a subset of JSONPath
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/match.go#L149-L210"><code>match.go#L149-L210</code></a>,
-  <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L211-L233"><code>service.go#L211-L233</code></a>).
-  The tests are in <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/httpapi/handler_test.go#L169-L188"><code>handler_test.go#L169-L188</code></a>
-  and <a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service_test.go#L82-L87"><code>service_test.go#L82-L87</code></a>.</li>
-<li>Code at v0.9.0: the subset is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/match.go#L176-L187"><code>match.go#L176-L187</code></a>,
-  and the fragment check is in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L290-L317"><code>service.go#L290-L317</code></a>.
-  The test is in <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/httpapi/handler_test.go#L165-L184"><code>handler_test.go#L165-L184</code></a>.</li>
-<li>The description in the contract is not built in demo v0.9.0. The
-  subset is only in the
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/README.md#L160">README <code>asi-provider</code>#L160</a>.</li>
-</ul>
-</li>
 <li><strong>Related</strong>: <a href="#req-112">REQ-112</a>, <a href="#req-113">REQ-113</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The choice of subset is a choice for the contract and is no
   requirement.</li>
-<li>The demo answers an expression outside its subset with 400
-  (<a href="https://github.com/ICTU/GBO-demo/blob/819f3eb7dc7469cd59665ca61be1aff497cecf63/services/asi-provider/internal/verification/service.go#L220-L221"><code>service.go#L220-L221</code></a>).
-  There is no decision whether an expression that the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not
+<li>There is no decision whether an expression that the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not
   support gives 400 or 501.</li>
-<li>In v0.9.0, a fragment can point to a member that the source
-  description does not provide, or provides as a constant. That
-  fragment gets <code>Unknown</code>, and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> does not ask the source
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/asi-provider/internal/verification/service.go#L140-L161"><code>service.go#L140-L161</code></a>).</li>
 </ul>
 </li>
 </ul>

@@ -1583,6 +1583,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1702,7 +1730,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4325,62 +4353,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../traceability/findings/" class="md-nav__link">
         
   
@@ -4663,22 +4635,22 @@
 <h1 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h1>
 <p>A requirement in this technical design is a testable demand on what <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
 builds, or on the interfaces between <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> and other parties. It follows
-from the design (GO, PSA, FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>), or the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team derived it from
-building the demo. Each requirement states where it comes from.</p>
+from the design (GO, PSA, FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>), or the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team derived it from a
+finding. Each requirement states where it comes from.</p>
 <p>The arc42 sections explain the design, and the
 <a href="../decisions/">architecture decisions</a> record the choices. A
 requirement states the need that a section or a decision serves. Each
 arc42 page and each ADR ends with a traceability footer. The footer lists
 the requirements that the page explains or depends on. The
 <a href="../traceability/">traceability pages</a> link requirements to
-findings, open questions, and demo increments.</p>
+findings and open questions.</p>
 <h2 id="norm">When something is a requirement<a class="headerlink" href="#norm" title="Permanent link">&para;</a></h2>
 <p>A <code>REQ-NN</code> counts as a requirement only with these four properties:</p>
 <ol>
 <li><strong>Testable</strong>: MUST, MAY, or MUST NOT, with a result that you can
    observe.</li>
 <li><strong>Sourced</strong>: it names the passage in the design that it follows from.
-   For a requirement derived from the demo, the source is the principle
+   For a derived requirement, the source is the principle
    or capability that it serves, with one sentence about the reason.</li>
 <li><strong>Addressed</strong>: it is addressed to a component that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> delivers, or to
    an interface agreement (see <a href="#addressee">Addressee</a>).</li>
@@ -4701,8 +4673,8 @@ own place:</p>
 </thead>
 <tbody>
 <tr>
-<td>Demo glue</td>
-<td>mocks, seeds, provisioning, the fake DigiD</td>
+<td>Stand-in</td>
+<td>mocks, seeds, provisioning, a fake login</td>
 <td>nowhere</td>
 </tr>
 <tr>
@@ -4743,24 +4715,19 @@ serves. Related choices go into one ADR. The ADRs are in
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>- **Source**: design — PSA S04, FR-34 criterion 1
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>             or: derived — serves PSA S01: why, in one sentence
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>- **Addressee**: GBO-delivered component | interface agreement | guideline for bronhouders
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>- **Evidence**: demo issue or PR, with a permalink to the test or the code;
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>               or: not built — issue
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>- **Related**: links only (REQ, F, Q, ADR)
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>- **Notes**: only what a builder needs; an open point as a link to the Q
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>- **Verification**: test | inspection | demonstration | analysis
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>- **Status**: draft | ready for review | approved | covered | withdrawn
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>- **Related**: links only (REQ, F, Q, ADR)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>- **Notes**: only what a builder needs; an open point as a link to the Q
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>- **Verification**: test | inspection | demonstration | analysis
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>- **Status**: draft | ready for review | approved | covered | withdrawn
 </code></pre></div>
 <p>The fields have these rules:</p>
 <ul>
 <li><strong>Source</strong>: the value is <code>design</code> if the design already states or
-  sharpens the requirement. The value is <code>derived</code> if the requirement
-  comes from the demo. PSA and GO links go to the published site. FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+  sharpens the requirement. The value is <code>derived</code> if the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team
+  derived the requirement from a finding. PSA and GO links go to the published site. FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
   criteria are named without a link until the FRs are public. The
   archived reference architecture (v0.6.2) is no longer a source. The PSA
   passage replaces it.</li>
-<li><strong>Evidence</strong>: the place where the demo tests the requirement: an issue
-  or PR in gbo-demo, and a permalink to the test or the code. Later, test
-  tags with coverage from CI will replace this field.</li>
 <li><strong>Related</strong>: only references that work as links.</li>
 <li><strong>Notes</strong>: limits, design choices, and open points. No history: the
   page describes the design as it is.</li>
@@ -4887,13 +4854,12 @@ its addressee:</p>
 <ol>
 <li><em>Does the MUST sentence name a product or an implementation form that
    <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not deliver</em>? If so, reword the sentence to the role (<abbr title="Policy Administration Point">PAP</abbr>,
-   <abbr title="Policy Decision Point">PDP</abbr>, management API), and change the addressee. The use of a
-   product in the demo is a demo choice. It belongs in the evidence.</li>
+   <abbr title="Policy Decision Point">PDP</abbr>, management API), and change the addressee. The product that an
+   implementation uses is no requirement.</li>
 <li><em>Does the requirement assume that <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> runs something?</em> That is almost
    never certain. It is open which facilities are really central
    (<a href="../traceability/answered-questions/#q-10">Q-10</a>,
-   <a href="../traceability/answered-questions/#q-02">Q-02</a>). The demo runs
-   everything in one stack, and that proves nothing about it. Write the
+   <a href="../traceability/answered-questions/#q-02">Q-02</a>). Write the
    requirement on the artifact or on the interface.</li>
 </ol>
 <h3 id="organization-of-the-pages">Organization of the pages<a class="headerlink" href="#organization-of-the-pages" title="Permanent link">&para;</a></h3>
@@ -4903,7 +4869,7 @@ every channel), <abbr title="Delen van gegevens via Toestemming met Private dien
 only is on a topic page of that channel. If a requirement moves to
 another page, its number does not change.</p>
 <h2 id="all-requirements">All requirements<a class="headerlink" href="#all-requirements" title="Permanent link">&para;</a></h2>
-<p>Every live number is in one of the following tables. The channel is <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis (needed for every channel), <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or EUDI. The source is <code>design</code> if the design already states the requirement, and <code>derived</code> if it comes from building the demo.</p>
+<p>Every live number is in one of the following tables. The channel is <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis (needed for every channel), <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, or EUDI. The source is <code>design</code> if the design already states the requirement, and <code>derived</code> if the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team derived it from a finding.</p>
 <h3 id="requirements-req">Requirements (REQ)<a class="headerlink" href="#requirements-req" title="Permanent link">&para;</a></h3>
 <p>These requirements apply to <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered components and interface agreements:</p>
 <table>

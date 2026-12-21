@@ -1592,6 +1592,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../runtime/data-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../runtime/eudi-issuance/" class="md-nav__link">
         
   
@@ -1711,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Design-level scenarios
+    Outline scenarios
   
 
     
@@ -4329,62 +4357,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traceability/matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Design to demo matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../traceability/increments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Demo increments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../traceability/findings/" class="md-nav__link">
         
   
@@ -4659,8 +4631,7 @@
 <h1 id="authorization">Authorization<a class="headerlink" href="#authorization" title="Permanent link">&para;</a></h1>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> authorizes every data request with policy-based access control. A
 policy engine decides, and the <abbr title="Federated Service Connectivity">FSC</abbr> Inway of the source enforces the
-decision. The authorization model on this page is the model that
-gbo-demo v0.9.0 builds. The model realizes capability
+decision. The model realizes capability
 <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>.</p>
 <p>The model follows from seven architecture decisions:</p>
 <ul>
@@ -4713,7 +4684,7 @@ point:</p>
 <td>③</td>
 <td>Access basis</td>
 <td>Is there a consent, or a verified <abbr title="Person Identification Data">PID</abbr> of the citizen?</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> policy: the regime follows from the evidence (<a href="#regime-selection">Regime selection</a>). The policy verifies the consent proof and gets the status online (<a href="#consent-verification-in-policy">Consent verification in policy</a>). The design has a <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis. Demo v0.9.0 does not build it</td>
+<td><abbr title="Policy Decision Point">PDP</abbr> policy: the regime follows from the evidence (<a href="#regime-selection">Regime selection</a>). The policy verifies the consent proof and gets the status online (<a href="#consent-verification-in-policy">Consent verification in policy</a>). A <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis is needed and open (<a href="../../risks/#r2">R2</a>)</td>
 </tr>
 <tr>
 <td>④</td>
@@ -4725,7 +4696,7 @@ point:</p>
 <td>⑤</td>
 <td>Request validity</td>
 <td>Is the request well-formed and complete?</td>
-<td>Request mapper: <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile, limits, and schema pins (<a href="#query-mapping-ftv-graphql-profile">Query mapping</a>). The source gateway accepts only the judged request shape. Demo v0.9.0 does not build rate limiting (<a href="../../risks/">Risks</a>)</td>
+<td>Request mapper: <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile, limits, and schema pins (<a href="#query-mapping-ftv-graphql-profile">Query mapping</a>). The source gateway accepts only the judged request shape. Rate limiting is open (<a href="../../risks/">Risks</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -4744,7 +4715,7 @@ also has a part at request time: the mandate check
             POL[Rego policy]
         end
         OUT[PDP Outway]
-        GW[Source gateway&lt;br/&gt;bron-sidecar]
+        GW[Source gateway]
         API[Source API]
     end
     REG[(Admission register)]
@@ -4779,29 +4750,23 @@ also has a part at request time: the mandate check
 <ul>
 <li>The <abbr title="Policy Enforcement Point">PEP</abbr> is the <abbr title="Federated Service Connectivity">FSC</abbr> Inway of the source. Its <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> plugin sends every
   request, with its raw body, to the <abbr title="Policy Decision Point">PDP</abbr>. The plugin forwards the request
-  only on allow
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/fsc-infra/docker-compose.yml#L769-L775"><code>fsc-infra/docker-compose.yml#L769-L775</code></a>).
+  only on allow.
   No separate <abbr title="Policy Enforcement Point">PEP</abbr> service exists (<a href="../../traceability/findings-closed/#f-35">F-35</a>).
   The <abbr title="Policy Enforcement Point">PEP</abbr> passes the request unchanged and never parses it
   (<a href="../../requirements/authorization/#req-42">REQ-42</a>).</li>
-<li>The <abbr title="Policy Decision Point">PDP</abbr> is <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> release v0.1.0 with embedded OPA/Rego. The demo
-  builds it from the tag and patches in the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/Dockerfile#L3-L9"><code>Dockerfile#L3-L9</code></a>).
-  The mapper builds the field list and does nothing else
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/mapper/ftvgraphql.go#L1-L13"><code>ftvgraphql.go#L1-L13</code></a>).
+<li>The <abbr title="Policy Decision Point">PDP</abbr> is <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> with embedded OPA/Rego and the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL mapper.
+  The mapper builds the field list and does nothing else.
   It does not verify consent, does not call BSNk, and reads no flow. The
   policy establishes every fact that it decides on
   (<a href="../../requirements/authorization/#req-18">REQ-18</a>).</li>
 <li><abbr title="Policy Information Point">PIP</abbr> 1 is the consent register (toestemmingsregister). During evaluation, the policy calls
   the register for the status of the consent. The call goes over <abbr title="Federated Service Connectivity">FSC</abbr>,
-  through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docker-compose.yml#L141-L142"><code>docker-compose.yml#L141-L142</code></a>).
+  through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>.
   The policy gets the verification keys (JWKS) directly from the register.</li>
 <li><abbr title="Policy Information Point">PIP</abbr> 2 is the admission register. Every 5 seconds, <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pulls the
   participants as <code>data.entities.dvtp_participant</code>. Each participant has
   the attributes <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>, and
-  <code>acts_for</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/openftv-pdp/pip-pull/dvtp-onboarding.yaml"><code>dvtp-onboarding.yaml</code></a>).
+  <code>acts_for</code>.
   The contract policy reads this data. The request policy reads it for
   integrator mandates (<code>acts_for</code>).</li>
 </ul>
@@ -4848,11 +4813,7 @@ plays no part. Each kind of evidence has its own outcome:</p>
 </tr>
 </tbody>
 </table>
-<p>The selection code is in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L168-L181"><code>engine.rego#L168-L181</code></a>.
-The code that reads the token is in
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L44-L62"><code>consent.rego#L44-L62</code></a>.
-<abbr title="Federated Service Connectivity">FSC</abbr> grants carry no properties. No component reads a <code>flow</code>.</p>
+<p><abbr title="Federated Service Connectivity">FSC</abbr> grants carry no properties. No component reads a <code>flow</code>.</p>
 <p>The regime only decides which reasons the <abbr title="Policy Decision Point">PDP</abbr> reports. Access depends on
 the rules, because each rule still checks its own basis. If no verified
 consent is present, DVT0001 denies. If a consent token is present, the
@@ -4863,14 +4824,12 @@ regime because no token is present. This asymmetry has two consequences:</p>
 <ul>
 <li>The <abbr title="Person Identification Data">PID</abbr> regime needs its own positive evidence: a verified <abbr title="Person Identification Data">PID</abbr>
   disclosure, bound to the subject of the query
-  (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>). In demo v0.9.0,
-  the EUDI adapter does not authenticate the callback that carries the <abbr title="Person Identification Data">PID</abbr>
-  (<a href="https://github.com/ICTU/GBO-demo/issues/133">#133</a>).</li>
+  (<a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>). The callback that
+  carries the <abbr title="Person Identification Data">PID</abbr> must be authenticated.</li>
 <li>The actor lists of the <abbr title="Person Identification Data">PID</abbr> rules (<code>designated_issuers</code>, <code>asip</code>) must
   stay disjoint from the consent consumers in every environment. If the
   lists overlap, a consumer can skip consent: it leaves out the token. A
-  test checks this condition for the seeded peers only
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L366-L376"><code>engine_test.rego#L366-L376</code></a>).</li>
+  test checks this condition for the seeded peers only.</li>
 </ul>
 <p>A <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis needs its own positive evidence. It
 cannot be a third regime that the absence of evidence defines.</p>
@@ -4888,8 +4847,7 @@ presentation as its basis. If a consumer gets data both through <abbr title="Del
 through the wallet, it needs its own legal basis for the wallet route.
 The GO and the PSA do not separate the two terms.</p>
 <h2 id="rule-model">Rule model<a class="headerlink" href="#rule-model" title="Permanent link">&para;</a></h2>
-<p>Each rule is a plain Rego package under
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules"><code>policies/gbo/rules/</code></a>
+<p>Each rule is a plain Rego package
 (<a href="../../decisions/0009-closed-world-rules/">ADR-0009</a>). A rule declares
 three things:</p>
 <ul>
@@ -4901,9 +4859,9 @@ three things:</p>
 </ul>
 <p>If a rule gives no reason, it grants the field. Each rule checks actor and
 scope itself (<a href="../../requirements/authorization/#req-48">REQ-48</a>). The file
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L1-L7"><code>lib.rego</code></a>
+<code>lib.rego</code>
 only reads the request and holds no checks.</p>
-<p>Demo v0.9.0 has five rules:</p>
+<p>The examples in this TO use five rules:</p>
 <table>
 <thead>
 <tr>
@@ -4957,38 +4915,32 @@ status lookup. For more information, see
 <a href="#consent-verification-in-policy">Consent verification in policy</a>.</p>
 <h3 id="how-the-engine-binds-rules-to-fields">How the engine binds rules to fields<a class="headerlink" href="#how-the-engine-binds-rules-to-fields" title="Permanent link">&para;</a></h3>
 <p>The engine
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego"><code>engine.rego</code></a>)
 decides each data field of the field list separately, in these steps:</p>
 <ol>
 <li>Only the rules of the active regime bind.</li>
 <li>Only the rules that serve the <abbr title="Federated Service Connectivity">FSC</abbr> service of the request bind
    (<a href="../../requirements/authorization/#req-97">REQ-97</a>). The service is the
    <code>service_name</code> from the <abbr title="Federated Service Connectivity">FSC</abbr> access token. The Manager of the source
-   signed this token
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L183-L192"><code>engine.rego#L183-L192</code></a>).</li>
+   signed this token.</li>
 <li>A field binds to the rules that name its key <code>ParentType.field</code>. An
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.</li>
 <li>Every delegated call needs an integrator mandate for the represented
-   party and the granting rule
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L246-L267"><code>engine.rego#L246-L267</code></a>).
+   party and the granting rule.
    The engine adds this check to every rule. No rule can leave it out.</li>
-<li>For each field, the first bound rule without reasons grants the field
-   (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L269-L306"><code>engine.rego#L269-L306</code></a>).</li>
+<li>For each field, the first bound rule without reasons grants the field.</li>
 <li>The engine allows the request only if it allows every data field.</li>
 </ol>
 <p>Service binding is necessary because a field key is unique only within one
 schema. <code>Query.ingeschrevenPersoon</code> is in both <code>bri</code> and <code>brp</code>. If the
 binding is absent, a rule for one service grants the same key on the other
 service (<a href="../../traceability/findings-closed/#f-90">F-90</a>). A test requires every
-rule to name its services
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine_test.rego#L497-L501"><code>engine_test.rego#L497-L501</code></a>).</p>
+rule to name its services.</p>
 <p>The world is closed. If no rule covers a field, the engine denies the
 field with <code>NO_APPLICABLE_RULE</code>. No separate catalog exists: the rule is
 the catalog. If the engine cannot make a decision for a field, it refuses
 the field as <code>RULE_NOT_EVALUABLE</code>. The request then fails as a
-configuration error
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L18-L23"><code>engine.rego#L18-L23</code></a>).
+configuration error.
 The engine never leaves a field out of the decision.</p>
 <h3 id="constraints-inside-the-query">Constraints inside the query<a class="headerlink" href="#constraints-inside-the-query" title="Permanent link">&para;</a></h3>
 <p>Field coverage answers "which fields". Two more checks answer "whose
@@ -4999,13 +4951,11 @@ can see them. The two checks work as follows:</p>
 <li>
 <p>The subject check. Under consent, the query names the citizen with a
   placeholder: <code>consent:identity</code> for a <abbr title="Burgerservicenummer">BSN</abbr> API, <code>consent:pseudonym</code> for a
-  source-pseudonym API
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L43-L53"><code>lib.rego#L43-L53</code></a>).
+  source-pseudonym API.
   Each rule lists the placeholders that it accepts. DVT0001 and LVG0001
   accept only <code>consent:identity</code>. The <abbr title="Policy Decision Point">PDP</abbr> denies three cases with
   <code>CONSTRAINT_MISMATCH</code>: a literal value, another placeholder, and a
-  placeholder without a verified proof
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L72-L80"><code>dvt0001.rego#L72-L80</code></a>).</p>
+  placeholder without a verified proof.</p>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> does not check who the subject is. It checks that the subject
 comes from the proof
 (<a href="../../requirements/pseudonymization/#req-79">REQ-79</a>,
@@ -5014,8 +4964,7 @@ comes from the proof
 <li>
 <p>The year check. Every requested tax year (<code>belastingjaren</code>) needs a
   consented <code>bd:ib:&lt;year&gt;</code> scope. If a query has no year filter, it fails
-  too, because the source then returns every year
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/rules/dvtp/dvt0001.rego#L82-L96"><code>dvt0001.rego#L82-L96</code></a>).
+  too, because the source then returns every year.
   An argument that comes from a schema default counts as missing.</p>
 </li>
 </ul>
@@ -5023,8 +4972,7 @@ comes from the proof
 (<a href="../../requirements/authorization/#req-08">REQ-08</a>).</p>
 <h2 id="consent-verification-in-policy">Consent verification in policy<a class="headerlink" href="#consent-verification-in-policy" title="Permanent link">&para;</a></h2>
 <p>The policy verifies the consent proof itself
-(<a href="../../decisions/0032-consent-proof/">ADR-0032</a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego"><code>consent.rego</code></a>).
+(<a href="../../decisions/0032-consent-proof/">ADR-0032</a>).
 The request mapper has no part in this verification. The policy ignores a
 <code>pip.consent</code> in the input. The <abbr title="Policy Decision Point">PDP</abbr> decides only on a consent for which
 it established the origin, the binding, and the status at evaluation time
@@ -5039,8 +4987,7 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
    <code>consent_id</code>. This call goes over <abbr title="Federated Service Connectivity">FSC</abbr>, with no cache and a 2-second
    timeout.</li>
 </ol>
-<p>Each failure maps to its own reason code
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/consent.rego#L174-L186"><code>consent.rego#L174-L186</code></a>):</p>
+<p>Each failure maps to its own reason code:</p>
 <table>
 <thead>
 <tr>
@@ -5088,15 +5035,13 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 </tbody>
 </table>
 <p>The consent binds the represented party. On a delegated call, this party
-is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. On other calls, it is the calling peer
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/lib.rego#L55-L72"><code>lib.rego#L55-L72</code></a>).
+is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. On other calls, it is the calling peer.
 The integrator gets no mandate from the consent
 (<a href="../../requirements/consent/#req-106">REQ-106</a>,
 <a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</p>
 <p>The policy fetches the status during evaluation. As a result, the input,
 the policy, and the data do not reproduce the decision. The engine copies
-the resolved consent into its response for the console decision log
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L25-L29"><code>engine.rego#L25-L29</code></a>).
+the resolved consent into its response for the console decision log.
 The <abbr title="Authorization Decision Log">ADL</abbr> does not contain this copy
 (<a href="../../traceability/findings/#f-72">F-72</a>). For the proof, the status
 interface, and the freshness rules, see <a href="../consent/">Consent</a>.</p>
@@ -5105,7 +5050,6 @@ interface, and the freshness rules, see <a href="../consent/">Consent</a>.</p>
 sends the raw body. The request mapper inside the <abbr title="Policy Decision Point">PDP</abbr> turns the body into
 the field list of the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile for <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> (<code>ftv-graphql/0.1</code>).
 The mapper is a separate Go module,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper"><code>services/ftv-graphql-mapper</code></a>,
 with a thin <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> adapter
 (<a href="../../decisions/0013-pdp-request-mapper/">ADR-0013</a>).</p>
 <p>The mapper applies four rules:</p>
@@ -5114,17 +5058,14 @@ with a thin <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> adapter
   schema of the <abbr title="Federated Service Connectivity">FSC</abbr> service of the request. It gives each field its
   arguments as the source executes them.</li>
 <li>It accepts only a query. A mutation or a subscription gives
-  <code>OPERATION_NOT_SUPPORTED</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L194"><code>mapper.go#L194</code></a>).</li>
+  <code>OPERATION_NOT_SUPPORTED</code>.</li>
 <li>It enforces limits: body 1 MiB, nesting depth 64, 100 fragment
   definitions, and selection depth 64. Further limits are 1000 field
-  records, 100 aliased selections, and 1 second of validation
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L252-L268"><code>mapper.go#L252-L268</code></a>).</li>
+  records, 100 aliased selections, and 1 second of validation.</li>
 <li>It never accepts <code>persistedQuery</code>.</li>
 </ul>
 <p>If the mapper cannot build a complete field list, it marks the request
-<code>Unverifiable</code> with a code and a subcode
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/ftv-graphql-mapper/mapper.go#L27-L43"><code>mapper.go#L27-L43</code></a>).
+<code>Unverifiable</code> with a code and a subcode.
 The engine then denies the whole request
 (<a href="../../requirements/authorization/#req-17">REQ-17</a>). The mapper uses
 these codes and subcodes:</p>
@@ -5154,17 +5095,14 @@ these codes and subcodes:</p>
 <ul>
 <li>Schema pins: the policy bundle pins the digest of the schema of each
   service in
-  <a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/graphql_schemas.rego"><code>graphql_schemas.rego</code></a>.
+  <code>graphql_schemas.rego</code>.
   If a schema is not pinned, the <abbr title="Policy Decision Point">PDP</abbr> denies with
-  <code>CONFIG_ERROR SCHEMA_MISMATCH</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L129-L141"><code>engine.rego#L129-L141</code></a>).</li>
+  <code>CONFIG_ERROR SCHEMA_MISMATCH</code>.</li>
 <li>Drift check: a CI job compares the bundled schemas with the schemas
-  that the sources run
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/scripts/check-schema-drift.sh"><code>check-schema-drift.sh</code></a>).</li>
+  that the sources run.</li>
 <li>Transport subset at the source: the source gateway accepts only POST
   with a JSON body on one path. It accepts no query string, no <code>Upgrade</code>,
-  and no <code>Content-Encoding</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/bron-sidecar/transport.go#L9-L13"><code>transport.go#L9-L13</code></a>).
+  and no <code>Content-Encoding</code>.
   A request that the <abbr title="Policy Decision Point">PDP</abbr> never judged cannot run.</li>
 </ul>
 <p>For future sources, how the <abbr title="Policy Decision Point">PDP</abbr> models fields, recursion, and arguments
@@ -5200,9 +5138,7 @@ by trying names. The two layers differ in audience, route, and codes:</p>
 </tr>
 </tbody>
 </table>
-<p>Each administrator request code maps to one consumer code
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L95-L118"><code>engine.rego#L95-L118</code></a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/authz.rego#L42-L51"><code>authz.rego#L42-L51</code></a>):</p>
+<p>Each administrator request code maps to one consumer code:</p>
 <table>
 <thead>
 <tr>
@@ -5239,22 +5175,14 @@ by trying names. The two layers differ in audience, route, and codes:</p>
 </table>
 <p>To the consumer, a fault at the source looks like a normal denial. For
 one field, a rule can give several reasons. The rule reports the first
-reason in a fixed order
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/gbo/engine.rego#L321-L344"><code>engine.rego#L321-L344</code></a>).
+reason in a fixed order.
 The order is the token, then the state of the consent, then the question,
 then the caller.
 As a result, if the consent is revoked and the year check also fails, the
 code is <code>CONSENT_WITHDRAWN</code>.</p>
-<p>Demo v0.9.0 has two limits for reason codes:</p>
-<ul>
-<li>The <abbr title="Federated Service Connectivity">FSC</abbr> Inway loses the reason. It reads <code>reasonUser</code>, but the <abbr title="Policy Decision Point">PDP</abbr>
-  sends <code>reason_user</code>. Upstream has a fix that was not released at the
-  time of demo v0.9.0
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/docs/ftv-graphql-profile.md#L93-L96"><code>ftv-graphql-profile.md#L93-L96</code></a>).</li>
-<li>The consumer backend shows the citizen only <code>FIELD_NOT_PERMITTED</code>, with
-  an offer to consent again. Every other code becomes <code>UNAVAILABLE</code>
-  (<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/services/dienstverlener-backend/consumer/denial.go"><code>denial.go</code></a>).</li>
-</ul>
+<p>The design relies on the <abbr title="Federated Service Connectivity">FSC</abbr> Inway to pass the coarse reason code to the
+consumer. The Inway and the <abbr title="Policy Decision Point">PDP</abbr> must agree on the field name of that code
+(<code>reason_user</code>).</p>
 <p>The <abbr title="Authorization Decision Log">ADL</abbr> is the audit source (<a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>).
 It holds only the consumer code. As a result, a supervisor can
 reconstruct from the <abbr title="Authorization Decision Log">ADL</abbr> only what the consumer can know
@@ -5266,11 +5194,9 @@ paths per scenario, see the runtime view, for example
 no admissions (<a href="../../requirements/admission/#req-61">REQ-61</a>). The <abbr title="Federated Service Connectivity">FSC</abbr>
 Manager of the provider sends every contract proposal to the <abbr title="Policy Decision Point">PDP</abbr>. The
 contract policy
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego"><code>autosign.rego</code></a>)
 reads the admission register and runs eight checks. The first check that
 fails names the refusal
-(<a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>,
-<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L165-L175"><code>autosign.rego#L165-L175</code></a>).
+(<a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>).
 The policy runs the checks in this order:</p>
 <table>
 <thead>
@@ -5323,8 +5249,7 @@ The policy runs the checks in this order:</p>
 </tr>
 </tbody>
 </table>
-<p>A missing register and an empty register are different
-(<a href="https://github.com/ICTU/GBO-demo/blob/v0.9.0/policies/fsc/autosign.rego#L51-L53"><code>autosign.rego#L51-L53</code></a>).
+<p>A missing register and an empty register are different.
 An empty register is available data that admits nobody. After a refusal,
 the contract stays proposed, so the party can submit it again
 (<a href="../../requirements/admission/#req-63">REQ-63</a>).</p>
@@ -5364,19 +5289,17 @@ do share one availability object: one broken module stops both
   defines this catalog.</li>
 </ul>
 <p>What is technically allowed is the intersection of both sides. No text in
-the GO, the PSA, or the FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> names that intersection. In demo v0.9.0,
-the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scopes are spread over the rules, the portal, and the field
+the GO, the PSA, or the FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> names that intersection. Without a
+catalog, the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scopes are spread over the rules, the portal, and the field
 coverage. The proposal is one <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> catalog as the single source for
 scopes, fields, and portal text. The proposal also adds an intersection
 check at activation
-(<a href="../../requirements/consent/#req-121">REQ-121</a>,
-<a href="https://github.com/ICTU/GBO-demo/issues/382">#382</a>).</p>
+(<a href="../../requirements/consent/#req-121">REQ-121</a>).</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/authorization/#req-04">REQ-04</a>, <a href="../../requirements/authorization/#req-06">REQ-06</a>, <a href="../../requirements/authorization/#req-08">REQ-08</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/authorization/#req-42">REQ-42</a>, <a href="../../requirements/authorization/#req-44">REQ-44</a>, <a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/asi/#req-90">REQ-90</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/consent/#req-121">REQ-121</a>, <a href="../../requirements/admission/#req-123">REQ-123</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-35">F-35</a> (resolved in demo), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-70">F-70</a> (open), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-74">F-74</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings-closed/#f-90">F-90</a> (resolved in demo)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-35">F-35</a> (closed), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-70">F-70</a> (open), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-74">F-74</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings-closed/#f-90">F-90</a> (closed)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-14">Q-14</a> (open), <a href="../../traceability/answered-questions/#q-15">Q-15</a> (answered), <a href="../../traceability/answered-questions/#q-16">Q-16</a> (answered), <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open)</li>
-<li>Demo increments: <a href="../../traceability/increments/#sl-03b">SL-03b</a> (done), <a href="../../traceability/increments/#sl-13">SL-13</a> (done), <a href="../../traceability/increments/#sl-17">SL-17</a> (done), <a href="../../traceability/increments/#sl-40">SL-40</a> (done), <a href="../../traceability/increments/#sl-45">SL-45</a> (done), <a href="../../traceability/increments/#sl-48">SL-48</a> (done)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
