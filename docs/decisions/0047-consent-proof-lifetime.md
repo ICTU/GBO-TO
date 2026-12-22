@@ -66,9 +66,28 @@ so it does not wait for `exp`.
   list.
 - The PDP fetches the list over FSC at a set interval, and checks every
   request against its own copy. If the copy is too old, the PDP denies.
-- A revocation takes effect within the propagation time of
+- A change takes effect within the propagation time of
   [REQ-75](../requirements/consent.md#req-75). Its value is open
   ([Q-47](../traceability/open-questions.md#q-47)).
+
+The list gives the status of the proof. The consent facility derives that
+status from everything that the proof depends on:
+
+| Event | Status of the proof | Refresh |
+|---|---|---|
+| The citizen revokes the consent | invalid | refused |
+| The consumer or the integrator is suspended | suspended | refused until the suspension ends |
+| The mandate of the integrator ends | invalid | refused |
+| BSNk revokes a key version of a source | invalid | gives a new proof with new values |
+
+A suspension changes the status of the proof. The consent does not change,
+as [REQ-110](../requirements/admission.md#req-110) asks.
+
+For a data request, the PDP then does not read the admission register. Only
+the consent facility reads it. For this, the facility must know the
+integrator of each proof, and the PDP must be able to check it
+([Q-46](../traceability/open-questions.md#q-46)). A contract request has no
+proof. How the source decides on a contract without the register is open.
 
 ### Refresh token
 
@@ -165,7 +184,7 @@ lowers the volume.
   [ADR-0005](0005-bsnk-pp.md) calls BSNk only at consent time. If BSNk
   does not answer until `exp`, the consumer loses access until BSNk is
   back.
-- The register is not in the query path. If the register does not answer,
+- The consent register is not in the query path. If the register does not answer,
   the PDP continues with its copy of the status list until that copy is
   too old.
 - The register does not see which source uses which consent. This helps
@@ -192,6 +211,8 @@ These points are open:
   ([Q-103](../traceability/open-questions.md#q-103))?
 - Do the owners of the GO, the PSA, and FR-DvTP accept a set propagation
   time as "direct effect"?
+- How does a source accept an FSC contract, if only the consent facility
+  reads the admission register?
 - What is the propagation time of the status list
   ([Q-47](../traceability/open-questions.md#q-47))?
 - Where is the signing key, and how is it retired
@@ -202,6 +223,6 @@ does not allow it, option 4 remains.
 
 ## Traceability
 
-- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
+- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
 - Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)
