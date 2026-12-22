@@ -3205,6 +3205,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#client-and-parties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client and parties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lifetime-of-the-proof" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4628,6 +4639,24 @@ pseudonym, but no encrypted value for each party
 (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). So every refresh
 needs a new transformation.</p>
 <h2 id="proposed-decision">Proposed decision<a class="headerlink" href="#proposed-decision" title="Permanent link">&para;</a></h2>
+<h3 id="client-and-parties">Client and parties<a class="headerlink" href="#client-and-parties" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An OAuth client is one combination of a consumer, an integrator if there
+  is one, and a role. Each combination has its own <code>client_id</code>.</li>
+<li>A role is one registered service, with its purpose and its data sets.
+  The data sets are the OAuth scopes that the client can request.</li>
+<li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
+  is the consumer, and the delegatee is the integrator. Without a
+  delegation, the calling peer is the consumer.</li>
+<li>The proof names the client (<code>client_id</code>, and <code>azp</code> for the NL GOV
+  profile), the consumer (<code>dienstverlener_oin</code>), and the integrator
+  (<code>act.sub</code>). The claim <code>sub</code> of an access token stands for the citizen
+  (RFC 9068), so it does not hold the consumer.</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> compares the consumer and the integrator with the parties of the
+  <abbr title="Federated Service Connectivity">FSC</abbr> call. If they differ, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
+</ul>
+<p>Thus the <abbr title="Policy Decision Point">PDP</abbr> can tell the service and the purpose from the client
+(<a href="../../traceability/open-questions/#q-69">Q-69</a>).</p>
 <h3 id="lifetime-of-the-proof">Lifetime of the proof<a class="headerlink" href="#lifetime-of-the-proof" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The expiry <code>exp</code> is the earlier of two moments: the issue time plus
@@ -4728,9 +4757,8 @@ status from everything that the proof depends on:</p>
 <p>A suspension changes the status of the proof. The consent does not change,
 as <a href="../../requirements/admission/#req-110">REQ-110</a> asks.</p>
 <p>For a data request, the <abbr title="Policy Decision Point">PDP</abbr> then does not read the admission register. Only
-the consent facility reads it. For this, the facility must know the
-integrator of each proof, and the <abbr title="Policy Decision Point">PDP</abbr> must be able to check it
-(<a href="../../traceability/open-questions/#q-46">Q-46</a>). A contract request has no
+the consent facility reads it. This works because the proof names the
+integrator. A contract request has no
 proof. How the source decides on a contract without the register is open.</p>
 <h3 id="refresh-token">Refresh token<a class="headerlink" href="#refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4840,8 +4868,9 @@ lowers the volume.</p>
   current status at the time of the request. This is a deviation.</li>
 <li>The token endpoint gets the refresh grant. This changes the interface
   for the consumer.</li>
-<li>The refresh token belongs to the <abbr title="Federated Service Connectivity">FSC</abbr> peer, also when an integrator acts
-  for a provider. How that relates to a change of integrator is open
+<li>The refresh token belongs to one client. If a consumer changes its
+  integrator, that is another client, and the citizen must consent again.
+  A way to move running consents is open
   (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
 </ul>
 <p>These points are open:</p>
@@ -4866,7 +4895,7 @@ does not allow it, option 4 remains.</p>
 <ul>
 <li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

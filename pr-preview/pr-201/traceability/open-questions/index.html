@@ -5614,12 +5614,15 @@ working assumption.</p>
 </ul>
 <p>An integrator acts on behalf of a consumer, with a mandate in the
 admission register. The question is whether the consent proof must also
-name the integrator, or whether that mandate is enough. With the
-integrator in the proof, only that integrator can use it, but a change
-of integrator makes running consents unusable. With only the mandate,
-every registered integrator of that consumer can use the proof. In the
-working assumption, the proof binds the consumer, and the <abbr title="Policy Decision Point">PDP</abbr> denies an
-integrator without a mandate.</p>
+name the integrator, or whether that mandate is enough. With only the
+mandate, every registered integrator of that consumer can use the proof.
+With the integrator in the proof, only that integrator can use it. A
+change of integrator then makes running consents unusable.</p>
+<p>The working assumption is that the proof names the integrator
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). The consent
+facility takes the consumer and the integrator from the <abbr title="Federated Service Connectivity">FSC</abbr> grant, as
+delegator and delegatee. How a consumer moves running consents to another
+integrator is open.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/48">issue #48</a>.</p>
 <h3 id="q-47">Q-47: Which volumes must the chain handle, at start and later?<a class="headerlink" href="#q-47" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6095,8 +6098,11 @@ register (<a href="../../requirements/consent/#req-106">REQ-106</a>,
 of that authority. A policy rule ID belongs to one source, so different
 sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
-for a use case. The working assumption is a mandate for the service provider
-only, with any narrower assignment in the processing agreement.</p>
+for a use case.</p>
+<p>The working assumption is a mandate for the service provider and a role. A
+role is one registered service, with its purpose and its data sets. The
+combination of service provider, integrator, and role is one OAuth client
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/178">issue #178</a>.</p>
 <h3 id="q-95">Q-95: What happens to a running consent when its data set is no longer registered for the service?<a class="headerlink" href="#q-95" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6175,8 +6181,8 @@ OAuth profile asks for a signed <code>client_assertion</code> at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
 follows FAPI 2.0: mutual TLS without a <code>client_assertion</code>, and a refresh
-token that is valid until <code>valid_until</code>. The consumer registers
-dynamically, with a statement that the admission register signs.</p>
+token that is valid until <code>valid_until</code>. Each
+combination of consumer, integrator, and role registers as one client.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/200">issue #200</a>.</p>
 <h3 id="q-103">Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change?<a class="headerlink" href="#q-103" title="Permanent link">&para;</a></h3>
 <ul>

@@ -5498,7 +5498,9 @@ path, only the status of the register MUST be reachable.</p>
 decision MUST check the consent against the represented party. It MUST NOT
 check the consent against the party that makes the connection.</p>
 <p>The connecting party MUST have a registered mandate for that
-service provider. If there is no mandate, the request MUST be denied.
+service provider and for the role. A role is one registered service, with
+its purpose and its data sets. If there is no mandate, the request MUST
+be denied.
 A mandate MUST have a validity. Outside that validity, a request MUST
 be denied as if there is no mandate.</p>
 <p>A contract in which a party connects on behalf of another party MAY come
@@ -5515,7 +5517,7 @@ into force only if that representation is registered.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Consent for service provider X, and integrator with a valid mandate for X</td>
+<td>Consent for service provider X, and integrator with a valid mandate for X and this role</td>
 <td>allowed</td>
 </tr>
 <tr>
@@ -5563,6 +5565,16 @@ into force only if that representation is registered.</p>
 <td>Integrator registered only for another service provider</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
+<tr>
+<td>12</td>
+<td>Integrator with a mandate for X, but not for the role with this data set</td>
+<td>pushed request refused: <code>SCOPE_NOT_REGISTERED</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Proof that names another integrator of X</td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -5593,17 +5605,18 @@ into force only if that representation is registered.</p>
 <li>Tightened: the requirement also applies when the contract comes into
   force.</li>
 <li>Interpretation of PSA S05: the scope of the authority ("reikwijdte")
-  is the represented service provider. The mandate does not narrow it
-  to a use or a rule. A narrower limit is part of the processing
-  agreement.</li>
+  is the role: one registered service, with its purpose and its data
+  sets. FR-37 criterion 3 asks for a registration for each service
+  provider and use case.</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy for
   requests and contracts, and the admission register with the mandates.
   Interface agreement: the <abbr title="Federated Service Connectivity">FSC</abbr> delegation
-  (<code>DelegatedServiceConnectionGrant</code>). Nothing changes for the consent
-  components, because the proof already binds the service provider
-  (<a href="#req-68">REQ-68</a>).</li>
+  (<code>DelegatedServiceConnectionGrant</code>). The consent facility checks the
+  role at a pushed request and at a refresh, and names the integrator
+  in the proof (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>,
+  proposed).</li>
 <li><strong>Related</strong>: <a href="../admission/#req-61">REQ-61</a>, <a href="#req-68">REQ-68</a>,
   <a href="../admission/#req-110">REQ-110</a>, <a href="../admission/#av-06">AV-06</a>,
   <a href="../../traceability/findings-closed/#f-56">F-56</a>,
@@ -5618,13 +5631,12 @@ into force only if that representation is registered.</p>
   delegator, it is the subject ID of the caller.</li>
 <li>The mandates are in the admission register and reach the <abbr title="Policy Decision Point">PDP</abbr> as
   <code>acts_for</code>.</li>
-<li><a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope
-  of the mandate open. The working assumption is that the mandate
-  names only the service provider. The processing agreement sets
-  any narrower limits on the assignment.</li>
+<li><a href="../../traceability/open-questions/#q-94">Q-94</a> asks for the scope
+  of the mandate. The working assumption is the service provider and
+  a role.</li>
 <li><a href="../../traceability/open-questions/#q-46">Q-46</a> asks whether the
-  integrator also belongs in the proof, or whether the mandate in the
-  register is sufficient.</li>
+  integrator belongs in the proof. The working assumption is that it
+  does.</li>
 <li>The design does not enforce the processor side of FR-18 (processor
   agreement, no lasting storage) technically. That side is in
   <a href="../admission/#av-06">AV-06</a>.</li>

@@ -4835,8 +4835,8 @@ numbers refer to the steps of the sequence:</p>
 <p>An integrator is a software party that calls the source for a consumer
 under <abbr title="Federated Service Connectivity">FSC</abbr> delegation (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).
 The consent stays a consent to the consumer (Hypotheek-BV).
-<a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope of the
-mandate open.</p>
+The scope of the mandate is in
+<a href="../../traceability/open-questions/#q-94">Q-94</a>.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
@@ -4895,8 +4895,9 @@ mandate open.</p>
 <p>At the source, the source gateway and the source log the integrator as
 <code>foreignOperation.processor</code>. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> record has no field for "on behalf
 of". The <abbr title="Federated Service Connectivity">FSC</abbr> transaction log of the source records both peers.
-It is open whether the proof must name the integrator
-(<a href="../../traceability/open-questions/#q-46">Q-46</a>).</p>
+The proof names the integrator in
+<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> (proposed,
+<a href="../../traceability/open-questions/#q-46">Q-46</a>).</p>
 <h2 id="variant-the-installatie-register-asks-lvg-about-ownership">Variant: the Installatie Register asks LVG about ownership<a class="headerlink" href="#variant-the-installatie-register-asks-lvg-about-ownership" title="Permanent link">&para;</a></h2>
 <p>The LVG pilot uses the same consent pattern with a different consumer and
 a different source.

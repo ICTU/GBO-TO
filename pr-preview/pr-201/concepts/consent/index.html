@@ -1947,10 +1947,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-integrator-is-not-in-the-proof" class="md-nav__link">
+  <a href="#the-integrator-in-the-proof" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The integrator is not in the proof
+        The integrator in the proof
       
     </span>
   </a>
@@ -4795,21 +4795,19 @@ for a <abbr title="Burgerservicenummer">BSN</abbr> API, <code>consent:pseudonym<
 (<a href="../../requirements/pseudonymization/#req-79">REQ-79</a>). The consumer can
 read <code>consent_id</code> and <code>scopes</code> from the proof. It cannot read who the
 citizen is (<a href="../../traceability/findings/#f-76">F-76</a>).</p>
-<h3 id="the-integrator-is-not-in-the-proof">The integrator is not in the proof<a class="headerlink" href="#the-integrator-is-not-in-the-proof" title="Permanent link">&para;</a></h3>
+<h3 id="the-integrator-in-the-proof">The integrator in the proof<a class="headerlink" href="#the-integrator-in-the-proof" title="Permanent link">&para;</a></h3>
 <p>An integrator calls the source for a consumer under <abbr title="Federated Service Connectivity">FSC</abbr> delegation
-(<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). The proof binds
-only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer in the admission register
+(<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). The consent binds
+the represented party, which is the consumer. The integrator needs its own
+mandate for each consumer and role in the admission register
 (<a href="../../requirements/consent/#req-106">REQ-106</a>). If this mandate is
-absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.
-<a href="../../traceability/open-questions/#q-94">Q-94</a> asks whether the mandate
-also names services or a use case.</p>
-<p>It is an open question whether the proof must also bind the integrator
-(<a href="../../traceability/open-questions/#q-46">Q-46</a>). The working assumption
-is that it does not. If the integrator is in the proof, a change of
-integrator makes all running consents unusable. If the integrator is not
-in the proof, every registered integrator of that consumer can use the
-proof.</p>
+absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>. The scope of the
+mandate is in <a href="../../traceability/open-questions/#q-94">Q-94</a>.</p>
+<p><a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> (proposed) also
+names the integrator in the proof, so another integrator of the same
+consumer cannot use it. A change of integrator then makes the running
+consents unusable. How a consumer moves them is open
+(<a href="../../traceability/open-questions/#q-46">Q-46</a>).</p>
 <h3 id="bearer-token">Bearer token<a class="headerlink" href="#bearer-token" title="Permanent link">&para;</a></h3>
 <p>The proof is a bearer token. The actor binding stops use by another
 consumer. It does not stop replay by the same consumer.

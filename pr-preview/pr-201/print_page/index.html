@@ -8535,7 +8535,7 @@ open (<a href="#traceability-open-questions-q-49">Q-49</a>,
   BSNk <abbr title="Polymorphic pseudonym">PP</abbr> at all (<a href="#traceability-open-questions-q-01">Q-01</a>).</li>
 <li>Who sets the validity period of a consent
   (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
-<li>Whether the proof must also name the integrator
+<li>How a consumer moves running consents to another integrator
   (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 <li>The values in the proof are fixed at consent: a source that joins later
   needs a new consent (<a href="#traceability-findings-f-78">F-78</a>).</li>
@@ -12387,8 +12387,8 @@ numbers refer to the steps of the sequence:</p>
 <p>An integrator is a software party that calls the source for a consumer
 under <abbr title="Federated Service Connectivity">FSC</abbr> delegation (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>).
 The consent stays a consent to the consumer (Hypotheek-BV).
-<a href="#traceability-open-questions-q-94">Q-94</a> leaves the scope of the
-mandate open.</p>
+The scope of the mandate is in
+<a href="#traceability-open-questions-q-94">Q-94</a>.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
@@ -12447,8 +12447,9 @@ mandate open.</p>
 <p>At the source, the source gateway and the source log the integrator as
 <code>foreignOperation.processor</code>. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> record has no field for "on behalf
 of". The <abbr title="Federated Service Connectivity">FSC</abbr> transaction log of the source records both peers.
-It is open whether the proof must name the integrator
-(<a href="#traceability-open-questions-q-46">Q-46</a>).</p>
+The proof names the integrator in
+<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed,
+<a href="#traceability-open-questions-q-46">Q-46</a>).</p>
 <h2 aria-level="4" id="runtime-dvtp-query-variant-the-installatie-register-asks-lvg-about-ownership">Variant: the Installatie Register asks LVG about ownership<a class="headerlink" href="#runtime-dvtp-query-variant-the-installatie-register-asks-lvg-about-ownership" title="Permanent link">&para;</a></h2>
 <p>The LVG pilot uses the same consent pattern with a different consumer and
 a different source.
@@ -14620,9 +14621,9 @@ The input does not say which party delegates. The check refuses a third
 counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.</p>
 <p>At request time, the provider Manager puts the represented party in the
-<code>act</code> claim of the access token. The engine then requires a mandate for
+<code>sub</code> claim of the access token, and the integrator in <code>act.sub</code>. The engine then requires a mandate for
 the represented party (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>).
-Its scope is open (<a href="#traceability-open-questions-q-94">Q-94</a>). The engine
+Its scope is in <a href="#traceability-open-questions-q-94">Q-94</a>. The engine
 decides as follows:</p>
 <table>
 <thead>
@@ -16372,8 +16373,8 @@ decides each data field of the field list separately, in these steps:</p>
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.</li>
 <li>Every delegated call needs an integrator mandate for the represented
-   party. The scope of the mandate is open in
-   <a href="#traceability-open-questions-q-94">Q-94</a>.
+   party. The consent facility checks the role of the mandate
+   (<a href="#traceability-open-questions-q-94">Q-94</a>).
    The engine adds this check to every rule. No rule can leave it out.</li>
 <li>For each field, the first bound rule without reasons grants the field.</li>
 <li>The engine allows the request only if it allows every data field.</li>
@@ -16893,21 +16894,19 @@ for a <abbr title="Burgerservicenummer">BSN</abbr> API, <code>consent:pseudonym<
 (<a href="#requirements-pseudonymization-req-79">REQ-79</a>). The consumer can
 read <code>consent_id</code> and <code>scopes</code> from the proof. It cannot read who the
 citizen is (<a href="#traceability-findings-f-76">F-76</a>).</p>
-<h3 aria-level="5" id="concepts-consent-the-integrator-is-not-in-the-proof">The integrator is not in the proof<a class="headerlink" href="#concepts-consent-the-integrator-is-not-in-the-proof" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="concepts-consent-the-integrator-in-the-proof">The integrator in the proof<a class="headerlink" href="#concepts-consent-the-integrator-in-the-proof" title="Permanent link">&para;</a></h3>
 <p>An integrator calls the source for a consumer under <abbr title="Federated Service Connectivity">FSC</abbr> delegation
-(<a href="#decisions-0034-integrator-delegation">ADR-0034</a>). The proof binds
-only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer in the admission register
+(<a href="#decisions-0034-integrator-delegation">ADR-0034</a>). The consent binds
+the represented party, which is the consumer. The integrator needs its own
+mandate for each consumer and role in the admission register
 (<a href="#requirements-consent-req-106">REQ-106</a>). If this mandate is
-absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.
-<a href="#traceability-open-questions-q-94">Q-94</a> asks whether the mandate
-also names services or a use case.</p>
-<p>It is an open question whether the proof must also bind the integrator
-(<a href="#traceability-open-questions-q-46">Q-46</a>). The working assumption
-is that it does not. If the integrator is in the proof, a change of
-integrator makes all running consents unusable. If the integrator is not
-in the proof, every registered integrator of that consumer can use the
-proof.</p>
+absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>. The scope of the
+mandate is in <a href="#traceability-open-questions-q-94">Q-94</a>.</p>
+<p><a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) also
+names the integrator in the proof, so another integrator of the same
+consumer cannot use it. A change of integrator then makes the running
+consents unusable. How a consumer moves them is open
+(<a href="#traceability-open-questions-q-46">Q-46</a>).</p>
 <h3 aria-level="5" id="concepts-consent-bearer-token">Bearer token<a class="headerlink" href="#concepts-consent-bearer-token" title="Permanent link">&para;</a></h3>
 <p>The proof is a bearer token. The actor binding stops use by another
 consumer. It does not stop replay by the same consumer.
@@ -21322,7 +21321,8 @@ placeholder (<a href="#decisions-0033-gateway-decrypts-after-allow">ADR-0033</a>
 <li>Does the proof bind the purpose
   (<a href="#traceability-open-questions-q-69">Q-69</a>)?</li>
 <li>Is the integrator in the proof
-  (<a href="#traceability-open-questions-q-46">Q-46</a>)?</li>
+  (<a href="#traceability-open-questions-q-46">Q-46</a>)?
+  <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) says yes.</li>
 <li>Who sets the validity period
   (<a href="#traceability-open-questions-q-13">Q-13</a>)?</li>
 <li>Does BSNk allow a new transformation to refresh a running consent,
@@ -21454,7 +21454,7 @@ Inway and the source API. The gateway works as follows:</p>
 <ul>
 <li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
-<li>Amended: 2026-11-23. The mandate covers the service provider, not a rule of a source (<a href="#requirements-consent-req-106">REQ-106</a>).</li>
+<li>Amended: 2026-11-23. The mandate covers the service provider and a role. It does not name a rule of a source (<a href="#requirements-consent-req-106">REQ-106</a>).</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
 <li>Deliberation: <a href="#requirements-consent-req-106">REQ-106</a>, <a href="../traceability/findings-closed/#f-20">F-20</a>, <a href="../traceability/findings-closed/#f-73">F-73</a>, <a href="../traceability/answered-questions/#q-12">Q-12</a>, and <a href="#traceability-open-questions-q-94">Q-94</a></li>
 </ul>
@@ -21497,15 +21497,14 @@ registered it (<a href="#requirements-consent-req-106">REQ-106</a>).</p>
   consent gives the integrator no mandate.</li>
 </ul>
 <h2 aria-level="5" id="decisions-0034-integrator-delegation-scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#decisions-0034-integrator-delegation-scope-of-the-mandate" title="Permanent link">&para;</a></h2>
-<p><a href="#traceability-open-questions-q-94">Q-94</a> remains open. The working
-assumption is that the mandate names only the service provider. The
-processing agreement sets any narrower limits on the assignment. Under
-this assumption, the mandate check cannot distinguish between two
-services of the same provider. The source still checks the consent and
-its own policy for each request.</p>
+<p>The mandate names the service provider and a role. A role is one
+registered service, with its purpose and its data sets. The consent
+facility checks the role when it receives a pushed request, and at every
+refresh. It refuses a data set outside the role.</p>
 <p>Each source defines its own rule IDs, so a rule cannot be the shared
-unit. The open question is whether the register also needs to name
-services or a use case.</p>
+unit. A service and its data sets are in the shared registration.
+<a href="#traceability-open-questions-q-94">Q-94</a> stays open until the
+management organization and the PSA confirm this scope.</p>
 <h2 aria-level="5" id="decisions-0034-integrator-delegation-considered-options">Considered options<a class="headerlink" href="#decisions-0034-integrator-delegation-considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li><abbr title="Federated Service Connectivity">FSC</abbr> delegation plus a mandate in the admission register (chosen).</li>
@@ -21514,8 +21513,9 @@ services or a use case.</p>
    integrator gets access of its own.</li>
 <li>The integrator in the consent proof. With this option, the citizen
    also consents to the integrator. FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9 does not ask any more to
-   tell the citizen about the integrator. It stays open whether the proof
-   names the integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
+   tell the citizen about the integrator. <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>
+   (proposed) names the integrator in the proof, without a consent to the
+   integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 <li>No integrator role (the earlier TO). Real consumers use software
    parties, so the design must say how they connect
    (<a href="../traceability/findings-closed/#f-20">F-20</a>).</li>
@@ -22817,6 +22817,24 @@ pseudonym, but no encrypted value for each party
 (<a href="#requirements-pseudonymization-req-69">REQ-69</a>). So every refresh
 needs a new transformation.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-proposed-decision">Proposed decision<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-proposed-decision" title="Permanent link">&para;</a></h2>
+<h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-client-and-parties">Client and parties<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-client-and-parties" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An OAuth client is one combination of a consumer, an integrator if there
+  is one, and a role. Each combination has its own <code>client_id</code>.</li>
+<li>A role is one registered service, with its purpose and its data sets.
+  The data sets are the OAuth scopes that the client can request.</li>
+<li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
+  is the consumer, and the delegatee is the integrator. Without a
+  delegation, the calling peer is the consumer.</li>
+<li>The proof names the client (<code>client_id</code>, and <code>azp</code> for the NL GOV
+  profile), the consumer (<code>dienstverlener_oin</code>), and the integrator
+  (<code>act.sub</code>). The claim <code>sub</code> of an access token stands for the citizen
+  (RFC 9068), so it does not hold the consumer.</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> compares the consumer and the integrator with the parties of the
+  <abbr title="Federated Service Connectivity">FSC</abbr> call. If they differ, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
+</ul>
+<p>Thus the <abbr title="Policy Decision Point">PDP</abbr> can tell the service and the purpose from the client
+(<a href="#traceability-open-questions-q-69">Q-69</a>).</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-lifetime-of-the-proof">Lifetime of the proof<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-lifetime-of-the-proof" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The expiry <code>exp</code> is the earlier of two moments: the issue time plus
@@ -22917,9 +22935,8 @@ status from everything that the proof depends on:</p>
 <p>A suspension changes the status of the proof. The consent does not change,
 as <a href="#requirements-admission-req-110">REQ-110</a> asks.</p>
 <p>For a data request, the <abbr title="Policy Decision Point">PDP</abbr> then does not read the admission register. Only
-the consent facility reads it. For this, the facility must know the
-integrator of each proof, and the <abbr title="Policy Decision Point">PDP</abbr> must be able to check it
-(<a href="#traceability-open-questions-q-46">Q-46</a>). A contract request has no
+the consent facility reads it. This works because the proof names the
+integrator. A contract request has no
 proof. How the source decides on a contract without the register is open.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-refresh-token">Refresh token<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
@@ -23029,8 +23046,9 @@ lowers the volume.</p>
   current status at the time of the request. This is a deviation.</li>
 <li>The token endpoint gets the refresh grant. This changes the interface
   for the consumer.</li>
-<li>The refresh token belongs to the <abbr title="Federated Service Connectivity">FSC</abbr> peer, also when an integrator acts
-  for a provider. How that relates to a change of integrator is open
+<li>The refresh token belongs to one client. If a consumer changes its
+  integrator, that is another client, and the citizen must consent again.
+  A way to move running consents is open
   (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 </ul>
 <p>These points are open:</p>
@@ -23055,7 +23073,7 @@ does not allow it, option 4 remains.</p>
 <ul>
 <li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="#traceability-findings-f-68">F-68</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open)</li>
-<li>Open questions: <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
+<li>Open questions: <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section></section><section class='print-page md-section' id='section-1-9-4' heading-number='1.9.4'><h1 aria-level="3">Deferred<a class='headerlink' href='#section-1-9-4' title='Permanent link'></a></h1><section class="print-page" id="decisions-0022-sector-grants" heading-number="1.9.4.1"><h1 aria-level="4" id="decisions-0022-sector-grants-adr-0022-sector-level-grants-with-organizational-attribute-verification">ADR-0022: Sector-level grants with organizational attribute verification<a class="headerlink" href="#decisions-0022-sector-grants-adr-0022-sector-level-grants-with-organizational-attribute-verification" title="Permanent link">&para;</a></h1>
 <ul>
@@ -24697,19 +24715,18 @@ properties of BSNk, see
   (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>):</p>
 <ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator and provider in the admission
+<li>a mandate per integrator, provider, and role in the admission
   register, with a validity
   (<a href="#requirements-consent-req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>One point is open: whether the integrator is in the proof
-(<a href="#traceability-open-questions-q-46">Q-46</a>).
+<p>One point is open: how a consumer moves running consents to another
+integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="#requirements-admission-av-06">AV-06</a>).
   Under the working assumption in <a href="#traceability-open-questions-q-94">Q-94</a>,
-  the mandate covers the service provider. An integrator hired for one
-  service can use consents for other services of that provider.
-  The processing agreement sets any narrower limits.
+  the mandate covers the service provider and a role. An integrator hired
+  for one service cannot request the data sets of another service.
 - <strong>Follow-up</strong>: Mandate scope (<a href="#traceability-open-questions-q-94">Q-94</a>),
   admission governance (<a href="#traceability-open-questions-q-74">Q-74</a>),
   and a change log for admissions
@@ -25110,7 +25127,12 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 </tr>
 <tr>
 <td>Mandate (<code>acts_for</code>)</td>
-<td>The admission register records which consumer an integrator represents. The <abbr title="Policy Decision Point">PDP</abbr> checks the mandate at request time. Its scope is open in <a href="#traceability-open-questions-q-94">Q-94</a>.</td>
+<td>The authority of an integrator to act for a consumer in one role. The admission register records it (<a href="#traceability-open-questions-q-94">Q-94</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>One registered service of a consumer, with its purpose and its data sets. The combination of consumer, integrator, and role is one OAuth client (<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>).</td>
 <td>—</td>
 </tr>
 <tr>
@@ -28741,7 +28763,8 @@ identifier of the citizen as it is in the proof.</p>
 <p>An integrator SHOULD be admitted separately, with its own organization
 identity means. It SHOULD have a processing agreement with the
 service provider, and SHOULD NOT store personal data persistently. It
-SHOULD have a registration for each service provider it represents.</p>
+SHOULD have a registration for each service provider it represents, and
+for each role.</p>
 </blockquote>
 <ul>
 <li><strong>Status</strong>: candidate</li>
@@ -28765,8 +28788,8 @@ SHOULD have a registration for each service provider it represents.</p>
   <a href="#decisions-0034-integrator-delegation">ADR 0034</a></li>
 <li><strong>Notes</strong>: <a href="#traceability-open-questions-q-94">Q-94</a> asks whether
   the registration also names services or a use case. The working
-  assumption is that it names only the service provider. The processing
-  agreement sets any narrower limits.</li>
+  assumption is a role: one registered service, with its purpose and its
+  data sets.</li>
 </ul>
 </details>
 <h3 aria-level="5" id="requirements-admission-av-07">AV-07: Bronhouder publishes a machine-readable description for each data service<a class="headerlink" href="#requirements-admission-av-07" title="Permanent link">&para;</a></h3>
@@ -30154,7 +30177,9 @@ path, only the status of the register MUST be reachable.</p>
 decision MUST check the consent against the represented party. It MUST NOT
 check the consent against the party that makes the connection.</p>
 <p>The connecting party MUST have a registered mandate for that
-service provider. If there is no mandate, the request MUST be denied.
+service provider and for the role. A role is one registered service, with
+its purpose and its data sets. If there is no mandate, the request MUST
+be denied.
 A mandate MUST have a validity. Outside that validity, a request MUST
 be denied as if there is no mandate.</p>
 <p>A contract in which a party connects on behalf of another party MAY come
@@ -30171,7 +30196,7 @@ into force only if that representation is registered.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Consent for service provider X, and integrator with a valid mandate for X</td>
+<td>Consent for service provider X, and integrator with a valid mandate for X and this role</td>
 <td>allowed</td>
 </tr>
 <tr>
@@ -30219,6 +30244,16 @@ into force only if that representation is registered.</p>
 <td>Integrator registered only for another service provider</td>
 <td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
+<tr>
+<td>12</td>
+<td>Integrator with a mandate for X, but not for the role with this data set</td>
+<td>pushed request refused: <code>SCOPE_NOT_REGISTERED</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Proof that names another integrator of X</td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -30249,17 +30284,18 @@ into force only if that representation is registered.</p>
 <li>Tightened: the requirement also applies when the contract comes into
   force.</li>
 <li>Interpretation of PSA S05: the scope of the authority ("reikwijdte")
-  is the represented service provider. The mandate does not narrow it
-  to a use or a rule. A narrower limit is part of the processing
-  agreement.</li>
+  is the role: one registered service, with its purpose and its data
+  sets. FR-37 criterion 3 asks for a registration for each service
+  provider and use case.</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy for
   requests and contracts, and the admission register with the mandates.
   Interface agreement: the <abbr title="Federated Service Connectivity">FSC</abbr> delegation
-  (<code>DelegatedServiceConnectionGrant</code>). Nothing changes for the consent
-  components, because the proof already binds the service provider
-  (<a href="#requirements-consent-req-68">REQ-68</a>).</li>
+  (<code>DelegatedServiceConnectionGrant</code>). The consent facility checks the
+  role at a pushed request and at a refresh, and names the integrator
+  in the proof (<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>,
+  proposed).</li>
 <li><strong>Related</strong>: <a href="#requirements-admission-req-61">REQ-61</a>, <a href="#requirements-consent-req-68">REQ-68</a>,
   <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-av-06">AV-06</a>,
   <a href="../traceability/findings-closed/#f-56">F-56</a>,
@@ -30274,13 +30310,12 @@ into force only if that representation is registered.</p>
   delegator, it is the subject ID of the caller.</li>
 <li>The mandates are in the admission register and reach the <abbr title="Policy Decision Point">PDP</abbr> as
   <code>acts_for</code>.</li>
-<li><a href="#traceability-open-questions-q-94">Q-94</a> leaves the scope
-  of the mandate open. The working assumption is that the mandate
-  names only the service provider. The processing agreement sets
-  any narrower limits on the assignment.</li>
+<li><a href="#traceability-open-questions-q-94">Q-94</a> asks for the scope
+  of the mandate. The working assumption is the service provider and
+  a role.</li>
 <li><a href="#traceability-open-questions-q-46">Q-46</a> asks whether the
-  integrator also belongs in the proof, or whether the mandate in the
-  register is sufficient.</li>
+  integrator belongs in the proof. The working assumption is that it
+  does.</li>
 <li>The design does not enforce the processor side of FR-18 (processor
   agreement, no lasting storage) technically. That side is in
   <a href="#requirements-admission-av-06">AV-06</a>.</li>
@@ -37772,12 +37807,15 @@ working assumption.</p>
 </ul>
 <p>An integrator acts on behalf of a consumer, with a mandate in the
 admission register. The question is whether the consent proof must also
-name the integrator, or whether that mandate is enough. With the
-integrator in the proof, only that integrator can use it, but a change
-of integrator makes running consents unusable. With only the mandate,
-every registered integrator of that consumer can use the proof. In the
-working assumption, the proof binds the consumer, and the <abbr title="Policy Decision Point">PDP</abbr> denies an
-integrator without a mandate.</p>
+name the integrator, or whether that mandate is enough. With only the
+mandate, every registered integrator of that consumer can use the proof.
+With the integrator in the proof, only that integrator can use it. A
+change of integrator then makes running consents unusable.</p>
+<p>The working assumption is that the proof names the integrator
+(<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>). The consent
+facility takes the consumer and the integrator from the <abbr title="Federated Service Connectivity">FSC</abbr> grant, as
+delegator and delegatee. How a consumer moves running consents to another
+integrator is open.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/48">issue #48</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-47">Q-47: Which volumes must the chain handle, at start and later?<a class="headerlink" href="#traceability-open-questions-q-47" title="Permanent link">&para;</a></h3>
 <ul>
@@ -38253,8 +38291,11 @@ register (<a href="#requirements-consent-req-106">REQ-106</a>,
 of that authority. A policy rule ID belongs to one source, so different
 sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
-for a use case. The working assumption is a mandate for the service provider
-only, with any narrower assignment in the processing agreement.</p>
+for a use case.</p>
+<p>The working assumption is a mandate for the service provider and a role. A
+role is one registered service, with its purpose and its data sets. The
+combination of service provider, integrator, and role is one OAuth client
+(<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>).</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/178">issue #178</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-95">Q-95: What happens to a running consent when its data set is no longer registered for the service?<a class="headerlink" href="#traceability-open-questions-q-95" title="Permanent link">&para;</a></h3>
 <ul>
@@ -38333,8 +38374,8 @@ OAuth profile asks for a signed <code>client_assertion</code> at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
 follows FAPI 2.0: mutual TLS without a <code>client_assertion</code>, and a refresh
-token that is valid until <code>valid_until</code>. The consumer registers
-dynamically, with a statement that the admission register signs.</p>
+token that is valid until <code>valid_until</code>. Each
+combination of consumer, integrator, and role registers as one client.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/200">issue #200</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-103">Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change?<a class="headerlink" href="#traceability-open-questions-q-103" title="Permanent link">&para;</a></h3>
 <ul>

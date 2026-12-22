@@ -4563,7 +4563,7 @@
 <ul>
 <li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
-<li>Amended: 2026-11-23. The mandate covers the service provider, not a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
+<li>Amended: 2026-11-23. The mandate covers the service provider and a role. It does not name a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
 <li>Deliberation: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-20">F-20</a>, <a href="../../traceability/findings-closed/#f-73">F-73</a>, <a href="../../traceability/answered-questions/#q-12">Q-12</a>, and <a href="../../traceability/open-questions/#q-94">Q-94</a></li>
 </ul>
@@ -4606,15 +4606,14 @@ registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
   consent gives the integrator no mandate.</li>
 </ul>
 <h2 id="scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#scope-of-the-mandate" title="Permanent link">&para;</a></h2>
-<p><a href="../../traceability/open-questions/#q-94">Q-94</a> remains open. The working
-assumption is that the mandate names only the service provider. The
-processing agreement sets any narrower limits on the assignment. Under
-this assumption, the mandate check cannot distinguish between two
-services of the same provider. The source still checks the consent and
-its own policy for each request.</p>
+<p>The mandate names the service provider and a role. A role is one
+registered service, with its purpose and its data sets. The consent
+facility checks the role when it receives a pushed request, and at every
+refresh. It refuses a data set outside the role.</p>
 <p>Each source defines its own rule IDs, so a rule cannot be the shared
-unit. The open question is whether the register also needs to name
-services or a use case.</p>
+unit. A service and its data sets are in the shared registration.
+<a href="../../traceability/open-questions/#q-94">Q-94</a> stays open until the
+management organization and the PSA confirm this scope.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li><abbr title="Federated Service Connectivity">FSC</abbr> delegation plus a mandate in the admission register (chosen).</li>
@@ -4623,8 +4622,9 @@ services or a use case.</p>
    integrator gets access of its own.</li>
 <li>The integrator in the consent proof. With this option, the citizen
    also consents to the integrator. FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9 does not ask any more to
-   tell the citizen about the integrator. It stays open whether the proof
-   names the integrator (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
+   tell the citizen about the integrator. <a href="../0047-consent-proof-lifetime/">ADR-0047</a>
+   (proposed) names the integrator in the proof, without a consent to the
+   integrator (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
 <li>No integrator role (the earlier TO). Real consumers use software
    parties, so the design must say how they connect
    (<a href="../../traceability/findings-closed/#f-20">F-20</a>).</li>
