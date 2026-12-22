@@ -115,7 +115,7 @@ citizen is ([F-76](../traceability/findings.md#f-76)).
 An integrator calls the source for a consumer under FSC delegation
 ([ADR-0034](../decisions/0034-integrator-delegation.md)). The consent binds
 the represented party, which is the consumer. The integrator needs its own
-mandate for each consumer and role in the admission register
+mandate for each consumer and service in the admission register
 ([REQ-106](../requirements/consent.md#req-106)). If this mandate is
 absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`. The scope of the
 mandate is in [Q-94](../traceability/open-questions.md#q-94).

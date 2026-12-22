@@ -985,9 +985,10 @@ sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
 for a use case.
 
-The working assumption is a mandate for the service provider and a role. A
-role is one registered service, with its purpose and its data sets, at one
-or more sources. The combination of service provider, integrator, and role is one OAuth client
+The working assumption is a mandate for one or more services of the
+service provider. A service is a use case, with its purpose and its data
+sets, at one or more sources. The combination of service provider and
+integrator is one OAuth client, with the services in its registration
 ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).
@@ -1081,7 +1082,8 @@ recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
 follows FAPI 2.0: mutual TLS without a `client_assertion`, and a refresh
 token that is valid until `valid_until`. Each
-combination of consumer, integrator, and role registers as one client.
+combination of consumer and integrator registers as one client, with its
+services.
 
 Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).
 

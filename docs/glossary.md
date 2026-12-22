@@ -77,8 +77,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | Placeholder | The value that a dienstverlener puts in the query in place of the citizen: `consent:identity` or `consent:pseudonym`. The source gateway replaces it after the allow decision ([REQ-79](requirements/pseudonymization.md#req-79)). | — |
 | Regime | The basis on which the PDP judges a request. The evidence in the request selects it ([ADR-0031](decisions/0031-regime-from-evidence.md)). With a consent token, the consent regime applies. Without one, the PID regime applies. | — |
 | Designated issuer | An FSC peer on the actor list of the EUDI rules. Only a designated issuer can ask for source data under the PID regime. | — |
-| Mandate (`acts_for`) | The authority of an integrator to act for a consumer in one role. The admission register records it ([Q-94](traceability/open-questions.md#q-94)). | — |
-| Role | One registered service of a consumer, with its purpose and its data sets, at one or more sources. The combination of consumer, integrator, and role is one OAuth client ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). | — |
+| Mandate (`acts_for`) | The authority of an integrator to act for a consumer in one or more services. The admission register records it ([Q-94](traceability/open-questions.md#q-94)). | — |
 | BSN authorization list | The BSNk list (Autorisatielijst BSN) of the parties that are allowed to receive the BSN. A source on the list gets a VI in the consent proof. Other sources get only a VP. | — |
 | PI | Polymorphic identity. A BSNk value made for the requester (the toestemmingsportaal) from the BSN. The toestemmingsregister stores it under the `subject_ref`. Recipients get a VI made from it. | — |
 | PP | Polymorphic pseudonym. Like the PI, but for pseudonyms. Recipients get a VP made from it. | — |

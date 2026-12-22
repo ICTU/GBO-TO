@@ -384,7 +384,7 @@ on one of these groups:
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
 > SHOULD have a registration for each service provider it represents, and
-> for each role.
+> for each service.
 
 - **Status**: candidate
 
@@ -404,7 +404,7 @@ on one of these groups:
       [ADR 0034](../decisions/0034-integrator-delegation.md)
     - **Notes**: [Q-94](../traceability/open-questions.md#q-94) asks whether
       the registration also names services or a use case. The working
-      assumption is a role: one registered service, with its purpose and its
+      assumption is a service: a use case, with its purpose and its
       data sets.
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}

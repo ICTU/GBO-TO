@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-11-02
-- Amended: 2026-11-23. The mandate covers the service provider and a role. It does not name a rule of a source ([REQ-106](../requirements/consent.md#req-106)).
+- Amended: 2026-11-23. The mandate covers the service provider and its services. It does not name a rule of a source ([REQ-106](../requirements/consent.md#req-106)).
 - Satisfies: [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Deliberation: [REQ-106](../requirements/consent.md#req-106), [F-20](../traceability/findings-closed.md#f-20), [F-73](../traceability/findings-closed.md#f-73), [Q-12](../traceability/answered-questions.md#q-12), and [Q-94](../traceability/open-questions.md#q-94)
 
@@ -48,11 +48,11 @@ The decision has four parts:
 
 ## Scope of the mandate
 
-The mandate names the service provider and a role. A role is one
-registered service, with its purpose and its data sets. The data sets can
+The mandate names the service provider and one or more of its services. A
+service is a use case, with its purpose and its data sets. The data sets can
 come from more than one source. The consent
-facility checks the role when it receives a pushed request, and at every
-refresh. It refuses a data set outside the role.
+facility checks the service when it receives a pushed request, and at every
+refresh. It refuses a data set outside the service.
 
 Each source defines its own rule IDs, so a rule cannot be the shared
 unit. A service and its data sets are in the shared registration.

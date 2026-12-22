@@ -34,28 +34,32 @@ needs a new transformation.
 
 ### Client and parties
 
-- An OAuth client is one combination of a consumer, an integrator if there
-  is one, and a role. Each combination has its own `client_id`.
-- A role is one registered service, with its purpose and its data sets.
-  The data sets are the OAuth scopes that the client can request.
+- An OAuth client is one combination of a consumer and an integrator, if
+  there is one. The `client_id` stays the same if services change.
+- The registration links the client to one or more services. A service is a
+  use case with its purpose, for example the purchase of a house. Each
+  service resolves into data sets, and these are the OAuth scopes.
 - A scope names a data set at a source, in the form
   `<source>:<data set>:<part>` ([glossary](../glossary.md)). Examples are
-  `bd:ib:2025` and `duo:studieschuld`, which has no part. One
-  role can hold scopes of more than one source, as FR-38 asks. The citizen
-  gives one consent for them.
-- The role holds the pattern `bd:ib:<year>` and the allowed years, so a new
-  year does not need a new role.
+  `bd:ib:2025` and `duo:studieschuld`, which has no part. One service can
+  hold scopes of more than one source, as FR-38 asks. The citizen gives one
+  consent for them.
+- The service holds the pattern `bd:ib:<year>` and the allowed years, so a
+  new year does not need a new registration.
+- A request names one service. The consent facility refuses a service or a
+  data set that is not registered for the client. How the request names the
+  service is open.
 - The consent facility takes the parties from the FSC grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
   delegation, the calling peer is the consumer.
 - The proof names the client (`client_id`, and `azp` for the NL GOV
-  profile), the consumer (`dienstverlener_oin`), and the integrator
-  (`act.sub`). The claim `sub` of an access token stands for the citizen
+  profile), the consumer (`dienstverlener_oin`), the integrator
+  (`act.sub`), and the service. The claim `sub` of an access token stands for the citizen
   (RFC 9068), so it does not hold the consumer.
 - The PDP compares the consumer and the integrator with the parties of the
   FSC call. If they differ, the PDP denies.
 
-Thus the PDP can tell the service and the purpose from the client
+Thus the PDP can tell the purpose from the proof
 ([Q-69](../traceability/open-questions.md#q-69)).
 
 ### One proof for each source
@@ -125,6 +129,7 @@ status from everything that the proof depends on:
 | The citizen revokes the consent | invalid | refused |
 | The consumer or the integrator is suspended | suspended | refused until the suspension ends |
 | The mandate of the integrator ends | invalid | refused |
+| A service ends for the client | invalid, only for that service | refused |
 | BSNk revokes a key version of a source | invalid, only for that source | gives a new proof with new values |
 
 A suspension changes the status of the proof. The consent does not change,
@@ -154,9 +159,8 @@ stay the same:
 | `SOURCE_NOT_ALLOWED` | The client has no scope at this source |
 | `DELEGATION_NOT_REGISTERED` | No client combines this consumer and this integrator |
 
-A contract belongs to the parties and one service of a source. A client
-belongs to the parties and a role. So one contract can serve more than one
-client.
+A contract belongs to the parties and one FSC service of a source. So a
+client needs one contract for each source that its services use.
 
 The client list covers DvTP only. The issuance facility and the ASIP have
 an agreement with the source outside FSC, and the FSC contract follows
@@ -175,14 +179,14 @@ A proof and a refresh token belong to the client, so the new integrator
 needs its own. The citizen does not consent again. A migration has these
 steps:
 
-1. The consumer registers the new integrator for the same role, with the
+1. The consumer registers the new integrator for the same services, with the
    end date of the old one. This creates a new client.
 2. The consumer, the new integrator, and each source sign new FSC
    contracts. The consent facility does the same.
 3. The consumer gives the new integrator the `consent_id` of each running
    consent.
 4. The new integrator requests a refresh token and a proof for each
-   consent. The consent facility checks the consumer, the role, and the
+   consent. The consent facility checks the consumer, the service, and the
    status of the consent. It then has BSNk transform the values.
 5. Until the end date, both clients work. After it, the proofs of the old
    client are invalid, and the facility refuses its refresh tokens.
