@@ -23176,16 +23176,18 @@ differs because of the load. A revocation works through the status list,
 so it does not wait for <code>exp</code>.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-status-list">Status list<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-status-list" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The register publishes a signed status list for each source (Token Status
-  List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in
-  the list.</li>
+<li>The register publishes one signed status list for all sources (Token
+  Status List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its
+  place in the list.</li>
 <li>The list names nobody. It holds one status for each position, and no
   citizen, consumer, or consent. The register chooses the positions at
   random. Apart from the register, only a party that has seen the proof
   knows its position.</li>
-<li>The list of a source holds only the proofs for that source, and only the
-  <abbr title="Policy Decision Point">PDP</abbr> of that source can fetch it
-  (<a href="#requirements-consent-req-76">REQ-76</a>).</li>
+<li>Only the <abbr title="Policy Decision Point">PDP</abbr> of a source can fetch the list.
+  <a href="#requirements-consent-req-76">REQ-76</a> limits a status to a source
+  that offers the service of the consent. With one list, every <abbr title="Policy Decision Point">PDP</abbr> gets the
+  status of all positions. Whether REQ-76 must change for this is not
+  decided yet.</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
   request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
 <li>A change takes effect within the propagation time of
@@ -23410,6 +23412,9 @@ consumer then keeps its proof until <code>exp</code> and tries again.</p>
 <li>One proof for all sources of the consent. Each source then sees the
    scopes of the others, and a revoked key at one source stops the proof
    at every source.</li>
+<li>A status list for each source. This fits
+   <a href="#requirements-consent-req-76">REQ-76</a> as it is, but the register
+   must publish and sign many lists.</li>
 </ol>
 <p>Options 2 and 3 need the previous proof from the consumer, because the
 register keeps no encrypted values. This design does not choose them. If
