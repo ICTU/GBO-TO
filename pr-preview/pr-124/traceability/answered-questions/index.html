@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4464,6 +4492,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#q-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4863,6 +4913,20 @@
 <li><strong>Question</strong>: Must a private consumer, which <abbr title="Logboek Dataverwerkingen">LDV</abbr> does not bind, record its processing so that a reader can follow a chain from its start?</li>
 <li><strong>Answer</strong>: The minimum is normative: the consumer sends W3C Trace Context and records the transaction ID. In <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>, every data request gets a request identifier that is usable across the whole chain. Full <abbr title="Logboek Dataverwerkingen">LDV</abbr> at the private consumer is a candidate connection condition. FR-31 (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9) puts the chain audit at the service. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> records of the status queries at the register form that chain-wide index. This is true only while the <abbr title="Policy Decision Point">PDP</abbr> calls for the status per request (<a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../findings/#f-68">F-68</a>).</li>
 <li><strong>Landed in</strong>: <a href="../../requirements/admission/#av-01">AV-01</a> (minimum), <a href="../../requirements/admission/#av-02">AV-02</a> (full <abbr title="Logboek Dataverwerkingen">LDV</abbr>, candidate), <a href="../findings/#f-68">F-68</a>.</li>
+</ul>
+<h3 id="q-44">Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?<a class="headerlink" href="#q-44" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: answered</li>
+<li><strong>Question</strong>: After every outcome, the citizen returns to a registered address of the consumer. Which outcomes must the consumer tell apart, and does the proof travel through the browser or as a code that the consumer exchanges?</li>
+<li><strong>Answer</strong>: The consumer tells apart a given consent, a refusal and an error. The return carries <code>code</code> and <code>state</code>, <code>error=access_denied</code> and <code>state</code>, or <code>error=server_error</code> and <code>state</code>, always with <code>iss</code> (RFC 9207). An abort remains no outcome. The return carries a one-time code, and the consumer exchanges it over <abbr title="Federated Service Connectivity">FSC</abbr>, with the PKCE verifier of its request, for the consent proof. The proof never passes through the browser. The data sets the citizen consented to come with the proof (<a href="https://github.com/ICTU/GBO-TO/issues/46">issue #46</a>).</li>
+<li><strong>Landed in</strong>: <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../../requirements/consent/#req-119">REQ-119</a>, <a href="../../requirements/consent/#req-127">REQ-127</a>.</li>
+</ul>
+<h3 id="q-60">Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?<a class="headerlink" href="#q-60" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: answered</li>
+<li><strong>Question</strong>: Besides the checks against the registration, must the origin of the initiation request be provable? The options were a signed request in the URL, or a request that the consumer sends in advance over <abbr title="Federated Service Connectivity">FSC</abbr>.</li>
+<li><strong>Answer</strong>: Yes, through a request that the consumer sends in advance. The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr> to the consent facility, as a pushed authorization request (RFC 9126). The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves which consumer sent it, so the consumer does not sign the request separately. Only a short-lived reference goes through the browser and the login. The checks of REQ-111 run on the pushed request, before the citizen sees a consent screen (<a href="https://github.com/ICTU/GBO-TO/issues/62">issue #62</a>).</li>
+<li><strong>Landed in</strong>: <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>, <a href="../../requirements/consent/#req-126">REQ-126</a>.</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

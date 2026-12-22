@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4722,7 +4750,9 @@ mechanism.</p>
     value schemas with <code>pointer</code>, <code>join</code>, <code>const</code>, and <code>each</code>.
     <code>gbo-simple-v1</code> applies to the <code>eudi</code> capability only
     (<a href="../../decisions/0039-asi-source-described-attributes/">ADR 0039</a>).</li>
-<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the source does not publish its offer.
+<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the source does not publish its offer yet.
+    <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a> proposes a
+    <code>dvtp</code> part for it.
     For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the requirement covers the
     supply side. The legal ceiling per service, and whether a data set is
     mandatory or optional, come from the catalogue (FR-32,
@@ -5013,7 +5043,7 @@ NOT be disabled.</p>
     <a href="../authorization/#req-74">REQ-74</a>,
     <a href="../consent/#req-111">REQ-111</a>,
     <a href="../../traceability/open-questions/#q-53">Q-53</a>,
-    <a href="../../traceability/open-questions/#q-60">Q-60</a>,
+    <a href="../../traceability/answered-questions/#q-60">Q-60</a>,
     <a href="../../decisions/0003-fsc-connectivity/">ADR 0003</a>.</p>
 </li>
 <li><strong>Notes</strong>:<ul>
@@ -5027,9 +5057,9 @@ NOT be disabled.</p>
 <li>The time within which a revocation must take effect is
     <a href="../../traceability/open-questions/#q-53">Q-53</a>.</li>
 <li>The consent process blocks through the status in the register
-    (<a href="../consent/#req-111">REQ-111</a>), as long as the initiation
-    is not bound to the certificate
-    (<a href="../../traceability/open-questions/#q-60">Q-60</a>).</li>
+    (<a href="../consent/#req-111">REQ-111</a>). The pushed request comes over
+    <abbr title="Federated Service Connectivity">FSC</abbr>, so the certificate check of <abbr title="Federated Service Connectivity">FSC</abbr> applies to it too
+    (<a href="../../traceability/answered-questions/#q-60">Q-60</a>).</li>
 </ul>
 </li>
 </ul>

@@ -3111,6 +3111,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5248,7 +5276,10 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   It does not stop replay by the same consumer within the validity
   period.</li>
 <li><strong>Impact</strong>: A stolen proof gives data access for its remaining life.</li>
-<li><strong>Follow-up</strong>: Make the validity period shorter. Bind the proof to the
+<li><strong>Follow-up</strong>: Let the proof end before the consent
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, proposed).
+  Then the refresh token is the long-lived secret
+  (<a href="../requirements/admission/#av-18">AV-18</a>). Bind the proof to the
   <abbr title="Federated Service Connectivity">FSC</abbr> identity with proof of possession
   (<a href="../decisions/0032-consent-proof/">ADR-0032</a>).</li>
 <li><strong>Related</strong>: <a href="../requirements/consent/#req-68">REQ-68</a>,
@@ -5523,7 +5554,9 @@ REQ-109 requires a refusal with <code>CONSENT_NOT_REVOCABLE</code>
   The citizen cannot change it.</li>
 <li><strong>Impact</strong>: A proof can live longer than the purpose needs. This makes
   <a href="#r4">R4</a> and <a href="#r24">R24</a> worse.</li>
-<li><strong>Follow-up</strong>: Decide who sets the validity period
+<li><strong>Follow-up</strong>: Register a maximum period for each service
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, proposed). Decide
+  who sets the validity period
   (<a href="../traceability/open-questions/#q-13">Q-13</a>,
   <a href="../traceability/open-questions/#q-76">Q-76</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-11">F-11</a>,
@@ -5578,7 +5611,9 @@ properties of BSNk, see
   closed).</li>
 <li><strong>Follow-up</strong>: Set the availability, latency, and propagation targets
   (<a href="../requirements/consent/#req-75">REQ-75</a>,
-  <a href="../traceability/open-questions/#q-47">Q-47</a>). Replicate the register.</li>
+  <a href="../traceability/open-questions/#q-47">Q-47</a>). Replicate the register.
+  A status list takes the register out of the query path
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, proposed).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
@@ -5659,20 +5694,18 @@ properties of BSNk, see
   (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):</p>
 <ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator and provider in the admission
+<li>a mandate per integrator, provider, and service in the admission
   register, with a validity
   (<a href="../requirements/consent/#req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>Two points are open: whether the integrator is in the proof
-(<a href="../traceability/open-questions/#q-46">Q-46</a>), and the upstream
-<code>act.sub</code>, which deviates from RFC 8693.
+<p>One point is open: the playbook for a move of running consents to
+another integrator (<a href="../traceability/open-questions/#q-46">Q-46</a>).
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="../requirements/admission/#av-06">AV-06</a>).
   Under the working assumption in <a href="../traceability/open-questions/#q-94">Q-94</a>,
-  the mandate covers the service provider. An integrator hired for one
-  service can use consents for other services of that provider.
-  The processing agreement sets any narrower limits.
+  the mandate covers the service provider and its services. An integrator hired
+  for one service cannot request the data sets of another service.
 - <strong>Follow-up</strong>: Mandate scope (<a href="../traceability/open-questions/#q-94">Q-94</a>),
   admission governance (<a href="../traceability/open-questions/#q-74">Q-74</a>),
   and a change log for admissions

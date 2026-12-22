@@ -3285,6 +3285,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4727,7 +4755,7 @@ the interfaces of the outline routes.</p>
 <tr>
 <td>Consent initiation</td>
 <td>Consumer → consent portal (toestemmingsportaal), and back</td>
-<td>HTTPS redirect with consumer, scopes, purpose, and return URL. The return carries the consent proof in the URL fragment, or <code>status=denied</code> (<a href="../requirements/consent/#req-37">REQ-37</a>, <a href="../requirements/consent/#req-119">REQ-119</a>).</td>
+<td>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr>, then an HTTPS redirect with only <code>client_id</code> and <code>request_uri</code>. The return carries a one-time code, or <code>error=access_denied</code> or <code>error=server_error</code>. The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../requirements/consent/#req-37">REQ-37</a>, <a href="../requirements/consent/#req-119">REQ-119</a>).</td>
 </tr>
 <tr>
 <td>Citizen login</td>

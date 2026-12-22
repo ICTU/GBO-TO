@@ -3111,6 +3111,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4706,6 +4734,12 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <td>gegevensset</td>
 </tr>
 <tr>
+<td>Scope</td>
+<td>—</td>
+<td>The code of a data set at a source. The source publishes it (proposed in <a href="../decisions/0016-source-owned-metadata/">ADR-0016</a>), and it is the maximum that a consumer can ask under consent. It has the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Service catalog</td>
 <td>dienstencatalogus</td>
 <td>The legally anchored register of the maximum scope that a consumer can ask for per use case. See <a href="../decisions/0008-dienstencatalogus-ceiling/">ADR-0008</a>.</td>
@@ -4780,7 +4814,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 </tr>
 <tr>
 <td>Mandate (<code>acts_for</code>)</td>
-<td>The admission register records which consumer an integrator represents. The <abbr title="Policy Decision Point">PDP</abbr> checks the mandate at request time. Its scope is open in <a href="../traceability/open-questions/#q-94">Q-94</a>.</td>
+<td>The authority of an integrator to act for a consumer in one or more services. The admission register records it (<a href="../traceability/open-questions/#q-94">Q-94</a>).</td>
 <td>—</td>
 </tr>
 <tr>

@@ -3343,6 +3343,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4898,7 +4926,7 @@ binding, and the two layers of reason codes. The decisions are in
 <tbody>
 <tr>
 <td>Consent portal (toestemmingsportaal) frontend</td>
-<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It shows only the requested data sets and refuses a data set that it cannot describe. It checks the return origin against an allowlist. It returns the consent proof in the URL fragment, or <code>status=denied</code>.</td>
+<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (<code>client_id</code>, <code>request_uri</code>), shows what the backend resolves, and follows the return that the backend decides (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>).</td>
 </tr>
 <tr>
 <td>Consent portal backend</td>
@@ -4910,7 +4938,7 @@ binding, and the two layers of reason codes. The decisions are in
 </tr>
 <tr>
 <td>Consent proof</td>
-<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code> (equal to <code>exp</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</td>
+<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code>, <code>exp</code> (at most <code>valid_until</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</td>
 </tr>
 </tbody>
 </table>
