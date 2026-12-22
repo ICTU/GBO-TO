@@ -2959,6 +2959,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3230,34 +3286,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4609,7 +4637,7 @@ full list is in the ADR.</p>
 <td><a href="0005-bsnk-pp/">0005</a></td>
 <td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonyms for private-sector access</td>
 <td><a href="../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../requirements/pseudonymization/#req-82">REQ-82</a></td>
-<td>BSNk is called only at consent time. The mock follows the BSNk interface and does not encrypt</td>
+<td>BSNk is called at consent time and at each refresh of a proof (0047). The mock follows the BSNk interface and does not encrypt</td>
 </tr>
 <tr>
 <td><a href="0009-closed-world-rules/">0009</a></td>
@@ -4681,7 +4709,7 @@ full list is in the ADR.</p>
 <td><a href="0032-consent-proof/">0032</a></td>
 <td>The consent proof: signed, a value per source, a placeholder in the query, status online over <abbr title="Federated Service Connectivity">FSC</abbr>, verified in policy</td>
 <td><a href="../requirements/consent/#req-68">REQ-68</a>, <a href="../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../requirements/pseudonymization/#req-80">REQ-80</a></td>
-<td>Supersedes 0007</td>
+<td>Supersedes 0007. Amended by 0047 (expiry) and 0051 (claims, audience). The status comes from a status list (0051)</td>
 </tr>
 <tr>
 <td><a href="0033-gateway-decrypts-after-allow/">0033</a></td>
@@ -4730,6 +4758,18 @@ full list is in the ADR.</p>
 <td>A consent flow starts with a pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and ends with a code that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr></td>
 <td><a href="../requirements/consent/#req-126">REQ-126</a>, <a href="../requirements/consent/#req-127">REQ-127</a>, <a href="../requirements/admission/#av-16">AV-16</a></td>
 <td>Answers <a href="../traceability/answered-questions/#q-44">Q-44</a> and <a href="../traceability/answered-questions/#q-60">Q-60</a></td>
+</tr>
+<tr>
+<td><a href="0047-consent-proof-lifetime/">0047</a></td>
+<td>Consent proof with a set lifetime and a refresh token per consent</td>
+<td><a href="../requirements/consent/#req-19">REQ-19</a>, <a href="../requirements/pseudonymization/#req-69">REQ-69</a></td>
+<td>Amends 0032 and 0005. Assumption: BSNk allows it (<a href="../traceability/open-questions/#q-91">Q-91</a>)</td>
+</tr>
+<tr>
+<td><a href="0051-client-proof-per-source-status-list/">0051</a></td>
+<td>One OAuth client per consumer and integrator, a proof per source, and one status list</td>
+<td><a href="../requirements/consent/#req-14">REQ-14</a>, <a href="../requirements/consent/#req-68">REQ-68</a>, <a href="../requirements/consent/#req-106">REQ-106</a></td>
+<td>Amends 0032, 0034 and 0015</td>
 </tr>
 </tbody>
 </table>
@@ -4799,12 +4839,6 @@ These decisions are proposed:</p>
 <td>Keep identifiers out of the <abbr title="Policy Decision Point">PDP</abbr> input instead of masking decision logs</td>
 <td><a href="../requirements/logging-audit/#req-60">REQ-60</a></td>
 <td>The choice between masking and "transform first"</td>
-</tr>
-<tr>
-<td><a href="0047-consent-proof-lifetime/">0047</a></td>
-<td>Consent proof with a set lifetime, a refresh token per consent, and a status list</td>
-<td><a href="../requirements/consent/#req-19">REQ-19</a>, <a href="../requirements/pseudonymization/#req-69">REQ-69</a></td>
-<td><a href="../traceability/open-questions/#q-91">Q-91</a></td>
 </tr>
 </tbody>
 </table>
@@ -4906,7 +4940,7 @@ These decisions are proposed:</p>
 <ul>
 <li>Requirements: see the column "Serves" and the footer of each ADR.</li>
 <li>Findings: see the footer of each ADR.</li>
-<li>Open questions: <a href="../traceability/open-questions/#q-32">Q-32</a>, <a href="../traceability/open-questions/#q-33">Q-33</a>, <a href="../traceability/open-questions/#q-49">Q-49</a>, <a href="../traceability/open-questions/#q-74">Q-74</a>, <a href="../traceability/open-questions/#q-91">Q-91</a> (block proposed ADRs)</li>
+<li>Open questions: <a href="../traceability/open-questions/#q-32">Q-32</a>, <a href="../traceability/open-questions/#q-33">Q-33</a>, <a href="../traceability/open-questions/#q-49">Q-49</a>, <a href="../traceability/open-questions/#q-74">Q-74</a> (block proposed ADRs), <a href="../traceability/open-questions/#q-91">Q-91</a> (assumption of ADR-0047)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

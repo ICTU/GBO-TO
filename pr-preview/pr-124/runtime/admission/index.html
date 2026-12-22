@@ -1755,10 +1755,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#register-missing-against-register-empty" class="md-nav__link">
+  <a href="#list-missing-against-list-empty" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Register missing against register empty
+        List missing against list empty
       
     </span>
   </a>
@@ -3037,6 +3037,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3308,34 +3364,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4652,8 +4680,9 @@ explicit management action and does not follow from the contract either
 <p>For the concepts, see
 <a href="../../concepts/authorization/#admission-and-contract-acceptance">Authorization: admission and contract acceptance</a>
 and <a href="../../concepts/source-onboarding/">Source onboarding</a>. The
-decisions are <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>
-and <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>.</p>
+decisions are <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>,
+<a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>, and
+<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</p>
 <h2 id="contract-admission">Scenario 1: contract admission<a class="headerlink" href="#contract-admission" title="Permanent link">&para;</a></h2>
 <p>A consumer, an integrator, or a <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> component (the issuance facility, the
 <abbr title="Authentic Source Interface Provider">ASIP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> itself) wants to connect to an <abbr title="Federated Service Connectivity">FSC</abbr> service of a bronhouder. The party creates a contract proposal in its own <abbr title="Federated Service Connectivity">FSC</abbr> Manager. The
@@ -4661,6 +4690,40 @@ and <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a>.</p>
 to the <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Decision Point">PDP</abbr> as an <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> evaluation and signs only on allow.
 The <abbr title="Federated Service Connectivity">FSC</abbr> Manager of every provider uses the same policy, and this includes
 the consent register (toestemmingsregister).</p>
+<p>The policy checks the parties against a list. The kind of contract decides
+which list applies
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Contract</th>
+<th>The policy uses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: a consumer, directly or through an integrator</td>
+<td>The client list that the consent facility signs for this source</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>: the issuance facility or the <abbr title="Authentic Source Interface Provider">ASIP</abbr></td>
+<td>The actor lists of the <abbr title="Person Identification Data">PID</abbr> rules (<code>designated_issuers</code> and <code>asip</code>)</td>
+</tr>
+<tr>
+<td>Consent facility</td>
+<td>A consumer, an integrator, or the <abbr title="Policy Decision Point">PDP</abbr> of a source</td>
+<td>The admission register (toelatingsregister)</td>
+</tr>
+</tbody>
+</table>
+<p>Only the consent facility reads the admission register. No party can be on
+an actor list and on the client list
+(<a href="../../requirements/authorization/#req-74">REQ-74</a>). The source holds both
+lists, so its policy can check this. The following sequence shows a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+contract at a source:</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Administrator
@@ -4668,6 +4731,9 @@ the consent register (toestemmingsregister).</p>
     end
     box rgb(237,233,254) Admission register
       participant REG as Admission register
+    end
+    box rgb(254,220,216) DvTP
+      participant CF as Consent facility
     end
     box rgb(220,252,231) GBO Basis
       participant PDP as OpenFTV PDP&lt;br/&gt;(autosign.rego)
@@ -4678,15 +4744,16 @@ the consent register (toestemmingsregister).</p>
       participant ADL as ADL
     end
 
-    ADM-&gt;&gt;REG: Admit party: Peer ID, name, active, admitted sources
-    loop Every 5 s (PIP pull)
-        PDP-&gt;&gt;REG: GET /internal/openftv/participants
-        REG--&gt;&gt;PDP: Participants with acts_for
+    ADM-&gt;&gt;REG: Admit party: Peer ID, name, active, services, mandates
+    Note over REG,CF: The consent facility reads the register&lt;br/&gt;and signs a client list for each source.
+    loop At a set interval
+        PDP-&gt;&gt;CF: Get the client list of this source over FSC
+        CF--&gt;&gt;PDP: Signed client list
     end
     CM-&gt;&gt;CM: POST /v1/contracts (grant), signed by the consumer
     CM-&gt;&gt;PM: Contract proposal (FSC, mTLS)
     PM-&gt;&gt;PDP: AuthZEN evaluation&lt;br/&gt;context.doelbinding = auto_sign_contract
-    PDP-&gt;&gt;PDP: Eight ordered checks on the register data
+    PDP-&gt;&gt;PDP: Eight ordered checks on the client list
     PDP-&gt;&gt;ADL: Decision record
     alt Allow
         PDP--&gt;&gt;PM: decision true, rule FSC_AUTOSIGN_ADMITTED_PARTY
@@ -4713,15 +4780,15 @@ the consent register (toestemmingsregister).</p>
 <td>1</td>
 <td>Administrator → register</td>
 <td>Register management interface</td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (20 characters), display name, <code>active</code>, Peer IDs of the admitted bronhouders</td>
-<td>The register also holds the mandates of integrators (<code>acts_for</code>) (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). Who can change the register, and how it records changes, is open (<a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-74">Q-74</a>)</td>
+<td><abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (20 characters), display name, <code>active</code>, the registered services with their scopes</td>
+<td>The register also holds the mandates of integrators (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). Who can change the register, and how it records changes, is open (<a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-74">Q-74</a>)</td>
 </tr>
 <tr>
 <td>2 to 3</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> → register</td>
-<td><code>GET /internal/openftv/participants</code>, every 5 s</td>
-<td><code>data.entities.dvtp_participant</code>, keyed by Peer ID: <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>, <code>acts_for</code></td>
-<td>The pull uses a network that only the register and the <abbr title="Policy Decision Point">PDP</abbr> share. Every entry carries <code>acts_for</code>. If the party acts for nobody, <code>acts_for</code> is empty. As a result, a withdrawn mandate replaces the old entity</td>
+<td><abbr title="Policy Decision Point">PDP</abbr> → consent facility</td>
+<td>Client list over <abbr title="Federated Service Connectivity">FSC</abbr>, at a set interval</td>
+<td>Per client with a scope at this source: the consumer, the integrator if there is one, and the scopes</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> fetches this list in the same way as the <a href="../dvtp-query/#status-list">status list</a>. It verifies the signature and replaces its copy as a whole. As a result, a withdrawn mandate disappears at the next fetch</td>
 </tr>
 <tr>
 <td>4</td>
@@ -4793,30 +4860,35 @@ eight reasons, in this order:</p>
 <tr>
 <td>4</td>
 <td><code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
-<td>The <abbr title="Policy Information Point">PIP</abbr> pull supplied no register</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> has no client list, or its copy is too old</td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>PARTY_NOT_IN_REGISTRY</code></td>
-<td>A counterparty is not in the register. This also applies when the register is empty</td>
+<td>No client names this counterparty. This also applies when the list is empty</td>
 </tr>
 <tr>
 <td>6</td>
 <td><code>PARTY_NOT_ACTIVE</code></td>
-<td>A counterparty is suspended (<code>active</code> is not <code>true</code>)</td>
+<td>The client is suspended</td>
 </tr>
 <tr>
 <td>7</td>
 <td><code>SOURCE_NOT_ALLOWED</code></td>
-<td>A counterparty is not admitted for the Peer ID of this source</td>
+<td>The client has no scope at this source any more</td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>DELEGATION_NOT_REGISTERED</code></td>
-<td>The contract has a delegated grant, but no integration between the two counterparties is registered</td>
+<td>The contract has a delegated grant, but no client combines this consumer and this integrator</td>
 </tr>
 </tbody>
 </table>
+<p>If the consent facility is the provider, checks 4 to 8 use the admission
+register instead of a client list.
+A party of an EUDI or <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> contract has an agreement with the source outside
+<abbr title="Federated Service Connectivity">FSC</abbr>. The policy checks this party against the actor lists. If the party is
+on no list, the code is <code>PARTY_NOT_IN_REGISTRY</code>.</p>
 <p>If the policy refuses one party among several, it
 refuses the whole contract.</p>
 <p>A refusal leaves the proposal at <em>proposed</em>. The party can correct its
@@ -4842,7 +4914,7 @@ connection grant (type 3). The contract has three signatures:</p>
     DM-&gt;&gt;DM: Accept (operator action)
     IM-&gt;&gt;PM: Contract proposal
     PM-&gt;&gt;PDP: AuthZEN evaluation, grant_types [3]
-    Note over PDP: Checks 1–7 for both counterparties,&lt;br/&gt;then check 8: one acts_for the other
+    Note over PDP: Checks 1–7 for both counterparties,&lt;br/&gt;then check 8: one client combines the two
     PDP--&gt;&gt;PM: Allow, or DELEGATION_NOT_REGISTERED
     PM--&gt;&gt;IM: Countersignature: contract valid</div>
 <p>Each hop of the delegated grant carries the following data:</p>
@@ -4872,73 +4944,107 @@ the direction.
 The input does not say which party delegates. The check refuses a third
 counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.</p>
-<p>At request time, the provider Manager puts the represented party in the
-<code>sub</code> claim of the access token, and the integrator in <code>act.sub</code>. The engine then requires a mandate for
-the represented party (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).
-The mandate also names services
-(<a href="../../traceability/open-questions/#q-94">Q-94</a>). The consent facility
-checks the service when it receives a pushed request, and the engine does
-not. The engine decides as follows:</p>
+<p>The mandate names the service provider and one or more of its services
+(<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>,
+<a href="../../traceability/open-questions/#q-94">Q-94</a>). The consent facility
+checks it at the pushed request and at each refresh. It answers a pushed
+request as follows:</p>
 <table>
 <thead>
 <tr>
-<th>Situation at request time</th>
+<th>Situation at the pushed request</th>
 <th>Code</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Registered integrator, mandate for the represented party</td>
-<td>allow</td>
+<td>Mandate in force for this consumer and this service</td>
+<td>The request continues</td>
 </tr>
 <tr>
-<td>No mandate for the represented party</td>
-<td><code>INTEGRATOR_NOT_REGISTERED</code></td>
+<td>No mandate, a mandate that ended or is not valid yet, or a mandate for another service</td>
+<td><code>INITIATION_MISMATCH</code></td>
 </tr>
 <tr>
-<td>The integrator is suspended</td>
-<td><code>INTEGRATOR_NOT_REGISTERED</code></td>
+<td>The consumer or the integrator is suspended</td>
+<td><code>PARTY_NOT_ACTIVE</code></td>
 </tr>
 <tr>
-<td>The register is missing from the <abbr title="Policy Decision Point">PDP</abbr> data</td>
-<td><code>INTEGRATOR_REGISTER_UNAVAILABLE</code> in the trace, request code <code>PIP_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code></td>
+<td>The consent facility cannot read the admission register</td>
+<td>HTTP 503 with <code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
 </tr>
 </tbody>
 </table>
-<p>The register attaches the mandates to the entry of the integrator.
-The consent binds the represented party. It does not bind the integrator
-(<a href="../../requirements/consent/#req-106">REQ-106</a>). For the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with
-an integrator, see <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>.</p>
-<h3 id="register-missing-against-register-empty">Register missing against register empty<a class="headerlink" href="#register-missing-against-register-empty" title="Permanent link">&para;</a></h3>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> data can be in two states that look the same but have a
-different meaning:</p>
+<p>For a data request, the provider Manager puts the represented party in the
+<code>sub</code> claim of the access token, and the integrator in <code>act.sub</code>. The <abbr title="Policy Decision Point">PDP</abbr>
+compares both with the consent proof, and reads the status in its own copy
+of the status list. It does not read the admission register. The <abbr title="Policy Decision Point">PDP</abbr>
+decides as follows:</p>
 <table>
 <thead>
 <tr>
-<th><abbr title="Policy Decision Point">PDP</abbr> data</th>
+<th>Situation at the data request</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The proof names this consumer and this integrator, and its position is valid</td>
+<td>allow</td>
+</tr>
+<tr>
+<td>The proof names another consumer, another integrator, or no integrator</td>
+<td><code>CONSENT_ACTOR_MISMATCH</code></td>
+</tr>
+<tr>
+<td>The mandate or the service ended, so the position is invalid</td>
+<td><code>CONSENT_WITHDRAWN</code></td>
+</tr>
+<tr>
+<td>The consumer or the integrator is suspended</td>
+<td><code>PARTY_NOT_ACTIVE</code></td>
+</tr>
+<tr>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> has no status list, or its copy is too old</td>
+<td><code>CONSENT_STATUS_UNAVAILABLE</code> in the trace, request code <code>PIP_UNAVAILABLE</code>. The consumer sees <code>ACCESS_DENIED</code></td>
+</tr>
+</tbody>
+</table>
+<p>The consent binds the represented party
+(<a href="../../requirements/consent/#req-106">REQ-106</a>). The proof also names the
+integrator. For the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with
+an integrator, see <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>.</p>
+<h3 id="list-missing-against-list-empty">List missing against list empty<a class="headerlink" href="#list-missing-against-list-empty" title="Permanent link">&para;</a></h3>
+<p>The client list at the <abbr title="Policy Decision Point">PDP</abbr> can be in two states that look the same but have
+a different meaning:</p>
+<table>
+<thead>
+<tr>
+<th>Client list at the <abbr title="Policy Decision Point">PDP</abbr></th>
 <th>Meaning</th>
 <th>Code</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>No <code>data.entities</code>, or no <code>dvtp_participant</code> document</td>
-<td>The <abbr title="Policy Information Point">PIP</abbr> pull supplied no register: an outage or a wrong mapping</td>
+<td>No list, or a copy that is too old</td>
+<td>The fetch failed: an outage or a wrong configuration</td>
 <td><code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
 </tr>
 <tr>
-<td><code>dvtp_participant</code> is <code>{}</code></td>
-<td>The register is available and admits nobody</td>
+<td>A list without clients</td>
+<td>The list is available and admits nobody at this source</td>
 <td><code>PARTY_NOT_IN_REGISTRY</code></td>
 </tr>
 </tbody>
 </table>
 <p>Both states lead to a refusal. The two codes tell the operator whether
-the pull or the admission needs a repair.</p>
-<p>The <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pull adds and replaces entities. If an entity disappears
+the fetch or the admission needs a repair.</p>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> of the consent facility pulls the admission register itself. The
+<abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pull adds and replaces entities. If an entity disappears
 from a later response, the pull does not remove it. For this reason, the
 register deactivates a participant and never deletes it. A deleted
-record leaves the old admission in the <abbr title="Policy Decision Point">PDP</abbr>
+record leaves the old admission in that <abbr title="Policy Decision Point">PDP</abbr>
 (<a href="../../requirements/admission/#req-61">REQ-61</a>).</p>
 <h3 id="properties-and-open-points">Properties and open points<a class="headerlink" href="#properties-and-open-points" title="Permanent link">&para;</a></h3>
 <p>Contract admission has these properties and open points:</p>
@@ -4946,8 +5052,8 @@ record leaves the old admission in the <abbr title="Policy Decision Point">PDP</
 <li><strong>Admission is register data</strong>
   (<a href="../../traceability/findings-closed/#f-55">F-55</a>). No policy rule holds the
   admission. Adding, suspending, or withdrawing a party changes register
-  data. The <abbr title="Policy Decision Point">PDP</abbr> sees the change within one pull interval of 5 s, without
-  a policy change or a restart.</li>
+  data. The consent facility then signs new client lists. A source sees the
+  change at its next fetch, without a policy change or a restart.</li>
 <li><strong>Contract and request rules are separate</strong>
   (<a href="../../requirements/admission/#req-62">REQ-62</a>). The two rule sets
   share no rules and no reason codes. They do share one policy set and
@@ -4957,13 +5063,12 @@ record leaves the old admission in the <abbr title="Policy Decision Point">PDP</
   contract decision no service name. A party admitted to a peer can get a
   contract for every service of that peer
   (<a href="../../traceability/findings/#f-100">F-100</a>).</li>
-<li><strong>A suspended consumer keeps its access.</strong> A suspension stops only new
-  contracts. At request time, the policy checks the status of an
-  integrator. It does not check the status of a direct consumer. A
-  suspended consumer with an existing contract can still request data,
-  also with a valid consent
-  (<a href="../../requirements/admission/#req-110">REQ-110</a>,
-  <a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
+<li><strong>A suspension stops new contracts and data requests.</strong> An existing
+  contract stays in force. The consent facility sets the proofs of the
+  suspended party to suspended in the status list, and the <abbr title="Policy Decision Point">PDP</abbr> denies with
+  <code>PARTY_NOT_ACTIVE</code>. The consents do not change
+  (<a href="../../requirements/admission/#req-110">REQ-110</a>). The time within which
+  this works is open (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
 <li><strong>A revoked contract stays usable until the token expires.</strong> The
   Manager issues no new token for a revoked contract. The Inway does not
   check the contract of a token. A token that the Manager issued before
@@ -4987,8 +5092,8 @@ EUDI adapter fetches the description, validates it, and writes it to the
 Source Registry. The runtime readers read only activated releases.</p>
 <p>First, the metadata contract and the data contract of the source must be
 valid. They pass <a href="#contract-admission">contract admission</a> like every
-other contract, because the issuance facility is a technical participant
-in the admission register (toelatingsregister).</p>
+other contract, because the issuance facility is on the actor list
+<code>designated_issuers</code> of the source.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Operator
@@ -5257,9 +5362,9 @@ Source activation handles each failure as follows:</p>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/sources-identity/#req-65">REQ-65</a>, <a href="../../requirements/sources-identity/#req-66">REQ-66</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../requirements/admission/#av-08">AV-08</a></li>
+<li>Requirements: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/sources-identity/#req-65">REQ-65</a>, <a href="../../requirements/sources-identity/#req-66">REQ-66</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/eudi-issuance/#req-58">REQ-58</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../requirements/admission/#av-08">AV-08</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-55">F-55</a> (closed), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-73">F-73</a> (closed), <a href="../../traceability/findings/#f-57">F-57</a> (open), <a href="../../traceability/findings-closed/#f-58">F-58</a> (closed), <a href="../../traceability/findings-closed/#f-59">F-59</a> (closed), <a href="../../traceability/findings/#f-71">F-71</a> (open), <a href="../../traceability/findings/#f-100">F-100</a> (open)</li>
-<li>Open questions: <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-74">Q-74</a> (open), <a href="../../traceability/open-questions/#q-38">Q-38</a> (partly answered)</li>
+<li>Open questions: <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-74">Q-74</a> (open), <a href="../../traceability/open-questions/#q-94">Q-94</a> (open), <a href="../../traceability/open-questions/#q-38">Q-38</a> (partly answered)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

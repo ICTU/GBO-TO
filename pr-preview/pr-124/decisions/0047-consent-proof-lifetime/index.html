@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://ictu.github.io/GBO-TO/decisions/0047-consent-proof-lifetime/">
       
       
-        <link rel="prev" href="../0043-identifiers-out-of-pdp-input/">
+        <link rel="prev" href="../0045-pushed-consent-request/">
       
       
-        <link rel="next" href="../0022-sector-grants/">
+        <link rel="next" href="../0051-client-proof-per-source-status-list/">
       
       
         
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list" class="md-skip">
+        <a href="#adr-0047-consent-proof-with-a-set-lifetime-and-a-refresh-token-per-consent" class="md-skip">
           Ga naar inhoud
         </a>
       
@@ -2109,8 +2109,10 @@
                 
   
   
+    
   
   
+  
     
     
     
@@ -2121,11 +2123,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9_2" checked>
         
           
           <label class="md-nav__link" for="__nav_5_9_2" id="__nav_5_9_2_label" tabindex="0">
@@ -2146,7 +2148,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_9_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_9_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5_9_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -2857,6 +2859,214 @@
 
               
             
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and problem statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assumption-about-bsnk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumption about BSNk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifetime-of-the-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifetime of the proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refresh-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refresh token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refresh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#considered-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Considered options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traceability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2869,8 +3079,6 @@
                 
   
   
-    
-  
   
   
     
@@ -2883,11 +3091,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9_3" >
         
           
           <label class="md-nav__link" for="__nav_5_9_3" id="__nav_5_9_3_label" tabindex="0">
@@ -2908,7 +3116,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_9_3_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_9_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_9_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -3138,230 +3346,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Inhoudsopgave
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#context-and-problem-statement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Context and problem statement
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#proposed-decision" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Proposed decision
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Proposed decision">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#client-and-parties" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Client and parties
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#one-proof-for-each-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One proof for each source
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lifetime-of-the-proof" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lifetime of the proof
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#status-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Status list
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contract-acceptance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Contract acceptance
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#change-of-integrator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Change of integrator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#refresh-token" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Refresh token
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#refresh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Refresh
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#considered-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Considered options
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#consequences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Consequences
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#traceability" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Traceability
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -4645,10 +4629,10 @@
     
     
       <li class="md-path__item">
-        <a href="../0024-canonical-semantic-models/" class="md-path__link">
+        <a href="../0001-graphql-source-access/" class="md-path__link">
           
   <span class="md-ellipsis">
-    Proposed
+    Accepted
   </span>
 
         </a>
@@ -4670,12 +4654,12 @@
   
 
 
-<h1 id="adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh token per consent, and a status list<a class="headerlink" href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0047-consent-proof-with-a-set-lifetime-and-a-refresh-token-per-consent">ADR-0047: Consent proof with a set lifetime and a refresh token per consent<a class="headerlink" href="#adr-0047-consent-proof-with-a-set-lifetime-and-a-refresh-token-per-consent" title="Permanent link">&para;</a></h1>
 <ul>
-<li>Status: proposed (waits for <a href="../../traceability/open-questions/#q-91">Q-91</a>)</li>
-<li>Date: 2026-12-08</li>
-<li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a></li>
-<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the claims, the audience, and the expiry of the proof, and the status check), <a href="../0034-integrator-delegation/">ADR-0034</a> (the mandate check at each request), <a href="../0015-contract-acceptance-by-policy/">ADR-0015</a> (the data for contract acceptance), and <a href="../0005-bsnk-pp/">ADR-0005</a> (BSNk calls outside the consent moment)</li>
+<li>Status: accepted (assumption: BSNk allows a transformation without the citizen, <a href="../../traceability/open-questions/#q-91">Q-91</a>)</li>
+<li>Date: 2026-12-08 (updated 2026-12-22: accepted, and the client, the proof for each source, and the status list moved to <a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>)</li>
+<li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a></li>
+<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the expiry of the proof) and <a href="../0005-bsnk-pp/">ADR-0005</a> (BSNk calls outside the consent moment)</li>
 <li>Deliberation: <a href="../0032-consent-proof/">ADR-0032</a> (consequence "bearer token"), <a href="../../risks/#r4">R4</a>, <a href="../../traceability/open-questions/#q-55">Q-55</a>, <a href="../../traceability/open-questions/#q-91">Q-91</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
@@ -4689,79 +4673,25 @@ for months. This has two effects:</p>
 <li>The proof is a bearer token. A leaked proof stays usable by its
   consumer until the consent ends (<a href="../../risks/#r4">R4</a>).</li>
 </ul>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> asks the register for the status of the consent at every request.
-So the register is a dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision
-(<a href="../../risks/#r10">R10</a>). A proof that lives for minutes does not remove
-that load. Every consent in use then needs a refresh every few minutes, at
-the register and at BSNk.</p>
 <p>A proof that ends before the consent needs a refresh while the consent
 runs, without the citizen. The register keeps the polymorphic identity and
 pseudonym, but no encrypted value for each party
 (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). So every refresh
 needs a new transformation, except if the first proof for that source is
 still held.</p>
-<h2 id="proposed-decision">Proposed decision<a class="headerlink" href="#proposed-decision" title="Permanent link">&para;</a></h2>
-<h3 id="client-and-parties">Client and parties<a class="headerlink" href="#client-and-parties" title="Permanent link">&para;</a></h3>
-<ul>
-<li>An OAuth client is one combination of a consumer and an integrator, if
-  there is one. The <code>client_id</code> stays the same if services change. It is a
-  UUID version 7 (RFC 9562) without a meaning, because the browser of the
-  citizen shows it.</li>
-<li>The registration links the client to one or more services. A service is a
-  use case with its purpose, for example the purchase of a house. Each
-  service resolves into data sets, and these are the OAuth scopes.</li>
-<li>A scope names a data set at a source, in the form
-  <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code> (<a href="../../glossary/">glossary</a>). Examples are
-  <code>bd:ib:2025</code> and <code>duo:studieschuld</code>, which has no part. One service can
-  hold scopes of more than one source, as FR-38 asks. The citizen gives one
-  consent for them.</li>
-<li>The source publishes its scopes
-  (<a href="../0016-source-owned-metadata/">ADR-0016</a>). A scope for a year is
-  published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
-<li>Who owns a service with scopes of several sources is not decided yet. The
-  working assumption is that the management organization registers the
-  services.</li>
-<li>The registration of a service holds its maximum validity period
-  (<a href="../../traceability/open-questions/#q-13">Q-13</a>).</li>
-<li>A request names one service, in <code>authorization_details</code>
-  (<a href="../0045-pushed-consent-request/">ADR-0045</a>). The consent facility
-  refuses a service or a data set that is not registered for the client.</li>
-<li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
-  is the consumer, and the delegatee is the integrator. Without a
-  delegation, the calling peer is the consumer.</li>
-<li>The proof names the client (<code>client_id</code>, and <code>azp</code> for the NL GOV
-  profile), the consumer (<code>dienstverlener_oin</code>), the integrator
-  (<code>act.sub</code>), and the service. The service and the scopes are in
-  <code>authorization_details</code>, with only the part for that source (RFC 9396,
-  section 9.1). The claim <code>sub</code> of an access token stands for the citizen
-  (RFC 9068), so it does not hold the consumer.</li>
-<li>The <abbr title="Policy Decision Point">PDP</abbr> compares the consumer and the integrator with the parties of the
-  <abbr title="Federated Service Connectivity">FSC</abbr> call. If they differ, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
-</ul>
-<p>Thus the <abbr title="Policy Decision Point">PDP</abbr> can tell the purpose from the proof
-(<a href="../../traceability/open-questions/#q-69">Q-69</a>).</p>
-<h3 id="one-proof-for-each-source">One proof for each source<a class="headerlink" href="#one-proof-for-each-source" title="Permanent link">&para;</a></h3>
-<ul>
-<li>A consent can cover more than one source. The citizen gives one consent,
-  and the consumer gets one refresh token for it.</li>
-<li>The consumer gets a separate proof for each source. It names the source
-  in the <code>resource</code> parameter of a token request (RFC 8707). The code gives
-  the proof for one source, and the refresh token gives the others.</li>
-<li>The proof has that source as <code>aud</code>. It holds the scopes and the encrypted
-  values of that source only. So a source does not see which other sources
-  the consent covers.</li>
-<li>The consent facility makes the first proof for every source at the
-  decision, while the citizen is logged in. It holds these proofs until the
-  consumer fetches them, for a set maximum of some minutes. After that, the
-  consumer gets the proof with a refresh. This is a limited exception to
-  <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</li>
-<li>The value of <code>resource</code> is a URI with the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source. Its form is
-  open.</li>
-</ul>
-<p>RFC 9700 recommends an access token for one resource server (section 2.3).
-<a href="../0038-asi-data-service-per-source/">ADR-0038</a> makes the same choice for
-the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>. FR-38 speaks of one proof for all sources. This design has one
-consent and one refresh token, and differs on the proof.</p>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h3 id="assumption-about-bsnk">Assumption about BSNk<a class="headerlink" href="#assumption-about-bsnk" title="Permanent link">&para;</a></h3>
+<p>This decision assumes that BSNk allows a new transformation for a running
+consent while the citizen is not logged in. The citizen logged in when they
+gave the consent. The BSNk specification asks for an authentication before
+a transformation, and does not say how long before
+(<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). BSNk has not
+confirmed the assumption yet (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</p>
+<p>If BSNk does not allow it, only the origin of the encrypted values changes.
+The register then signs the values of the previous proof again (option 2).
+The lifetime, the refresh token, and
+<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a> stay. After a
+revoked key of a source, a new consent is then necessary for that source.</p>
 <h3 id="lifetime-of-the-proof">Lifetime of the proof<a class="headerlink" href="#lifetime-of-the-proof" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The expiry <code>exp</code> is the earlier of two moments: the issue time plus
@@ -4813,141 +4743,9 @@ consent and one refresh token, and differs on the proof.</p>
 <p>The NL GOV OAuth profile v1.1.0 recommends at most one hour for an access
 token, and lets a specific application differ (section 3.4). The FAPI 2.0
 Security Profile advises short access tokens (section 6.1). This design
-differs because of the load. A revocation works through the status list,
-so it does not wait for <code>exp</code>.</p>
-<h3 id="status-list">Status list<a class="headerlink" href="#status-list" title="Permanent link">&para;</a></h3>
-<ul>
-<li>The register publishes one signed status list for all sources (Token
-  Status List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its
-  place in the list.</li>
-<li>The list names nobody. It holds one status for each position, and no
-  citizen, consumer, or consent. The register chooses the positions at
-  random. Apart from the register, only a party that has seen the proof
-  knows its position.</li>
-<li>Only the <abbr title="Policy Decision Point">PDP</abbr> of a source can fetch the list.
-  <a href="../../requirements/consent/#req-76">REQ-76</a> limits a status to a source
-  that offers the service of the consent. With one list, every <abbr title="Policy Decision Point">PDP</abbr> gets the
-  status of all positions. Whether REQ-76 must change for this is not
-  decided yet.</li>
-<li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
-  request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
-<li>A change takes effect within the propagation time of
-  <a href="../../requirements/consent/#req-75">REQ-75</a>. Its value is open
-  (<a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
-</ul>
-<p>The list gives the status of the proof. The consent facility derives that
-status from everything that the proof depends on:</p>
-<table>
-<thead>
-<tr>
-<th>Event</th>
-<th>Status of the proof</th>
-<th>Refresh</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The citizen revokes the consent</td>
-<td>invalid</td>
-<td>refused</td>
-</tr>
-<tr>
-<td>The consumer or the integrator is suspended</td>
-<td>suspended</td>
-<td>refused until the suspension ends</td>
-</tr>
-<tr>
-<td>The mandate of the integrator ends</td>
-<td>invalid</td>
-<td>refused</td>
-</tr>
-<tr>
-<td>A service ends for the client</td>
-<td>invalid, only for that service</td>
-<td>refused</td>
-</tr>
-<tr>
-<td>BSNk revokes a key version of a source</td>
-<td>invalid, only for that source</td>
-<td>gives a new proof with new values</td>
-</tr>
-</tbody>
-</table>
-<p>A suspension changes the status of the proof. The consent does not change,
-as <a href="../../requirements/admission/#req-110">REQ-110</a> asks.</p>
-<p>For a data request, the <abbr title="Policy Decision Point">PDP</abbr> then does not read the admission register. Only
-the consent facility reads it. This works because the proof names the
-integrator.</p>
-<h3 id="contract-acceptance">Contract acceptance<a class="headerlink" href="#contract-acceptance" title="Permanent link">&para;</a></h3>
-<p>A source accepts an <abbr title="Federated Service Connectivity">FSC</abbr> contract before the first proof exists, so the
-status list does not cover it. The consent facility publishes a second
-signed list for each source, the client list. It holds the active clients
-with a scope at that source: the consumer, the integrator if there is one,
-and the scopes. The <abbr title="Policy Decision Point">PDP</abbr> fetches it in the same way as the status list.</p>
-<p>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager gives the contract policy the peer IDs and the grant types
-(<a href="../0015-contract-acceptance-by-policy/">ADR-0015</a>). The policy accepts the
-contract if the list holds a client with the same parties. The reason codes
-stay the same:</p>
-<table>
-<thead>
-<tr>
-<th>Reason code</th>
-<th>Refuses when</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>PARTY_NOT_IN_REGISTRY</code></td>
-<td>No client names this party</td>
-</tr>
-<tr>
-<td><code>PARTY_NOT_ACTIVE</code></td>
-<td>The client is suspended</td>
-</tr>
-<tr>
-<td><code>SOURCE_NOT_ALLOWED</code></td>
-<td>The client has no scope at this source</td>
-</tr>
-<tr>
-<td><code>DELEGATION_NOT_REGISTERED</code></td>
-<td>No client combines this consumer and this integrator</td>
-</tr>
-</tbody>
-</table>
-<p>A contract belongs to the parties and one <abbr title="Federated Service Connectivity">FSC</abbr> service of a source. So a
-client needs one contract for each source that its services use.</p>
-<p>The client list covers <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> only. The issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> have
-an agreement with the source outside <abbr title="Federated Service Connectivity">FSC</abbr>, and the <abbr title="Federated Service Connectivity">FSC</abbr> contract follows
-from that agreement. The contract policy checks these parties on a
-separate route, against the actor lists of the EUDI rules
-(<code>designated_issuers</code> and <code>asip</code>). Their data requests already use these
-lists (<a href="../0031-regime-from-evidence/">ADR-0031</a>). No party can be on an
-actor list and on the client list
-(<a href="../../requirements/authorization/#req-74">REQ-74</a>). The source holds both
-lists, so its policy can check this.</p>
-<h3 id="change-of-integrator">Change of integrator<a class="headerlink" href="#change-of-integrator" title="Permanent link">&para;</a></h3>
-<p>A consent belongs to the consumer, so it survives a change of integrator.
-A proof and a refresh token belong to the client, so the new integrator
-needs its own. The citizen does not consent again. A migration has these
-steps:</p>
-<ol>
-<li>The consumer registers the new integrator for the same services, with the
-   end date of the old one. This creates a new client.</li>
-<li>The consumer, the new integrator, and each source sign new <abbr title="Federated Service Connectivity">FSC</abbr>
-   contracts. The consent facility does the same.</li>
-<li>The consumer gives the new integrator the <code>consent_id</code> of each running
-   consent.</li>
-<li>The new integrator requests a refresh token and a proof for each
-   consent. The consent facility checks the consumer, the service, and the
-   status of the consent. It then has BSNk transform the values.</li>
-<li>Until the end date, both clients work. After it, the proofs of the old
-   client are invalid, and the facility refuses its refresh tokens.</li>
-</ol>
-<p>The consent facility records the migration
-(<a href="../../requirements/admission/#req-123">REQ-123</a>). The consumer must keep
-each <code>consent_id</code> itself, so that it does not depend on the old integrator.
-If the old integrator is suspended, there is no overlap. The access then
-stops until step 4 is complete.</p>
+differs because of the load. A revocation works through the status list
+(<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>), so it does not
+wait for <code>exp</code>.</p>
 <h3 id="refresh-token">Refresh token<a class="headerlink" href="#refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
 <li>At the code exchange, the consumer gets a refresh token with the first
@@ -5024,8 +4822,8 @@ facility refuses a refresh as follows:</p>
 consumer then keeps its proof until <code>exp</code> and tries again.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
-<li>A proof with a set lifetime, a refresh with a new transformation, and a
-   status list (proposed).</li>
+<li>A proof with a set lifetime, and a refresh with a new transformation
+   (chosen).</li>
 <li>A proof with a set lifetime, and a refresh that signs the values of the previous
    proof again. The consumer sends its previous proof, and there is no
    BSNk call. The register must keep its old public keys until the
@@ -5040,27 +4838,17 @@ consumer then keeps its proof until <code>exp</code> and tries again.</p>
 <li>A proof bound to the <abbr title="Federated Service Connectivity">FSC</abbr> identity of the consumer with proof of
    possession, without a short lifetime. This stops use of a leaked proof
    by another party. It does not make a key replacement faster.</li>
-<li>
-<p>The register keeps the encrypted values for each party and signs them
+<li>The register keeps the encrypted values for each party and signs them
    again. This conflicts with
-   <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</p>
-</li>
-<li>
-<p>A proof that lives for minutes, with a refresh and without a status
+   <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</li>
+<li>A proof that lives for minutes, with a refresh and without a status
    list. The lifetime then limits the delay of a revocation. Every consent
-   in use needs a refresh and a transformation every few minutes.</p>
-</li>
-<li>One proof for all sources of the consent. Each source then sees the
-   scopes of the others, and a revoked key at one source stops the proof
-   at every source.</li>
-<li>A status list for each source. This fits
-   <a href="../../requirements/consent/#req-76">REQ-76</a> as it is, but the register
-   must publish and sign many lists.</li>
+   in use needs a refresh and a transformation every few minutes.</li>
 </ol>
 <p>Options 2 and 3 need the previous proof from the consumer, because the
-register keeps no encrypted values. This design does not choose them. If
-BSNk allows a transformation only sparingly, a longer proof lifetime
-lowers the volume.</p>
+register keeps no encrypted values. Option 2 is the fallback if the
+assumption about BSNk is wrong. If BSNk allows a transformation only
+sparingly, a longer proof lifetime lowers the volume.</p>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
 <li>After a key replacement, no proof with the old key is valid longer than
@@ -5075,51 +4863,28 @@ lowers the volume.</p>
   <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>). The parties
   stay those of the consent. A source that joins later still needs a new
   consent (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
-<li>BSNk is in the refresh path, but not in the query path.
-  <a href="../0005-bsnk-pp/">ADR-0005</a> calls BSNk only at consent time. If BSNk
-  does not answer until <code>exp</code>, the consumer loses access until BSNk is
-  back.</li>
-<li>The consent register is not in the query path. If the register does not answer,
-  the <abbr title="Policy Decision Point">PDP</abbr> continues with its copy of the status list until that copy is
-  too old.</li>
-<li>The register does not see which source uses which consent. This helps
-  privacy, and it removes information from the audit
-  (<a href="../../traceability/findings/#f-68">F-68</a>).</li>
+<li>BSNk is in the refresh path, but not in the query path. If BSNk does not
+  answer until <code>exp</code>, the consumer loses access until BSNk is back.</li>
 <li>The consumer learns of a revocation or of the end of a consent at its
-  next refresh. The <abbr title="Policy Decision Point">PDP</abbr> denies within the propagation time
-  (<a href="../../requirements/consent/#req-14">REQ-14</a>).</li>
-<li>The status list has a delay. The GO says that a revocation has direct
-  effect, and FR-17 criterion 4 asks the same. PSA S01 asks for the
-  current status at the time of the request. This is a deviation.</li>
+  next refresh.</li>
 <li>The token endpoint gets the refresh grant. This changes the interface
   for the consumer.</li>
-<li>The refresh token belongs to one client, and the consent belongs to the
-  consumer. A change of integrator needs a migration
-  (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
 </ul>
 <p>These points are open:</p>
 <ul>
-<li>Does BSNk allow a transformation without the citizen, and at which
-  volume (<a href="../../traceability/open-questions/#q-91">Q-91</a>)?</li>
+<li>Does BSNk confirm the assumption, and at which volume
+  (<a href="../../traceability/open-questions/#q-91">Q-91</a>)?</li>
 <li>Which limits does BSNk set on the age of the values, the overlap of
   keys, and the volume after a key change
   (<a href="../../traceability/open-questions/#q-103">Q-103</a>)?</li>
-<li>Do the owners of the GO, the PSA, and FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> accept a set propagation
-  time as "direct effect"?</li>
-<li>Which grant does the new integrator use in a migration, and who writes
-  the migration playbook (<a href="../../traceability/open-questions/#q-46">Q-46</a>)?</li>
-<li>What is the propagation time of the status list
-  (<a href="../../traceability/open-questions/#q-47">Q-47</a>)?</li>
 <li>Where is the signing key, and how is it retired
   (<a href="../../traceability/open-questions/#q-55">Q-55</a>)?</li>
 </ul>
-<p>If BSNk allows the transformation, this ADR can become accepted. If BSNk
-does not allow it, option 4 remains.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
-<li>Findings: <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-95">Q-95</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
+<li>Requirements: <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
+<li>Findings: <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

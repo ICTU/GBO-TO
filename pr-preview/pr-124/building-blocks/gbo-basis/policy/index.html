@@ -2994,6 +2994,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3265,34 +3321,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4640,12 +4668,13 @@ runtime page have the detail and the links to the code.</p>
     end
     auto("fsc/autosign.rego&lt;br/&gt;contract policy")
   end
-  tr[("Consent&lt;br/&gt;register")]
+  tr[("Consent&lt;br/&gt;facility")]
   pep -- "AuthZEN" --&gt; entry --&gt; e
   e --&gt; r1 &amp; r2 &amp; r3
   e --- con
   e --- pins
-  con -. "status over FSC" .-&gt; tr
+  con -. "status list over FSC" .-&gt; tr
+  auto -. "client list over FSC" .-&gt; tr
   mgr -- "AuthZEN autosign" --&gt; auto
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
@@ -4711,9 +4740,10 @@ request policy, in the same bundle
 (<a href="../../../requirements/admission/#req-62">REQ-62</a>).</p>
 <p>Rules use data with four lifecycles. Some data is in the rule itself, for
 example the years of EUD0001 and the actor lists of the <abbr title="Person Identification Data">PID</abbr> rules. The
-schema digests are in the bundle. The admission register is a <abbr title="Policy Information Point">PIP</abbr> that
-the <abbr title="Policy Decision Point">PDP</abbr> pulls every five seconds. The consent proof and its status arrive
-with each request.</p>
+schema digests are in the bundle. The status list and the client list are
+signed lists that the <abbr title="Policy Decision Point">PDP</abbr> fetches at a set interval
+(<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+The consent proof arrives with each request.</p>
 <h2 id="ownership">Ownership<a class="headerlink" href="#ownership" title="Permanent link">&para;</a></h2>
 <p>The policy belongs to the source
 (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-10</a>). The

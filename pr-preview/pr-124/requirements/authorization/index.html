@@ -2840,6 +2840,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3111,34 +3167,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4922,7 +4950,7 @@ the request MUST be denied.</p>
 </tr>
 <tr>
 <td>3</td>
-<td>Register unreachable, rule cannot be evaluated</td>
+<td>An information source gives no usable data, for example a status list that is too old, or a rule cannot be evaluated</td>
 <td>consumer: <code>ACCESS_DENIED</code>. Operator: <code>PIP_UNAVAILABLE</code> or <code>CONFIG_ERROR</code> with trace.</td>
 </tr>
 </tbody>
@@ -4954,7 +4982,7 @@ the request MUST be denied.</p>
 </details>
 <h3 id="req-18">REQ-18: The <abbr title="Policy Decision Point">PDP</abbr> decides on facts that it established itself, and never on what the consumer declares<a class="headerlink" href="#req-18" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>The <abbr title="Policy Decision Point">PDP</abbr> MUST decide on facts that it verified itself or fetched from a trusted source. The <abbr title="Policy Decision Point">PDP</abbr> MUST take the caller and the service from the transport token that the source signed. It MUST take the consent from a proof whose signature and status the <abbr title="Policy Decision Point">PDP</abbr> checks itself. It MUST take the admission from the register.</p>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> MUST decide on facts that it verified itself or fetched from a trusted source. The <abbr title="Policy Decision Point">PDP</abbr> MUST take the caller and the service from the transport token that the source signed. It MUST take the consent from a proof whose signature and status the <abbr title="Policy Decision Point">PDP</abbr> checks itself. It MUST take the admission from the register, or from a signed list that follows from it.</p>
 <p>What the consumer sends (header, body, query argument) MUST state only what is asked. It MUST NOT carry a decision without that own check. The <abbr title="Policy Decision Point">PDP</abbr> MUST ignore decision information that arrives in the question as a ready-made fact.</p>
 </blockquote>
 <table>
@@ -4973,7 +5001,7 @@ the request MUST be denied.</p>
 </tr>
 <tr>
 <td>2</td>
-<td>Register gives no status</td>
+<td>No status list, or a copy that is too old</td>
 <td>denied: <code>CONSENT_STATUS_UNAVAILABLE</code></td>
 </tr>
 </tbody>
@@ -4997,12 +5025,15 @@ the request MUST be denied.</p>
 <li><strong>Related</strong>: <a href="../consent/#req-68">REQ-68</a>, <a href="../admission/#req-61">REQ-61</a>,
   <a href="../pseudonymization/#req-79">REQ-79</a>, <a href="#req-74">REQ-74</a>,
   <a href="../eudi-issuance/#req-45">REQ-45</a>, <a href="../../traceability/findings-closed/#f-32">F-32</a>,
-  <a href="../../decisions/0032-consent-proof/">ADR 0032</a>.</li>
+  <a href="../../decisions/0032-consent-proof/">ADR 0032</a>,
+  <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
 <li><strong>Notes</strong>: in the <abbr title="Person Identification Data">PID</abbr> regime, the <abbr title="Burgerservicenummer">BSN</abbr> is a statement of the adapter
   until the <abbr title="Person Identification Data">PID</abbr> is verified
-  (<a href="../eudi-issuance/#req-45">REQ-45</a>). The fetched consent is not in the
-  question. For that reason, the <abbr title="Policy Decision Point">PDP</abbr> adds it to its answer, for the
-  decision record.</li>
+  (<a href="../eudi-issuance/#req-45">REQ-45</a>). The verified consent and its
+  status are not in the question. For that reason, the <abbr title="Policy Decision Point">PDP</abbr> adds them to
+  its answer, for the decision record. The <abbr title="Policy Decision Point">PDP</abbr> takes the status from its
+  own copy of the signed status list
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 </ul>
 </details>
 <h3 id="req-42">REQ-42: The authorization request follows an open <abbr title="Policy Enforcement Point">PEP</abbr>-<abbr title="Policy Decision Point">PDP</abbr> profile, and the <abbr title="Policy Enforcement Point">PEP</abbr> passes the request on unchanged<a class="headerlink" href="#req-42" title="Permanent link">&para;</a></h3>
@@ -5119,8 +5150,8 @@ has its own actor check.</p>
 </tr>
 <tr>
 <td>8</td>
-<td>Integrator without a mandate for the represented party</td>
-<td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
+<td>Integrator that the consent proof does not name, for example without a mandate for the represented party</td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
 </tr>
 </tbody>
 </table>
@@ -5148,6 +5179,9 @@ has its own actor check.</p>
   requirement is the compensating control. A rule without its own
   actor check, or an actor list derived from the contract, reopens
   that decision.</li>
+<li>In the consent regime, the actor check compares the consumer and the
+  integrator in the proof with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>If designated issuers and allowed years are fixed in the rules,
   more parties or years need a register
   (<a href="../admission/#req-61">REQ-61</a>).</li>
@@ -5218,6 +5252,9 @@ enforce this for every environment in which the policy runs.</p>
   necessary.</li>
 <li>With positive <abbr title="Person Identification Data">PID</abbr> evidence (<a href="../eudi-issuance/#req-45">REQ-45</a>),
   these two sentences lapse.</li>
+<li>A source holds the actor lists of the <abbr title="Person Identification Data">PID</abbr> regime and the client list
+  of <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>. So its contract policy can check that no party is on both
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>Grants carry no properties, such as <code>flow</code> or <code>subject_id_type</code>.</li>
 </ul>
 </li>

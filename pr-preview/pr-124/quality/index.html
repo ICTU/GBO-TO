@@ -2855,6 +2855,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3126,34 +3182,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4638,7 +4666,7 @@ the code at the layer where the test checks it.</p>
 <tr>
 <td>QS-10</td>
 <td>The citizen revokes a consent between grant and use</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> denies the next request, because it asks the status every time (<a href="../decisions/0032-consent-proof/">ADR-0032</a>). Rule code <code>CONSENT_WITHDRAWN</code> (<a href="../requirements/consent/#req-14">REQ-14</a>).</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> denies every request after the propagation time, because the position of the proof in the status list is invalid (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). Rule code <code>CONSENT_WITHDRAWN</code> (<a href="../requirements/consent/#req-14">REQ-14</a>).</td>
 </tr>
 <tr>
 <td>QS-11</td>
@@ -4647,13 +4675,13 @@ the code at the layer where the test checks it.</p>
 </tr>
 <tr>
 <td>QS-12</td>
-<td>A consumer other than the one in the consent presents a valid consent proof</td>
+<td>A consumer or an integrator other than the one in the proof presents a valid consent proof</td>
 <td>Deny. Rule code <code>CONSENT_ACTOR_MISMATCH</code>.</td>
 </tr>
 <tr>
 <td>QS-13</td>
-<td>The status service of the register does not answer</td>
-<td>Deny (fail closed). Rule code <code>CONSENT_STATUS_UNAVAILABLE</code>, and the consumer sees <code>ACCESS_DENIED</code>.</td>
+<td>The register does not answer when the <abbr title="Policy Decision Point">PDP</abbr> fetches the status list</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> continues with its copy until that copy is too old. After that, or without a copy: deny (fail closed). Rule code <code>CONSENT_STATUS_UNAVAILABLE</code>, and the consumer sees <code>ACCESS_DENIED</code>.</td>
 </tr>
 <tr>
 <td>QS-14</td>
@@ -4690,12 +4718,12 @@ the code at the layer where the test checks it.</p>
 </tr>
 <tr>
 <td>QS-18</td>
-<td>A participant asks for a source outside its <code>allowed_source_peer_ids</code></td>
+<td>A participant submits an <abbr title="Federated Service Connectivity">FSC</abbr> contract to a source where its client has no scope any more</td>
 <td>The contract stays proposed. Reason <code>SOURCE_NOT_ALLOWED</code>.</td>
 </tr>
 <tr>
 <td>QS-19</td>
-<td>The admission register is missing from the <abbr title="Policy Decision Point">PDP</abbr> data</td>
+<td>The client list is missing from the <abbr title="Policy Decision Point">PDP</abbr> data</td>
 <td>The contract stays proposed. Reason <code>ADMISSION_REGISTER_UNAVAILABLE</code>. The reason is not "party unknown".</td>
 </tr>
 <tr>
@@ -4705,13 +4733,13 @@ the code at the layer where the test checks it.</p>
 </tr>
 <tr>
 <td>QS-21</td>
-<td>An integrator calls for a provider without a mandate, or the register is unavailable</td>
-<td>Deny. Rule code <code>INTEGRATOR_NOT_REGISTERED</code>, or <code>INTEGRATOR_REGISTER_UNAVAILABLE</code> (<a href="../requirements/consent/#req-106">REQ-106</a>).</td>
+<td>An integrator has no mandate for the service provider and the service, or its mandate ends</td>
+<td>The consent facility (toestemmingsvoorziening) refuses a pushed request with <code>INITIATION_MISMATCH</code>, and a refresh with <code>invalid_grant</code>. After the propagation time, the <abbr title="Policy Decision Point">PDP</abbr> denies a request with an earlier proof. Rule code <code>CONSENT_WITHDRAWN</code> (<a href="../requirements/consent/#req-106">REQ-106</a>). If the admission register is unavailable, the answer to a pushed request is <code>503</code> with <code>ADMISSION_REGISTER_UNAVAILABLE</code>.</td>
 </tr>
 <tr>
 <td>QS-22</td>
 <td>A suspended consumer with an existing contract sends a query under a valid consent</td>
-<td>Deny (<a href="../requirements/admission/#req-110">REQ-110</a>). See <a href="../risks/#r33">R33</a>.</td>
+<td>Deny after the propagation time. Rule code <code>PARTY_NOT_ACTIVE</code>. The consent does not change (<a href="../requirements/admission/#req-110">REQ-110</a>). See <a href="../risks/#r33">R33</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -4926,8 +4954,8 @@ open:</p>
 <li>The volumes that the chain must handle
   (<a href="../traceability/open-questions/#q-47">Q-47</a>).</li>
 <li>The propagation time, availability, and latency of the consent status
-  (<a href="../requirements/consent/#req-75">REQ-75</a>). The register is a
-  dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision (<a href="../risks/#r10">R10</a>).</li>
+  (<a href="../requirements/consent/#req-75">REQ-75</a>). A long outage of the register
+  stops all <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> traffic (<a href="../risks/#r10">R10</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>

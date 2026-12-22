@@ -3001,6 +3001,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3272,34 +3328,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4697,7 +4725,7 @@ recommendation for bronhouders. It puts no demand on <abbr title="Gemeenschappel
 <h2 id="connection-conditions-candidates">Connection conditions (candidates)<a class="headerlink" href="#connection-conditions-candidates" title="Permanent link">&para;</a></h2>
 <p>Some demands fall on the parties that connect to <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> itself does
 not carry them. The TO collects these demands as candidate connection
-conditions (<a href="../requirements/admission/#connection-conditions">AV-01 to AV-15</a>).
+conditions (<a href="../requirements/admission/#connection-conditions">AV-01 to AV-18</a>).
 They are input for the management organization, which sets the real
 connection conditions
 (<a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">PSA S04</a>).</p>
@@ -4730,10 +4758,13 @@ connection conditions
 preconditions are facts about an external facility. They are not
 requirements on <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>. Three of them shape the design most:</p>
 <ul>
-<li>Transformation is possible only while the citizen is logged in
+<li>The requester authenticates the citizen before a transformation
   (<a href="../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). As a result,
-  the consent facility makes all values at consent time, and the proof
-  freezes at consent (<a href="../traceability/findings/#f-78">F-78</a>).</li>
+  the consent facility makes the first values at consent time, and the
+  parties are fixed at consent (<a href="../traceability/findings/#f-78">F-78</a>).
+  <a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a> assumes that BSNk
+  also allows a transformation at a refresh, without the citizen
+  (<a href="../traceability/open-questions/#q-91">Q-91</a>).</li>
 <li>Only a recognized party can activate and transform
   (<a href="../requirements/pseudonymization/#bsnk-01">BSNK-01</a>). It is open
   whether the consent facility can be such a party
@@ -4820,6 +4851,10 @@ The design builds directly on the following standards:</p>
 <li>Connectivity and authorization: OpenFSC, <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> with OpenID <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>
   1.0 and the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile, OPA/Rego, GraphQL, and PKIoverheid.</li>
 <li>Pseudonymization: BSNk <abbr title="Polymorphic pseudonym">PP</abbr>.</li>
+<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent: OAuth 2.0 with pushed authorization requests (RFC 9126),
+  PKCE, rich authorization requests (RFC 9396), resource indicators
+  (RFC 8707), and mutual TLS (RFC 8705). The status list follows Token
+  Status List (<code>draft-ietf-oauth-status-list</code>).</li>
 <li>EUDI issuance: <abbr title="Protocols for credential issuance and presentation">OpenID4VCI</abbr>, <abbr title="Protocols for credential issuance and presentation">OpenID4VP</abbr>, and SD-JWT VC.</li>
 <li><abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification: ETSI TS 119 478, OAuth 2.0 with PKCE, <abbr title="Demonstrating Proof of Possession (RFC 9449)">DPoP</abbr>
   (RFC 9449), and JWT access tokens (RFC 9068). <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> verification also
@@ -4858,7 +4893,8 @@ policy language (<a href="../risks/#r16">R16</a>).</p>
   <a href="../traceability/findings/#f-112">F-112</a> (open)</li>
 <li>Open questions: <a href="../traceability/open-questions/#q-26">Q-26</a> (open),
   <a href="../traceability/open-questions/#q-28">Q-28</a> (open),
-  <a href="../traceability/open-questions/#q-49">Q-49</a> (open)</li>
+  <a href="../traceability/open-questions/#q-49">Q-49</a> (open),
+  <a href="../traceability/open-questions/#q-91">Q-91</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

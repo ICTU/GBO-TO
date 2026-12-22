@@ -2840,6 +2840,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3111,34 +3167,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4805,6 +4833,15 @@ three questions: can this party connect, to which bronhouder, and who
 decides that. The requirements are generic. They apply to every party that
 connects through <abbr title="Federated Service Connectivity">FSC</abbr>: in <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, EUDI issuance, and the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> route.
 <a href="../authorization/">Authorization</a> covers the authorization of one request.</p>
+<p>The admission data of a source depend on the channel
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>):</p>
+<ul>
+<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, only the consent facility reads the admission register. A source
+  gets a signed client list for its contracts, and a signed status list for
+  its data requests.</li>
+<li>For the issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>, a source uses its own actor lists
+  (<code>designated_issuers</code> and <code>asip</code>).</li>
+</ul>
 <p>Admission is a registration and is not a policy rule. An automatic "no"
 stays reversible (<a href="../../traceability/findings-closed/#f-55">F-55</a>). The contract
 proposal that the <abbr title="Policy Decision Point">PDP</abbr> judges is thin. It tells who connects, but it does
@@ -4815,11 +4852,13 @@ The design decision is
 <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR 0015</a>.</p>
 <h3 id="req-61">REQ-61: Admission comes from a register and not from decision policy<a class="headerlink" href="#req-61" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>The admission of a participant MUST come from a participant register
-that the <abbr title="Policy Decision Point">PDP</abbr> consults as an information source. Admission covers whether
+<p>The admission of a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> participant MUST come from a participant register.
+The <abbr title="Policy Decision Point">PDP</abbr> MUST consult that register, or a signed list that follows from it,
+as an information source. Admission covers whether
 a party is allowed to connect, to which bronhouder, and whether that
 admission is active. If a party is not actively admitted there to the
-bronhouder, it MUST NOT get a new contract. It MUST be possible to add,
+bronhouder, it MUST NOT get a new contract.</p>
+<p>It MUST be possible to add,
 suspend, extend, or withdraw an admission without a change of decision
 policy and without a restart of the <abbr title="Policy Decision Point">PDP</abbr>. The reference policy MAY
 co-sign only for grants that the admission decision covers. These grants
@@ -4853,11 +4892,11 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <tr>
 <td>4</td>
 <td>Party admitted, but not to this bronhouder</td>
-<td>refused: <code>SOURCE_NOT_ALLOWED</code></td>
+<td>refused: <code>PARTY_NOT_IN_REGISTRY</code>, or <code>SOURCE_NOT_ALLOWED</code> if its admission to this bronhouder ended</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Register gives no data</td>
+<td>Neither the register nor the client list that follows from it gives data</td>
 <td>refused: <code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
 </tr>
 <tr>
@@ -4884,14 +4923,22 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <li><a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-16</a>.</li>
 </ul>
 </li>
-<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the admission register, its
-  link to the <abbr title="Policy Decision Point">PDP</abbr>, and the reference policy for co-signing.</li>
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the admission register, the
+  client list of the consent facility, and the reference policy for
+  co-signing.</li>
 <li><strong>Related</strong>: <a href="#req-62">REQ-62</a>, <a href="../consent/#req-106">REQ-106</a>,
   <a href="#req-110">REQ-110</a>, <a href="../../traceability/findings-closed/#f-55">F-55</a>,
   <a href="../../traceability/answered-questions/#q-22">Q-22</a>,
   <a href="../../traceability/open-questions/#q-68">Q-68</a>,
-  <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR 0015</a>.</li>
+  <a href="../../decisions/0015-contract-acceptance-by-policy/">ADR 0015</a>,
+  <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
 <li><strong>Notes</strong>:<ul>
+<li>Design choice: a source does not read the register. The consent
+  facility publishes a signed client list for each source. It holds
+  the clients with a scope at that source.</li>
+<li>The issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> have an agreement with the source
+  outside <abbr title="Federated Service Connectivity">FSC</abbr>. The contract policy checks them against the actor lists
+  of the EUDI rules, on a separate route.</li>
 <li>The register uses the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as key. It is thin: name, active,
   admitted sources, and mandates.</li>
 <li>The register has no accounts. Whoever can reach the management
@@ -4910,8 +4957,8 @@ registered representation (<a href="../consent/#req-106">REQ-106</a>).</p>
 <blockquote>
 <p>A separate rule set MUST decide whether a contract proposal gets a
 co-signature. This rule set MUST stay apart from the policy that decides
-on single requests. The two MUST NOT share rules or deny reasons. They
-MAY read the same admission data from the register.</p>
+on single requests. The two MUST NOT share rules. They MAY read the same
+admission data, and they MAY use the same reason code for the same fact.</p>
 </blockquote>
 <ul>
 <li><strong>Status</strong>: ready for review</li>
@@ -4940,6 +4987,10 @@ MAY read the same admission data from the register.</p>
 <li>The proposal names no service and no direction of delegation. So the
   decision is about who connects. It does not cover what the party
   connects to (<a href="../../traceability/findings-closed/#f-56">F-56</a>).</li>
+<li>For a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> data request, the policy reads no admission data. It reads
+  the consent proof and the status list
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+  Both rule sets use <code>PARTY_NOT_ACTIVE</code> for a suspended party.</li>
 </ul>
 </li>
 </ul>
@@ -4993,7 +5044,9 @@ submission MUST get a new assessment.</p>
 <li><strong>Notes</strong>: in the <abbr title="Federated Service Connectivity">FSC</abbr> Manager in use, this is product behavior. A
   refusal by the <abbr title="Policy Decision Point">PDP</abbr> leaves the proposal at <em>proposed</em>. A new submission
   is a new proposal with a new contract hash. So the requirement binds the
-  configuration: do not configure an automatic refusal.
+  configuration: do not configure an automatic refusal. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, a
+  correction reaches the source with the next fetch of the client list
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
   <a href="../../traceability/answered-questions/#q-22">Q-22</a> covers the procedural
   side (reasons, objection).</li>
 </ul>
@@ -5022,7 +5075,7 @@ existing consents MUST be usable again.</p>
 <tr>
 <td>2</td>
 <td>Consumer suspended</td>
-<td>denied within the period, consent unchanged</td>
+<td>denied within the period: <code>PARTY_NOT_ACTIVE</code>, consent unchanged</td>
 </tr>
 <tr>
 <td>3</td>
@@ -5054,25 +5107,36 @@ existing consents MUST be usable again.</p>
   "schorsing of beëindiging leidt tijdig tot intrekking van de toegang"),
   made stricter: the consent does not change. Also FR-31 criterion 2 and
   FR-36 criterion 4.</li>
-<li><strong>Addressee</strong>: interface agreement between source and management
-  organization: who closes the access, and how fast. The consent function
-  does not need to do anything.</li>
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent facility, which
+  changes the status of the proofs, and the reference policy, which checks
+  that status. Interface agreement between source and management
+  organization: how fast the access closes, and who withdraws the <abbr title="Federated Service Connectivity">FSC</abbr>
+  contract.</li>
 <li><strong>Related</strong>: <a href="#req-61">REQ-61</a>, <a href="../consent/#req-106">REQ-106</a>,
-  <a href="#req-123">REQ-123</a>, <a href="../../traceability/open-questions/#q-53">Q-53</a>,
-  <a href="../../traceability/open-questions/#q-95">Q-95</a>.</li>
+  <a href="#req-123">REQ-123</a>, <a href="../consent/#req-75">REQ-75</a>,
+  <a href="../../traceability/open-questions/#q-53">Q-53</a>,
+  <a href="../../traceability/open-questions/#q-95">Q-95</a>,
+  <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The requirement fixes the effect and leaves the mechanism open. A
-  status check at every request meets it, and so does the withdrawal
-  of the <abbr title="Federated Service Connectivity">FSC</abbr> contract. With the withdrawal, an issued access token
-  stays valid until it expires. A new contract is then necessary after
-  the suspension ends. The deny reason depends on the mechanism
-  (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
+<li>Design choice: a suspension reaches the source through the status
+  list. The consent facility sets the proofs of the consumer to
+  suspended, and the <abbr title="Policy Decision Point">PDP</abbr> denies. The consents do not change
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
+<li>The set period is the propagation time of
+  <a href="../consent/#req-75">REQ-75</a>. Its value is open
+  (<a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
+<li>The withdrawal of the <abbr title="Federated Service Connectivity">FSC</abbr> contract also closes the access. An issued
+  access token then stays valid until it expires. A new contract is
+  necessary after the suspension ends. Who withdraws the contract is
+  open (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
 <li>A suspension or departure does not revoke the consents. The citizen
   sees them as active (shown as "Actief") while the party cannot use them.</li>
 <li>A consumer with a new <abbr title="Organisatie-identificatienummer">OIN</abbr> is a new party. Old consents become
   unusable and do not move to the new party.</li>
-<li>New consent requests of a suspended consumer belong to the check of
-  the initiator.</li>
+<li>The consent facility refuses a new consent request of a suspended
+  consumer (<a href="../consent/#req-111">REQ-111</a>), and a refresh of a proof.
+  The refresh token works again after the suspension
+  (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</li>
 </ul>
 </li>
 </ul>
@@ -5159,6 +5223,9 @@ same way as the audit records of <a href="../logging-audit/#req-32">REQ-32</a>.<
   attributed to an authorized person or to a check.</li>
 <li>The component does not delete a record (<a href="#req-61">REQ-61</a>:
   deactivate, do not delete).</li>
+<li>If a consumer moves its consents to another integrator, the consent
+  facility records the migration
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>Without this record, nobody can test <a href="#req-110">REQ-110</a> ("within a
   set period"), because nobody knows when a suspension took effect.</li>
 </ul>
@@ -5327,9 +5394,11 @@ identifier of the citizen as it is in the proof.</p>
   exact value binds.</li>
 <li><strong>Related</strong>: <a href="../consent/#req-68">REQ-68</a>,
   <a href="../pseudonymization/#req-80">REQ-80</a></li>
-<li><strong>Notes</strong>: the proof carries an encrypted value for each source
-  (<a href="../pseudonymization/#req-80">REQ-80</a>). The query names the subject only
-  with a placeholder.</li>
+<li><strong>Notes</strong>: each source has its own proof, with the encrypted values for
+  that source only (<a href="../pseudonymization/#req-80">REQ-80</a>,
+  <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+  The consumer sends the proof that is meant for the source. The query
+  names the subject only with a placeholder.</li>
 </ul>
 </details>
 <h3 id="av-06">AV-06: Integrator is admitted separately and acts as processor<a class="headerlink" href="#av-06" title="Permanent link">&para;</a></h3>
@@ -5363,7 +5432,9 @@ for each service.</p>
 <li><strong>Notes</strong>: <a href="../../traceability/open-questions/#q-94">Q-94</a> asks whether
   the registration also names services or a use case. The working
   assumption is a service: a use case, with its purpose and its
-  data sets.</li>
+  data sets. The consent facility checks the registration at a pushed
+  request and at every refresh of a proof
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 </ul>
 </details>
 <h3 id="av-07">AV-07: Bronhouder publishes a machine-readable description for each data service<a class="headerlink" href="#av-07" title="Permanent link">&para;</a></h3>
@@ -5446,6 +5517,9 @@ with that key version exist.</p>
   one key version).</li>
 <li><strong>Related</strong>: <a href="../pseudonymization/#req-82">REQ-82</a>,
   <a href="../../traceability/findings/#f-78">F-78</a></li>
+<li><strong>Notes</strong>: a proof is valid for one proof lifetime at most, with a
+  starting value of 30 days
+  (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</li>
 </ul>
 </details>
 <h3 id="av-10">AV-10: Bronhouder logs every living data subject of a relation attestation<a class="headerlink" href="#av-10" title="Permanent link">&para;</a></h3>
@@ -5616,7 +5690,7 @@ refresh token of a consent secret. It SHOULD send a refresh only over <abbr titl
 with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity.</p>
 </blockquote>
 <ul>
-<li><strong>Status</strong>: candidate, depends on <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a></li>
+<li><strong>Status</strong>: candidate</li>
 </ul>
 <details class="note">
 <summary>Source, evidence and notes</summary>
@@ -5625,7 +5699,7 @@ with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity.</
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
 <li><strong>Source</strong>: design.
   <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>
-  (proposed) lets the proof end before the consent. The refresh token is valid
+  lets the proof end before the consent. The refresh token is valid
   until the consent ends, so it becomes the long-lived secret
   (<a href="../../risks/#r4">R4</a>).</li>
 <li><strong>Notes</strong>: the register binds the token to the client that

@@ -3029,6 +3029,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3300,34 +3356,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4641,9 +4669,9 @@ zoom in.</p>
   pub -- "FSC" --&gt; pep
   asi -- "FSC" --&gt; pep
   oots -. "FSC" .-&gt; pep
-  tv &lt;-. "consent status, FSC" .- pep
+  tv -- "status list, FSC" --&gt; pep
   pep == "after allow" ==&gt; src
-  tv -- "at consent only" --&gt; bsnk
+  tv -- "at consent and refresh" --&gt; bsnk
   asi -- "entitlement" --&gt; rrp
   qtsp -. "discover" .-&gt; dip
 
@@ -4678,8 +4706,9 @@ zoom in.</p>
   click src "../building-blocks/gbo-basis/source-access/" "Source access"</div>
 <p class="caption"><em>Figure 1: The system context. Thick lines: the path of a data request.
 Dashed: no accepted decision.</em></p>
-<p>Inside the boundary, the <abbr title="Policy Decision Point">PDP</abbr> is the hub. It reads two registers, writes
-the decision record, and decides on contracts as well as on requests:</p>
+<p>Inside the boundary, the <abbr title="Policy Decision Point">PDP</abbr> is the hub. It reads the lists and the keys
+of the consent facility (toestemmingsvoorziening), and writes the decision
+record. It decides on contracts as well as on requests:</p>
 <div class="mermaid">flowchart LR
   subgraph fsc["FSC at the source"]
     direction TB
@@ -4690,7 +4719,7 @@ the decision record, and decides on contracts as well as on requests:</p>
   subgraph reg["Registers and records"]
     direction TB
     adm[("Admission register")]
-    tr[("Consent register")]
+    tr("Consent facility")
     adl[("ADL&lt;br/&gt;decision records")]
   end
   subgraph src["At the bronhouder"]
@@ -4708,8 +4737,8 @@ the decision record, and decides on contracts as well as on requests:</p>
 
   inw -- "AuthZEN: request" --&gt; pdp
   mgr -- "AuthZEN: contract" --&gt; pdp
-  adm -. "PIP pull, every 5 s" .-&gt; pdp
-  pdp -- "keys (JWKS) + status over FSC" --&gt; tr
+  tr -- "admissions, mandates" --&gt; adm
+  pdp -- "keys (JWKS), status list&lt;br/&gt;and client list over FSC" --&gt; tr
   pdp --&gt; adl
   inw -- "after allow" --&gt; gw
   gw --&gt; dec
@@ -4745,16 +4774,22 @@ the decision record, and decides on contracts as well as on requests:</p>
 <p>The <a href="#koppelvlak-inventory">interface inventory</a> lists every interface
 with its protocol and code. The
 <a href="../building-blocks/">building block view</a> zooms in per channel.</p>
-<p>Four points in these diagrams are easy to misread:</p>
+<p>Five points in these diagrams are easy to misread:</p>
 <ul>
-<li>Only the portal backend calls BSNk, at consent time. Neither the <abbr title="Policy Decision Point">PDP</abbr> nor
-  the source gateway calls BSNk. The source reads its own value with
+<li>Only the consent facility calls BSNk, at consent time and at a refresh of
+  a proof (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). Neither
+  the <abbr title="Policy Decision Point">PDP</abbr> nor the source gateway calls BSNk. The source reads its own value with
   its own decryption component
   (<a href="../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>).</li>
-<li>The <abbr title="Policy Decision Point">PDP</abbr> gets the consent status over <abbr title="Federated Service Connectivity">FSC</abbr>: from its own Outway to the
-  register's Inway. Only the public keys
-  come directly from the register
+<li>The <abbr title="Policy Decision Point">PDP</abbr> does not ask the register for a status at a request. It fetches
+  one status list at a set interval, from its own Outway to the register's
+  Inway, and checks each request against its copy
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). Only
+  the public keys come directly from the register
   (<a href="../decisions/0032-consent-proof/">ADR-0032</a>).</li>
+<li>A source does not read the admission register. Only the consent facility
+  reads it. The source gets a client list for its <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contracts
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>The <abbr title="Qualified Trust Service Provider">QTSP</abbr> is not an <abbr title="Federated Service Connectivity">FSC</abbr> participant. It is an OAuth client of the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
   authorization server and calls the <abbr title="Authentic Source Interface Provider">ASIP</abbr> over HTTPS. The <abbr title="Authentic Source Interface Provider">ASIP</abbr> is the <abbr title="Federated Service Connectivity">FSC</abbr>
   participant toward the source
@@ -4783,7 +4818,12 @@ the interfaces of the outline routes.</p>
 <tr>
 <td>Consent initiation</td>
 <td>Consumer → consent portal (toestemmingsportaal), and back</td>
-<td>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr>, then an HTTPS redirect with only <code>client_id</code> and <code>request_uri</code>. The return carries a one-time code, or <code>error=access_denied</code> or <code>error=server_error</code>. The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../requirements/consent/#req-37">REQ-37</a>, <a href="../requirements/consent/#req-119">REQ-119</a>).</td>
+<td>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr>, then an HTTPS redirect with only <code>client_id</code> and <code>request_uri</code>. The return carries a one-time code, or <code>error=access_denied</code> or <code>error=server_error</code>. The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof of one source and a refresh token (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../requirements/consent/#req-37">REQ-37</a>, <a href="../requirements/consent/#req-119">REQ-119</a>).</td>
+</tr>
+<tr>
+<td>Proof refresh</td>
+<td>Consumer → consent facility</td>
+<td>Token endpoint over <abbr title="Federated Service Connectivity">FSC</abbr>: grant type <code>refresh_token</code> (RFC 6749), the source in <code>resource</code> (RFC 8707), and mutual TLS (RFC 8705). The answer is a proof for that source (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</td>
 </tr>
 <tr>
 <td>Citizen login</td>
@@ -4797,23 +4837,28 @@ the interfaces of the outline routes.</p>
 </tr>
 <tr>
 <td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr></td>
-<td>Portal backend → BSNk</td>
-<td>Activate, Transform, and <abbr title="Burgerservicenummer">BSN</abbr> authorization list. SOAP over mutual TLS with PKIoverheid (<a href="../requirements/pseudonymization/#bsnk-11">BSNK-11</a>).</td>
+<td>Consent facility → BSNk</td>
+<td>Activate, Transform, and <abbr title="Burgerservicenummer">BSN</abbr> authorization list. Transform runs at consent and at a refresh of a proof. SOAP over mutual TLS with PKIoverheid (<a href="../requirements/pseudonymization/#bsnk-11">BSNK-11</a>).</td>
 </tr>
 <tr>
 <td>Consent proof</td>
 <td>Consumer → Inway → <abbr title="Policy Decision Point">PDP</abbr> and source gateway</td>
-<td>Signed JWT <code>gbo-consent+jwt</code> (ES256) in the <code>X-GBO-Consent-Token</code> header, with <code>encrypted_subject</code> per source. The query names the subject with the placeholder <code>consent:identity</code> or <code>consent:pseudonym</code> (<a href="../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../requirements/admission/#av-05">AV-05</a>).</td>
+<td>Signed JWT <code>gbo-consent+jwt</code> (ES256) in the <code>X-GBO-Consent-Token</code> header, for one source, with <code>encrypted_subject</code> for that source. The query names the subject with the placeholder <code>consent:identity</code> or <code>consent:pseudonym</code> (<a href="../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../requirements/admission/#av-05">AV-05</a>).</td>
 </tr>
 <tr>
 <td>Consent keys</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> → consent register</td>
-<td><code>GET /.well-known/jwks.json</code>, cached for 300 s</td>
+<td><code>GET /.well-known/jwks.json</code>, kept as long as the copy of the status list</td>
 </tr>
 <tr>
-<td>Consent status</td>
+<td>Status list</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> Outway → register Inway</td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>: <code>GET /consents/{id}/status</code> on a status-only listener, with no cache and a short timeout. The register refuses a call without an <abbr title="Federated Service Connectivity">FSC</abbr> peer (<a href="../requirements/consent/#req-76">REQ-76</a>).</td>
+<td><abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>: one signed list for all sources (Token Status List, <code>draft-ietf-oauth-status-list</code>) on a status-only listener. The <abbr title="Policy Decision Point">PDP</abbr> fetches it at a set interval. The register refuses a call without an <abbr title="Federated Service Connectivity">FSC</abbr> peer (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>, <a href="../requirements/consent/#req-76">REQ-76</a>).</td>
+</tr>
+<tr>
+<td>Client list</td>
+<td><abbr title="Policy Decision Point">PDP</abbr> Outway → consent facility Inway</td>
+<td>One signed list for each source, fetched in the same way as the status list. It holds the clients with their consumer, integrator, and scopes. Contract acceptance uses it (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4850,8 +4895,8 @@ the interfaces of the outline routes.</p>
 </tr>
 <tr>
 <td>Participant admission</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> ← admission register</td>
-<td><abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> <abbr title="Policy Information Point">PIP</abbr> pull, <code>GET /internal/openftv/participants</code>, every 5 s, on a network that only the <abbr title="Policy Decision Point">PDP</abbr> shares (<a href="../requirements/admission/#req-61">REQ-61</a>)</td>
+<td>Consent facility ← admission register</td>
+<td><code>GET /internal/openftv/participants</code>, on a network that only the consent facility shares. A source does not read this register (<a href="../requirements/admission/#req-61">REQ-61</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -5068,8 +5113,9 @@ the interfaces of the outline routes.</p>
 <p>This design covers the following parts of the system:</p>
 <ul>
 <li>the authorization chain: <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr>, PIPs, policies, and contract decisions</li>
-<li>the consent chain: portal, register, consent proof, and status service</li>
-<li>pseudonymization at consent time and decryption at the source</li>
+<li>the consent chain: portal, register, consent proof, and status list</li>
+<li>pseudonymization at consent time and at a refresh, and decryption at the
+  source</li>
 <li>the <abbr title="Federated Service Connectivity">FSC</abbr> group configuration and the admission register</li>
 <li>EUDI issuance, source onboarding, and the source registry</li>
 <li>the Authentic Source Interface: <abbr title="Authentic Source Interface Provider">ASIP</abbr>, authorization server, and discovery

@@ -2950,6 +2950,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3221,34 +3277,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4568,8 +4596,9 @@
 <h1 id="adr-0015-fsc-contract-acceptance-by-policy">ADR-0015: <abbr title="Federated Service Connectivity">FSC</abbr> contract acceptance by policy<a class="headerlink" href="#adr-0015-fsc-contract-acceptance-by-policy" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: accepted</li>
-<li>Date: 2026-08-24 (updated 2026-11-02: ordered refusal codes, delegated grants)</li>
+<li>Date: 2026-08-24 (updated 2026-11-02: ordered refusal codes, delegated grants, and updated 2026-12-22: the client list for <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> and the actor lists for EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-07</a></li>
+<li>Amended by: <a href="../0051-client-proof-per-source-status-list/">ADR-0051</a> (the data for contract acceptance)</li>
 <li>Deliberation: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../traceability/findings-closed/#f-55">F-55</a>, <a href="../../traceability/findings-closed/#f-56">F-56</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
@@ -4582,9 +4611,24 @@ decision policy (<a href="../../requirements/admission/#req-61">REQ-61</a>).</p>
 <p>The Manager of each provider sends every submitted contract through the
 <abbr title="Policy Decision Point">PDP</abbr>. The <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> autosign call of the Manager evaluates a dedicated
 contract-acceptance policy (package <code>doelbinding.auto_sign_contract</code>).</p>
-<p>The policy reads the admission register (toelatingsregister). <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pulls this register
-every 5 seconds (attributes <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>,
-<code>acts_for</code>).</p>
+<p>The admission data of the policy depends on the parties
+(<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>):</p>
+<ul>
+<li>For a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contract, the policy reads the client list. The consent
+  facility (toestemmingsvoorziening) derives this signed list for each
+  source from the admission register (toelatingsregister). The list holds the consumer, the
+  integrator if there is one, and the scopes of each client. The <abbr title="Policy Decision Point">PDP</abbr>
+  fetches it over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, in the same way as the status
+  list.</li>
+<li>For a contract of the issuance facility or the <abbr title="Authentic Source Interface Provider">ASIP</abbr>, the policy uses the
+  actor lists of the EUDI rules (<code>designated_issuers</code> and <code>asip</code>). It
+  checks these parties on a separate route.</li>
+<li>For a contract with the consent facility itself, the policy reads the
+  admission register.</li>
+</ul>
+<p>No party can be on an actor list and on the client list
+(<a href="../../requirements/authorization/#req-74">REQ-74</a>). A source does not read
+the admission register.</p>
 <p>The policy accepts grant type 2 (service connection) and grant type 3
 (delegated service connection, <a href="../0034-integrator-delegation/">ADR-0034</a>).
 It runs eight checks in a fixed order, and the first check that fails
@@ -4616,32 +4660,32 @@ names the refusal:</p>
 <tr>
 <td>4</td>
 <td><code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
-<td>The <abbr title="Policy Information Point">PIP</abbr> pull supplied no register</td>
+<td>The policy has no client list, or no admission register at the consent facility</td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>PARTY_NOT_IN_REGISTRY</code></td>
-<td>A party is not in the register</td>
+<td>No client names this party</td>
 </tr>
 <tr>
 <td>6</td>
 <td><code>PARTY_NOT_ACTIVE</code></td>
-<td>A party is suspended</td>
+<td>The client is suspended</td>
 </tr>
 <tr>
 <td>7</td>
 <td><code>SOURCE_NOT_ALLOWED</code></td>
-<td>The party is not admitted for this source peer</td>
+<td>The client has no scope at this source any more</td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>DELEGATION_NOT_REGISTERED</code></td>
-<td>A delegated grant has no registered integration</td>
+<td>No client combines this consumer and this integrator</td>
 </tr>
 </tbody>
 </table>
-<p>A missing register (check 4) differs from an empty register (check 5). An
-empty register is available data that admits nobody.</p>
+<p>A missing list (check 4) differs from an empty list (check 5). An empty
+list is available data that admits nobody.</p>
 <p>After a refusal, the contract stays proposed, so it can be submitted again
 (<a href="../../requirements/admission/#req-63">REQ-63</a>). The contract does not
 become rejected.</p>
@@ -4654,11 +4698,7 @@ become rejected.</p>
 <li>The contract question ("may these parties connect at all") stays
   separate from the request question ("may this field be read now") on
   purpose (<a href="../../requirements/admission/#req-62">REQ-62</a>). The request
-  policy reads the same register only for integrator mandates.</li>
-<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) replaces
-  the register at the source by a client list of the consent facility. The
-  contracts of the issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> then use the actor lists
-  of the EUDI rules.</li>
+  policy reads neither the admission register nor the client list.</li>
 <li>The autosign input of the Manager carries only peer IDs and grant types.
   So the policy decides about the parties and not about the services.
   Admission per service is a known limitation
@@ -4666,14 +4706,15 @@ become rejected.</p>
   <a href="../../risks/">Risks and technical debt</a> tracks it.</li>
 <li>The Manager fixes the package name. If someone renames the package, the
   policy resolves to nothing and every contract stays pending.</li>
-<li>A suspended consumer keeps its existing contract and can still send
-  queries (<a href="../../requirements/admission/#req-110">REQ-110</a>,
+<li>A suspended consumer keeps its existing contract. The status list stops
+  its queries within the propagation time
+  (<a href="../../requirements/admission/#req-110">REQ-110</a>,
   <a href="../../traceability/open-questions/#q-53">Q-53</a>). Changes to admissions
   are not logged (<a href="../../requirements/admission/#req-123">REQ-123</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-06">AV-06</a></li>
+<li>Requirements: <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-06">AV-06</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-55">F-55</a> (closed), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings/#f-100">F-100</a> (open)</li>
 <li>Open questions: <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open), <a href="../../traceability/open-questions/#q-74">Q-74</a> (open), <a href="../../traceability/open-questions/#q-96">Q-96</a> (open)</li>
 </ul>

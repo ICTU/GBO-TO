@@ -2959,6 +2959,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3230,34 +3286,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4561,8 +4589,8 @@
 toestemmingen") in the consent portal (toestemmingsportaal).
 The portal shows the consents of the citizen with their status, and the
 citizen revokes one consent. The portal finds the consents through its own
-reference to the citizen, without a BSNk call. A revocation takes effect at
-the next request of the consumer.</p>
+reference to the citizen, without a BSNk call. A revocation changes the
+status list, and the deny starts within the propagation time.</p>
 <p>For the concepts, see <a href="../../concepts/consent/#revocation">Revocation</a> and
 <a href="../../concepts/pseudonymization/#citizen-recognition-route-d">Citizen recognition: route D</a>.
 For the components, see
@@ -4606,10 +4634,11 @@ the requirements, see <a href="../../requirements/consent/#citizen-access">Citiz
     CR--&gt;&gt;PB: Consent with status REVOKED
     PB--&gt;&gt;PF: status REVOKED
     PF--&gt;&gt;B: Revoked badge
-    Note over PDP: Next query of the consumer on this proof
-    PDP-&gt;&gt;CR: Status lookup over FSC
-    CR--&gt;&gt;PDP: REVOKED
-    PDP-&gt;&gt;PDP: Deny with CONSENT_WITHDRAWN</div>
+    Note over CR: The positions of the proofs of this consent&lt;br/&gt;become invalid in the status list.
+    Note over PDP: Next fetch at the set interval
+    PDP-&gt;&gt;CR: Get the status list over FSC
+    CR--&gt;&gt;PDP: Signed status list for all sources
+    PDP-&gt;&gt;PDP: Next query on a proof of this consent:&lt;br/&gt;deny with CONSENT_WITHDRAWN</div>
 <h2 id="data-per-hop">Data per hop<a class="headerlink" href="#data-per-hop" title="Permanent link">&para;</a></h2>
 <p>The tags are the data classes of
 <a href="../../concepts/consent/#what-travels-where">What travels where</a>. Each hop
@@ -4632,7 +4661,7 @@ carries the following data:</p>
 <td>(UI)</td>
 <td>Login with DigiD through MijnOverheid</td>
 <td>Portal session</td>
-<td>The same as hops 3 to 5 of <a href="../dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent</a> (<a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../traceability/open-questions/#q-50">Q-50</a>)</td>
+<td>The same as hops 7 to 9 of <a href="../dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent</a> (<a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../traceability/open-questions/#q-50">Q-50</a>)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -4773,26 +4802,26 @@ carries the following data:</p>
 <tr>
 <td>20</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> → register</td>
-<td>Status lookup over <abbr title="Federated Service Connectivity">FSC</abbr></td>
-<td><code>consent_id</code> from the proof</td>
+<td>Status list over <abbr title="Federated Service Connectivity">FSC</abbr></td>
 <td>—</td>
-<td>Only at the next request of the consumer, as hops 10 to 12 of <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>. The consumer gets no message at revocation</td>
+<td>—</td>
+<td>At a set interval, apart from any request (<a href="../dvtp-query/#status-list">Status list</a>). The consumer gets no message at revocation. It learns of the revocation at its next refresh</td>
 </tr>
 <tr>
 <td>21</td>
 <td>Register → <abbr title="Policy Decision Point">PDP</abbr></td>
 <td>—</td>
 <td>—</td>
-<td><code>REVOKED</code></td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> does not cache the status, so the revocation takes effect at the next request (<a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>)</td>
+<td>Signed status list for all sources</td>
+<td>Low. The list names nobody. The revocation takes effect within the propagation time (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>)</td>
 </tr>
 <tr>
 <td>22</td>
 <td><abbr title="Policy Decision Point">PDP</abbr> (internal)</td>
-<td>Rules</td>
-<td>Resolved consent</td>
+<td>Status check</td>
+<td>Own copy of the list, position of the proof</td>
 <td>Deny</td>
-<td>Administrator code <code>CONSENT_WITHDRAWN</code>, consumer code <code>FIELD_NOT_PERMITTED</code>. Another active consent of the same citizen cannot replace the revoked one: the <abbr title="Policy Decision Point">PDP</abbr> checks only the <code>consent_id</code> from the proof</td>
+<td>Administrator code <code>CONSENT_WITHDRAWN</code>, consumer code <code>FIELD_NOT_PERMITTED</code>. Another active consent of the same citizen cannot replace the revoked one: the <abbr title="Policy Decision Point">PDP</abbr> checks only the position that the proof names</td>
 </tr>
 </tbody>
 </table>
@@ -4855,13 +4884,14 @@ carries the following data:</p>
   whether the register and the portal backend are one system
   (<a href="../../traceability/open-questions/#q-49">Q-49</a>).</li>
 <li><strong>Revocation keeps the record.</strong> The status becomes <code>REVOKED</code> and the
-  record stays. The effect reaches the consumer at its next request,
-  through the online status lookup
+  record stays. The positions of its proofs in the status list become
+  invalid. The <abbr title="Policy Decision Point">PDP</abbr> of a source denies from its next fetch of the list
   (<a href="../../requirements/consent/#req-14">REQ-14</a>,
-  <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>). The <abbr title="Policy Decision Point">PDP</abbr> looks up the status live, so the
-  propagation time is one request. The norm for the propagation time is
-  open (<a href="../../requirements/consent/#req-75">REQ-75</a>,
-  <a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
+  <a href="../dvtp-query/#status-list"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>). The value of the propagation
+  time is open (<a href="../../requirements/consent/#req-75">REQ-75</a>,
+  <a href="../../traceability/open-questions/#q-47">Q-47</a>). The Globaal Ontwerp
+  says that a revocation has direct effect. The wording for this delay is
+  open (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li><strong>Every step is a logged processing.</strong> The portal logs each derivation
   of the reference with its reason. The register logs each read and the
   revocation under <code>subject_ref</code>. No record holds a <abbr title="Burgerservicenummer">BSN</abbr>

@@ -2961,6 +2961,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3232,34 +3288,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4586,8 +4614,8 @@
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p>An auditor must follow one request through the consumer, the <abbr title="Policy Decision Point">PDP</abbr>, the
-source gateway, the source, and the consent register (toestemmingsregister). Three standards
-record parts of the request:</p>
+source gateway, and the source. Three standards record parts of the
+request:</p>
 <ul>
 <li><abbr title="Logboek Dataverwerkingen">LDV</abbr> (processing records) and the <abbr title="Authorization Decision Log">ADL</abbr> (decision records) require that a
   component takes the incoming trace ID over unchanged (<abbr title="Logboek Dataverwerkingen">LDV</abbr> §3.3.1, W3C
@@ -4601,8 +4629,7 @@ That choice breaks in three cases
 <ul>
 <li>A caller sends its own <code>traceparent</code>.</li>
 <li>One processing calls several sources.</li>
-<li>The request takes an extra <abbr title="Federated Service Connectivity">FSC</abbr> hop, for example the status lookup of
-  the <abbr title="Policy Decision Point">PDP</abbr>.</li>
+<li>The request takes an extra <abbr title="Federated Service Connectivity">FSC</abbr> hop.</li>
 </ul>
 <p><abbr title="Federated Service Connectivity">FSC</abbr> forwards <code>traceparent</code> on the data path. Only the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> call of
 the Inway to the <abbr title="Policy Decision Point">PDP</abbr> drops it (<a href="../../traceability/findings-closed/#f-39">F-39</a>,
@@ -4640,9 +4667,10 @@ the Inway to the <abbr title="Policy Decision Point">PDP</abbr> drops it (<a hre
 <ul>
 <li>One processing has one trace ID and several transaction IDs. Logs and
   traces join on equal identifiers. They do not join on time stamps.</li>
-<li>The consent status lookup carries the trace and the transaction ID of
-  the request. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> record of the register lands in the trace of the
-  request.</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the status list at a set interval, outside a request
+  (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>). That call has
+  its own trace. The consent register (toestemmingsregister) writes no <abbr title="Logboek Dataverwerkingen">LDV</abbr>
+  record in the trace of a data request.</li>
 <li>Separate units of work keep separate traces. The <code>consent_id</code> joins the
   consent issuance and the later query. A trace does not join them
   (<a href="../../traceability/findings-closed/#f-16">F-16</a>).</li>

@@ -2972,6 +2972,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3243,34 +3299,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4591,7 +4619,7 @@
 <ul>
 <li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
-<li>Amended: 2026-11-23. The mandate covers the service provider and its services. It does not name a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
+<li>Amended: 2026-11-23. The mandate covers the service provider and its services. It does not name a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>). 2026-12-22. The consent facility checks the mandate at the pushed request and at each refresh, and the <abbr title="Policy Decision Point">PDP</abbr> does not read the mandate any more (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
 <li>Deliberation: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-20">F-20</a>, <a href="../../traceability/findings-closed/#f-73">F-73</a>, <a href="../../traceability/answered-questions/#q-12">Q-12</a>, and <a href="../../traceability/open-questions/#q-94">Q-94</a></li>
 </ul>
@@ -4608,38 +4636,81 @@ the citizen gave consent to the consumer.</p>
 must not get access of its own. It must act only for the consumers that
 registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
 <h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
-<p>The decision has four parts:</p>
+<p>The decision has five parts:</p>
 <ul>
 <li>Transport. The integrator connects over an <abbr title="Federated Service Connectivity">FSC</abbr>
   <code>DelegatedServiceConnection</code> grant (grant type 3). The consumer is the
   delegator and signs the contract.</li>
 <li>Contract admission. The contract decision of the source admits a
-  delegated grant only if the admission register has that integration.
-  If not, the decision refuses with <code>DELEGATION_NOT_REGISTERED</code>
-  (<a href="../0015-contract-acceptance-by-policy/">ADR-0015</a>).</li>
+  delegated grant only if the client list of the consent facility combines
+  this consumer and this integrator. If not, the decision refuses with
+  <code>DELEGATION_NOT_REGISTERED</code>
+  (<a href="../0015-contract-acceptance-by-policy/">ADR-0015</a>,
+  <a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>Mandate. The admission register records which consumers an integrator
-  represents in <code>integrations</code>. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> reads these mandates as
-  <code>acts_for</code>. At request time, every delegated call needs a mandate for
-  the represented party.<ul>
-<li>If the mandate is missing, the engine denies with
-  <code>INTEGRATOR_NOT_REGISTERED</code>.</li>
-<li>If the register data is missing, the engine denies with
-  <code>INTEGRATOR_REGISTER_UNAVAILABLE</code>.</li>
-<li>The engine applies this check to every rule. No rule can leave it
-  out.</li>
-</ul>
-</li>
+  represents in <code>integrations</code>. The consent facility reads these mandates.
+  It checks the mandate at the pushed request and at each refresh.</li>
+<li>Request time. The proof names the consumer and the integrator. The <abbr title="Policy Decision Point">PDP</abbr>
+  compares both with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call, and it does not read the
+  admission register. The engine applies this comparison to every consent
+  rule. No rule can leave it out.</li>
 <li>Consent binding. The consent binds the represented party. That is the
   <abbr title="Federated Service Connectivity">FSC</abbr> delegator, or the calling peer if there is no delegator. The
   consent gives the integrator no mandate.</li>
 </ul>
+<p>The mandate and the status of the parties give these outcomes:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Pushed request</th>
+<th>Refresh (<a href="../0047-consent-proof-lifetime/">ADR-0047</a>)</th>
+<th>Data request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The mandate is missing, starts later, or is for another service</td>
+<td><code>INITIATION_MISMATCH</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>The mandate ended</td>
+<td><code>INITIATION_MISMATCH</code></td>
+<td><code>invalid_grant</code></td>
+<td><code>CONSENT_WITHDRAWN</code></td>
+</tr>
+<tr>
+<td>The integrator or the consumer is suspended</td>
+<td><code>PARTY_NOT_ACTIVE</code></td>
+<td><code>unauthorized_client</code></td>
+<td><code>PARTY_NOT_ACTIVE</code></td>
+</tr>
+<tr>
+<td>Another integrator than the proof names</td>
+<td>—</td>
+<td><code>invalid_grant</code></td>
+<td><code>CONSENT_ACTOR_MISMATCH</code></td>
+</tr>
+<tr>
+<td>The admission register is unavailable</td>
+<td><code>503</code> with <code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
+<td><code>503</code></td>
+<td>No effect</td>
+</tr>
+</tbody>
+</table>
+<p>At a data request, an ended mandate or a suspension reaches the source
+through the status list. It takes effect within the propagation time
+(<a href="../../requirements/consent/#req-75">REQ-75</a>).</p>
 <h2 id="scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#scope-of-the-mandate" title="Permanent link">&para;</a></h2>
 <p>The mandate names the service provider and one or more of its services. A
 service is a use case, with its purpose and its data sets. The data sets can
 come from more than one source. The consent
 facility checks the service when it receives a pushed request. It refuses a
-data set outside the service. With <a href="../0047-consent-proof-lifetime/">ADR-0047</a>
-(proposed), it also checks the service at every refresh.</p>
+data set outside the service. It also checks the service at every refresh
+(<a href="../0047-consent-proof-lifetime/">ADR-0047</a>).</p>
 <p>Each source defines its own rule IDs, so a rule cannot be the shared
 unit. A service and its data sets are in the shared registration.
 <a href="../../traceability/open-questions/#q-94">Q-94</a> stays open until the
@@ -4652,9 +4723,11 @@ management organization and the PSA confirm this scope.</p>
    integrator gets access of its own.</li>
 <li>The integrator in the consent proof. With this option, the citizen
    also consents to the integrator. FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9 does not ask any more to
-   tell the citizen about the integrator. <a href="../0047-consent-proof-lifetime/">ADR-0047</a>
-   (proposed) names the integrator in the proof, without a consent to the
-   integrator (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
+   tell the citizen about the integrator.
+   <a href="../0051-client-proof-per-source-status-list/">ADR-0051</a> names the
+   integrator in the proof, without a consent to the integrator. A change
+   of integrator then needs a migration
+   (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
 <li>No integrator role (the earlier TO). Real consumers use software
    parties, so the design must say how they connect
    (<a href="../../traceability/findings-closed/#f-20">F-20</a>).</li>
@@ -4663,26 +4736,28 @@ management organization and the PSA confirm this scope.</p>
 <ul>
 <li>The integrator gets a separate admission and acts as processor
   (<a href="../../requirements/admission/#av-06">AV-06</a>).</li>
-<li>A mandate has a validity period. Outside it, the engine denies as if
-  there is no mandate (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
-<li>The admission register is also a request-time input, in addition to a
-  contract-time input. A suspended consumer with a valid contract can
-  still query directly. <a href="../../requirements/admission/#req-110">REQ-110</a>
-  covers that gap.</li>
+<li>A mandate has a validity period. Outside it, the consent facility refuses
+  a pushed request and a refresh as if there is no mandate
+  (<a href="../../requirements/consent/#req-106">REQ-106</a>). At the end of a mandate,
+  the proofs of the client become invalid in the status list.</li>
+<li>The admission register is not an input of the <abbr title="Policy Decision Point">PDP</abbr> at a data request. A
+  suspended consumer with a valid contract gets no more data after the
+  propagation time (<a href="../../requirements/admission/#req-110">REQ-110</a>).</li>
 <li>OpenFSC v2.9.1 and later puts the delegator in <code>sub</code> and the connecting
   peer in <code>act.sub</code>, as RFC 8693 does. Older versions swap the two values.
   A reader of the token must know the version.</li>
 <li>The autosign input has no grant data. For this reason, the contract
   decision admits the pair, but not the direction of the delegation. The
-  mandate check at request time closes that gap.</li>
+  proof names the role of each party, so the comparison at request time
+  closes that gap.</li>
 <li><a href="../../traceability/open-questions/#q-68">Q-68</a> asks whether the policy
   can read the <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID as the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the consumer.</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#av-06">AV-06</a></li>
+<li>Requirements: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#av-06">AV-06</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-20">F-20</a> (closed), <a href="../../traceability/findings-closed/#f-73">F-73</a> (closed)</li>
-<li>Open questions: <a href="../../traceability/answered-questions/#q-12">Q-12</a> (answered), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-94">Q-94</a> (open)</li>
+<li>Open questions: <a href="../../traceability/answered-questions/#q-12">Q-12</a> (answered), <a href="../../traceability/open-questions/#q-46">Q-46</a> (partly answered), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-94">Q-94</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

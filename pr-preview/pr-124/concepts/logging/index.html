@@ -2992,6 +2992,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3263,34 +3319,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4661,14 +4689,20 @@ different thing. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> use
 </tr>
 </tbody>
 </table>
-<p>A <abbr title="Policy Decision Point">PDP</abbr> decision is not a processing, so it gets no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. The <abbr title="Logboek Dataverwerkingen">LDV</abbr>
-records are at three processings
+<p>A <abbr title="Policy Decision Point">PDP</abbr> decision is not a processing, so it gets no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. For a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>
+query, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> records of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> are at two processings
 (<a href="../../traceability/findings-closed/#f-64">F-64</a>):</p>
 <ul>
-<li>the consent status lookup at the register</li>
 <li>the decryption at the source gateway</li>
 <li>the query at the source</li>
 </ul>
+<p>The status check adds no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. The <abbr title="Policy Decision Point">PDP</abbr> checks the consent status in
+its own copy of the status list. The consent register (toestemmingsregister)
+does not see the use of a consent
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). At
+the consent and at a refresh, the consent facility records the
+transformation at BSNk and the signing of a proof
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</p>
 <p>Traces and logs are for debugging. They are sampled or best-effort, and
 nobody cites them as evidence. The audit records are in separate stores
 with their own guarantees
@@ -4678,13 +4712,13 @@ The components write their records to these stores:</p>
     C[Consumer backend] --&gt;|traceparent T&lt;br/&gt;Fsc-Transaction-Id X1| OW[Consumer Outway]
     OW --&gt; IW[Source Inway]
     IW --&gt;|AuthZEN| PDP
-    PDP --&gt;|status lookup&lt;br/&gt;T, X1| CR[Consent register]
+    PDP -.-&gt;|status list at a set interval,&lt;br/&gt;outside the request| CR[Consent register]
     IW --&gt; GW[Source gateway] --&gt; SRC[Source GraphQL]
 
     C -.-&gt; LA[(Consumer logbook&lt;br/&gt;LDV)]
     GW -.-&gt; LS[(Source logbook&lt;br/&gt;LDV)]
     SRC -.-&gt; LS
-    CR -.-&gt; LT[(Consent logbook&lt;br/&gt;LDV)]
+    CR -.-&gt;|grant, refresh,&lt;br/&gt;revocation| LT[(Consent logbook&lt;br/&gt;LDV)]
     PDP -.-&gt; ADL[(ADL&lt;br/&gt;decision)]
     OW -.-&gt; TX[(FSC transaction logs)]
     IW -.-&gt; TX
@@ -4765,19 +4799,16 @@ the Inway calls the <abbr title="Policy Decision Point">PDP</abbr> over <abbr ti
 <code>X-Request-Id</code> (<a href="../../traceability/findings-closed/#f-39">F-39</a>,
 <a href="../../traceability/findings-closed/#f-41">F-41</a>).</p>
 <p>The Inway copies the headers of the original request into the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr>
-context. When the policy calls the consent register (toestemmingsregister) for a status, it
-reads the trace from this context. The status request carries the trace
-ID of the request with a new span. It also carries the transaction ID.
-As a result, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record of the register lands in the trace of the
-request.</p>
-<p>The status lookup goes through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>. It is a second
-<abbr title="Federated Service Connectivity">FSC</abbr> transaction, but it sends the transaction ID of the consumer.
-<abbr title="Federated Service Connectivity">FSC</abbr>-Logging says that a transaction ID is unique per transaction. Nobody
-checked on a running stack whether the Outway accepts a duplicate ID from
-the client.</p>
+context. The <abbr title="Authorization Decision Log">ADL</abbr> record stores them, so a reader can find the record
+through the trace ID and the transaction ID in these headers.</p>
+<p>The fetch of the status list goes through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>. It
+belongs to no request, so it has its own trace and its own transaction ID.
+The register logs each fetch with the <abbr title="Federated Service Connectivity">FSC</abbr> peer that asked
+(<a href="../../requirements/consent/#req-76">REQ-76</a>). That record names no consent
+and no citizen.</p>
 <p>Separate units of work keep separate traces. The <code>consent_id</code> joins
-consent issuance and the later query. The two do not share a trace
-(<a href="../../traceability/findings-closed/#f-16">F-16</a>).</p>
+consent issuance, a refresh of the proof, and the later query. They do not
+share a trace (<a href="../../traceability/findings-closed/#f-16">F-16</a>).</p>
 <p>Operational logs carry the trace ID through structured logging
 (<a href="../../requirements/logging-audit/#req-55">REQ-55</a>).
 Logs and traces join on equal identifiers. Time stamps play no part in
@@ -4812,11 +4843,11 @@ can also see (<a href="../../traceability/findings/#f-72">F-72</a>).</p>
   (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>). A reader cannot
   see in the record which policy decided. For more information, see
   <a href="../policy-lifecycle/">Policy lifecycle</a>.</li>
-<li>Only <code>{allow, reason}</code>: the record lacks the consent status answer
+<li>Only <code>{allow, reason}</code>: the record lacks the consent status
   (<code>adl.core.information</code>) and the configuration
-  (<a href="../../traceability/findings/#f-72">F-72</a>). Because the policy fetches
-  the consent status during evaluation, nobody can replay a decision from
-  the record.</li>
+  (<a href="../../traceability/findings/#f-72">F-72</a>). It also does not name the
+  status list that the <abbr title="Policy Decision Point">PDP</abbr> used. As a result, nobody can replay a decision
+  from the record.</li>
 <li>No pointer to the consent logbook
   (<a href="../../traceability/open-questions/#q-25">Q-25</a>). For more information,
   see <a href="#reading-a-chain">Reading a chain</a>.</li>
@@ -4917,11 +4948,9 @@ also decodes <abbr title="Federated Service Connectivity">FSC</abbr> claims and 
   sets <code>dpl.read.nextLogbookId</code> to the read API of that party. The
   consumer does this for each source call. The EUDI adapter does it on the
   attestation record.</li>
-<li>The calling party: on a lookup over <abbr title="Federated Service Connectivity">FSC</abbr>,
+<li>The calling party: on a call over <abbr title="Federated Service Connectivity">FSC</abbr>,
   <code>dpl.core.foreign_operation.processor</code> names the <abbr title="Federated Service Connectivity">FSC</abbr> peer of the caller.
-  At the consent register, this is the peer verified from
-  <code>Fsc-Authorization</code>
-  (<a href="../../requirements/consent/#req-76">REQ-76</a>).</li>
+  This is the peer verified from <code>Fsc-Authorization</code>.</li>
 </ul>
 <p>The <abbr title="Logboek Dataverwerkingen">LDV</abbr> integration rests on six design choices:</p>
 <ul>
@@ -4977,8 +5006,9 @@ For one <abbr title="Delen van gegevens via Toestemming met Private dienstverlen
    gateway and of the source.</li>
 <li>Use the transaction ID for the <abbr title="Federated Service Connectivity">FSC</abbr> transaction logs. Find the <abbr title="Authorization Decision Log">ADL</abbr>
    record through the transaction ID in the stored request headers.</li>
-<li>Call the consent logbook with <code>T</code>. No record points there.</li>
 </ol>
+<p>The consent logbook has no record of this query. It holds the grant, each
+refresh, and the revocation of a consent, each with its own trace.</p>
 <div class="mermaid">sequenceDiagram
     box rgb(241,239,232) Reader
       participant R as Reader
@@ -4995,9 +5025,7 @@ For one <abbr title="Delen van gegevens via Toestemming met Private dienstverlen
     LS--&gt;&gt;R: gateway and source records
     R-&gt;&gt;ADL: SELECT on transaction ID (request headers)
     ADL--&gt;&gt;R: decision record
-    Note over R,LT: no pointer leads here (Q-25)
-    R-&gt;&gt;LT: read traceId T
-    LT--&gt;&gt;R: status lookup record</div>
+    Note over R,LT: no record of this query and no pointer (Q-25).&lt;br/&gt;Grant, refresh and revocation have their own traces.</div>
 <p>Two gaps limit this route (<a href="../../traceability/findings/#f-68">F-68</a>):</p>
 <ul>
 <li>
@@ -5012,16 +5040,18 @@ consumer is a candidate condition
 (<a href="../../requirements/admission/#av-02">AV-02</a>). A
 consumer logs under the consent ID, because it has no citizen
 identifier (<a href="../../traceability/open-questions/#q-27">Q-27</a>).</p>
-<p>The register records form a second index over the whole chain. Every
-source call leads to a status lookup, and the register logs this
-lookup with trace and consent ID.</p>
+<p>The register records are no second index over the chain. The register
+logs that a source fetched the status list, and does not see the use of
+a consent. This helps privacy, and it removes information from the audit
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 </li>
 <li>
 <p>The step from the decision to the consent logbook. The <abbr title="Policy Decision Point">PDP</abbr> writes only
   an <abbr title="Authorization Decision Log">ADL</abbr> record and no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. The <abbr title="Authorization Decision Log">ADL</abbr> has no field like
-  <code>nextLogbookId</code>. The working assumption of
-  <a href="../../traceability/open-questions/#q-25">Q-25</a> is that a reader calls
-  the consent logbook by trace ID.</p>
+  <code>nextLogbookId</code>. The trace ID of the query does not occur in the consent
+  logbook. The proof in the stored request headers holds the <code>consent_id</code>,
+  but the read extension has no selector for it. This step is open
+  (<a href="../../traceability/open-questions/#q-25">Q-25</a>).</p>
 </li>
 </ul>
 <p>A caller can fill <code>nextLogbookId</code> only if the source publishes the read
@@ -5146,7 +5176,9 @@ points to must stay available as long as the record exists.</p>
 <li>Decisions: <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>,
   <a href="../../decisions/0035-w3c-trace-context/">ADR-0035</a>,
   <a href="../../decisions/0036-adl-decision-record/">ADR-0036</a>,
-  <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a> (proposed)</li>
+  <a href="../../decisions/0043-identifiers-out-of-pdp-input/">ADR-0043</a> (proposed),
+  <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>,
+  <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a></li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

@@ -3003,6 +3003,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3274,34 +3330,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4799,14 +4827,14 @@ which Manager you mean.</p>
 <td>Generated from the bundled schemas. CI checks drift</td>
 </tr>
 <tr>
-<td><abbr title="Policy Information Point">PIP</abbr> pull</td>
-<td>Admission register: <code>active</code>, <code>allowed_source_peer_ids</code>, integrator mandates <code>acts_for</code></td>
-<td>Refreshed every 5 seconds</td>
+<td>Signed lists</td>
+<td>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the status list and the client list of the consent facility (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>)</td>
+<td>Fetched over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, with a maximum age</td>
 </tr>
 <tr>
 <td>Per request</td>
-<td>The consent proof and its status, resolved by the policy itself (<code>consent.rego</code>)</td>
-<td>Status live, keys cached 300 seconds (<a href="../consent/#verification-and-status">Consent</a>)</td>
+<td>The consent proof, verified by the policy itself (<code>consent.rego</code>)</td>
+<td>The proof comes with the request. The status and the keys come from the last fetch (<a href="../consent/#verification-and-status">Consent</a>)</td>
 </tr>
 </tbody>
 </table>

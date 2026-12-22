@@ -2950,6 +2950,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3221,34 +3277,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4568,8 +4596,9 @@
 <h1 id="adr-0005-bsnk-pp-polymorphic-pseudonyms-for-private-sector-access">ADR-0005: BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonyms for private-sector access<a class="headerlink" href="#adr-0005-bsnk-pp-polymorphic-pseudonyms-for-private-sector-access" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: accepted</li>
-<li>Date: 2026-08-24 (updated 2026-11-02: BSNk only at consent time)</li>
+<li>Date: 2026-08-24 (updated 2026-11-02: BSNk only at consent time, and updated 2026-12-22: also at each refresh of a proof)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/#besluitregister">PSA open decisions: choice of BSNk <abbr title="Polymorphic pseudonym">PP</abbr></a></li>
+<li>Amended by: <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (BSNk calls at a refresh)</li>
 <li>Deliberation: Reference architecture v0.6.2, decision 4 (archived and unpublished), <a href="../../requirements/pseudonymization/#bsnk-preconditions">BSNk preconditions</a>, <a href="../../traceability/findings/#f-75">F-75</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
@@ -4577,8 +4606,9 @@
 request data from government sources about a specific citizen. Plain
 encryption of the <abbr title="Burgerservicenummer">BSN</abbr> still gives them a universal correlation key.</p>
 <h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
-<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> uses the BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonym infrastructure and calls it
-only at consent time. The decision has these parts:</p>
+<p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> uses the BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonym infrastructure. It calls BSNk
+at consent time and at each refresh of a consent proof. The decision has
+these parts:</p>
 <ul>
 <li>The consent facility (toestemmingsvoorziening) activates the <abbr title="Burgerservicenummer">BSN</abbr> of the citizen once, into a <abbr title="Polymorphic identity">PI</abbr>
   and a <abbr title="Polymorphic pseudonym">PP</abbr>. These belong to the consent facility only
@@ -4596,14 +4626,16 @@ only at consent time. The decision has these parts:</p>
 </li>
 <li>The consent facility splits the call into requests of four parties at
   most (<a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>).</li>
-<li>The values travel in the consent proof
+<li>At each refresh of a proof, the consent facility asks BSNk to transform
+  the stored <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> again, for one source
+  (<a href="../0047-consent-proof-lifetime/">ADR-0047</a>). The citizen is then not
+  logged in. This rests on an assumption that BSNk did not confirm
+  (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
+<li>Each consent proof carries the values for one source
   (<a href="../0032-consent-proof/">ADR-0032</a>). After the allow, each recipient
   decrypts its own value locally, with its own keys
   (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</li>
 <li>BSNk is not in the query path. The consumer gets no identifier.</li>
-<li><a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) also calls
-  BSNk at each refresh of a proof, if BSNk allows it
-  (<a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
 </ul>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4613,9 +4645,9 @@ only at consent time. The decision has these parts:</p>
   (<a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>,
   <a href="../../traceability/findings/#f-75">F-75</a>,
   <a href="../../traceability/open-questions/#q-26">Q-26</a>).</li>
-<li>At consent, the parties, the key versions, and the form of the proof
-  become fixed for the whole validity period
-  (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
+<li>The parties become fixed at consent, for the whole consent
+  (<a href="../../traceability/findings/#f-78">F-78</a>). The key version and the form
+  are fixed for one proof. A refresh uses the current ones.</li>
 <li>Every recipient needs its keys in advance, as a step of admission
   (<a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>).</li>
 <li>A pseudonym for the consumer itself is optional (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
@@ -4626,7 +4658,7 @@ only at consent time. The decision has these parts:</p>
 <ul>
 <li>Requirements: <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-15">F-15</a> (closed), <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

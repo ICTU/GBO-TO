@@ -2961,6 +2961,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3232,34 +3288,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4633,7 +4661,7 @@ has three records with three roles
 <li>The record has these known gaps:<ul>
 <li>The record does not name the policy version (<code>policies: 0</code>,
   <a href="../../requirements/logging-audit/#req-59">REQ-59</a>).</li>
-<li>The record does not hold the consent-status answer
+<li>The record does not hold the consent status that the <abbr title="Policy Decision Point">PDP</abbr> used
   (<code>adl.core.information</code>) or the configuration
   (<a href="../../traceability/findings/#f-72">F-72</a>).</li>
 <li>Behind the <abbr title="Federated Service Connectivity">FSC</abbr> Inway, the record does not hold the trace ID or
@@ -4646,9 +4674,11 @@ has three records with three roles
   <a href="../0043-identifiers-out-of-pdp-input/">ADR-0043</a>).</li>
 </ul>
 </li>
-<li>A replay of a decision from (input, policy, data) is not possible,
-  because the policy fetches the consent status during the evaluation
-  (<a href="../0032-consent-proof/">ADR-0032</a>). A replay needs the
+<li>A replay of a decision from (input, policy, data) is not possible. The
+  record does not hold the copy of the status list that the <abbr title="Policy Decision Point">PDP</abbr> used
+  (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>). It also does
+  not hold the keys that the policy fetched
+  (<a href="../0032-consent-proof/">ADR-0032</a>). A replay of a fetch needs the
   non-deterministic built-in cache of OPA, and <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> does not enable
   this cache.</li>
 <li>Retention, read access, and tamper evidence are not set

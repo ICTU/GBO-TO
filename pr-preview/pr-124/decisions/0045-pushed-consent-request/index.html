@@ -14,7 +14,7 @@
         <link rel="prev" href="../0039-asi-source-described-attributes/">
       
       
-        <link rel="next" href="../0024-canonical-semantic-models/">
+        <link rel="next" href="../0047-consent-proof-lifetime/">
       
       
         
@@ -2978,6 +2978,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3249,34 +3305,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4596,7 +4624,7 @@
 <h1 id="adr-0045-a-consent-flow-starts-with-a-pushed-request-over-fsc-and-ends-with-a-code-that-the-consumer-exchanges-over-fsc">ADR-0045: A consent flow starts with a pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and ends with a code that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr><a class="headerlink" href="#adr-0045-a-consent-flow-starts-with-a-pushed-request-over-fsc-and-ends-with-a-code-that-the-consumer-exchanges-over-fsc" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: accepted</li>
-<li>Date: 2026-11-23 (updated 2026-12-22: <code>iss</code>, both lifetimes, and <code>authorization_details</code>)</li>
+<li>Date: 2026-11-23 (updated 2026-12-22: <code>iss</code>, both lifetimes, <code>authorization_details</code>, and <code>resource</code>)</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">S02</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a></li>
 <li>Deliberation: <a href="../../traceability/answered-questions/#q-60">Q-60</a>, <a href="../../traceability/answered-questions/#q-44">Q-44</a>, <a href="../../traceability/open-questions/#q-61">Q-61</a> sub-question 2, <a href="../../requirements/consent/#req-37">REQ-37</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>, and <a href="../../requirements/consent/#req-119">REQ-119</a></li>
 </ul>
@@ -4635,9 +4663,12 @@ requests (RFC 9126). The consent facility is the authorization server.</p>
    <code>error=server_error</code> and <code>state</code>. Every return also carries <code>iss</code>, the
    issuer identifier of the consent facility (RFC 9207). The consumer
    refuses a return without <code>iss</code>, or with another issuer.</li>
-<li>The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr>, with its PKCE verifier, for
-   the consent proof. The proof comes back as <code>access_token</code> in a token
-   response. It never passes through the browser.</li>
+<li>The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr>, with its PKCE verifier and
+   one source in <code>resource</code> (RFC 8707). It gets the consent proof for that
+   source as <code>access_token</code> in a token response, with a refresh token. The
+   refresh token gives the proofs for the other sources
+   (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>). A proof never
+   passes through the browser.</li>
 </ol>
 <p>The <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>
 limits both lifetimes. The <code>request_uri</code> is valid for less than
@@ -4675,7 +4706,7 @@ The consent facility publishes one <code>type</code> for <abbr title="Delen van 
 </tr>
 <tr>
 <td><code>valid_until</code></td>
-<td>An end date. <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) sets a maximum period for each service</td>
+<td>An end date, within the maximum validity period of the service (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>)</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -4701,8 +4732,8 @@ profile does not mention RFC 9396.</p>
    citizen leaves the flow of the consumer.</li>
 </ol>
 <p>For the proof, the alternative was the proof in the URL fragment of the
-return. A URL has a limited length, and the proof
-holds a value per source.</p>
+return. A URL has a limited length, and a consent has a proof for each
+source.</p>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The design deviates from a plain OAuth setup in four points. The
@@ -4713,7 +4744,8 @@ holds a value per source.</p>
   The token response carries the consent proof as <code>access_token</code>.
   The proof is not bound to a key of the consumer, while FAPI 2.0 asks for
   sender-constrained access tokens (section 5.3.2.1). Instead, the <abbr title="Policy Decision Point">PDP</abbr>
-  compares the consumer in the proof with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call.</li>
+  compares the consumer and the integrator in the proof with the parties
+  of the <abbr title="Federated Service Connectivity">FSC</abbr> call.</li>
 <li>If the login takes longer than the lifetime of the reference, the
   citizen sees an error page without a return
   (<a href="../../requirements/consent/#req-126">REQ-126</a>). The consumer must then
@@ -4742,14 +4774,16 @@ holds a value per source.</p>
 <li>An integrator starts the flow over an <abbr title="Federated Service Connectivity">FSC</abbr> delegated connection. The
   <code>Fsc-Authorization</code> token names the represented consumer (<code>sub</code>) and the
   integrator (<code>act.sub</code>), as <a href="../../requirements/consent/#req-37">REQ-37</a>
-  asks. <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) makes the
-  combination of the two one OAuth client.</li>
+  asks. The combination of the two is one OAuth client
+  (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>A consumer without an <abbr title="Federated Service Connectivity">FSC</abbr> Manager of its own can sign the grant through
   a Signing Service, an <abbr title="Federated Service Connectivity">FSC</abbr> extension. The token names it as the consumer
   in the same way.</li>
-<li>One proof covers all sources of the consent, for the whole consent.
-  <a href="../0047-consent-proof-lifetime/">ADR-0047</a> proposes a separate proof for
-  each source, with a set lifetime and a refresh.</li>
+<li>A consent can cover more than one source. The consumer gets a separate
+  proof for each source
+  (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>). A proof has a
+  set lifetime, and the refresh token gives a new one
+  (<a href="../0047-consent-proof-lifetime/">ADR-0047</a>).</li>
 <li>The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.</li>
 </ul>

@@ -2994,6 +2994,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3265,34 +3321,6 @@
     
   
     ADR-0043 Identifiers out of PDP input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4709,12 +4737,15 @@ Thick border: click to zoom in.</em></p>
 </tbody>
 </table>
 <p>A <abbr title="Policy Decision Point">PDP</abbr> decision is not a processing, so it gets no <abbr title="Logboek Dataverwerkingen">LDV</abbr> record. On the
-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> path, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> records are at three processings:</p>
+<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> path, the <abbr title="Logboek Dataverwerkingen">LDV</abbr> records of <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> are at two processings:</p>
 <ul>
-<li>The consent status lookup at the register.</li>
 <li>The decryption at the source gateway.</li>
 <li>The query at the source.</li>
 </ul>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> checks the consent status in its own copy of the status list. The
+consent register logs that a source fetched the list. It does not see the
+use of one consent
+(<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <p>Traces and logs are for debugging. They are sampled or best effort, and
 nobody cites them as evidence
 (<a href="../../../requirements/logging-audit/#req-32">REQ-32</a>). The console
@@ -4736,9 +4767,6 @@ The following figure shows which identifier lands in which record:</p>
     participant PDP as PDP
     participant GW as Source gateway
   end
-  box rgb(254,220,216) DvTP
-    participant CR as Consent register
-  end
   box rgb(237,233,254) Records
     participant TX as FSC txlogs
     participant ADL as ADL
@@ -4749,8 +4777,7 @@ The following figure shows which identifier lands in which record:</p>
   OW-&gt;&gt;IN: mTLS, T, X1
   IN-&gt;&gt;TX: transaction X1
   IN-&gt;&gt;PDP: AuthZEN on a fresh context (no T, no X1)
-  PDP-&gt;&gt;CR: status lookup with T and X1
-  CR-&gt;&gt;LDV: consent logbook: lookup, trace T
+  Note over PDP: status from the own copy&lt;br/&gt;of the status list, no call
   PDP-&gt;&gt;ADL: decision, random trace, request headers stored
   PDP--&gt;&gt;IN: allow
   IN-&gt;&gt;GW: the judged request, T
@@ -4796,8 +4823,8 @@ transaction ID" broke for a caller with its own trace, for one processing
 over several sources, and at every extra <abbr title="Federated Service Connectivity">FSC</abbr> hop
 (<a href="../../../traceability/findings-closed/#f-67">F-67</a>).</p>
 <p>The Inway copies the headers of the request into the <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> context.
-From there, the policy sends T and X1 on the status lookup. As a result,
-the record of the register lands in the trace of the request.</p>
+The <abbr title="Authorization Decision Log">ADL</abbr> record stores them, so a reader can find it through T and X1. The
+fetch of the status list belongs to no request, so it has its own trace.</p>
 <h2 id="decision-records-adl">Decision records (<abbr title="Authorization Decision Log">ADL</abbr>)<a class="headerlink" href="#decision-records-adl" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> writes one <abbr title="Authorization Decision Log">ADL</abbr> record for each evaluation, contract decisions
 included (<a href="../../../requirements/logging-audit/#req-71">REQ-71</a>). The <abbr title="Policy Decision Point">PDP</abbr>
@@ -4885,9 +4912,7 @@ trace ID, processing activity, or data subject:</p>
   TX--&gt;&gt;R: transport records
   R-&gt;&gt;ADL: SELECT on X1 in the stored request headers
   ADL--&gt;&gt;R: decision record
-  Note over R,LT: no record points here (Q-25)
-  R-&gt;&gt;LT: read trace ID T
-  LT--&gt;&gt;R: status lookup record</div>
+  Note over R,LT: no record of this query here, and no pointer (Q-25).&lt;br/&gt;Grant, refresh and revocation have their own traces.</div>
 <p class="caption"><em>Figure 3: Reading the chain of one <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query.</em></p>
 <p>Two gaps limit this route
 (<a href="../../../traceability/findings/#f-68">F-68</a>):</p>
@@ -4898,13 +4923,14 @@ trace ID, processing activity, or data subject:</p>
   because it has no citizen identifier
   (<a href="../../../traceability/open-questions/#q-27">Q-27</a>).</li>
 <li>No pointer leads from the decision to the consent logbook. The <abbr title="Authorization Decision Log">ADL</abbr> has
-  no field like <code>nextLogbookId</code>. The working assumption of
-  <a href="../../../traceability/open-questions/#q-25">Q-25</a> is that a reader calls
-  the consent logbook by trace ID.</li>
+  no field like <code>nextLogbookId</code>, and the trace ID of the query does not
+  occur in the consent logbook. The <code>consent_id</code> in the proof is the only
+  link. This step is open
+  (<a href="../../../traceability/open-questions/#q-25">Q-25</a>).</li>
 </ul>
-<p>The register records form a second index over the chain. Every source
-call leads to a status lookup, and the register logs it with trace ID and
-consent ID.</p>
+<p>The register records are no second index over the chain. The register logs
+the fetch of the status list by a source, and not the use of one consent.
+This helps privacy, and it removes information from the audit.</p>
 <h2 id="compared-with-the-globaal-ontwerp">Compared with the Globaal Ontwerp<a class="headerlink" href="#compared-with-the-globaal-ontwerp" title="Permanent link">&para;</a></h2>
 <p>The Globaal Ontwerp names the three standards and leaves their use in <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
 open. The TO fills it in as follows:</p>
