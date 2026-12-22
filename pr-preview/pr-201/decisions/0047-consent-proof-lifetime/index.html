@@ -4827,9 +4827,15 @@ stay the same:</p>
 <p>A contract belongs to the parties and one service of a source. A client
 belongs to the parties and a role. So one contract can serve more than one
 client.</p>
-<p>The issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> also need contracts with sources, and
-they are not clients of the consent facility. How a source accepts them
-without the admission register is open.</p>
+<p>The client list covers <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> only. The issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> have
+an agreement with the source outside <abbr title="Federated Service Connectivity">FSC</abbr>, and the <abbr title="Federated Service Connectivity">FSC</abbr> contract follows
+from that agreement. The contract policy checks these parties on a
+separate route, against the actor lists of the EUDI rules
+(<code>designated_issuers</code> and <code>asip</code>). Their data requests already use these
+lists (<a href="../0031-regime-from-evidence/">ADR-0031</a>). No party can be on an
+actor list and on the client list
+(<a href="../../requirements/authorization/#req-74">REQ-74</a>). The source holds both
+lists, so its policy can check this.</p>
 <h3 id="change-of-integrator">Change of integrator<a class="headerlink" href="#change-of-integrator" title="Permanent link">&para;</a></h3>
 <p>A consent belongs to the consumer, so it survives a change of integrator.
 A proof and a refresh token belong to the client, so the new integrator
@@ -4974,8 +4980,6 @@ lowers the volume.</p>
   (<a href="../../traceability/open-questions/#q-103">Q-103</a>)?</li>
 <li>Do the owners of the GO, the PSA, and FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> accept a set propagation
   time as "direct effect"?</li>
-<li>How does a source accept the <abbr title="Federated Service Connectivity">FSC</abbr> contracts of the issuance facility and
-  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>, if only the consent facility reads the admission register?</li>
 <li>Which grant does the new integrator use in a migration, and who writes
   the migration playbook (<a href="../../traceability/open-questions/#q-46">Q-46</a>)?</li>
 <li>What is the propagation time of the status list
@@ -4987,7 +4991,7 @@ lowers the volume.</p>
 does not allow it, option 4 remains.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
+<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
 </ul>

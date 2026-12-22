@@ -4628,7 +4628,9 @@ become rejected.</p>
   purpose (<a href="../../requirements/admission/#req-62">REQ-62</a>). The request
   policy reads the same register only for integrator mandates.</li>
 <li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) replaces
-  the register at the source by a client list of the consent facility.</li>
+  the register at the source by a client list of the consent facility. The
+  contracts of the issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> then use the actor lists
+  of the EUDI rules.</li>
 <li>The autosign input of the Manager carries only peer IDs and grant types.
   So the policy decides about the parties and not about the services.
   Admission per service is a known limitation
