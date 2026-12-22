@@ -22877,10 +22877,50 @@ so it does not wait for <code>exp</code>.</p>
   list.</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
   request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
-<li>A revocation takes effect within the propagation time of
+<li>A change takes effect within the propagation time of
   <a href="#requirements-consent-req-75">REQ-75</a>. Its value is open
   (<a href="#traceability-open-questions-q-47">Q-47</a>).</li>
 </ul>
+<p>The list gives the status of the proof. The consent facility derives that
+status from everything that the proof depends on:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Status of the proof</th>
+<th>Refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The citizen revokes the consent</td>
+<td>invalid</td>
+<td>refused</td>
+</tr>
+<tr>
+<td>The consumer or the integrator is suspended</td>
+<td>suspended</td>
+<td>refused until the suspension ends</td>
+</tr>
+<tr>
+<td>The mandate of the integrator ends</td>
+<td>invalid</td>
+<td>refused</td>
+</tr>
+<tr>
+<td>BSNk revokes a key version of a source</td>
+<td>invalid</td>
+<td>gives a new proof with new values</td>
+</tr>
+</tbody>
+</table>
+<p>A suspension changes the status of the proof. The consent does not change,
+as <a href="#requirements-admission-req-110">REQ-110</a> asks.</p>
+<p>For a data request, the <abbr title="Policy Decision Point">PDP</abbr> then does not read the admission register. Only
+the consent facility reads it. For this, the facility must know the
+integrator of each proof, and the <abbr title="Policy Decision Point">PDP</abbr> must be able to check it
+(<a href="#traceability-open-questions-q-46">Q-46</a>). A contract request has no
+proof. How the source decides on a contract without the register is open.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-refresh-token">Refresh token<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
 <li>At the code exchange, the consumer gets a refresh token with the first
@@ -22975,7 +23015,7 @@ lowers the volume.</p>
   <a href="#decisions-0005-bsnk-pp">ADR-0005</a> calls BSNk only at consent time. If BSNk
   does not answer until <code>exp</code>, the consumer loses access until BSNk is
   back.</li>
-<li>The register is not in the query path. If the register does not answer,
+<li>The consent register is not in the query path. If the register does not answer,
   the <abbr title="Policy Decision Point">PDP</abbr> continues with its copy of the status list until that copy is
   too old.</li>
 <li>The register does not see which source uses which consent. This helps
@@ -23002,6 +23042,8 @@ lowers the volume.</p>
   (<a href="#traceability-open-questions-q-103">Q-103</a>)?</li>
 <li>Do the owners of the GO, the PSA, and FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> accept a set propagation
   time as "direct effect"?</li>
+<li>How does a source accept an <abbr title="Federated Service Connectivity">FSC</abbr> contract, if only the consent facility
+  reads the admission register?</li>
 <li>What is the propagation time of the status list
   (<a href="#traceability-open-questions-q-47">Q-47</a>)?</li>
 <li>Where is the signing key, and how is it retired
@@ -23011,7 +23053,7 @@ lowers the volume.</p>
 does not allow it, option 4 remains.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-traceability">Traceability<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
+<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="#traceability-findings-f-68">F-68</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
 </ul>
