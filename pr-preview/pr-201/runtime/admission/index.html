@@ -4934,6 +4934,10 @@ record leaves the old admission in the <abbr title="Policy Decision Point">PDP</
   also with a valid consent
   (<a href="../../requirements/admission/#req-110">REQ-110</a>,
   <a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
+<li><strong>A revoked contract stays usable until the token expires.</strong> The
+  Manager issues no new token for a revoked contract. The Inway does not
+  check the contract of a token. A token that the Manager issued before
+  the revocation stays valid until its expiry time (<code>exp</code>).</li>
 <li><strong>Traceable register changes are open.</strong> REQ-123 asks for a record of
   who changed which admission
   (<a href="../../requirements/admission/#req-123">REQ-123</a>). The task

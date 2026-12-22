@@ -14710,6 +14710,10 @@ record leaves the old admission in the <abbr title="Policy Decision Point">PDP</
   also with a valid consent
   (<a href="#requirements-admission-req-110">REQ-110</a>,
   <a href="#traceability-open-questions-q-53">Q-53</a>).</li>
+<li><strong>A revoked contract stays usable until the token expires.</strong> The
+  Manager issues no new token for a revoked contract. The Inway does not
+  check the contract of a token. A token that the Manager issued before
+  the revocation stays valid until its expiry time (<code>exp</code>).</li>
 <li><strong>Traceable register changes are open.</strong> REQ-123 asks for a record of
   who changed which admission
   (<a href="#requirements-admission-req-123">REQ-123</a>). The task
@@ -20353,11 +20357,12 @@ Identity comes from certificates. Access comes from <abbr title="Federated Servi
 </ul>
 </li>
 </ul>
+<p>A source can also publish this part in its <abbr title="Federated Service Connectivity">FSC</abbr> service publication. This
+choice is not made yet. The content is the same for both routes.</p>
 <p>A service, such as the purchase of a house, can use scopes of more than
-one source. So a source does not own a service. The management
-organization registers the service, with its purpose, its scopes, and its
-maximum period. A service is usable only if every source in it allows its
-scope for that service.</p>
+one source. Who owns such a service is not decided yet. The working
+assumption is that the management organization registers it, and that each
+source allows its scope for it.</p>
 <p>The consent facility reads the active release in the same way as the EUDI
 adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
 the same document, so the consent screen and the policy cannot differ. If
@@ -22855,9 +22860,12 @@ needs a new transformation.</p>
   <code>bd:ib:2025</code> and <code>duo:studieschuld</code>, which has no part. One service can
   hold scopes of more than one source, as FR-38 asks. The citizen gives one
   consent for them.</li>
-<li>The source publishes its scopes, and the management organization registers
-  the services (<a href="#decisions-0016-source-owned-metadata">ADR-0016</a>). A scope for a
-  year is published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
+<li>The source publishes its scopes
+  (<a href="#decisions-0016-source-owned-metadata">ADR-0016</a>). A scope for a year is
+  published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
+<li>Who owns a service with scopes of several sources is not decided yet. The
+  working assumption is that the management organization registers the
+  services.</li>
 <li>The registration of a service holds its maximum validity period
   (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
 <li>A request names one service, in <code>authorization_details</code>

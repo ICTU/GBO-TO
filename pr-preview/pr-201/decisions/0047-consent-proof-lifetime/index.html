@@ -4686,9 +4686,12 @@ needs a new transformation.</p>
   <code>bd:ib:2025</code> and <code>duo:studieschuld</code>, which has no part. One service can
   hold scopes of more than one source, as FR-38 asks. The citizen gives one
   consent for them.</li>
-<li>The source publishes its scopes, and the management organization registers
-  the services (<a href="../0016-source-owned-metadata/">ADR-0016</a>). A scope for a
-  year is published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
+<li>The source publishes its scopes
+  (<a href="../0016-source-owned-metadata/">ADR-0016</a>). A scope for a year is
+  published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
+<li>Who owns a service with scopes of several sources is not decided yet. The
+  working assumption is that the management organization registers the
+  services.</li>
 <li>The registration of a service holds its maximum validity period
   (<a href="../../traceability/open-questions/#q-13">Q-13</a>).</li>
 <li>A request names one service, in <code>authorization_details</code>
