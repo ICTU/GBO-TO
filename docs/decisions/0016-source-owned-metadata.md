@@ -49,8 +49,8 @@ The document holds capabilities for each channel:
     - the services for which the source allows the scope
 
 A source can also publish this part in its FSC service publication. The
-choice is open ([Q-85](../traceability/open-questions.md#q-85)), and the
-content is the same for both routes.
+choice is open ([issue #123](https://github.com/ICTU/GBO-TO/issues/123)),
+and the content is the same for both routes.
 
 A service, such as the purchase of a house, can use scopes of more than
 one source. Who owns such a service is open
@@ -228,6 +228,5 @@ The following points are open:
 - Open questions: [Q-17](../traceability/open-questions.md#q-17),
   [Q-19](../traceability/answered-questions.md#q-19),
   [Q-38](../traceability/open-questions.md#q-38),
-  [Q-85](../traceability/open-questions.md#q-85),
   [Q-99](../traceability/open-questions.md#q-99),
   [Q-104](../traceability/open-questions.md#q-104)
