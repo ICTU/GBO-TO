@@ -71,7 +71,9 @@ The consent facility publishes one `type` for DvTP, with these fields:
 
 The facility refuses an unknown type or field with
 `invalid_authorization_details`. The request has no `scope` parameter,
-because RFC 9396 recommends one form.
+because RFC 9396 recommends one form. Version 1.1.0 of the NL GOV OAuth
+profile does not mention RFC 9396. Whether and when GBO reports this use
+to Logius is open ([Q-105](../traceability/open-questions.md#q-105)).
 
 ## Considered options
 
@@ -144,5 +146,5 @@ holds a value per source.
 
 - Requirements: [REQ-37](../requirements/consent.md#req-37), [REQ-111](../requirements/consent.md#req-111), [REQ-119](../requirements/consent.md#req-119), [REQ-126](../requirements/consent.md#req-126), [REQ-127](../requirements/consent.md#req-127), [AV-16](../requirements/admission.md#av-16)
 - Findings: [F-100](../traceability/findings.md#f-100) (open), [F-101](../traceability/findings.md#f-101) (open), [F-102](../traceability/findings.md#f-102) (open)
-- Open questions: [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-60](../traceability/answered-questions.md#q-60) (answered), [Q-61](../traceability/open-questions.md#q-61) (partly answered), [Q-102](../traceability/open-questions.md#q-102) (open)
+- Open questions: [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-60](../traceability/answered-questions.md#q-60) (answered), [Q-61](../traceability/open-questions.md#q-61) (partly answered), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-105](../traceability/open-questions.md#q-105) (open)
 
