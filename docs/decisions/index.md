@@ -47,6 +47,8 @@ These decisions are accepted:
 | [0038](0038-asi-data-service-per-source.md) | One data service per authentic source, one token per data service | [REQ-94](../requirements/asi.md#req-94), [REQ-95](../requirements/asi.md#req-95), [REQ-99](../requirements/asi.md#req-99) | |
 | [0039](0039-asi-source-described-attributes.md) | ASI attributes described by the source (`asi` capability in source metadata) | [REQ-64](../requirements/sources-identity.md#req-64), [REQ-92](../requirements/asi.md#req-92) | |
 | [0045](0045-pushed-consent-request.md) | A consent flow starts with a pushed request over FSC and ends with a code that the consumer exchanges over FSC | [REQ-126](../requirements/consent.md#req-126), [REQ-127](../requirements/consent.md#req-127), [AV-16](../requirements/admission.md#av-16) | Answers [Q-44](../traceability/answered-questions.md#q-44) and [Q-60](../traceability/answered-questions.md#q-60) |
+| [0047](0047-consent-proof-lifetime.md) | Consent proof with a set lifetime and a refresh token per consent | [REQ-19](../requirements/consent.md#req-19), [REQ-69](../requirements/pseudonymization.md#req-69) | Amends 0032 and 0005. Assumption: BSNk allows it ([Q-91](../traceability/open-questions.md#q-91)) |
+| [0051](0051-client-proof-per-source-status-list.md) | One OAuth client per consumer and integrator, a proof per source, and one status list | [REQ-14](../requirements/consent.md#req-14), [REQ-68](../requirements/consent.md#req-68), [REQ-106](../requirements/consent.md#req-106) | Amends 0032, 0034 and 0015 |
 
 ## Proposed
 
@@ -64,7 +66,6 @@ These decisions are proposed:
 | [0041](0041-asi-seal-format.md) | Seal format of ASI results | [REQ-83](../requirements/asi.md#req-83) | [Q-32](../traceability/open-questions.md#q-32) |
 | [0042](0042-asi-attribute-token-binding.md) | Optional per-attribute token binding for ASI tokens | [REQ-103](../requirements/asi.md#req-103) | [Q-33](../traceability/open-questions.md#q-33) |
 | [0043](0043-identifiers-out-of-pdp-input.md) | Keep identifiers out of the PDP input instead of masking decision logs | [REQ-60](../requirements/logging-audit.md#req-60) | The choice between masking and "transform first" |
-| [0047](0047-consent-proof-lifetime.md) | Consent proof with a set lifetime, a refresh token per consent, and a status list | [REQ-19](../requirements/consent.md#req-19), [REQ-69](../requirements/pseudonymization.md#req-69) | [Q-91](../traceability/open-questions.md#q-91) |
 
 ## Superseded
 
