@@ -547,8 +547,11 @@ PDP at each bronhouder
       ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
 
-    One point is open: the playbook for a move of running consents to
-    another integrator ([Q-46](traceability/open-questions.md#q-46)).
+    Two points are open ([Q-46](traceability/open-questions.md#q-46)).
+    The first is whether the proof names the integrator, as
+    [ADR-0047](decisions/0047-consent-proof-lifetime.md) (proposed) says.
+    The second is the playbook for a move of running consents to another
+    integrator.
 - **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
   Under the working assumption in [Q-94](traceability/open-questions.md#q-94),

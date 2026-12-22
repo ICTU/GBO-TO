@@ -343,7 +343,7 @@ the same tags. The tags are in order of sensitivity:
 
 ## Open points
 
-Ten points on consent are open:
+Eleven points on consent are open:
 
 - Purpose binding in the proof ([Q-69](../traceability/open-questions.md#q-69)).
 - Proof of what the citizen saw at consent ([Q-51](../traceability/open-questions.md#q-51),

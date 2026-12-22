@@ -128,9 +128,10 @@ so it does not wait for `exp`.
 - The register publishes a signed status list for each source (Token Status
   List, `draft-ietf-oauth-status-list`). The proof refers to its place in
   the list.
-- The list is anonymous. It holds one status for each position, and no
+- The list names nobody. It holds one status for each position, and no
   citizen, consumer, or consent. The register chooses the positions at
-  random, so only a party with the proof knows which position belongs to it.
+  random. Apart from the register, only a party that has seen the proof
+  knows its position.
 - The list of a source holds only the proofs for that source, and only the
   PDP of that source can fetch it
   ([REQ-76](../requirements/consent.md#req-76)).
