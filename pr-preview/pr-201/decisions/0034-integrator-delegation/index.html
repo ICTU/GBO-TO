@@ -4563,7 +4563,7 @@
 <ul>
 <li>Status: accepted</li>
 <li>Date: 2026-11-02</li>
-<li>Amended: 2026-11-23. The mandate covers the service provider and a role. It does not name a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
+<li>Amended: 2026-11-23. The mandate covers the service provider and its services. It does not name a rule of a source (<a href="../../requirements/consent/#req-106">REQ-106</a>).</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>, <a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-01</a>, <a href="https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/">D-11</a></li>
 <li>Deliberation: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../traceability/findings-closed/#f-20">F-20</a>, <a href="../../traceability/findings-closed/#f-73">F-73</a>, <a href="../../traceability/answered-questions/#q-12">Q-12</a>, and <a href="../../traceability/open-questions/#q-94">Q-94</a></li>
 </ul>
@@ -4606,11 +4606,11 @@ registered it (<a href="../../requirements/consent/#req-106">REQ-106</a>).</p>
   consent gives the integrator no mandate.</li>
 </ul>
 <h2 id="scope-of-the-mandate">Scope of the mandate<a class="headerlink" href="#scope-of-the-mandate" title="Permanent link">&para;</a></h2>
-<p>The mandate names the service provider and a role. A role is one
-registered service, with its purpose and its data sets. The data sets can
+<p>The mandate names the service provider and one or more of its services. A
+service is a use case, with its purpose and its data sets. The data sets can
 come from more than one source. The consent
-facility checks the role when it receives a pushed request, and at every
-refresh. It refuses a data set outside the role.</p>
+facility checks the service when it receives a pushed request, and at every
+refresh. It refuses a data set outside the service.</p>
 <p>Each source defines its own rule IDs, so a rule cannot be the shared
 unit. A service and its data sets are in the shared registration.
 <a href="../../traceability/open-questions/#q-94">Q-94</a> stays open until the

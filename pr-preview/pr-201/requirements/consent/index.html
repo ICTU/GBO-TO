@@ -5498,7 +5498,7 @@ path, only the status of the register MUST be reachable.</p>
 decision MUST check the consent against the represented party. It MUST NOT
 check the consent against the party that makes the connection.</p>
 <p>The connecting party MUST have a registered mandate for that
-service provider and for the role. A role is one registered service, with
+service provider and for the service. A service is a use case, with
 its purpose and its data sets. If there is no mandate, the request MUST
 be denied.
 A mandate MUST have a validity. Outside that validity, a request MUST
@@ -5517,7 +5517,7 @@ into force only if that representation is registered.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Consent for service provider X, and integrator with a valid mandate for X and this role</td>
+<td>Consent for service provider X, and integrator with a valid mandate for X and this service</td>
 <td>allowed</td>
 </tr>
 <tr>
@@ -5567,7 +5567,7 @@ into force only if that representation is registered.</p>
 </tr>
 <tr>
 <td>12</td>
-<td>Integrator with a mandate for X, but not for the role with this data set</td>
+<td>Integrator with a mandate for X, but not for this service or this data set</td>
 <td>pushed request refused: <code>SCOPE_NOT_REGISTERED</code></td>
 </tr>
 <tr>
@@ -5605,7 +5605,7 @@ into force only if that representation is registered.</p>
 <li>Tightened: the requirement also applies when the contract comes into
   force.</li>
 <li>Interpretation of PSA S05: the scope of the authority ("reikwijdte")
-  is the role: one registered service, with its purpose and its data
+  is the service: a use case, with its purpose and its data
   sets. FR-37 criterion 3 asks for a registration for each service
   provider and use case.</li>
 </ul>
@@ -5614,7 +5614,7 @@ into force only if that representation is registered.</p>
   requests and contracts, and the admission register with the mandates.
   Interface agreement: the <abbr title="Federated Service Connectivity">FSC</abbr> delegation
   (<code>DelegatedServiceConnectionGrant</code>). The consent facility checks the
-  role at a pushed request and at a refresh, and names the integrator
+  service at a pushed request and at a refresh, and names the integrator
   in the proof (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>,
   proposed).</li>
 <li><strong>Related</strong>: <a href="../admission/#req-61">REQ-61</a>, <a href="#req-68">REQ-68</a>,
@@ -5633,7 +5633,7 @@ into force only if that representation is registered.</p>
   <code>acts_for</code>.</li>
 <li><a href="../../traceability/open-questions/#q-94">Q-94</a> asks for the scope
   of the mandate. The working assumption is the service provider and
-  a role.</li>
+  one or more of its services.</li>
 <li><a href="../../traceability/open-questions/#q-46">Q-46</a> asks whether the
   integrator belongs in the proof. The working assumption is that it
   does.</li>

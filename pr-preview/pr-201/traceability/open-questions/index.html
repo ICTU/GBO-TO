@@ -6100,9 +6100,10 @@ of that authority. A policy rule ID belongs to one source, so different
 sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
 for a use case.</p>
-<p>The working assumption is a mandate for the service provider and a role. A
-role is one registered service, with its purpose and its data sets, at one
-or more sources. The combination of service provider, integrator, and role is one OAuth client
+<p>The working assumption is a mandate for one or more services of the
+service provider. A service is a use case, with its purpose and its data
+sets, at one or more sources. The combination of service provider and
+integrator is one OAuth client, with the services in its registration
 (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/178">issue #178</a>.</p>
 <h3 id="q-95">Q-95: What happens to a running consent when its data set is no longer registered for the service?<a class="headerlink" href="#q-95" title="Permanent link">&para;</a></h3>
@@ -6183,7 +6184,8 @@ recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
 follows FAPI 2.0: mutual TLS without a <code>client_assertion</code>, and a refresh
 token that is valid until <code>valid_until</code>. Each
-combination of consumer, integrator, and role registers as one client.</p>
+combination of consumer and integrator registers as one client, with its
+services.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/200">issue #200</a>.</p>
 <h3 id="q-103">Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change?<a class="headerlink" href="#q-103" title="Permanent link">&para;</a></h3>
 <ul>
