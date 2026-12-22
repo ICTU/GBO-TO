@@ -4565,7 +4565,7 @@ proposed), and <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</
 
     B-&gt;&gt;DVF: Start a request, for example a mortgage
     DVF-&gt;&gt;DVB: POST /api/consent/start {service, scopes, valid_until}
-    DVB-&gt;&gt;PB: POST /par over FSC&lt;br/&gt;service, scope, redirect_uri, state, code_challenge
+    DVB-&gt;&gt;PB: POST /par over FSC&lt;br/&gt;authorization_details, redirect_uri, state, code_challenge
     Note over PB: Checks the request against the registration.&lt;br/&gt;Keeps it under a request_uri.
     PB--&gt;&gt;DVB: 201 request_uri, expires_in
     DVB--&gt;&gt;DVF: redirect_to
@@ -4638,7 +4638,7 @@ carries the following data:</p>
 <td>3</td>
 <td>Consumer backend → portal backend</td>
 <td><code>POST /par</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
-<td><code>response_type=code</code>, <code>client_id</code>, <code>service</code>, <code>scope</code>, <code>redirect_uri</code>, <code>state</code>, <code>code_challenge</code> (S256), optionally <code>valid_until</code></td>
+<td><code>response_type=code</code>, <code>client_id</code>, <code>authorization_details</code> (service, optionally <code>datatypes</code> and <code>valid_until</code>), <code>redirect_uri</code>, <code>state</code>, <code>code_challenge</code> (S256)</td>
 <td>—</td>
 <td>Low: <abbr title="Organisatie-identificatienummer">OIN</abbr> and scope. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the consumer. The backend checks the request against the registration before anything else (<a href="../../requirements/consent/#req-111">REQ-111</a>)</td>
 </tr>

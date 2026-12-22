@@ -11648,7 +11648,7 @@ proposed), and <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>
 
     B-&gt;&gt;DVF: Start a request, for example a mortgage
     DVF-&gt;&gt;DVB: POST /api/consent/start {service, scopes, valid_until}
-    DVB-&gt;&gt;PB: POST /par over FSC&lt;br/&gt;service, scope, redirect_uri, state, code_challenge
+    DVB-&gt;&gt;PB: POST /par over FSC&lt;br/&gt;authorization_details, redirect_uri, state, code_challenge
     Note over PB: Checks the request against the registration.&lt;br/&gt;Keeps it under a request_uri.
     PB--&gt;&gt;DVB: 201 request_uri, expires_in
     DVB--&gt;&gt;DVF: redirect_to
@@ -11721,7 +11721,7 @@ carries the following data:</p>
 <td>3</td>
 <td>Consumer backend → portal backend</td>
 <td><code>POST /par</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
-<td><code>response_type=code</code>, <code>client_id</code>, <code>service</code>, <code>scope</code>, <code>redirect_uri</code>, <code>state</code>, <code>code_challenge</code> (S256), optionally <code>valid_until</code></td>
+<td><code>response_type=code</code>, <code>client_id</code>, <code>authorization_details</code> (service, optionally <code>datatypes</code> and <code>valid_until</code>), <code>redirect_uri</code>, <code>state</code>, <code>code_challenge</code> (S256)</td>
 <td>—</td>
 <td>Low: <abbr title="Organisatie-identificatienummer">OIN</abbr> and scope. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the consumer. The backend checks the request against the registration before anything else (<a href="#requirements-consent-req-111">REQ-111</a>)</td>
 </tr>
@@ -15641,7 +15641,7 @@ facilities. The bronhouder runs its own authorization
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility (toestemmingsvoorziening)</td>
-<td>Consent register with its own <abbr title="Federated Service Connectivity">FSC</abbr> peer. Consent portal backend, which runs inside MijnOverheid (<a href="#traceability-open-questions-q-50">Q-50</a>). Whether register and backend are one system is open (<a href="#traceability-open-questions-q-49">Q-49</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook.</td>
+<td>Consent register with its own <abbr title="Federated Service Connectivity">FSC</abbr> peer. Consent portal backend. Whether it runs inside MijnOverheid or at the consent facility is open (<a href="#traceability-open-questions-q-61">Q-61</a>). Whether register and backend are one system is open (<a href="#traceability-open-questions-q-49">Q-49</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook.</td>
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility</td>
@@ -20343,7 +20343,26 @@ Identity comes from certificates. Access comes from <abbr title="Federated Servi
   <code>mapping</code>, <code>attribute_schema</code>, and <code>type_metadata</code> blocks any more.</li>
 <li><code>asi</code> (schema 1.1 only): the attributes that a source offers to the
   <abbr title="Authentic Source Interface Provider">ASIP</abbr> (<a href="#decisions-0039-asi-source-described-attributes">ADR-0039</a>).</li>
+<li><code>dvtp</code> (proposed, a new schema version): the scopes that a source offers
+  under consent. For each scope, the document holds these items:<ul>
+<li>the code, its version, and the allowed years</li>
+<li>the fields and arguments of the GraphQL query</li>
+<li>the title and the elements for the consent screen, at level B1</li>
+<li>the form in which the source needs the citizen (<abbr title="Burgerservicenummer">BSN</abbr> or pseudonym)</li>
+<li>the services for which the source allows the scope</li>
 </ul>
+</li>
+</ul>
+<p>A service, such as the purchase of a house, can use scopes of more than
+one source. So a source does not own a service. The management
+organization registers the service, with its purpose, its scopes, and its
+maximum period. A service is usable only if every source in it allows its
+scope for that service.</p>
+<p>The consent facility reads the active release in the same way as the EUDI
+adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
+the same document, so the consent screen and the policy cannot differ. If
+a source adds a field to a scope, it publishes a new version. A running
+consent stays on the version that the citizen saw.</p>
 <p>For more information about the structure, see
 <a href="#concepts-source-onboarding">Source onboarding</a>.</p>
 <h3 aria-level="6" id="decisions-0016-source-owned-metadata-validation-into-a-registry">Validation into a registry<a class="headerlink" href="#decisions-0016-source-owned-metadata-validation-into-a-registry" title="Permanent link">&para;</a></h3>
@@ -22825,7 +22844,9 @@ needs a new transformation.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-client-and-parties">Client and parties<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-client-and-parties" title="Permanent link">&para;</a></h3>
 <ul>
 <li>An OAuth client is one combination of a consumer and an integrator, if
-  there is one. The <code>client_id</code> stays the same if services change.</li>
+  there is one. The <code>client_id</code> stays the same if services change. It is a
+  UUID version 7 (RFC 9562) without a meaning, because the browser of the
+  citizen shows it.</li>
 <li>The registration links the client to one or more services. A service is a
   use case with its purpose, for example the purchase of a house. Each
   service resolves into data sets, and these are the OAuth scopes.</li>
@@ -22834,17 +22855,22 @@ needs a new transformation.</p>
   <code>bd:ib:2025</code> and <code>duo:studieschuld</code>, which has no part. One service can
   hold scopes of more than one source, as FR-38 asks. The citizen gives one
   consent for them.</li>
-<li>The service holds the pattern <code>bd:ib:&lt;year&gt;</code> and the allowed years, so a
-  new year does not need a new registration.</li>
-<li>A request names one service. The consent facility refuses a service or a
-  data set that is not registered for the client. How the request names the
-  service is open.</li>
+<li>The source publishes its scopes, and the management organization registers
+  the services (<a href="#decisions-0016-source-owned-metadata">ADR-0016</a>). A scope for a
+  year is published as the pattern <code>bd:ib:&lt;year&gt;</code> with the allowed years.</li>
+<li>The registration of a service holds its maximum validity period
+  (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
+<li>A request names one service, in <code>authorization_details</code>
+  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consent facility
+  refuses a service or a data set that is not registered for the client.</li>
 <li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
   delegation, the calling peer is the consumer.</li>
 <li>The proof names the client (<code>client_id</code>, and <code>azp</code> for the NL GOV
   profile), the consumer (<code>dienstverlener_oin</code>), the integrator
-  (<code>act.sub</code>), and the service. The claim <code>sub</code> of an access token stands for the citizen
+  (<code>act.sub</code>), and the service. The service and the scopes are in
+  <code>authorization_details</code>, with only the part for that source (RFC 9396,
+  section 9.1). The claim <code>sub</code> of an access token stands for the citizen
   (RFC 9068), so it does not hold the consumer.</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> compares the consumer and the integrator with the parties of the
   <abbr title="Federated Service Connectivity">FSC</abbr> call. If they differ, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
@@ -23185,7 +23211,7 @@ does not allow it, option 4 remains.</p>
 <ul>
 <li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-authorization-req-74">REQ-74</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-req-123">REQ-123</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="#traceability-findings-f-68">F-68</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open)</li>
-<li>Open questions: <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
+<li>Open questions: <a href="#traceability-open-questions-q-13">Q-13</a> (open), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-95">Q-95</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section></section><section class='print-page md-section' id='section-1-9-4' heading-number='1.9.4'><h1 aria-level="3">Deferred<a class='headerlink' href='#section-1-9-4' title='Permanent link'></a></h1><section class="print-page" id="decisions-0022-sector-grants" heading-number="1.9.4.1"><h1 aria-level="4" id="decisions-0022-sector-grants-adr-0022-sector-level-grants-with-organizational-attribute-verification">ADR-0022: Sector-level grants with organizational attribute verification<a class="headerlink" href="#decisions-0022-sector-grants-adr-0022-sector-level-grants-with-organizational-attribute-verification" title="Permanent link">&para;</a></h1>
 <ul>
@@ -24689,7 +24715,9 @@ REQ-109 requires a refusal with <code>CONSENT_NOT_REVOCABLE</code>
   The citizen cannot change it.</li>
 <li><strong>Impact</strong>: A proof can live longer than the purpose needs. This makes
   <a href="#risks-r4">R4</a> and <a href="#risks-r24">R24</a> worse.</li>
-<li><strong>Follow-up</strong>: Decide who sets the validity period
+<li><strong>Follow-up</strong>: Register a maximum period for each service
+  (<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>, proposed). Decide
+  who sets the validity period
   (<a href="#traceability-open-questions-q-13">Q-13</a>,
   <a href="#traceability-open-questions-q-76">Q-76</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-11">F-11</a>,
@@ -25167,7 +25195,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <tr>
 <td>Scope</td>
 <td>—</td>
-<td>The code of a data set at a source, in the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
+<td>The code of a data set at a source. The source publishes it, and it is the maximum that a consumer can ask under consent. It has the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
 <td>—</td>
 </tr>
 <tr>
@@ -38104,10 +38132,15 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption. The redirect protocol
+delegation. The redirect protocol
 (sub-question 2) is answered by
 <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, and the request
 context across the login is a short reference.</p>
+<p>The proposal for the interface is a route in MijnOverheid. It passes the
+calls of the portal UI to the consent facility, through an <abbr title="Federated Service Connectivity">FSC</abbr> Outway of
+MijnOverheid. MijnOverheid adds the verified identity of the citizen
+(<a href="#traceability-open-questions-q-50">Q-50</a>). The portal backend is then a part of the consent facility,
+outside MijnOverheid (<a href="#traceability-open-questions-q-49">Q-49</a>). MijnOverheid must confirm this.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/63">issue #63</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-62">Q-62: What must the management organization record or deliver for the consent process?<a class="headerlink" href="#traceability-open-questions-q-62" title="Permanent link">&para;</a></h3>
 <ul>

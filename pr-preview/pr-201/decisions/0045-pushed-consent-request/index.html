@@ -4383,8 +4383,8 @@ browser and the login, and returned the proof in the URL.</p>
 requests (RFC 9126). The consent facility is the authorization server.</p>
 <ol>
 <li>The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr> to the consent facility:
-   service, data sets, return address, <code>state</code>, and a PKCE challenge
-   with method S256. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves which consumer sent
+   <code>authorization_details</code> with the service, return address, <code>state</code>, and a
+   PKCE challenge with method S256. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves which consumer sent
    it.</li>
 <li>The consent facility checks the request against the registration
    before any citizen sees it, and answers with a short-lived
@@ -4411,6 +4411,45 @@ limits both lifetimes. The <code>request_uri</code> is valid for less than
 600 seconds (section 5.3.2.2). The code is valid for at most 60 seconds
 (section 5.3.2.1). Within these limits, the values are configuration. The
 reference must outlive the login.</p>
+<h3 id="the-service-in-the-request">The service in the request<a class="headerlink" href="#the-service-in-the-request" title="Permanent link">&para;</a></h3>
+<p>The request names the service in <code>authorization_details</code> (RFC 9396). OAuth
+has no parameter <code>service</code>, and a <code>scope</code> cannot hold a purpose or a
+period. FAPI 2.0 recommends RFC 9396 if <code>scope</code> is not expressive enough.
+The consent facility publishes one <code>type</code> for <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, with these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+<th>Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>The identifier of the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> type, a URI</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>One registered service</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>datatypes</code></td>
+<td>Scopes of that service. Without it, the request is for all of them</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>valid_until</code></td>
+<td>An end date within the maximum period of the service</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The facility refuses an unknown type or field with
+<code>invalid_authorization_details</code>. The request has no <code>scope</code> parameter,
+because RFC 9396 recommends one form.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and a code exchange over <abbr title="Federated Service Connectivity">FSC</abbr> (chosen).</li>

@@ -4667,7 +4667,26 @@ Identity comes from certificates. Access comes from <abbr title="Federated Servi
   <code>mapping</code>, <code>attribute_schema</code>, and <code>type_metadata</code> blocks any more.</li>
 <li><code>asi</code> (schema 1.1 only): the attributes that a source offers to the
   <abbr title="Authentic Source Interface Provider">ASIP</abbr> (<a href="../0039-asi-source-described-attributes/">ADR-0039</a>).</li>
+<li><code>dvtp</code> (proposed, a new schema version): the scopes that a source offers
+  under consent. For each scope, the document holds these items:<ul>
+<li>the code, its version, and the allowed years</li>
+<li>the fields and arguments of the GraphQL query</li>
+<li>the title and the elements for the consent screen, at level B1</li>
+<li>the form in which the source needs the citizen (<abbr title="Burgerservicenummer">BSN</abbr> or pseudonym)</li>
+<li>the services for which the source allows the scope</li>
 </ul>
+</li>
+</ul>
+<p>A service, such as the purchase of a house, can use scopes of more than
+one source. So a source does not own a service. The management
+organization registers the service, with its purpose, its scopes, and its
+maximum period. A service is usable only if every source in it allows its
+scope for that service.</p>
+<p>The consent facility reads the active release in the same way as the EUDI
+adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
+the same document, so the consent screen and the policy cannot differ. If
+a source adds a field to a scope, it publishes a new version. A running
+consent stays on the version that the citizen saw.</p>
 <p>For more information about the structure, see
 <a href="../../concepts/source-onboarding/">Source onboarding</a>.</p>
 <h3 id="validation-into-a-registry">Validation into a registry<a class="headerlink" href="#validation-into-a-registry" title="Permanent link">&para;</a></h3>
