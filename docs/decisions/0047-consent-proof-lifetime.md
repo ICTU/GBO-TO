@@ -125,16 +125,18 @@ so it does not wait for `exp`.
 
 ### Status list
 
-- The register publishes a signed status list for each source (Token Status
-  List, `draft-ietf-oauth-status-list`). The proof refers to its place in
-  the list.
+- The register publishes one signed status list for all sources (Token
+  Status List, `draft-ietf-oauth-status-list`). The proof refers to its
+  place in the list.
 - The list names nobody. It holds one status for each position, and no
   citizen, consumer, or consent. The register chooses the positions at
   random. Apart from the register, only a party that has seen the proof
   knows its position.
-- The list of a source holds only the proofs for that source, and only the
-  PDP of that source can fetch it
-  ([REQ-76](../requirements/consent.md#req-76)).
+- Only the PDP of a source can fetch the list.
+  [REQ-76](../requirements/consent.md#req-76) limits a status to a source
+  that offers the service of the consent. With one list, every PDP gets the
+  status of all positions. Whether REQ-76 must change for this is not
+  decided yet.
 - The PDP fetches the list over FSC at a set interval, and checks every
   request against its own copy. If the copy is too old, the PDP denies.
 - A change takes effect within the propagation time of
@@ -304,6 +306,9 @@ consumer then keeps its proof until `exp` and tries again.
 8. One proof for all sources of the consent. Each source then sees the
    scopes of the others, and a revoked key at one source stops the proof
    at every source.
+9. A status list for each source. This fits
+   [REQ-76](../requirements/consent.md#req-76) as it is, but the register
+   must publish and sign many lists.
 
 Options 2 and 3 need the previous proof from the consumer, because the
 register keeps no encrypted values. This design does not choose them. If
