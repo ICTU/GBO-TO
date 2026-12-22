@@ -109,8 +109,60 @@ as [REQ-110](../requirements/admission.md#req-110) asks.
 
 For a data request, the PDP then does not read the admission register. Only
 the consent facility reads it. This works because the proof names the
-integrator. A contract request has no
-proof. How the source decides on a contract without the register is open.
+integrator.
+
+### Contract acceptance
+
+A source accepts an FSC contract before the first proof exists, so the
+status list does not cover it. The consent facility publishes a second
+signed list for each source, the client list. It holds the active clients
+with a scope at that source: the consumer, the integrator if there is one,
+and the scopes. The PDP fetches it in the same way as the status list.
+
+The FSC Manager gives the contract policy the peer IDs and the grant types
+([ADR-0015](0015-contract-acceptance-by-policy.md)). The policy accepts the
+contract if the list holds a client with the same parties. The reason codes
+stay the same:
+
+| Reason code | Refuses when |
+|---|---|
+| `PARTY_NOT_IN_REGISTRY` | No client names this party |
+| `PARTY_NOT_ACTIVE` | The client is suspended |
+| `SOURCE_NOT_ALLOWED` | The client has no scope at this source |
+| `DELEGATION_NOT_REGISTERED` | No client combines this consumer and this integrator |
+
+A contract belongs to the parties and one service of a source. A client
+belongs to the parties and a role. So one contract can serve more than one
+client.
+
+The issuance facility and the ASIP also need contracts with sources, and
+they are not clients of the consent facility. How a source accepts them
+without the admission register is open.
+
+### Change of integrator
+
+A consent belongs to the consumer, so it survives a change of integrator.
+A proof and a refresh token belong to the client, so the new integrator
+needs its own. The citizen does not consent again. A migration has these
+steps:
+
+1. The consumer registers the new integrator for the same role, with the
+   end date of the old one. This creates a new client.
+2. The consumer, the new integrator, and each source sign new FSC
+   contracts. The consent facility does the same.
+3. The consumer gives the new integrator the `consent_id` of each running
+   consent.
+4. The new integrator requests a refresh token and a proof for each
+   consent. The consent facility checks the consumer, the role, and the
+   status of the consent. It then has BSNk transform the values.
+5. Until the end date, both clients work. After it, the proofs of the old
+   client are invalid, and the facility refuses its refresh tokens.
+
+The consent facility records the migration
+([REQ-123](../requirements/admission.md#req-123)). The consumer must keep
+each `consent_id` itself, so that it does not depend on the old integrator.
+If the old integrator is suspended, there is no overlap. The access then
+stops until step 4 is complete.
 
 ### Refresh token
 
@@ -221,9 +273,8 @@ lowers the volume.
   current status at the time of the request. This is a deviation.
 - The token endpoint gets the refresh grant. This changes the interface
   for the consumer.
-- The refresh token belongs to one client. If a consumer changes its
-  integrator, that is another client, and the citizen must consent again.
-  A way to move running consents is open
+- The refresh token belongs to one client, and the consent belongs to the
+  consumer. A change of integrator needs a migration
   ([Q-46](../traceability/open-questions.md#q-46)).
 
 These points are open:
@@ -235,8 +286,10 @@ These points are open:
   ([Q-103](../traceability/open-questions.md#q-103))?
 - Do the owners of the GO, the PSA, and FR-DvTP accept a set propagation
   time as "direct effect"?
-- How does a source accept an FSC contract, if only the consent facility
-  reads the admission register?
+- How does a source accept the FSC contracts of the issuance facility and
+  the ASIP, if only the consent facility reads the admission register?
+- Which grant does the new integrator use in a migration, and who writes
+  the migration playbook ([Q-46](../traceability/open-questions.md#q-46))?
 - What is the propagation time of the status list
   ([Q-47](../traceability/open-questions.md#q-47))?
 - Where is the signing key, and how is it retired
@@ -247,6 +300,6 @@ does not allow it, option 4 remains.
 
 ## Traceability
 
-- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
+- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
 - Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

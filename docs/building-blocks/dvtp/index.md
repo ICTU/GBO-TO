@@ -210,7 +210,7 @@ The main open points in the DvTP channel are these:
   BSNk PP at all ([Q-01](../../traceability/open-questions.md#q-01)).
 - Who sets the validity period of a consent
   ([Q-13](../../traceability/open-questions.md#q-13)).
-- How a consumer moves running consents to another integrator
+- The playbook for a move of running consents to another integrator
   ([Q-46](../../traceability/open-questions.md#q-46)).
 - The values in the proof are fixed at consent: a source that joins later
   needs a new consent ([F-78](../../traceability/findings.md#f-78)).

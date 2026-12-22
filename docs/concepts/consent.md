@@ -122,9 +122,9 @@ mandate is in [Q-94](../traceability/open-questions.md#q-94).
 
 [ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed) also
 names the integrator in the proof, so another integrator of the same
-consumer cannot use it. A change of integrator then makes the running
-consents unusable. How a consumer moves them is open
-([Q-46](../traceability/open-questions.md#q-46)).
+consumer cannot use it. The consent belongs to the consumer, so it
+survives a change of integrator. The new integrator needs its own proofs,
+through a migration ([Q-46](../traceability/open-questions.md#q-46)).
 
 ### Bearer token
 
