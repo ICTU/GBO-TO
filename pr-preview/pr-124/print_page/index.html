@@ -22983,6 +22983,9 @@ so it does not wait for <code>exp</code>.</p>
 <li>The register publishes a signed status list for each source (Token Status
   List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in
   the list.</li>
+<li>The list is anonymous. It holds one status for each position, and no
+  citizen, consumer, or consent. The register chooses the positions at
+  random, so only a party with the proof knows which position belongs to it.</li>
 <li>The list of a source holds only the proofs for that source, and only the
   <abbr title="Policy Decision Point">PDP</abbr> of that source can fetch it
   (<a href="#requirements-consent-req-76">REQ-76</a>).</li>
