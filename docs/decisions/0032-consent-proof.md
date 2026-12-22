@@ -104,9 +104,9 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
    the only source of the evidence. The consumer presents nothing that
    the PDP can verify.
 3. A status list that the PDP fetches periodically. A revocation takes
-   effect only after the next fetch.
-   [REQ-14](../requirements/consent.md#req-14) needs a deny on the next
-   request.
+   effect only after the next fetch. This decision required a deny on the
+   next request. [ADR-0047](0047-consent-proof-lifetime.md) (proposed)
+   takes up this option again.
 4. A verifiable credential or presentation. This is a wallet format for
    a server-to-server proof. It adds a holder role that the consumer
    does not have.
@@ -152,8 +152,8 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
   consumer, but it does not stop replay by the same consumer. Production
   needs a shorter validity and a proof-of-possession binding to the FSC
   identity ([Risks and technical debt](../risks.md)).
-  [ADR-0047](0047-short-lived-consent-proof.md) (proposed) gives a short
-  proof with a refresh per consent.
+  [ADR-0047](0047-consent-proof-lifetime.md) (proposed) gives a proof
+  that ends before the consent, with a refresh per consent.
 - The consumer holds no citizen identifier
   ([F-76](../traceability/findings.md#f-76)). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the

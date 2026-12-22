@@ -116,8 +116,8 @@ Each risk belongs to one group:
   It does not stop replay by the same consumer within the validity
   period.
 - **Impact**: A stolen proof gives data access for its remaining life.
-- **Follow-up**: Make the validity period shorter
-  ([ADR-0047](decisions/0047-short-lived-consent-proof.md), proposed).
+- **Follow-up**: Let the proof end before the consent
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
   Then the refresh token is the long-lived secret
   ([AV-18](requirements/admission.md#av-18)). Bind the proof to the
   FSC identity with proof of possession
@@ -457,6 +457,8 @@ properties of BSNk, see
 - **Follow-up**: Set the availability, latency, and propagation targets
   ([REQ-75](requirements/consent.md#req-75),
   [Q-47](traceability/open-questions.md#q-47)). Replicate the register.
+  A status list takes the register out of the query path
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
 - **Related**: [F-61](traceability/findings-closed.md#f-61),
   [ADR-0032](decisions/0032-consent-proof.md).
 
@@ -543,9 +545,8 @@ PDP at each bronhouder
       ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
 
-    Two points are open: whether the integrator is in the proof
-    ([Q-46](traceability/open-questions.md#q-46)), and the upstream
-    `act.sub`, which deviates from RFC 8693.
+    One point is open: whether the integrator is in the proof
+    ([Q-46](traceability/open-questions.md#q-46)).
 - **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
   Under the working assumption in [Q-94](traceability/open-questions.md#q-94),

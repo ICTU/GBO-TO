@@ -83,9 +83,9 @@ services or a use case.
   contract-time input. A suspended consumer with a valid contract can
   still query directly. [REQ-110](../requirements/admission.md#req-110)
   covers that gap.
-- OpenFSC puts the delegator in `act.sub` and the connecting peer in
-  `sub`. That is the reverse of RFC 8693. A reader must take the values
-  as OpenFSC writes them.
+- OpenFSC v2.9.1 and later puts the delegator in `sub` and the connecting
+  peer in `act.sub`, as RFC 8693 does. Older versions swap the two values.
+  A reader of the token must know the version.
 - The autosign input has no grant data. For this reason, the contract
   decision admits the pair, but not the direction of the delegation. The
   mandate check at request time closes that gap.

@@ -137,13 +137,14 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 ### REQ-14: After revocation, the chain denies every later request on that consent {#req-14}
 
 > After the citizen revoked a consent, the authorization chain MUST deny
-> every later request on that consent. This also applies to a proof that
+> every later request on that consent. The deny MUST start within the
+> propagation time of [REQ-75](#req-75). This also applies to a proof that
 > was valid before the revocation. The deny MUST work without any action
 > by the consumer and without a message to the consumer.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent revoked, and a request with the proof | denied: `CONSENT_WITHDRAWN` |
+| 1 | Consent revoked, and a request with the proof after the propagation time | denied: `CONSENT_WITHDRAWN` |
 | 2 | The same proof before and after the revocation | first allowed, then denied. The proof itself does not change |
 
 - **Verification**: test
@@ -175,9 +176,12 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           stays, and the citizen sees it as revoked (shown as "Ingetrokken").
         - The revocation does not touch the proof, the FSC contract, or
           sessions at the consumer. The consumer gets no message.
-        - The deny follows because the PDP asks the status at every request
+        - The deny follows because the PDP checks the status at every request
           ([REQ-68](#req-68)). [REQ-75](#req-75) sets how fast this must work,
-          and whether another mechanism is allowed.
+          and allows more than one mechanism.
+        - [ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed)
+          uses a status list, with a propagation time of more than zero. The
+          GO and FR-17 say "direct". The ADR records this deviation.
         - The chain does not recall data that the consumer got before the
           revocation (FR-24). For that data, the portal refers the citizen to
           the consumer (FR-25, [REQ-120](consent.md#req-120)).
@@ -847,7 +851,7 @@ validity. Who sets the validity period is open
           moment, expiry gives two reason codes, depending on the moment:
           `CONSENT_EXPIRED` within the skew, and `CONSENT_TOKEN_EXPIRED`
           after it. The design accepts that.
-        - [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
+        - [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
           (proposed) makes the expiry time of the proof earlier than the
           valid-until moment. The consumer refreshes the proof while the
           consent runs. Before the valid-until moment,
@@ -1017,7 +1021,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 | 1 | The citizen gives consent | back with `code`, `state`, and `iss`. The consumer exchanges the code for the proof ([REQ-127](#req-127)) |
 | 2 | The citizen refuses | back with `error=access_denied`, `state`, and `iss`, no consent |
 | 3 | The consent cannot be recorded (for example no value for a source, [REQ-82](pseudonymization.md#req-82), or the register does not answer) | back with `error=server_error`, `state`, and `iss`, no consent |
-| 4 | Refused by [REQ-118](consent.md#req-118) (delegation) | back with `error=access_denied` or `error=server_error`. Which of the two is not decided |
+| 4 | Refused by [REQ-118](consent.md#req-118) (delegation) | back with `error=access_denied` or `error=server_error`, with `state` and `iss`. Which of the two errors is not decided |
 | 5 | Consumer or return address cannot be established ([REQ-111](#req-111)) | no return. What the citizen sees: no decision |
 | 6 | The citizen closes the window or the session expires | no return ([Q-43](../traceability/open-questions.md#q-43), [Q-44](../traceability/answered-questions.md#q-44)) |
 

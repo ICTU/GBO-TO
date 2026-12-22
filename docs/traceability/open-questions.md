@@ -937,12 +937,9 @@ login.
 
 The question is whether BSNk allows a transformation that refreshes a
 consent that the citizen gave while logged in, and at which volume. If
-BSNk allows it only sparingly, the facility transforms again only when the
-key version of a source or the BSN Authorization List changed
-([BSNK-08](../requirements/pseudonymization.md#bsnk-08),
-[BSNK-06](../requirements/pseudonymization.md#bsnk-06)). The working
-assumption is yes, until BSNk answers. The refresh is
-[ADR-0047](../decisions/0047-short-lived-consent-proof.md) (proposed).
+BSNk allows it only sparingly, a longer proof lifetime lowers the volume.
+The working assumption is yes, until BSNk answers. The refresh is
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed).
 
 Forum, options, working assumption and links: [issue #158](https://github.com/ICTU/GBO-TO/issues/158).
 
@@ -1069,7 +1066,7 @@ Forum, options, working assumption and links: [issue #196](https://github.com/IC
 A consumer authenticates to the consent facility with mutual TLS over FSC,
 so a refresh token adds no client authentication. The refresh token points
 to the consent and names the peer that can renew it
-([ADR-0047](../decisions/0047-short-lived-consent-proof.md)). The NL GOV
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The NL GOV
 OAuth profile asks for a signed `client_assertion` at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
@@ -1091,9 +1088,10 @@ keys of the whole scheme. BSNk has a limited capacity, and guarantees its
 availability only on working days from 8:00 to 17:00.
 
 The question is which limits BSNk sets on the age of the values, the
-overlap of keys, and the volume after a key change. The working
-assumption is that the facility transforms only after a change.
-The source keeps its old keys until the last proof with them ends
+overlap of keys, and the volume after a key change. The register
+keeps no encrypted values ([REQ-69](../requirements/pseudonymization.md#req-69)).
+So the working assumption is a new transformation at every refresh. With a
+proof lifetime of 30 days, the source keeps an old key for 30 days
 ([AV-09](../requirements/admission.md#av-09)). Whether BSNk allows a
 transformation without the citizen is [Q-91](#q-91).
 

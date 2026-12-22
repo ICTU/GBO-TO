@@ -145,7 +145,7 @@ sequenceDiagram
     REG-->>PDP: acts_for of the integrator (PIP pull, every 5 s)
     INT->>IO: POST /bri/graphql with the proof of Hypotheek-BV
     IO->>BDM: Request an access token for the delegated grant
-    BDM-->>IO: Access token, sub = integrator, act.sub = Hypotheek-BV
+    BDM-->>IO: Access token, sub = Hypotheek-BV, act.sub = integrator
     IO->>BDI: Body, headers and token
     BDI->>PDP: AuthZEN, subject.id = integrator,<br/>outway_delegator_peer_id = Hypotheek-BV
     PDP->>PDP: Proof names Hypotheek-BV?<br/>Integrator active and mandated for Hypotheek-BV?
@@ -159,7 +159,7 @@ The integrator variant differs from the direct call in these hops:
 |---|---|
 | 1 | The admission register supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and the rules ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
 | 2 | The integrator backend is behind the own Outway of the integrator. The proof is the proof that the portal gave to Hypotheek-BV |
-| 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager puts the delegator in `act.sub`. This is the reverse of RFC 8693 |
+| 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager (v2.9.1 and later) puts the delegator in `sub` and the integrator in `act.sub`, as RFC 8693 does |
 | 6 | The Inway maps the delegator to `subject.attributes.outway_delegator_peer_id`. The policy reads that field and does not read the claim |
 | 7 | The consent binds the represented party. This is the delegator, or else `subject.id`. Every delegated call also needs a mandate for that party |
 

@@ -618,15 +618,15 @@ on one of these groups:
 > A private consumer SHOULD keep the refresh token of a consent secret. It
 > SHOULD send a refresh only over FSC, with its own FSC identity.
 
-- **Status**: candidate, depends on [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
+- **Status**: candidate, depends on [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
 
 ??? note "Source, evidence and notes"
 
     - **Obliged party**: private consumer
     - **Channel**: DvTP
     - **Source**: design.
-      [ADR-0047](../decisions/0047-short-lived-consent-proof.md)
-      (proposed) makes the proof short-lived. The refresh token is valid
+      [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
+      (proposed) lets the proof end before the consent. The refresh token is valid
       until the consent ends, so it becomes the long-lived secret
       ([R4](../risks.md#r4)).
     - **Notes**: the register binds the token to the FSC peer that

@@ -106,12 +106,14 @@ holds a value per source.
 - Contract acceptance does not see the service. A party admitted to the
   peer of the consent register can therefore also connect to the consent
   status ([F-100](../traceability/findings.md#f-100)).
-- An integrator cannot start the flow yet. [REQ-37](../requirements/consent.md#req-37)
-  asks the request to name the integrator. How the pushed request
-  carries it is open.
+- An integrator starts the flow over an FSC delegated connection. The
+  `Fsc-Authorization` token names the represented consumer (`sub`) and the
+  integrator (`act.sub`), as [REQ-37](../requirements/consent.md#req-37)
+  asks. The client registration of an integrator is open
+  ([Q-102](../traceability/open-questions.md#q-102)).
 - The proof is valid for the whole consent.
-  [ADR-0047](0047-short-lived-consent-proof.md) proposes a short-lived
-  proof with a refresh.
+  [ADR-0047](0047-consent-proof-lifetime.md) proposes a proof with
+  a set lifetime and a refresh.
 - The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.
 

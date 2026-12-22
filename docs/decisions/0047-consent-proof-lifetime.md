@@ -1,9 +1,9 @@
-# ADR-0047: Short-lived consent proof with a refresh per consent
+# ADR-0047: Consent proof with a set lifetime, a refresh per consent, and a status list
 
 - Status: proposed (waits for [Q-91](../traceability/open-questions.md#q-91))
 - Date: 2026-12-08
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie)
-- Amends: [ADR-0032](0032-consent-proof.md) (the expiry of the proof)
+- Amends: [ADR-0032](0032-consent-proof.md) (the expiry of the proof, and the status check)
 - Deliberation: [ADR-0032](0032-consent-proof.md) (consequence "bearer token"), [R4](../risks.md#r4), [Q-55](../traceability/open-questions.md#q-55), [Q-91](../traceability/open-questions.md#q-91)
 
 ## Context and problem statement
@@ -18,14 +18,17 @@ two effects:
 - The proof is a bearer token. A leaked proof stays usable by its
   consumer until the consent ends ([R4](../risks.md#r4)).
 
-Revocation is not the problem. The PDP asks the status of the consent at
-every request ([REQ-14](../requirements/consent.md#req-14)).
+The PDP asks the register for the status of the consent at every request.
+So the register is a dependency of every DvTP decision
+([R10](../risks.md#r10)). A proof that lives for minutes does not remove
+that load. Every consent in use then needs a refresh every few minutes, at
+the register and at BSNk.
 
-A shorter proof needs a refresh while the consent runs, without the
-citizen. The register keeps the polymorphic identity and pseudonym, but
-no encrypted value for each party
-([REQ-69](../requirements/pseudonymization.md#req-69)). So a refresh
-needs new values.
+A proof that ends before the consent needs a refresh while the consent
+runs, without the citizen. The register keeps the polymorphic identity and
+pseudonym, but no encrypted value for each party
+([REQ-69](../requirements/pseudonymization.md#req-69)). So every refresh
+needs a new transformation.
 
 ## Proposed decision
 
@@ -35,9 +38,37 @@ needs new values.
   the proof lifetime, and `valid_until`.
 - `valid_until` stays the end of the consent
   ([REQ-19](../requirements/consent.md#req-19)).
-- The proof lifetime is a setting of the register. Its value is open
-  ([Q-47](../traceability/open-questions.md#q-47),
-  [Q-91](../traceability/open-questions.md#q-91)).
+- The proof lifetime is a setting of the register. The starting value is
+  30 days.
+- The consumer refreshes some days before `exp`. An outage of BSNk or the
+  register then does not stop its access.
+
+The lifetime balances load against exposure:
+
+| Subject | Longer lifetime | Shorter lifetime |
+|---|---|---|
+| Load on the register and BSNk | lower | higher |
+| Overlap after a change of the signing key ([Q-55](../traceability/open-questions.md#q-55)) | longer | shorter |
+| Overlap after a new key version of a source ([AV-09](../requirements/admission.md#av-09)) | longer | shorter |
+| Age of the encrypted values ([Q-103](../traceability/open-questions.md#q-103)) | higher | lower |
+| Use of a leaked proof ([R4](../risks.md#r4)) | longer | shorter |
+
+The NL GOV OAuth profile v1.1.0 recommends at most one hour for an access
+token, and lets a specific application differ (section 3.4). The FAPI 2.0
+Security Profile advises short access tokens (section 6.1). This design
+differs because of the load. A revocation works through the status list,
+so it does not wait for `exp`.
+
+### Status list
+
+- The register publishes a signed status list (Token Status List,
+  `draft-ietf-oauth-status-list`). The proof refers to its place in the
+  list.
+- The PDP fetches the list over FSC at a set interval, and checks every
+  request against its own copy. If the copy is too old, the PDP denies.
+- A revocation takes effect within the propagation time of
+  [REQ-75](../requirements/consent.md#req-75). Its value is open
+  ([Q-47](../traceability/open-questions.md#q-47)).
 
 ### Refresh token
 
@@ -87,8 +118,9 @@ again.
 
 ## Considered options
 
-1. A short proof, and a refresh with a new transformation (proposed).
-2. A short proof, and a refresh that signs the values of the previous
+1. A proof with a set lifetime, a refresh with a new transformation, and a
+   status list (proposed).
+2. A proof with a set lifetime, and a refresh that signs the values of the previous
    proof again. The consumer sends its previous proof, and there is no
    BSNk call. The register must keep its old public keys until the
    longest consent ends. The values stay fixed for the whole consent
@@ -106,8 +138,14 @@ again.
    again. This conflicts with
    [REQ-69](../requirements/pseudonymization.md#req-69).
 
-Options 2 and 3 are the answers to Q-91 if BSNk does not allow a
-transformation without the citizen, or allows it only sparingly.
+7. A proof that lives for minutes, with a refresh and without a status
+   list. The lifetime then limits the delay of a revocation. Every consent
+   in use needs a refresh and a transformation every few minutes.
+
+Options 2 and 3 need the previous proof from the consumer, because the
+register keeps no encrypted values. This design does not choose them. If
+BSNk allows a transformation only sparingly, a longer proof lifetime
+lowers the volume.
 
 ## Consequences
 
@@ -125,11 +163,20 @@ transformation without the citizen, or allows it only sparingly.
   consent ([F-78](../traceability/findings.md#f-78)).
 - BSNk is in the refresh path, but not in the query path.
   [ADR-0005](0005-bsnk-pp.md) calls BSNk only at consent time. If BSNk
-  does not answer, a consumer loses access one proof lifetime later,
-  until BSNk is back.
+  does not answer until `exp`, the consumer loses access until BSNk is
+  back.
+- The register is not in the query path. If the register does not answer,
+  the PDP continues with its copy of the status list until that copy is
+  too old.
+- The register does not see which source uses which consent. This helps
+  privacy, and it removes information from the audit
+  ([F-68](../traceability/findings.md#f-68)).
 - The consumer learns of a revocation or of the end of a consent at its
-  next refresh. The PDP still denies at the first request after a
-  revocation ([REQ-14](../requirements/consent.md#req-14)).
+  next refresh. The PDP denies within the propagation time
+  ([REQ-14](../requirements/consent.md#req-14)).
+- The status list has a delay. The GO says that a revocation has direct
+  effect, and FR-17 criterion 4 asks the same. PSA S01 asks for the
+  current status at the time of the request. This is a deviation.
 - The token endpoint gets the refresh grant. This changes the interface
   for the consumer.
 - The refresh token belongs to the FSC peer, also when an integrator acts
@@ -143,16 +190,18 @@ These points are open:
 - Which limits does BSNk set on the age of the values, the overlap of
   keys, and the volume after a key change
   ([Q-103](../traceability/open-questions.md#q-103))?
-- What is the proof lifetime
+- Do the owners of the GO, the PSA, and FR-DvTP accept a set propagation
+  time as "direct effect"?
+- What is the propagation time of the status list
   ([Q-47](../traceability/open-questions.md#q-47))?
 - Where is the signing key, and how is it retired
   ([Q-55](../traceability/open-questions.md#q-55))?
 
-When Q-91 has an answer, this ADR becomes accepted with option 1 or
-option 3, or option 2 replaces it.
+If BSNk allows the transformation, this ADR can become accepted. If BSNk
+does not allow it, option 4 remains.
 
 ## Traceability
 
-- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
-- Findings: [F-78](../traceability/findings.md#f-78) (open)
+- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
+- Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
 - Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

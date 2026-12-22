@@ -64,7 +64,7 @@ These decisions are proposed:
 | [0041](0041-asi-seal-format.md) | Seal format of ASI results | [REQ-83](../requirements/asi.md#req-83) | [Q-32](../traceability/open-questions.md#q-32) |
 | [0042](0042-asi-attribute-token-binding.md) | Optional per-attribute token binding for ASI tokens | [REQ-103](../requirements/asi.md#req-103) | [Q-33](../traceability/open-questions.md#q-33) |
 | [0043](0043-identifiers-out-of-pdp-input.md) | Keep identifiers out of the PDP input instead of masking decision logs | [REQ-60](../requirements/logging-audit.md#req-60) | The choice between masking and "transform first" |
-| [0047](0047-short-lived-consent-proof.md) | Short-lived consent proof with a refresh per consent | [REQ-19](../requirements/consent.md#req-19), [REQ-69](../requirements/pseudonymization.md#req-69) | [Q-91](../traceability/open-questions.md#q-91) |
+| [0047](0047-consent-proof-lifetime.md) | Consent proof with a set lifetime, a refresh per consent, and a status list | [REQ-19](../requirements/consent.md#req-19), [REQ-69](../requirements/pseudonymization.md#req-69) | [Q-91](../traceability/open-questions.md#q-91) |
 
 ## Superseded
 
