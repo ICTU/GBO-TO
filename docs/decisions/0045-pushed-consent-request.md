@@ -45,7 +45,9 @@ requests (RFC 9126). The consent facility is the authorization server.
    refuses a return without `iss`, or with another issuer.
 6. The consumer exchanges the code over FSC, with its PKCE verifier, for
    the consent proof. The proof comes back as `access_token` in a token
-   response. It never passes through the browser.
+   response. It never passes through the browser. If the consent covers
+   more than one source, the consumer gets the other proofs with its
+   refresh token ([ADR-0047](0047-consent-proof-lifetime.md), proposed).
 
 The [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)
 limits both lifetimes. The `request_uri` is valid for less than

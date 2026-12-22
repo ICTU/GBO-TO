@@ -58,6 +58,27 @@ needs a new transformation.
 Thus the PDP can tell the service and the purpose from the client
 ([Q-69](../traceability/open-questions.md#q-69)).
 
+### One proof for each source
+
+- A consent can cover more than one source. The citizen gives one consent,
+  and the consumer gets one refresh token for it.
+- The consumer gets a separate proof for each source. It names the source
+  in the `resource` parameter of a token request (RFC 8707). The code gives
+  the proof for one source, and the refresh token gives the others.
+- The proof has that source as `aud`. It holds the scopes and the encrypted
+  values of that source only. So a source does not see which other sources
+  the consent covers.
+- The consent facility makes the first proof for every source at the
+  decision, while the citizen is logged in. It holds these proofs for some
+  minutes, until the consumer fetches them.
+- The value of `resource` is a URI with the OIN of the source. Its form is
+  open.
+
+RFC 9700 recommends an access token for one resource server (section 2.3).
+[ADR-0038](0038-asi-data-service-per-source.md) makes the same choice for
+the ASI. FR-38 speaks of one proof for all sources. This design has one
+consent and one refresh token, and differs on the proof.
+
 ### Lifetime of the proof
 
 - The expiry `exp` is the earlier of two moments: the issue time plus
@@ -104,7 +125,7 @@ status from everything that the proof depends on:
 | The citizen revokes the consent | invalid | refused |
 | The consumer or the integrator is suspended | suspended | refused until the suspension ends |
 | The mandate of the integrator ends | invalid | refused |
-| BSNk revokes a key version of a source | invalid | gives a new proof with new values |
+| BSNk revokes a key version of a source | invalid, only for that source | gives a new proof with new values |
 
 A suspension changes the status of the proof. The consent does not change,
 as [REQ-110](../requirements/admission.md#req-110) asks.
@@ -243,6 +264,9 @@ again.
 7. A proof that lives for minutes, with a refresh and without a status
    list. The lifetime then limits the delay of a revocation. Every consent
    in use needs a refresh and a transformation every few minutes.
+8. One proof for all sources of the consent. Each source then sees the
+   scopes of the others, and a revoked key at one source stops the proof
+   at every source.
 
 Options 2 and 3 need the previous proof from the consumer, because the
 register keeps no encrypted values. This design does not choose them. If

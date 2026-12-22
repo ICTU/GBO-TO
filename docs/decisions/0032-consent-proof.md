@@ -153,7 +153,7 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
   needs a shorter validity and a proof-of-possession binding to the FSC
   identity ([Risks and technical debt](../risks.md)).
   [ADR-0047](0047-consent-proof-lifetime.md) (proposed) gives a proof
-  that ends before the consent, with a refresh per consent.
+  that ends before the consent, for one source, with a refresh per consent.
 - The consumer holds no citizen identifier
   ([F-76](../traceability/findings.md#f-76)). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the
