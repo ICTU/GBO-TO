@@ -330,7 +330,7 @@ the same tags. The tags are in order of sensitivity:
 |---|---|---|---|
 | query and variables | GraphQL query and variables. They select data sets and carry no identity data under consent | low | Every transport hop |
 | OIN / Peer ID | Organization identifier of the consumer | low | FSC token, PDP input, decision logs |
-| scope | Data-set code, for example `bd:ib:2025` | low | Every DvTP and EUDI hop |
+| scope | Data-set code in the form `<source>:<data set>:<part>`, for example `bd:ib:2025` | low | Every DvTP and EUDI hop |
 | FSC token | Certificate-bound JWT of the FSC Manager of the provider. It carries no grant properties | medium (transport authentication) | Outway, Inway, PDP. The source gateway reads only the caller, for its logbook |
 | `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the status lookup and the citizen UI |
 | consent proof | Signed (ES256), audience-bound JWT with `consent_id`, `encrypted_subject`, `scopes`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values per source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |

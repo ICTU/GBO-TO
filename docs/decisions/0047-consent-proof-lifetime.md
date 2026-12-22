@@ -38,7 +38,9 @@ needs a new transformation.
   is one, and a role. Each combination has its own `client_id`.
 - A role is one registered service, with its purpose and its data sets.
   The data sets are the OAuth scopes that the client can request.
-- A scope names a data set at a source, for example `bd:ib:<year>`. One
+- A scope names a data set at a source, in the form
+  `<source>:<data set>:<part>` ([glossary](../glossary.md)). Examples are
+  `bd:ib:2025` and `duo:studieschuld`, which has no part. One
   role can hold scopes of more than one source, as FR-38 asks. The citizen
   gives one consent for them.
 - The role holds the pattern `bd:ib:<year>` and the allowed years, so a new
