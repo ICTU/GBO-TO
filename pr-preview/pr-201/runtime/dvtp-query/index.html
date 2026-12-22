@@ -3237,6 +3237,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4806,7 +4834,9 @@ numbers refer to the steps of the sequence:</p>
 <h2 id="variant-an-integrator-calls-for-the-consumer">Variant: an integrator calls for the consumer<a class="headerlink" href="#variant-an-integrator-calls-for-the-consumer" title="Permanent link">&para;</a></h2>
 <p>An integrator is a software party that calls the source for a consumer
 under <abbr title="Federated Service Connectivity">FSC</abbr> delegation (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).
-The consent stays a consent to the consumer (Hypotheek-BV).</p>
+The consent stays a consent to the consumer (Hypotheek-BV).
+<a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope of the
+mandate open.</p>
 <div class="mermaid">sequenceDiagram
     autonumber
     box rgb(241,239,232) Integrator
@@ -4828,7 +4858,7 @@ The consent stays a consent to the consumer (Hypotheek-BV).</p>
     BDM--&gt;&gt;IO: Access token, sub = integrator, act.sub = Hypotheek-BV
     IO-&gt;&gt;BDI: Body, headers and token
     BDI-&gt;&gt;PDP: AuthZEN, subject.id = integrator,&lt;br/&gt;outway_delegator_peer_id = Hypotheek-BV
-    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV in DVT0001?
+    PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV?
     PDP--&gt;&gt;BDI: Allow or deny
     Note over BDI: After an allow, hops 16 to 25 of the main sequence follow</div>
 <p>The integrator variant differs from the direct call in these hops:</p>
@@ -4858,7 +4888,7 @@ The consent stays a consent to the consumer (Hypotheek-BV).</p>
 </tr>
 <tr>
 <td>7</td>
-<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code>. Every delegated call also needs a mandate for that party and the granting rule</td>
+<td>The consent binds the represented party. This is the delegator, or else <code>subject.id</code>. Every delegated call also needs a mandate for that party</td>
 </tr>
 </tbody>
 </table>
@@ -5055,7 +5085,7 @@ The error paths have these triggers and codes:</p>
 <td><code>OPERATION_NOT_SUPPORTED</code></td>
 </tr>
 <tr>
-<td>A delegated call without a mandate for this party and rule, or from a suspended integrator</td>
+<td>A delegated call without a mandate for this party, or from a suspended integrator</td>
 <td><code>FIELD_NOT_PERMITTED</code></td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>

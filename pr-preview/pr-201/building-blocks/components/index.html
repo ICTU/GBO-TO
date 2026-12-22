@@ -3343,6 +3343,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4898,7 +4926,7 @@ binding, and the two layers of reason codes. The decisions are in
 <tbody>
 <tr>
 <td>Consent portal (toestemmingsportaal) frontend</td>
-<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It shows only the requested data sets and refuses a data set that it cannot describe. It checks the return origin against an allowlist. It returns the consent proof in the URL fragment, or <code>status=denied</code>.</td>
+<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (<code>client_id</code>, <code>request_uri</code>), shows what the backend resolves, and follows the return that the backend decides (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>).</td>
 </tr>
 <tr>
 <td>Consent portal backend</td>

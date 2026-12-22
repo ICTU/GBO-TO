@@ -3337,6 +3337,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4756,11 +4784,10 @@ that a value in <code>encrypted_subject</code> was made for can read that value
 refuses a proof without a pseudonym for every party.
 The <abbr title="Policy Decision Point">PDP</abbr> denies such a proof too, with <code>CONSENT_CONTEXT_INVALID</code>. For how
 the values are made, see <a href="../pseudonymization/">Pseudonymization</a>.</p>
-<p>The portal returns the proof to the consumer in the URL fragment of the
-return redirect. The consumer frontend removes the proof from the visible
-URL at once.
-The question of what the return redirect gives back is partly answered
-(<a href="../../traceability/open-questions/#q-44">Q-44</a>).</p>
+<p>The proof does not pass through the browser. The return carries a
+one-time code, and the consumer exchanges it over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof
+(<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+<a href="../../traceability/answered-questions/#q-44">Q-44</a>).</p>
 <p>The consumer sends the proof unchanged in <code>X-GBO-Consent-Token</code>
 (<a href="../../requirements/admission/#av-05">AV-05</a>). In its query,
 the consumer names the citizen only with a placeholder: <code>consent:identity</code>
@@ -4772,9 +4799,11 @@ citizen is (<a href="../../traceability/findings/#f-76">F-76</a>).</p>
 <p>An integrator calls the source for a consumer under <abbr title="Federated Service Connectivity">FSC</abbr> delegation
 (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>). The proof binds
 only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer and rule in the admission register
+its own mandate for each consumer in the admission register
 (<a href="../../requirements/consent/#req-106">REQ-106</a>). If this mandate is
-absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.</p>
+absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INTEGRATOR_NOT_REGISTERED</code>.
+<a href="../../traceability/open-questions/#q-94">Q-94</a> asks whether the mandate
+also names services or a use case.</p>
 <p>It is an open question whether the proof must also bind the integrator
 (<a href="../../traceability/open-questions/#q-46">Q-46</a>). The working assumption
 is that it does not. If the integrator is in the proof, a change of
@@ -4895,8 +4924,9 @@ the validity:</p>
   denies with <code>CONSENT_EXPIRED</code>. After that, the token check denies first,
   with <code>CONSENT_TOKEN_EXPIRED</code>.</li>
 </ul>
-<p>How a consumer gets a new proof without the citizen, if the proof is
-shorter than the consent, is open
+<p><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a> proposes a
+shorter proof, which the consumer refreshes without the citizen. The
+renewal and the client registration are open
 (<a href="../../traceability/open-questions/#q-102">Q-102</a>).</p>
 <p>Since November 2, 2026, the question of who sets the validity period is
 open again (<a href="../../traceability/open-questions/#q-13">Q-13</a>). Under FR-11,
@@ -5054,7 +5084,7 @@ the same tags. The tags are in order of sensitivity:</p>
 </tbody>
 </table>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
-<p>Nine points on consent are open:</p>
+<p>Ten points on consent are open:</p>
 <ul>
 <li>Purpose binding in the proof (<a href="../../traceability/open-questions/#q-69">Q-69</a>).</li>
 <li>Proof of what the citizen saw at consent (<a href="../../traceability/open-questions/#q-51">Q-51</a>,
@@ -5065,8 +5095,12 @@ the same tags. The tags are in order of sensitivity:</p>
   (<a href="../../traceability/open-questions/#q-73">Q-73</a>,
   <a href="../../requirements/consent/#req-118">REQ-118</a>).</li>
 <li>Recording of a refusal (<a href="../../traceability/open-questions/#q-43">Q-43</a>).</li>
+<li>An automatic return after a delay, which the citizen cannot stop
+  (<a href="../../traceability/findings/#f-102">F-102</a>).</li>
 <li>Recording of the first use of a consent, which the FR-22 usage status
   needs (<a href="../../traceability/findings/#f-19">F-19</a>).</li>
+<li>A consent that no consumer holds, because the consumer never exchanged
+  its code (<a href="../../traceability/findings/#f-101">F-101</a>).</li>
 <li>Durability and recovery of the register storage
   (<a href="../../traceability/open-questions/#q-54">Q-54</a>).</li>
 <li>What the management organization records or delivers for the consent
@@ -5078,8 +5112,8 @@ the same tags. The tags are in order of sensitivity:</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../../requirements/consent/#req-10">REQ-10</a>, <a href="../../requirements/consent/#req-12">REQ-12</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-38">REQ-38</a>, <a href="../../requirements/consent/#req-40">REQ-40</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/consent/#req-107">REQ-107</a>, <a href="../../requirements/consent/#req-109">REQ-109</a>, <a href="../../requirements/consent/#req-117">REQ-117</a>, <a href="../../requirements/consent/#req-118">REQ-118</a>, <a href="../../requirements/consent/#req-120">REQ-120</a>, <a href="../../requirements/admission/#av-05">AV-05</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a></li>
-<li>Findings: <a href="../../traceability/findings-closed/#f-11">F-11</a> (closed), <a href="../../traceability/findings/#f-19">F-19</a> (open), <a href="../../traceability/findings-closed/#f-61">F-61</a> (closed), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings/#f-97">F-97</a> (open), <a href="../../traceability/findings/#f-109">F-109</a> (open)</li>
-<li>Open questions: <a href="../../traceability/answered-questions/#q-04">Q-04</a> (answered), <a href="../../traceability/answered-questions/#q-05">Q-05</a> (answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-42">Q-42</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/open-questions/#q-44">Q-44</a> (partly answered), <a href="../../traceability/open-questions/#q-45">Q-45</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-48">Q-48</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-54">Q-54</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-59">Q-59</a> (open), <a href="../../traceability/open-questions/#q-61">Q-61</a> (open), <a href="../../traceability/open-questions/#q-62">Q-62</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-73">Q-73</a> (open), <a href="../../traceability/open-questions/#q-76">Q-76</a> (open), <a href="../../traceability/open-questions/#q-77">Q-77</a> (open), <a href="../../traceability/open-questions/#q-95">Q-95</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open)</li>
+<li>Findings: <a href="../../traceability/findings-closed/#f-11">F-11</a> (closed), <a href="../../traceability/findings/#f-19">F-19</a> (open), <a href="../../traceability/findings-closed/#f-61">F-61</a> (closed), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings/#f-97">F-97</a> (open), <a href="../../traceability/findings/#f-101">F-101</a> (open), <a href="../../traceability/findings/#f-102">F-102</a> (open), <a href="../../traceability/findings/#f-109">F-109</a> (open)</li>
+<li>Open questions: <a href="../../traceability/answered-questions/#q-04">Q-04</a> (answered), <a href="../../traceability/answered-questions/#q-05">Q-05</a> (answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-42">Q-42</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/answered-questions/#q-44">Q-44</a> (answered), <a href="../../traceability/open-questions/#q-45">Q-45</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-48">Q-48</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-54">Q-54</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-59">Q-59</a> (open), <a href="../../traceability/open-questions/#q-61">Q-61</a> (open), <a href="../../traceability/open-questions/#q-62">Q-62</a> (open), <a href="../../traceability/open-questions/#q-68">Q-68</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-73">Q-73</a> (open), <a href="../../traceability/open-questions/#q-76">Q-76</a> (open), <a href="../../traceability/open-questions/#q-77">Q-77</a> (open), <a href="../../traceability/open-questions/#q-95">Q-95</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

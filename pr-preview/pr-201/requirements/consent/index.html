@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4184,6 +4212,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#req-126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-126: A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-127" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-127: Only the consumer that pushed the request gets the consent proof, for a one-time code
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5257,7 +5307,7 @@ established proof.</p>
   <a href="../../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../../traceability/findings/#f-72">F-72</a>,
   <a href="../../traceability/findings/#f-78">F-78</a>,
-  <a href="../../traceability/open-questions/#q-44">Q-44</a>,
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-55">Q-55</a>,
   <a href="../../traceability/open-questions/#q-68">Q-68</a>,
   <a href="../../decisions/0032-consent-proof/">ADR 0032</a>.</li>
@@ -5423,6 +5473,10 @@ path, only the status of the register MUST be reachable.</p>
 <li>The Manager of the register signs a contract only for peers admitted
   in the admission register (toelatingsregister): the <abbr title="Policy Decision Point">PDP</abbr> peer. Thus the <abbr title="Federated Service Connectivity">FSC</abbr>
   contract is the authorization.</li>
+<li>Contract acceptance does not see the service. A party admitted to
+  the register's peer for another service can therefore also connect
+  to the consent status
+  (<a href="../../traceability/findings/#f-100">F-100</a>).</li>
 <li>The register can check which source belongs to which service only
   with the catalog.</li>
 <li>The status service trusts the <code>Fsc-Authorization</code> header that the
@@ -5440,9 +5494,9 @@ path, only the status of the register MUST be reachable.</p>
 decision MUST check the consent against the represented party. It MUST NOT
 check the consent against the party that makes the connection.</p>
 <p>The connecting party MUST have a registered mandate for that
-service provider and that use. If there is no mandate, the request MUST be
-denied. A mandate MUST have a validity. Outside that validity, a request
-MUST be denied as if there is no mandate.</p>
+service provider. If there is no mandate, the request MUST be denied.
+A mandate MUST have a validity. Outside that validity, a request MUST
+be denied as if there is no mandate.</p>
 <p>A contract in which a party connects on behalf of another party MAY come
 into force only if that representation is registered.</p>
 </blockquote>
@@ -5457,18 +5511,13 @@ into force only if that representation is registered.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Consent for service provider X, and integrator registered for X and this rule</td>
+<td>Consent for service provider X, and integrator with a valid mandate for X</td>
 <td>allowed</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Consent given to another service provider</td>
 <td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td>Integrator registered only for another rule</td>
-<td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
 <td>4</td>
@@ -5505,6 +5554,11 @@ into force only if that representation is registered.</p>
 <td>The service provider calls itself, with or without an integrator in the chain</td>
 <td>allowed, unchanged</td>
 </tr>
+<tr>
+<td>11</td>
+<td>Integrator registered only for another service provider</td>
+<td>denied: <code>INTEGRATOR_NOT_REGISTERED</code></td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -5534,6 +5588,10 @@ into force only if that representation is registered.</p>
   reikwijdte en geldigheid").</li>
 <li>Tightened: the requirement also applies when the contract comes into
   force.</li>
+<li>Interpretation of PSA S05: the scope of the authority ("reikwijdte")
+  is the represented service provider. The mandate does not narrow it
+  to a use or a rule. A narrower limit is part of the processing
+  agreement.</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the reference policy for
@@ -5556,6 +5614,10 @@ into force only if that representation is registered.</p>
   delegator, it is the subject ID of the caller.</li>
 <li>The mandates are in the admission register and reach the <abbr title="Policy Decision Point">PDP</abbr> as
   <code>acts_for</code>.</li>
+<li><a href="../../traceability/open-questions/#q-94">Q-94</a> leaves the scope
+  of the mandate open. The working assumption is that the mandate
+  names only the service provider. The processing agreement sets
+  any narrower limits on the assignment.</li>
 <li><a href="../../traceability/open-questions/#q-46">Q-46</a> asks whether the
   integrator also belongs in the proof, or whether the mandate in the
   register is sufficient.</li>
@@ -5568,6 +5630,8 @@ into force only if that representation is registered.</p>
 <li>An integrator is always a processor
   (<a href="../admission/#av-06">AV-06</a>), so its role needs no
   separate check.</li>
+<li>A mandate names no rule IDs. Rules belong to the policy of a
+  source, while the admission register is shared by all sources.</li>
 </ul>
 </li>
 </ul>
@@ -5871,14 +5935,14 @@ description does not state whether the service excludes delegation.</p>
 <li><strong>Related</strong>: <a href="./#req-24">REQ-24</a>,
   <a href="./#req-40">REQ-40</a>,
   <a href="./#req-119">REQ-119</a>, <a href="#req-121">REQ-121</a>,
-  <a href="../../traceability/open-questions/#q-44">Q-44</a>,
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-61">Q-61</a>,
   <a href="../../traceability/open-questions/#q-73">Q-73</a>.</li>
 <li><strong>Notes</strong>: if MijnOverheid already blocks earlier
   (<a href="../../traceability/open-questions/#q-61">Q-61</a> sub-question 7), the
   refusal in the backend is still necessary for a client that skips the
   step. <a href="./#req-119">REQ-119</a> and
-  <a href="../../traceability/open-questions/#q-44">Q-44</a> cover whether the citizen
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a> cover whether the citizen
   returns after the message, and with which outcome.</li>
 </ul>
 </details>
@@ -6019,7 +6083,7 @@ fails, the citizen MUST be told so and see no confirmation.</p>
   <a href="#req-117">REQ-117</a>, <a href="./#req-119">REQ-119</a>,
   <a href="./#req-120">REQ-120</a>,
   <a href="../../traceability/open-questions/#q-43">Q-43</a>,
-  <a href="../../traceability/open-questions/#q-44">Q-44</a>,
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-61">Q-61</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>The requirement chooses no form. The possible forms are these:<ul>
@@ -6095,7 +6159,7 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
 </tr>
 <tr>
 <td>5</td>
-<td>Valid-until missing, or different from the expiry time of the proof</td>
+<td>Valid-until missing, or earlier than the expiry time of the proof</td>
 <td>denied: <code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
 </tbody>
@@ -6129,10 +6193,17 @@ valid-until moment is missing or cannot be read, the <abbr title="Policy Decisio
   does not demand it.</li>
 <li><a href="../../traceability/open-questions/#q-76">Q-76</a> asks whether the
   validity can differ for each source.</li>
-<li>Design choice: the expiry time of the proof is the valid-until
-  moment, with 30 s clock skew. So expiry gives two reason codes,
-  depending on the moment: <code>CONSENT_EXPIRED</code> within the skew, and
-  <code>CONSENT_TOKEN_EXPIRED</code> after it. The design accepts that.</li>
+<li>Design choice: the expiry time of the proof is at most the
+  valid-until moment, with 30 s clock skew. After the valid-until
+  moment, expiry gives two reason codes, depending on the moment:
+  <code>CONSENT_EXPIRED</code> within the skew, and <code>CONSENT_TOKEN_EXPIRED</code>
+  after it. The design accepts that.</li>
+<li><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>
+  (proposed) makes the expiry time of the proof earlier than the
+  valid-until moment. The consumer refreshes the proof while the
+  consent runs. Before the valid-until moment,
+  <code>CONSENT_TOKEN_EXPIRED</code> then means that the proof needs a
+  refresh.</li>
 <li>FR-11 criterion 2 also asks to record when a consumer first fetched
   data: <a href="../../traceability/open-questions/#q-42">Q-42</a>.</li>
 </ul>
@@ -6145,6 +6216,13 @@ consent portal with a request that names who asks what. After the
 choice, the portal sends the citizen back to the consumer with the
 outcome. The requirements cover that request, the data that the portal
 takes from the registration instead of the request, and the return.</p>
+<p>The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr>, and the browser carries only a
+short reference to the portal
+(<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consent
+portal backend checks the request against the registration before any
+consent screen. On a given consent, the return carries a one-time code
+that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof. On a refusal or an
+error, the return carries <code>error=access_denied</code> or <code>error=server_error</code>.</p>
 <h3 id="req-37">REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address<a class="headerlink" href="#req-37" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>A request of a consumer for consent MUST name at least the consumer, the
@@ -6176,7 +6254,7 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <tr>
 <td>1</td>
 <td>Complete request, known data sets</td>
-<td>after the login, the consent screen with this context at once</td>
+<td>after the login, the consent screen with the context from the registration</td>
 </tr>
 <tr>
 <td>2</td>
@@ -6216,22 +6294,25 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <li>FR-17 criterion 2, FR-32 criterion 2, and FR-38 criterion 5.</li>
 </ul>
 </li>
-<li><strong>Addressee</strong>: interface agreement: the initiation interface (koppelvlak) between
-  consumer and consent facility. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the portal UI
-  inside MijnOverheid, which shows no consent screen.</li>
+<li><strong>Addressee</strong>: interface agreement: the pushed request between
+  consumer and consent facility
+  (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>).
+  <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend, which refuses
+  the request before any consent screen.</li>
 <li><strong>Related</strong>: <a href="./#req-10">REQ-10</a>, <a href="./#req-106">REQ-106</a>,
   <a href="#req-111">REQ-111</a>, <a href="./#req-121">REQ-121</a>,
-  <a href="../../traceability/open-questions/#q-44">Q-44</a>,
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-45">Q-45</a>,
-  <a href="../../traceability/open-questions/#q-60">Q-60</a>,
+  <a href="../../traceability/answered-questions/#q-60">Q-60</a>,
   <a href="../../traceability/open-questions/#q-61">Q-61</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The form of the request is open: query parameters, a signed request,
-  or a reference to a request sent in advance. How the request
-  survives the login at MijnOverheid is also open:
-  <a href="../../traceability/open-questions/#q-60">Q-60</a>,
-  <a href="../../traceability/open-questions/#q-61">Q-61</a> sub-questions 2 and 4.</li>
-<li>Name and purpose come from the registration (<a href="#req-111">REQ-111</a>).</li>
+<li>The consumer pushes the request over <abbr title="Federated Service Connectivity">FSC</abbr>. Only a short reference
+  has to survive the login
+  (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+  <a href="../../traceability/answered-questions/#q-60">Q-60</a>,
+  <a href="../../traceability/open-questions/#q-61">Q-61</a>).</li>
+<li>Name and purpose come from the registration (<a href="#req-111">REQ-111</a>).
+  The request does not need them.</li>
 <li><code>SCOPE_NOT_REGISTERED</code> is a reason of its own next to
   <code>UNKNOWN_SCOPE</code>. With it, the consumer can tell "this set does not
   exist" from "you are not allowed to ask this set for this service".</li>
@@ -6280,7 +6361,7 @@ differs from the registration.</p>
 <tr>
 <td>4</td>
 <td>Consumer active, but not admitted for this service</td>
-<td>refused (no decision on the reason), no consent screen</td>
+<td>refused: <code>INITIATION_MISMATCH</code>, no consent screen</td>
 </tr>
 <tr>
 <td>5</td>
@@ -6313,19 +6394,19 @@ differs from the registration.</p>
   register.</li>
 <li><strong>Related</strong>: <a href="#req-37">REQ-37</a>, <a href="../admission/#req-61">REQ-61</a>,
   <a href="../admission/#req-110">REQ-110</a>, <a href="./#req-117">REQ-117</a>,
-  <a href="#req-119">REQ-119</a>, <a href="../../traceability/open-questions/#q-44">Q-44</a>,
+  <a href="#req-119">REQ-119</a>, <a href="../../traceability/answered-questions/#q-44">Q-44</a>,
   <a href="../../traceability/open-questions/#q-53">Q-53</a>,
   <a href="../../traceability/open-questions/#q-59">Q-59</a>,
-  <a href="../../traceability/open-questions/#q-60">Q-60</a>,
+  <a href="../../traceability/answered-questions/#q-60">Q-60</a>,
   <a href="../../traceability/open-questions/#q-69">Q-69</a>,
   <a href="../../traceability/open-questions/#q-95">Q-95</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>With these checks, a forged request can lead only to a consent to
   the real consumer, with the right name. The return also goes only to
   the address of that consumer.</li>
-<li>It is open whether it must also be provable that the consumer made
-  the request (FR-34 criterion 1):
-  <a href="../../traceability/open-questions/#q-60">Q-60</a>.</li>
+<li>The pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> also proves which consumer made the
+  request (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+  <a href="../../traceability/answered-questions/#q-60">Q-60</a>).</li>
 <li>The return addresses are in the admission register and not in the
   service catalog. They belong to the consumer, and the admission is
   already there (<a href="../admission/#req-61">REQ-61</a>).</li>
@@ -6344,7 +6425,8 @@ differs from the registration.</p>
 <p>When the consent process ends, the consent facility MUST return the
 citizen automatically to the registered return address of the consumer
 (<a href="#req-111">REQ-111</a>). This applies to every outcome, also after a
-refusal or an error. The return MUST name the outcome. For any outcome
+refusal or an error. The return MUST name the outcome, and MUST carry the
+issuer identifier of the consent facility (<code>iss</code>). For any outcome
 other than a given consent, the consent facility MUST NOT record a
 consent. If the consent facility cannot establish the return address, it
 MUST NOT return the citizen.</p>
@@ -6361,22 +6443,22 @@ MUST NOT return the citizen.</p>
 <tr>
 <td>1</td>
 <td>The citizen gives consent</td>
-<td>back with the outcome success. The proof reaches the consumer as <a href="../../traceability/open-questions/#q-44">Q-44</a> decides</td>
+<td>back with <code>code</code>, <code>state</code>, and <code>iss</code>. The consumer exchanges the code for the proof (<a href="#req-127">REQ-127</a>)</td>
 </tr>
 <tr>
 <td>2</td>
 <td>The citizen refuses</td>
-<td>back with the outcome refusal</td>
+<td>back with <code>error=access_denied</code>, <code>state</code>, and <code>iss</code>, no consent</td>
 </tr>
 <tr>
 <td>3</td>
 <td>The consent cannot be recorded (for example no value for a source, <a href="../pseudonymization/#req-82">REQ-82</a>, or the register does not answer)</td>
-<td>back with the outcome error, no consent</td>
+<td>back with <code>error=server_error</code>, <code>state</code>, and <code>iss</code>, no consent</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Refused by <a href="./#req-118">REQ-118</a> (delegation)</td>
-<td>back with an outcome. Refusal or error: <a href="../../traceability/open-questions/#q-44">Q-44</a></td>
+<td>back with <code>error=access_denied</code> or <code>error=server_error</code>. Which of the two is not decided</td>
 </tr>
 <tr>
 <td>5</td>
@@ -6386,7 +6468,7 @@ MUST NOT return the citizen.</p>
 <tr>
 <td>6</td>
 <td>The citizen closes the window or the session expires</td>
-<td>no return (<a href="../../traceability/open-questions/#q-43">Q-43</a>, <a href="../../traceability/open-questions/#q-44">Q-44</a>)</td>
+<td>no return (<a href="../../traceability/open-questions/#q-43">Q-43</a>, <a href="../../traceability/answered-questions/#q-44">Q-44</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -6406,18 +6488,220 @@ MUST NOT return the citizen.</p>
   <a href="#req-111">REQ-111</a>, <a href="./#req-117">REQ-117</a>,
   <a href="./#req-118">REQ-118</a>, <a href="./#req-122">REQ-122</a>,
   <a href="../../traceability/open-questions/#q-43">Q-43</a>,
-  <a href="../../traceability/open-questions/#q-44">Q-44</a>.</li>
+  <a href="../../traceability/answered-questions/#q-44">Q-44</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>These points are open in
-  <a href="../../traceability/open-questions/#q-44">Q-44</a> (partly answered):<ul>
-<li>which outcomes the consumer tells apart, and what they are
-  called</li>
-<li>how the proof arrives on success: through the browser, or
-  through a code that the consumer exchanges</li>
-<li>whether the consumer gets the allowed sets back separately</li>
+<li><a href="../../traceability/answered-questions/#q-44">Q-44</a> fixes the
+  outcomes and the transfer of the proof
+  (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>). The
+  allowed sets come back with the proof.</li>
+<li>"Aborted" is not an outcome.</li>
+<li>The <code>iss</code> parameter follows RFC 9207. It protects a consumer that
+  uses more than one authorization server against a mix-up attack.</li>
 </ul>
 </li>
-<li>"Aborted" is not an outcome.</li>
+</ul>
+</details>
+<h3 id="req-126">REQ-126: A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it<a class="headerlink" href="#req-126" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>The consent portal backend MUST keep a pushed request under a reference
+(<code>request_uri</code>) that cannot be guessed and that holds for a limited time.
+The lifetime MUST be less than 600 seconds, and MUST cover the login of
+the citizen. The first citizen who resolves the reference MUST be bound
+to it. The same citizen MAY resolve it again, for example after a reload.</p>
+<p>The backend MUST refuse the reference before the consent screen if it is
+unknown, expired, or spent. The same applies to another <code>client_id</code> than
+the consumer that pushed it, and to another citizen than the bound one.
+The backend MUST accept a decision only from the citizen who resolved the
+reference. Exactly one decision MUST spend it.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Citizen resolves a fresh reference</td>
+<td>consent screen, with name and purpose from the registration</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Same citizen resolves it again before the decision</td>
+<td>consent screen again</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unknown reference</td>
+<td>refused: <code>REQUEST_URI_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Expired reference</td>
+<td>refused: <code>REQUEST_URI_EXPIRED</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reference after a decision</td>
+<td>refused: <code>REQUEST_URI_SPENT</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Another <code>client_id</code> than the consumer that pushed it</td>
+<td>refused: <code>CLIENT_ID_MISMATCH</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Another citizen than the one bound to it</td>
+<td>refused: <code>REQUEST_URI_OTHER_CITIZEN</code>, for resolve and decision</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Decision without a resolve by this citizen</td>
+<td>refused: <code>REQUEST_URI_NOT_RESOLVED</code>, the reference stays usable</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Two decisions at the same time</td>
+<td>exactly one spends the reference</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Decision with a data set outside the request, a data set named twice, or none</td>
+<td>refused, the reference stays usable</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Verification</strong>: test</li>
+<li><strong>Status</strong>: draft</li>
+</ul>
+<details class="note">
+<summary>Source and notes</summary>
+<ul>
+<li><strong>Source</strong>: design:<ul>
+<li><a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>.</li>
+<li>RFC 9126 section 2.2 (the reference "MUST contain some part
+  generated using a cryptographically strong pseudorandom
+  algorithm") and section 4 (one-time use, with room for a reload).</li>
+<li>FR-13 (the context of the consumer survives the login).</li>
+<li>Tightened: the reference is bound to the citizen, so that a link
+  passed on does not work for someone else.</li>
+</ul>
+</li>
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.</li>
+<li><strong>Related</strong>: <a href="#req-37">REQ-37</a>, <a href="#req-111">REQ-111</a>,
+  <a href="#req-127">REQ-127</a>, <a href="../../traceability/open-questions/#q-61">Q-61</a>.</li>
+<li><strong>Notes</strong>:<ul>
+<li>The limit of 600 seconds comes from the
+  <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>,
+  section 5.3.2.2. Within the limit, the lifetime is configuration.</li>
+<li>The citizen sees one text for every refused reference. The reason
+  codes are for the logs and the tests.</li>
+</ul>
+</li>
+</ul>
+</details>
+<h3 id="req-127">REQ-127: Only the consumer that pushed the request gets the consent proof, for a one-time code<a class="headerlink" href="#req-127" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>After a given consent, the consent facility MUST return the citizen with
+a one-time code. It MUST NOT put the consent proof in a URL or in the
+browser. The code MUST be valid for at most 60 seconds.</p>
+<p>The consent facility MUST give the proof for the code only to the
+consumer that pushed the request, over <abbr title="Federated Service Connectivity">FSC</abbr>. The exchange MUST name the
+redirect URI of the request and a PKCE verifier that matches the
+challenge, with method S256. A code MUST work once. A failed exchange
+MUST NOT give the proof.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Consumer exchanges the code in time, with the right verifier</td>
+<td>the consent proof as <code>access_token</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Second exchange of the same code</td>
+<td>refused: <code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Code expired</td>
+<td>refused: <code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Code presented by another consumer</td>
+<td>refused: <code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Another <code>redirect_uri</code></td>
+<td>refused: <code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wrong or missing verifier</td>
+<td>refused: <code>invalid_grant</code>, the code stays usable for its consumer</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Another <code>grant_type</code></td>
+<td>refused: <code>unsupported_grant_type</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Exchange without an <abbr title="Federated Service Connectivity">FSC</abbr> peer identity</td>
+<td>refused: <code>invalid_client</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pushed request without a PKCE challenge, or with method <code>plain</code></td>
+<td>refused: <code>INITIATION_INCOMPLETE</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Answer to the decision of the citizen</td>
+<td>holds no consent proof</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Verification</strong>: test</li>
+<li><strong>Status</strong>: draft</li>
+</ul>
+<details class="note">
+<summary>Source and notes</summary>
+<ul>
+<li><strong>Source</strong>: design:<ul>
+<li><a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>.</li>
+<li>RFC 6749 section 4.1.2 (a code is used once and is bound to the
+  client identifier and redirection URI) and section 4.1.3.</li>
+<li>RFC 7636 (PKCE).</li>
+</ul>
+</li>
+<li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.
+  Interface agreement: the token exchange over <abbr title="Federated Service Connectivity">FSC</abbr>.</li>
+<li><strong>Related</strong>: <a href="#req-119">REQ-119</a>, <a href="#req-126">REQ-126</a>,
+  <a href="../admission/#av-16">AV-16</a>, <a href="../../traceability/findings/#f-101">F-101</a>.</li>
+<li><strong>Notes</strong>:<ul>
+<li>A reused code does not revoke the consent it gave. RFC 6749 says
+  that the server SHOULD do so. <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>
+  gives the reason.</li>
+<li>The limit of 60 seconds comes from the
+  <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>,
+  section 5.3.2.1. Within the limit, the lifetime is configuration.</li>
 </ul>
 </li>
 </ul>

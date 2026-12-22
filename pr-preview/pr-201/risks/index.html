@@ -3111,6 +3111,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5248,7 +5276,10 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   It does not stop replay by the same consumer within the validity
   period.</li>
 <li><strong>Impact</strong>: A stolen proof gives data access for its remaining life.</li>
-<li><strong>Follow-up</strong>: Make the validity period shorter. Bind the proof to the
+<li><strong>Follow-up</strong>: Make the validity period shorter
+  (<a href="../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, proposed).
+  Then the refresh token is the long-lived secret
+  (<a href="../requirements/admission/#av-18">AV-18</a>). Bind the proof to the
   <abbr title="Federated Service Connectivity">FSC</abbr> identity with proof of possession
   (<a href="../decisions/0032-consent-proof/">ADR-0032</a>).</li>
 <li><strong>Related</strong>: <a href="../requirements/consent/#req-68">REQ-68</a>,
@@ -5659,7 +5690,7 @@ properties of BSNk, see
   (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):</p>
 <ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator, provider, and rule in the admission
+<li>a mandate per integrator and provider in the admission
   register, with a validity
   (<a href="../requirements/consent/#req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
@@ -5669,9 +5700,14 @@ properties of BSNk, see
 <code>act.sub</code>, which deviates from RFC 8693.
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="../requirements/admission/#av-06">AV-06</a>).
-- <strong>Follow-up</strong>: Two items are open: the governance of admission
-  (<a href="../traceability/open-questions/#q-74">Q-74</a>), and a change log for
-  admissions (<a href="../requirements/admission/#req-123">REQ-123</a>).
+  Under the working assumption in <a href="../traceability/open-questions/#q-94">Q-94</a>,
+  the mandate covers the service provider. An integrator hired for one
+  service can use consents for other services of that provider.
+  The processing agreement sets any narrower limits.
+- <strong>Follow-up</strong>: Mandate scope (<a href="../traceability/open-questions/#q-94">Q-94</a>),
+  admission governance (<a href="../traceability/open-questions/#q-74">Q-74</a>),
+  and a change log for admissions
+  (<a href="../requirements/admission/#req-123">REQ-123</a>) remain open.
 - <strong>Related</strong>: <a href="../traceability/findings-closed/#f-73">F-73</a> (closed),
   <a href="../requirements/consent/#req-106">REQ-106</a>,
   <a href="../traceability/answered-questions/#q-12">Q-12</a>.</p>

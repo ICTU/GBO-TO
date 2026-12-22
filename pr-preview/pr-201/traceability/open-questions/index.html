@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4514,17 +4542,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#q-44" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#q-45" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4683,17 +4700,6 @@
     <span class="md-ellipsis">
       
         Q-59: Which security requirements apply to the portal UI inside MijnOverheid?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#q-60" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?
       
     </span>
   </a>
@@ -4914,6 +4920,17 @@
     <span class="md-ellipsis">
       
         Q-82: May the authorization server offer wallet login on another device, where it has no session binding?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-91: May the consent facility transform again for a running consent while the citizen is not logged in?
       
     </span>
   </a>
@@ -5568,19 +5585,6 @@ nothing happens then. The return names the outcome refusal
 (<a href="../../requirements/consent/#req-122">REQ-122</a>). Whether and where the
 refusal is recorded has no working assumption.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/45">issue #45</a>.</p>
-<h3 id="q-44">Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?<a class="headerlink" href="#q-44" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Status</strong>: partly answered</li>
-</ul>
-<p>After every outcome, the consent portal (toestemmingsportaal) sends the
-citizen back to a registered address of the consumer. On success, the
-signed consent proof tells the consumer what is allowed, and on refusal
-or error a separate outcome is necessary. It is open which outcomes the
-consumer must tell apart, and whether the proof travels through the
-browser or as an exchange code. One point is answered: an abort is no
-outcome, because a citizen who closes the window does not return. There
-is no working assumption.</p>
-<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/46">issue #46</a>.</p>
 <h3 id="q-45">Q-45: Does the consent facility enforce the minimal mandatory set, and who decides which sets are mandatory?<a class="headerlink" href="#q-45" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
@@ -5768,21 +5772,9 @@ policy, session management and protection against open redirects. The
 return to the consumer is a redirect, so the portal must check the
 return address.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/61">issue #61</a>.</p>
-<h3 id="q-60">Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?<a class="headerlink" href="#q-60" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Status</strong>: open</li>
-</ul>
-<p>The functional requirements say that the initiation request of a
-consumer must provably come from that service provider. The portal backend
-takes name, purpose and return address from the registration, so a
-forged request only gives a consent for the real consumer. A third party
-can still start a request for a consumer that asked for nothing. The
-question is whether that risk is acceptable, or whether the consumer
-must sign the request or send it in advance over <abbr title="Federated Service Connectivity">FSC</abbr>.</p>
-<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/62">issue #62</a>.</p>
 <h3 id="q-61">Q-61: What must MijnOverheid deliver or allow for the portal UI and the link to the consent facility?<a class="headerlink" href="#q-61" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open</li>
+<li><strong>Status</strong>: partly answered</li>
 </ul>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> builds the UI of the consent portal as a contribution to the
 MijnOverheid code base. Several requirements therefore depend on what
@@ -5791,7 +5783,10 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption.</p>
+delegation. There is no working assumption. The redirect protocol
+(sub-question 2) is answered by
+<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, and the request
+context across the login is a short reference.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/63">issue #63</a>.</p>
 <h3 id="q-62">Q-62: What must the management organization record or deliver for the consent process?<a class="headerlink" href="#q-62" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6035,6 +6030,32 @@ binding for phishing resistance. The question is whether <abbr title="Gemeenscha
 other-device flow, for every route that logs in at the authorization
 server.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/84">issue #84</a>.</p>
+<h3 id="q-91">Q-91: May the consent facility transform again for a running consent while the citizen is not logged in?<a class="headerlink" href="#q-91" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>The consent proof is valid for as long as its consent, so a shorter
+proof needs a refresh while the consent runs, without the citizen. The
+register keeps the polymorphic identity and pseudonym, but no encrypted
+value for each party (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>).
+So a refresh needs a new transformation at BSNk, or it signs again the
+values of the previous proof.</p>
+<p>The specification says that the requester must authenticate the user
+before it requests a transformation. It does not say how long before, but
+in its use cases a transformation is always a step of a login. The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>
+team reads <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a> as "only
+while the citizen is logged in". BSNk logs every transformation, so
+refreshes at short intervals give a volume of transformations without a
+login.</p>
+<p>The question is whether BSNk allows a transformation that refreshes a
+consent that the citizen gave while logged in, and at which volume. If
+BSNk allows it only sparingly, the facility transforms again only when the
+key version of a source or the <abbr title="Burgerservicenummer">BSN</abbr> Authorization List changed
+(<a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>,
+<a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>). The working
+assumption is yes, until BSNk answers. The refresh is
+<a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a> (proposed).</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/158">issue #158</a>.</p>
 <h3 id="q-93">Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen?<a class="headerlink" href="#q-93" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: partly answered</li>
@@ -6061,10 +6082,10 @@ most 30 days.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>An integrator acts for a service provider with a mandate in the admission
-register (<a href="../../requirements/consent/#req-106">REQ-106</a>). PSA S05 asks for
-the scope of that authority, and REQ-106 and
-<a href="../../requirements/admission/#av-06">AV-06</a> read it as a use. A policy rule
-ID belongs to one source and cannot be that shared unit. The options are a
+register (<a href="../../requirements/consent/#req-106">REQ-106</a>,
+<a href="../../requirements/admission/#av-06">AV-06</a>). PSA S05 asks for the scope
+of that authority. A policy rule ID belongs to one source, so different
+sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
 for a use case. The working assumption is a mandate for the service provider
 only, with any narrower assignment in the processing agreement.</p>
@@ -6127,22 +6148,27 @@ all domestic traffic. The deployment view has three calls between
 organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
 The portal backend in MijnOverheid calls the portal API of the register.
-The question is whether these calls go over <abbr title="Federated Service Connectivity">FSC</abbr> or get an exception. The working assumption is <abbr title="Federated Service Connectivity">FSC</abbr>,
-unless an ADR records an exception.</p>
+The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
+Digikoppeling makes <abbr title="Federated Service Connectivity">FSC</abbr> mandatory ("pas toe of leg uit").</p>
+<p>The open question is how private consumers join. They can use the <abbr title="Federated Service Connectivity">FSC</abbr>
+Group and Directory of the government, or a separate Group. A third option
+is a Regulated Area, a part of the Group with its own members and
+Directory.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/196">issue #196</a>.</p>
 <h3 id="q-102">Q-102: How does a consumer renew its consent proof without the citizen, and how does it register as an OAuth client?<a class="headerlink" href="#q-102" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>A consumer authenticates to the consent facility with its <abbr title="Federated Service Connectivity">FSC</abbr> identity,
-so a refresh token adds no client authentication. The refresh token
-points to the consent and names the peer that can renew it. Under the NL
-GOV OAuth profile, only a refresh token gives a new proof without the
-citizen, and the profile limits it to 24 hours. The question is which
-renewal and which client registration the consumer uses. The working
-assumption is a refresh token that is bound to the <abbr title="Federated Service Connectivity">FSC</abbr> peer and valid
-until <code>valid_until</code>. The consumer registers dynamically, with a statement
-that the admission register signs.</p>
+<p>A consumer authenticates to the consent facility with mutual TLS over <abbr title="Federated Service Connectivity">FSC</abbr>,
+so a refresh token adds no client authentication. The refresh token points
+to the consent and names the peer that can renew it
+(<a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a>). The NL GOV
+OAuth profile asks for a signed <code>client_assertion</code> at a refresh, and
+recommends a lifetime of at most 24 hours. The question is which renewal
+and which client registration the consumer uses. The working assumption
+follows FAPI 2.0: mutual TLS without a <code>client_assertion</code>, and a refresh
+token that is valid until <code>valid_until</code>. The consumer registers
+dynamically, with a statement that the admission register signs.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/200">issue #200</a>.</p>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

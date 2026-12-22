@@ -3215,6 +3215,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4503,7 +4531,8 @@
 <h1 id="dvtp-the-citizen-gives-consent"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent<a class="headerlink" href="#dvtp-the-citizen-gives-consent" title="Permanent link">&para;</a></h1>
 <p>In <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the consumer is a private service provider (dienstverlener). A
 citizen at the consumer goes to the consent portal (toestemmingsportaal),
-logs in, and gives consent for one or more data sets.
+logs in, and gives consent for one or more data sets. The consumer pushes
+its request over <abbr title="Federated Service Connectivity">FSC</abbr> first, and gets the proof back over <abbr title="Federated Service Connectivity">FSC</abbr> for a code.
 The result is a consent record in the consent register (toestemmingsregister) and a signed
 consent proof. The proof goes back to the consumer. The consumer uses the
 proof in <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>.</p>
@@ -4511,9 +4540,10 @@ proof in <a href="../dvtp-query/"><abbr title="Delen van gegevens via Toestemmin
 <a href="../../concepts/pseudonymization/">Pseudonymization</a>. For the components,
 see <a href="../../building-blocks/components/#level-2-consent-chain">Level 2: consent chain</a>.
 The main decisions are <a href="../../decisions/0032-consent-proof/">ADR-0032</a> (the
-consent proof) and
+consent proof),
 <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a> (route D,
-proposed).</p>
+proposed), and <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>
+(the pushed request and the code exchange).</p>
 <h2 id="sequence">Sequence<a class="headerlink" href="#sequence" title="Permanent link">&para;</a></h2>
 <div class="mermaid">sequenceDiagram
     autonumber
@@ -4522,6 +4552,7 @@ proposed).</p>
     end
     box rgb(241,239,232) Consumer
       participant DVF as Consumer frontend
+      participant DVB as Consumer backend
     end
     box rgb(254,220,216) Consent facility
       participant PF as Portal frontend
@@ -4533,13 +4564,19 @@ proposed).</p>
     end
 
     B-&gt;&gt;DVF: Start a request, for example a mortgage
-    DVF-&gt;&gt;PF: Redirect with service, purpose, scope,&lt;br/&gt;client_oin, client_name, valid_until, return_url
-    Note over PF: The return_url origin must be on the allowlist.&lt;br/&gt;A scope the portal cannot describe stops the request.
+    DVF-&gt;&gt;DVB: POST /api/consent/start {service, scopes, valid_until}
+    DVB-&gt;&gt;PB: POST /par over FSC&lt;br/&gt;service, scope, redirect_uri, state, code_challenge
+    Note over PB: Checks the request against the registration.&lt;br/&gt;Keeps it under a request_uri.
+    PB--&gt;&gt;DVB: 201 request_uri, expires_in
+    DVB--&gt;&gt;DVF: redirect_to
+    DVF-&gt;&gt;PF: Redirect to the start page with client_id and request_uri
     B-&gt;&gt;PF: Log in (DigiD through MijnOverheid)
     PF-&gt;&gt;PB: Login result
     PB--&gt;&gt;PF: Portal session
+    PF-&gt;&gt;PB: GET /portal/requests/{request_uri}?client_id
+    PB--&gt;&gt;PF: Name, service, purpose, data sets, valid_until
     B-&gt;&gt;PF: Choose data sets (one toggle per set) and give consent
-    PF-&gt;&gt;PB: POST /portal/consents&lt;br/&gt;dienstverlener_oin, scopes, validity_seconds, use_case
+    PF-&gt;&gt;PB: POST /portal/requests/{request_uri}/decision&lt;br/&gt;{grant, scopes}
     PB-&gt;&gt;PB: subject_ref = HMAC of the BSN (own versioned key)
     PB-&gt;&gt;CR: GET /subjects/{subject_ref}/polymorphic
     alt First consent of this citizen
@@ -4559,9 +4596,12 @@ proposed).</p>
     PB-&gt;&gt;CR: POST /consents&lt;br/&gt;encrypted_subject, subject_ref, dienstverlener_oin,&lt;br/&gt;scopes, use_case, validity_seconds
     Note over CR: Stores the record and its LDV record in one transaction.&lt;br/&gt;Signs the ES256 proof. Does not store VI or VP.
     CR--&gt;&gt;PB: 201 consent_id, consent_token
-    PB--&gt;&gt;PF: consent_id, consent_token
-    PF-&gt;&gt;DVF: Redirect to return_url with status=ok and consent_id,&lt;br/&gt;consent_token in the URL fragment
-    Note over DVF: Reads the fragment and removes it from the URL</div>
+    PB--&gt;&gt;PF: outcome, redirect_to (return URL with code, state and iss)
+    PF-&gt;&gt;DVF: Redirect to the return URL with code, state and iss
+    DVF-&gt;&gt;DVB: POST /api/consent/complete {code, state, iss}
+    DVB-&gt;&gt;PB: POST /token over FSC&lt;br/&gt;code, redirect_uri, code_verifier
+    PB--&gt;&gt;DVB: access_token (the proof), scope, consent_id
+    Note over DVB: Keeps the proof in its server-side session.</div>
 <h2 id="data-per-hop">Data per hop<a class="headerlink" href="#data-per-hop" title="Permanent link">&para;</a></h2>
 <p>The tags in the last column are the data classes of
 <a href="../../concepts/consent/#what-travels-where">What travels where</a>. Each hop
@@ -4588,14 +4628,46 @@ carries the following data:</p>
 </tr>
 <tr>
 <td>2</td>
-<td>Consumer frontend → portal frontend</td>
-<td>Redirect</td>
-<td><code>service</code>, <code>purpose</code>, <code>scope</code>, <code>client_oin</code>, <code>client_name</code>, <code>valid_until</code>, <code>return_url</code></td>
+<td>Consumer frontend → consumer backend</td>
+<td><code>POST /api/consent/start</code></td>
+<td><code>service</code>, <code>scopes</code>, <code>valid_until</code></td>
 <td>—</td>
-<td>Low: <abbr title="Organisatie-identificatienummer">OIN</abbr> and scope. All values are unsigned and come from the URL. The portal checks only the return origin. <a href="../../requirements/consent/#req-111">REQ-111</a> asks for the name, the purpose, and the return address from the registration. For more information, see <a href="../../traceability/open-questions/#q-60">Q-60</a></td>
+<td>Low. The consumer backend makes <code>state</code> and a PKCE verifier and keeps them in a server-side session</td>
 </tr>
 <tr>
 <td>3</td>
+<td>Consumer backend → portal backend</td>
+<td><code>POST /par</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
+<td><code>response_type=code</code>, <code>client_id</code>, <code>service</code>, <code>scope</code>, <code>redirect_uri</code>, <code>state</code>, <code>code_challenge</code> (S256), optionally <code>valid_until</code></td>
+<td>—</td>
+<td>Low: <abbr title="Organisatie-identificatienummer">OIN</abbr> and scope. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the consumer. The backend checks the request against the registration before anything else (<a href="../../requirements/consent/#req-111">REQ-111</a>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Portal backend → consumer backend</td>
+<td>—</td>
+<td>—</td>
+<td><code>request_uri</code>, <code>expires_in</code></td>
+<td>The reference is valid for less than 600 seconds and must outlive the login (<a href="../../requirements/consent/#req-126">REQ-126</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Consumer backend → consumer frontend</td>
+<td>—</td>
+<td>—</td>
+<td><code>redirect_to</code></td>
+<td>The address of the start page with <code>client_id</code> and <code>request_uri</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Consumer frontend → portal frontend</td>
+<td>Redirect to <code>/toestemming/start</code></td>
+<td><code>client_id</code>, <code>request_uri</code></td>
+<td>—</td>
+<td>Low. Nothing else in the URL is read</td>
+</tr>
+<tr>
+<td>7</td>
 <td>Citizen → portal frontend</td>
 <td>(UI)</td>
 <td>Login with DigiD through MijnOverheid</td>
@@ -4603,7 +4675,7 @@ carries the following data:</p>
 <td>The identity comes from the MijnOverheid login (<a href="../../requirements/consent/#req-24">REQ-24</a>)</td>
 </tr>
 <tr>
-<td>4</td>
+<td>8</td>
 <td>Portal frontend → portal backend</td>
 <td>Login result</td>
 <td>—</td>
@@ -4611,7 +4683,7 @@ carries the following data:</p>
 <td>The portal backend gets the <strong><abbr title="Burgerservicenummer">BSN</abbr></strong> from the login. How the MijnOverheid login delivers it is open (<a href="../../traceability/open-questions/#q-50">Q-50</a>)</td>
 </tr>
 <tr>
-<td>5</td>
+<td>9</td>
 <td>Portal backend → portal frontend</td>
 <td>—</td>
 <td>—</td>
@@ -4619,7 +4691,23 @@ carries the following data:</p>
 <td>Later calls carry the session instead of a <abbr title="Burgerservicenummer">BSN</abbr></td>
 </tr>
 <tr>
-<td>6</td>
+<td>10</td>
+<td>Portal frontend → portal backend</td>
+<td><code>GET /portal/requests/{request_uri}?client_id=…</code></td>
+<td>Portal session, <code>request_uri</code>, <code>client_id</code></td>
+<td>—</td>
+<td>The first citizen who resolves the reference is bound to it (<a href="../../requirements/consent/#req-126">REQ-126</a>)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Portal backend → portal frontend</td>
+<td>—</td>
+<td>—</td>
+<td>Name, service, purpose, data sets, <code>valid_until</code></td>
+<td>Name and purpose come from the registration. The return address and <code>state</code> stay at the backend</td>
+</tr>
+<tr>
+<td>12</td>
 <td>Citizen → portal frontend</td>
 <td>(UI)</td>
 <td>Data-set choice</td>
@@ -4627,15 +4715,15 @@ carries the following data:</p>
 <td>One toggle per data set. The citizen cannot choose single fields (<a href="../../requirements/consent/#req-10">REQ-10</a>). The portal shows only the requested sets</td>
 </tr>
 <tr>
-<td>7</td>
+<td>13</td>
 <td>Portal frontend → portal backend</td>
-<td><code>POST /portal/consents</code></td>
-<td>Portal session, <code>dienstverlener_oin</code>, <code>scopes</code>, <code>validity_seconds</code>, <code>use_case</code></td>
+<td><code>POST /portal/requests/{request_uri}/decision</code></td>
+<td>Portal session, <code>decision</code>, <code>scopes</code></td>
 <td>—</td>
-<td>The body holds no <abbr title="Burgerservicenummer">BSN</abbr>. The backend takes the <abbr title="Burgerservicenummer">BSN</abbr> from the session. <code>use_case</code> is the redirect <code>purpose</code>. The consumer sets the validity (<a href="../../traceability/open-questions/#q-13">Q-13</a>)</td>
+<td>The body holds no <abbr title="Burgerservicenummer">BSN</abbr>. The backend takes the <abbr title="Burgerservicenummer">BSN</abbr> from the session. One decision spends the reference. <code>use_case</code> is the purpose from the registration. The consumer sets the validity (<a href="../../traceability/open-questions/#q-13">Q-13</a>)</td>
 </tr>
 <tr>
-<td>8</td>
+<td>14</td>
 <td>Portal backend (internal)</td>
 <td>—</td>
 <td><abbr title="Burgerservicenummer">BSN</abbr></td>
@@ -4643,7 +4731,7 @@ carries the following data:</p>
 <td>The portal computes an HMAC of the <abbr title="Burgerservicenummer">BSN</abbr> with its own secret, versioned key (<a href="../../requirements/pseudonymization/#route-d">route D</a>). The portal does not call BSNk</td>
 </tr>
 <tr>
-<td>9</td>
+<td>15</td>
 <td>Portal backend → register</td>
 <td><code>GET /subjects/{subject_ref}/polymorphic</code></td>
 <td><code>subject_ref</code></td>
@@ -4651,7 +4739,7 @@ carries the following data:</p>
 <td>Medium: <code>subject_ref</code>. Only the portal asks for these values</td>
 </tr>
 <tr>
-<td>10</td>
+<td>16</td>
 <td>Register → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4659,7 +4747,7 @@ carries the following data:</p>
 <td>The register has no values, because this is the first consent of this citizen</td>
 </tr>
 <tr>
-<td>11</td>
+<td>17</td>
 <td>Portal backend → BSNk</td>
 <td>Activate</td>
 <td><abbr title="Burgerservicenummer">BSN</abbr>, requester <abbr title="Organisatie-identificatienummer">OIN</abbr> and key set version of the portal</td>
@@ -4667,7 +4755,7 @@ carries the following data:</p>
 <td>The portal sends the <strong><abbr title="Burgerservicenummer">BSN</abbr></strong> to BSNk, once per citizen. The BSNk interfaces are SOAP over mutual TLS (<a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a>)</td>
 </tr>
 <tr>
-<td>12</td>
+<td>18</td>
 <td>BSNk → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4675,7 +4763,7 @@ carries the following data:</p>
 <td>Medium. Only the portal, as requester, can use them (<a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>)</td>
 </tr>
 <tr>
-<td>13</td>
+<td>19</td>
 <td>Portal backend → register</td>
 <td><code>PUT /subjects/{subject_ref}/polymorphic</code></td>
 <td><code>subject_ref</code>, <abbr title="Polymorphic identity">PI</abbr>, <abbr title="Polymorphic pseudonym">PP</abbr></td>
@@ -4683,7 +4771,7 @@ carries the following data:</p>
 <td>The register keeps <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> under the reference (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). The register gets no <abbr title="Burgerservicenummer">BSN</abbr> and no per-party value</td>
 </tr>
 <tr>
-<td>14</td>
+<td>20</td>
 <td>Register → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4691,7 +4779,7 @@ carries the following data:</p>
 <td>Later consent: the portal finds the values again and does not activate</td>
 </tr>
 <tr>
-<td>15</td>
+<td>21</td>
 <td>Portal backend → BSNk</td>
 <td><abbr title="Burgerservicenummer">BSN</abbr> authorization list</td>
 <td>—</td>
@@ -4699,7 +4787,7 @@ carries the following data:</p>
 <td>The portal reads the list only when its copy is older than a maximum age</td>
 </tr>
 <tr>
-<td>16</td>
+<td>22</td>
 <td>BSNk → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4707,7 +4795,7 @@ carries the following data:</p>
 <td>The <abbr title="Burgerservicenummer">BSN</abbr> authorization list (<a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>). If the copy is too old and BSNk does not answer, the portal gives no consent</td>
 </tr>
 <tr>
-<td>17</td>
+<td>23</td>
 <td>Portal backend → BSNk</td>
 <td>Transform</td>
 <td><abbr title="Polymorphic pseudonym">PP</abbr>, per source <code>EntityID</code> (<abbr title="Organisatie-identificatienummer">OIN</abbr>), <code>KeySetVersion</code>, <code>IdentifierType=Pseudonym</code></td>
@@ -4715,7 +4803,7 @@ carries the following data:</p>
 <td>The portal makes this call for every configured source. One call holds at most four parties. More sources give more calls (<a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>)</td>
 </tr>
 <tr>
-<td>18</td>
+<td>24</td>
 <td>BSNk → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4723,7 +4811,7 @@ carries the following data:</p>
 <td>Only its own source can read a <abbr title="Encrypted pseudonym">VP</abbr> (<a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>)</td>
 </tr>
 <tr>
-<td>19</td>
+<td>25</td>
 <td>Portal backend → BSNk</td>
 <td>Transform</td>
 <td><abbr title="Polymorphic identity">PI</abbr>, per listed source <code>EntityID</code>, <code>KeySetVersion</code>, <code>IdentifierType=Identity</code></td>
@@ -4731,15 +4819,15 @@ carries the following data:</p>
 <td>The portal makes this call only for sources on the list. If no source is on the list, this call does not occur. A party can occur only once per call, so each form takes its own call</td>
 </tr>
 <tr>
-<td>20</td>
+<td>26</td>
 <td>BSNk → portal backend</td>
 <td>—</td>
 <td>—</td>
 <td><abbr title="Encrypted identity">VI</abbr> per listed source</td>
-<td>High at the recipient, and unreadable for others. This call and calls 17 and 18 work only while the citizen is logged in (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>)</td>
+<td>High at the recipient, and unreadable for others. This call and calls 23 and 24 work only while the citizen is logged in (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>)</td>
 </tr>
 <tr>
-<td>21</td>
+<td>27</td>
 <td>Portal backend → register</td>
 <td><code>POST /consents</code></td>
 <td><code>encrypted_subject</code> (per <abbr title="Organisatie-identificatienummer">OIN</abbr> a <code>pseudonym</code> and, if listed, an <code>identity</code>, each with <code>key_set_version</code>), <code>subject_ref</code>, <code>dienstverlener_oin</code>, <code>scopes</code>, <code>use_case</code>, <code>validity_seconds</code></td>
@@ -4747,7 +4835,7 @@ carries the following data:</p>
 <td>The register never gets a <abbr title="Burgerservicenummer">BSN</abbr> (<a href="../../requirements/consent/#req-23">REQ-23</a>). Before this call, the portal writes its <abbr title="Logboek Dataverwerkingen">LDV</abbr> record <code>dataverwerking.bsn-pseudonimisering</code> under <code>subject_ref</code> (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>)</td>
 </tr>
 <tr>
-<td>22</td>
+<td>28</td>
 <td>Register → portal backend</td>
 <td>—</td>
 <td>—</td>
@@ -4755,29 +4843,53 @@ carries the following data:</p>
 <td>The register signs the proof and stores the record with <code>dataverwerking.toestemming-verlenen</code> in one transaction. It does not store the per-party values (<a href="../../requirements/pseudonymization/#req-80">REQ-80</a>). For the proof claims, see <a href="../../concepts/consent/#the-consent-proof">The consent proof</a></td>
 </tr>
 <tr>
-<td>23</td>
+<td>29</td>
 <td>Portal backend → portal frontend</td>
 <td>—</td>
 <td>—</td>
-<td><code>consent_id</code>, <code>consent_token</code></td>
-<td>Medium-high: the proof. The payload holds no <abbr title="Burgerservicenummer">BSN</abbr></td>
+<td><code>outcome</code>, <code>redirect_to</code></td>
+<td>The return URL with a one-time <code>code</code>, <code>state</code>, and <code>iss</code>. The code is valid for at most 60 seconds. The answer holds no proof (<a href="../../requirements/consent/#req-127">REQ-127</a>)</td>
 </tr>
 <tr>
-<td>24</td>
+<td>30</td>
 <td>Portal frontend → consumer frontend</td>
-<td>Redirect to <code>return_url</code></td>
-<td><code>status=ok</code>, <code>consent_id</code> in the query, <code>consent_token</code> in the fragment</td>
+<td>Redirect to the return URL</td>
+<td><code>code</code>, <code>state</code>, <code>iss</code></td>
 <td>—</td>
-<td>The fragment does not reach a server log. The consumer cannot read the citizen from the proof (<a href="../../traceability/findings/#f-76">F-76</a>). The question of what the redirect gives back is partly answered (<a href="../../traceability/open-questions/#q-44">Q-44</a>)</td>
+<td>Low. The consumer frontend removes the code from the address bar and sends no referrer (<a href="../../requirements/admission/#av-16">AV-16</a>)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Consumer frontend → consumer backend</td>
+<td><code>POST /api/consent/complete</code></td>
+<td><code>code</code>, <code>state</code>, <code>iss</code></td>
+<td>—</td>
+<td>The consumer backend checks <code>state</code> against its session, and <code>iss</code> against the issuer of the consent facility</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Consumer backend → portal backend</td>
+<td><code>POST /token</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
+<td><code>grant_type=authorization_code</code>, <code>code</code>, <code>redirect_uri</code>, <code>code_verifier</code></td>
+<td>—</td>
+<td>The code works once, for a short time, only for the consumer that pushed the request (<a href="../../requirements/consent/#req-127">REQ-127</a>)</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Portal backend → consumer backend</td>
+<td>—</td>
+<td>—</td>
+<td><code>access_token</code> (the consent proof), <code>scope</code>, <code>consent_id</code></td>
+<td>Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof (<a href="../../traceability/findings/#f-76">F-76</a>)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="error-paths">Error paths<a class="headerlink" href="#error-paths" title="Permanent link">&para;</a></h2>
 <p>The consent flow has no policy decision. Each failure stops the flow
-before the register stores a consent. "No consent" means that the citizen
-stays in the portal and the consumer gets no redirect. If a row states a
-different result, the row applies. The consent flow has the following
-error paths:</p>
+before the register stores a consent. A refused pushed request never
+reaches the citizen. A refused reference shows the citizen an error page,
+without a return. A failure after the decision returns the citizen with
+<code>error=server_error</code>. The consent flow has the following error paths:</p>
 <table>
 <thead>
 <tr>
@@ -4787,16 +4899,24 @@ error paths:</p>
 </thead>
 <tbody>
 <tr>
-<td>The <code>return_url</code> origin is not on the allowlist, or a required redirect parameter is missing</td>
-<td>No redirect. The portal has no request context and cannot send the citizen back</td>
+<td>The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, names an unknown data set, or has an unregistered return address</td>
+<td>The consumer backend gets an OAuth error with the reason: <code>INITIATION_INCOMPLETE</code>, <code>PARTY_NOT_ACTIVE</code>, <code>INITIATION_MISMATCH</code>, <code>UNKNOWN_SCOPE</code>, or <code>RETURN_URL_NOT_REGISTERED</code>. The citizen is not sent to the portal</td>
 </tr>
 <tr>
-<td>A requested scope that the portal cannot describe</td>
-<td>No redirect. The citizen sees an unknown request (shown as "Onbekend verzoek") and cannot consent (<a href="../../requirements/consent/#req-119">REQ-119</a>)</td>
+<td>The admission register cannot be read</td>
+<td>The consumer backend gets <code>503 temporarily_unavailable</code> (<code>ADMISSION_REGISTER_UNAVAILABLE</code>)</td>
 </tr>
 <tr>
-<td>The citizen cancels the login or refuses consent</td>
-<td>A redirect with <code>status=denied</code> and no <code>consent_id</code>. The portal does not record the refusal (<a href="../../traceability/open-questions/#q-43">Q-43</a>)</td>
+<td>The reference is unknown, expired, spent, used with another <code>client_id</code>, or bound to another citizen</td>
+<td>The citizen sees an error page, without a return: <code>REQUEST_URI_UNKNOWN</code>, <code>REQUEST_URI_EXPIRED</code>, <code>REQUEST_URI_SPENT</code>, <code>CLIENT_ID_MISMATCH</code>, or <code>REQUEST_URI_OTHER_CITIZEN</code></td>
+</tr>
+<tr>
+<td>The citizen refuses consent</td>
+<td>A return with <code>error=access_denied</code>, <code>state</code>, and <code>iss</code>. The portal does not record the refusal (<a href="../../traceability/open-questions/#q-43">Q-43</a>)</td>
+</tr>
+<tr>
+<td>The code is used twice, has expired, comes from another consumer, or the verifier does not match</td>
+<td>The consumer backend gets <code>invalid_grant</code> and no proof</td>
 </tr>
 <tr>
 <td>The portal session is missing or expired</td>
@@ -4804,19 +4924,19 @@ error paths:</p>
 </tr>
 <tr>
 <td>No source configured</td>
-<td>No consent. A consent that no source can read is not given</td>
+<td>No consent. The citizen returns with <code>error=server_error</code></td>
 </tr>
 <tr>
 <td>BSNk fails, or answers for another party, in another form, or without a value</td>
-<td>No consent</td>
+<td>No consent. The citizen returns with <code>error=server_error</code></td>
 </tr>
 <tr>
 <td>The copy of the <abbr title="Burgerservicenummer">BSN</abbr> authorization list is too old and BSNk does not answer</td>
-<td>No consent</td>
+<td>No consent. The citizen returns with <code>error=server_error</code></td>
 </tr>
 <tr>
 <td>The portal cannot write its <abbr title="Logboek Dataverwerkingen">LDV</abbr> record for the pseudonymization</td>
-<td>No consent</td>
+<td>No consent. The citizen returns with <code>error=server_error</code></td>
 </tr>
 <tr>
 <td>The register gets no <code>encrypted_subject</code>, or a party without a pseudonym</td>
@@ -4834,9 +4954,9 @@ error paths:</p>
 <li>
 <p><strong>The <abbr title="Burgerservicenummer">BSN</abbr> boundary.</strong> The <abbr title="Burgerservicenummer">BSN</abbr> occurs only in these places:</p>
 <ul>
-<li>the login (hops 3 to 4),</li>
-<li>the portal backend (hop 8),</li>
-<li>BSNk, at the first consent (hop 11).</li>
+<li>the login (hops 7 to 8),</li>
+<li>the portal backend (hop 14),</li>
+<li>BSNk, at the first consent (hop 17).</li>
 </ul>
 <p>The register and the consumer never see the <abbr title="Burgerservicenummer">BSN</abbr>
 (<a href="../../requirements/pseudonymization/#req-20">REQ-20</a>,
@@ -4868,33 +4988,36 @@ error paths:</p>
   (<a href="../../traceability/findings/#f-75">F-75</a>,
   <a href="../../traceability/open-questions/#q-26">Q-26</a>,
   <a href="../../traceability/open-questions/#q-49">Q-49</a>).</li>
-<li><strong>The initiation is not provable.</strong> The consumer name, the purpose, and
-  the return address come unsigned from the redirect URL
-  (<a href="../../requirements/consent/#req-37">REQ-37</a>,
-  <a href="../../requirements/consent/#req-111">REQ-111</a>). The record holds
+<li><strong>The initiation is provable, and the proof stays off the browser.</strong> The
+  consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr>. The name, the purpose and the
+  return address come from the registration
+  (<a href="../../requirements/consent/#req-111">REQ-111</a>,
+  <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consumer
+  gets the proof over <abbr title="Federated Service Connectivity">FSC</abbr> for a one-time code. The consent is recorded at
+  the decision, before the consumer holds the proof. The record holds
   the purpose as <code>use_case</code>. The proof does not hold the purpose
   (<a href="../../requirements/consent/#req-12">REQ-12</a>,
   <a href="../../traceability/open-questions/#q-69">Q-69</a>).</li>
 <li>
-<p><strong>Three portal duties are open.</strong> The design does not cover these
+<p><strong>Two portal duties are open.</strong> The design does not cover these
   portal duties:</p>
 <ul>
 <li>a step in which the citizen states that they saw the information
   (<a href="../../requirements/consent/#req-107">REQ-107</a>),</li>
 <li>a plain-language summary to the norm of
-  <a href="../../requirements/consent/#req-117">REQ-117</a>,</li>
-<li>a separate confirmation of the choice to the citizen
-  (<a href="../../requirements/consent/#req-122">REQ-122</a>).</li>
+  <a href="../../requirements/consent/#req-117">REQ-117</a>.</li>
 </ul>
+<p>The portal shows a short confirmation before the return
+(<a href="../../requirements/consent/#req-122">REQ-122</a>).</p>
 <p>It is open whether the portal must prove what the citizen saw
 (<a href="../../traceability/open-questions/#q-51">Q-51</a>).</p>
 </li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-10">REQ-10</a>, <a href="../../requirements/consent/#req-12">REQ-12</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../requirements/consent/#req-37">REQ-37</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/consent/#req-107">REQ-107</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>, <a href="../../requirements/consent/#req-117">REQ-117</a>, <a href="../../requirements/consent/#req-119">REQ-119</a>, <a href="../../requirements/consent/#req-122">REQ-122</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
+<li>Requirements: <a href="../../requirements/consent/#req-10">REQ-10</a>, <a href="../../requirements/consent/#req-12">REQ-12</a>, <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/consent/#req-24">REQ-24</a>, <a href="../../requirements/consent/#req-37">REQ-37</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/consent/#req-107">REQ-107</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>, <a href="../../requirements/consent/#req-117">REQ-117</a>, <a href="../../requirements/consent/#req-119">REQ-119</a>, <a href="../../requirements/consent/#req-122">REQ-122</a>, <a href="../../requirements/consent/#req-126">REQ-126</a>, <a href="../../requirements/consent/#req-127">REQ-127</a>, <a href="../../requirements/admission/#av-16">AV-16</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-110">F-110</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/open-questions/#q-44">Q-44</a> (partly answered), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-60">Q-60</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-43">Q-43</a> (partly answered), <a href="../../traceability/answered-questions/#q-44">Q-44</a> (answered), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-51">Q-51</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/answered-questions/#q-60">Q-60</a> (answered), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 

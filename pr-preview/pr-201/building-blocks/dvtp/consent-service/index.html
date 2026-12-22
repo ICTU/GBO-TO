@@ -3228,6 +3228,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4564,7 +4592,7 @@ the links to the code.</p>
   pdp("PDP of a source")
   log[("LDV logbook&lt;br/&gt;consent facility")]
 
-  dv -- "redirect: consumer, service,&lt;br/&gt;data sets, return address" --&gt; pf
+  dv -- "pushed request over FSC,&lt;br/&gt;then redirect with request_uri" --&gt; pf
   burger --&gt; pf
   pf -- "login" --&gt; digid
   pf --&gt; pb
@@ -4572,7 +4600,8 @@ the links to the code.</p>
   pb -- "only the backend" --&gt; api
   api --- db
   st --- db
-  pf -- "proof in the URL fragment" --&gt; dv
+  pf -- "return with a one-time code" --&gt; dv
+  dv -- "code for the proof, over FSC" --&gt; pb
   pdp -- "over FSC" --&gt; inw --&gt; st
   pdp -. "keys, cached 5 min" .-&gt; jw
   api -.-&gt; log

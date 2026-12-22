@@ -3096,6 +3096,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Short-lived consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4568,6 +4596,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#f-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-100: FSC contract acceptance does not see the service, so admission to a peer opens all its services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-101: A consent can exist that no consumer holds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-102: Automatic return after a delay conflicts with accessibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#f-104" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5544,6 +5605,40 @@ asks for the <abbr title="Person Identification Data">PID</abbr>. The request pa
 (<a href="../../requirements/asi/#req-91">REQ-91</a>) must then inform the citizen
 on its own.</p>
 <p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/122">issue #122</a>.</p>
+<h3 id="f-100">F-100: <abbr title="Federated Service Connectivity">FSC</abbr> contract acceptance does not see the service, so admission to a peer opens all its services<a class="headerlink" href="#f-100" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>Contract acceptance decides which organisation connects to which source
+peer, but not to which service, because the Manager sends the decision
+no service name. A party admitted to a peer can get a contract for every
+service that peer publishes. Service providers admitted to the consent
+register's peer to push consent requests can also connect to the consent
+status. The proposal checks the service on every call, at the Inway of
+each peer. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> data, a consent covers only the data sets registered
+for the service.</p>
+<p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/125">issue #125</a>.</p>
+<h3 id="f-101">F-101: A consent can exist that no consumer holds<a class="headerlink" href="#f-101" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>The consent facility records a consent when the citizen decides, but the
+consumer gets the proof only when it exchanges the code. If the consumer
+does not exchange the code in time, an active consent exists that nobody
+holds. When the citizen starts again, a second consent is recorded. The
+options are to accept this, to revoke the consent when its code expires,
+or to show whether a consent was retrieved.</p>
+<p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/126">issue #126</a>.</p>
+<h3 id="f-102">F-102: Automatic return after a delay conflicts with accessibility<a class="headerlink" href="#f-102" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>REQ-119 asks for an automatic return to the consumer. A return after a
+fixed delay is a time limit that the citizen cannot stop or extend.
+WCAG 2.2 success criterion 2.2.1 requires that a user can turn off,
+adjust or extend such a limit. The options are a return through a button
+only, or an automatic return with a control that stops the delay.</p>
+<p>Evidence, impact, proposal and links: <a href="https://github.com/ICTU/GBO-TO/issues/129">issue #129</a>.</p>
 <h3 id="f-104">F-104: Two requirement pages say the consent portal backend asks BSNk, while route D puts that step in the register<a class="headerlink" href="#f-104" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
@@ -5616,7 +5711,7 @@ of organizations, each with its operator to be designated.</p>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p><a href="../open-questions/#q-44">Q-44</a> says that there is no working assumption
+<p><a href="../answered-questions/#q-44">Q-44</a> says that there is no working assumption
 for the return of the proof, but four pages return it in the URL
 fragment. <a href="../open-questions/#q-50">Q-50</a> says the same for the login,
 but the REQ-24 note assumes that MijnOverheid passes the <abbr title="Burgerservicenummer">BSN</abbr> after the
@@ -5685,7 +5780,7 @@ added, and one of them is closed. <a href="#f-54">F-54</a> is open again, and
 </ul>
 <h3 id="consent-and-its-lifecycle">Consent and its lifecycle<a class="headerlink" href="#consent-and-its-lifecycle" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Open</strong>: <a href="#f-19">F-19</a> (no "retrieved" status), <a href="#f-74">F-74</a> (scope is the intersection of legal ceiling and source offer), <a href="#f-78">F-78</a> (the proof freezes at consent), and <a href="#f-97">F-97</a> and <a href="#f-98">F-98</a> (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contradictions).</li>
+<li><strong>Open</strong>: <a href="#f-19">F-19</a> (no "retrieved" status), <a href="#f-74">F-74</a> (scope is the intersection of legal ceiling and source offer), <a href="#f-78">F-78</a> (the proof freezes at consent), <a href="#f-101">F-101</a> (a consent that no consumer holds), <a href="#f-102">F-102</a> (automatic return after a delay), and <a href="#f-97">F-97</a> and <a href="#f-98">F-98</a> (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contradictions).</li>
 <li><strong>Decided</strong>: the legal basis travels as a signed proof. The status is checked online and fails closed (<a href="../findings-closed/#f-61">F-61</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>). An integrator connects under <abbr title="Federated Service Connectivity">FSC</abbr> delegation, and the consent binds the represented party (<a href="../findings-closed/#f-73">F-73</a>, <a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</li>
 <li><strong>PSA to decide</strong>:<ol>
 <li>When a consent counts as retrieved, and how the register learns it (<a href="../open-questions/#q-42">Q-42</a>).</li>
@@ -5713,7 +5808,7 @@ added, and one of them is closed. <a href="#f-54">F-54</a> is open again, and
 </ul>
 <h3 id="admission-and-service-descriptions">Admission and service descriptions<a class="headerlink" href="#admission-and-service-descriptions" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Open</strong>: <a href="#f-57">F-57</a> (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and <a href="#f-71">F-71</a> (an operator takes over a description, and the agreement of the bronhouder is not recorded).</li>
+<li><strong>Open</strong>: <a href="#f-57">F-57</a> (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), <a href="#f-71">F-71</a> (an operator takes over a description, and the agreement of the bronhouder is not recorded), and <a href="#f-100">F-100</a> (contract acceptance does not see the service).</li>
 <li><strong>Decided</strong>: admission is a register entry instead of a policy rule (<a href="../findings-closed/#f-55">F-55</a>).</li>
 <li><strong>PSA to decide</strong>: accept or reject the role split "the source publishes, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> validates and activates" (S10), and decide where central findability lives.</li>
 </ul>
