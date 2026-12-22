@@ -1066,8 +1066,9 @@ Forum, options, working assumption and links: [issue #195](https://github.com/IC
 all domestic traffic. The deployment view has three calls between
 organizations outside FSC. The PDP pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend calls the portal API of the register.
-The working assumption is that all three calls go over FSC, because
+The portal backend calls the portal API of the register. That is a call
+between organizations only if the backend runs in MijnOverheid
+([Q-61](#q-61)). The working assumption is that all three calls go over FSC, because
 Digikoppeling makes FSC mandatory ("pas toe of leg uit").
 
 The open question is how private consumers join. They can use the FSC
@@ -1083,7 +1084,7 @@ Forum, options, working assumption and links: [issue #196](https://github.com/IC
 
 A consumer authenticates to the consent facility with mutual TLS over FSC,
 so a refresh token adds no client authentication. The refresh token points
-to the consent and names the peer that can renew it
+to the consent and names the client that can renew it
 ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The NL GOV
 OAuth profile asks for a signed `client_assertion` at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal

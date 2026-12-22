@@ -624,7 +624,7 @@ on one of these groups:
 
 ??? note "Source, evidence and notes"
 
-    - **Obliged party**: private consumer
+    - **Obliged party**: private consumer, integrator
     - **Channel**: DvTP
     - **Source**: design.
       [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
@@ -634,6 +634,6 @@ on one of these groups:
     - **Notes**: the register binds the token to the client that
       exchanged the code. The binding stops use by another party. It does
       not stop use by a party that also controls the FSC identity of the
-      consumer.
+      consumer or its integrator.
     - **Related**: [AV-05](admission.md#av-05),
       [REQ-68](consent.md#req-68)

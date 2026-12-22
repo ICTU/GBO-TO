@@ -36,7 +36,8 @@ flowchart LR
   pdp("PDP of a source")
   log[("LDV logbook<br/>consent facility")]
 
-  dv -- "pushed request over FSC,<br/>then redirect with request_uri" --> pf
+  dv -- "pushed request over FSC" --> pb
+  dv -- "redirect with request_uri" --> pf
   burger --> pf
   pf -- "login" --> digid
   pf --> pb

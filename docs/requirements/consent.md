@@ -84,7 +84,8 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 
 > Every consent MUST be bound to one consumer (OIN), one service with its
 > purpose, and at least one named data set. The portal MUST NOT offer
-> consent for a request without a purpose or a data set. The
+> consent if no purpose or no data set follows from the request and the
+> registration ([REQ-37](#req-37)). The
 > consent register MUST NOT record a consent without a consumer, a
 > service, or a data set. If a consent has no data set or no purpose, the
 > consent portal backend MUST refuse it with `CONSENT_SCOPE_MISSING`. The
@@ -96,7 +97,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 2 | No consumer | not recorded. The register refuses |
 | 3 | No set chosen | button disabled. The backend refuses: `CONSENT_SCOPE_MISSING` |
 | 4 | No purpose | refused: `CONSENT_SCOPE_MISSING` |
-| 5 | A set that the portal does not know | no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek") |
+| 5 | A set that the consent facility does not know | the pushed request is refused with `UNKNOWN_SCOPE`, and there is no consent question ([REQ-37](#req-37)) |
 
 - **Verification**: test
 - **Status**: draft

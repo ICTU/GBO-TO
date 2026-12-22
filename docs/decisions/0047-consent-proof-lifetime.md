@@ -1,4 +1,4 @@
-# ADR-0047: Consent proof with a set lifetime, a refresh per consent, and a status list
+# ADR-0047: Consent proof with a set lifetime, a refresh token per consent, and a status list
 
 - Status: proposed (waits for [Q-91](../traceability/open-questions.md#q-91))
 - Date: 2026-12-08
@@ -28,7 +28,8 @@ A proof that ends before the consent needs a refresh while the consent
 runs, without the citizen. The register keeps the polymorphic identity and
 pseudonym, but no encrypted value for each party
 ([REQ-69](../requirements/pseudonymization.md#req-69)). So every refresh
-needs a new transformation.
+needs a new transformation, except if the first proof for that source is
+still held.
 
 ## Proposed decision
 
@@ -245,6 +246,8 @@ The consent facility then does three steps:
    and `valid_until`. The facility checks that the consumer and the
    integrator are active, and that the mandate and the service are in
    force. The register answers with the consent, without an encrypted value.
+   If the facility still holds the first proof for the source, it returns
+   that proof and skips the other steps.
 2. The facility has BSNk transform the stored polymorphic identity and
    pseudonym for the source in `resource`
    ([BSNK-04](../requirements/pseudonymization.md#bsnk-04),
