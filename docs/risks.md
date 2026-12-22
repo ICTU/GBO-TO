@@ -22,7 +22,7 @@ Each risk belongs to one group:
 | [R7](#r7) | Data-chain responses are not sealed | Security |
 | [R8](#r8) | Contract acceptance sees the parties but not the service | Security |
 | [R9](#r9) | Withdrawn | Production readiness |
-| [R10](#r10) | The consent register (toestemmingsregister) is a dependency of every DvTP decision | Production readiness |
+| [R10](#r10) | A long outage of the consent register (toestemmingsregister) stops all DvTP traffic | Production readiness |
 | [R11](#r11) | Withdrawn | Production readiness |
 | [R12](#r12) | Policy distribution has no integrity chain and no visible fallback | Production readiness |
 | [R13](#r13) | The PDP mapper is not part of OpenFTV | Production readiness |
@@ -36,7 +36,7 @@ Each risk belongs to one group:
 | [R21](#r21) | The absence of a consent proof selects the PID regime | Security |
 | [R22](#r22) | BSN in the decision logs of the EUDI and ASI routes | Privacy |
 | [R23](#r23) | The ADL record is incomplete behind the FSC Inway | Audit |
-| [R24](#r24) | The consent proof freezes at consent | DvTP |
+| [R24](#r24) | The parties are fixed at consent, and the proof has no version | DvTP |
 | [R25](#r25) | Source isolation depends on the network | Security |
 | [R26](#r26) | The QTSP can read the BSN in the ASI token | Privacy |
 | [R27](#r27) | No national register for QTSP admission | ASI |
@@ -45,8 +45,8 @@ Each risk belongs to one group:
 | [R30](#r30) | Fuzzy matching without returning a value | ASI |
 | [R31](#r31) | Withdrawn | DvTP |
 | [R32](#r32) | Only the network protects the register listener | Security |
-| [R33](#r33) | A suspended consumer keeps access | DvTP |
-| [R34](#r34) | Any connected peer can read any consent status | Security |
+| [R33](#r33) | A suspended consumer keeps access until the status list changes | DvTP |
+| [R34](#r34) | Any connected peer can fetch the status list | Security |
 | [R35](#r35) | The consumer sets the consent validity | DvTP |
 | [R36](#r36) | Attestations have no change feed | EUDI |
 | [R37](#r37) | BSNk recognition of the consent facility (toestemmingsvoorziening) is not settled | DvTP |
@@ -112,14 +112,17 @@ Each risk belongs to one group:
 
 ### R4: The consent proof is a bearer token {#r4}
 
-- **Risk**: The actor binding stops another consumer from using a proof.
-  It does not stop replay by the same consumer within the validity
-  period.
-- **Impact**: A stolen proof gives data access for its remaining life.
-- **Follow-up**: Let the proof end before the consent
-  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
-  Then the refresh token is the long-lived secret
-  ([AV-18](requirements/admission.md#av-18)). Bind the proof to the
+- **Risk**: The proof names the consumer and the integrator, so another
+  party cannot use it. This does not stop replay by the same parties within
+  the lifetime of the proof. The refresh token is the long-lived secret,
+  because it is valid until the consent ends.
+- **Impact**: A stolen proof gives access to the data of one source, for one
+  proof lifetime at most
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). The starting value
+  is 30 days. Use of a stolen proof or refresh token also needs the FSC
+  identity of the consumer or its integrator.
+- **Follow-up**: The consumer or its integrator keeps the refresh token
+  secret ([AV-18](requirements/admission.md#av-18)). Bind the proof to the
   FSC identity with proof of possession
   ([ADR-0032](decisions/0032-consent-proof.md)).
 - **Related**: [REQ-68](requirements/consent.md#req-68),
@@ -192,7 +195,9 @@ Each risk belongs to one group:
 - **Follow-up**: Make positive PID evidence at the point where the wallet
   presentation is verified. Bind this evidence to the subject of the
   query ([REQ-45](requirements/eudi-issuance.md#req-45)). Until then, test
-  the disjointness per environment.
+  the disjointness per environment. The source holds the actor lists and the
+  client list, so its contract policy can check this
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)).
 - **Related**: [F-70](traceability/findings.md#f-70),
   [REQ-74](requirements/authorization.md#req-74),
   [Q-18](traceability/open-questions.md#q-18),
@@ -228,18 +233,24 @@ Each risk belongs to one group:
   isolation ([Q-58](traceability/open-questions.md#q-58)). Isolation alone
   works only under one condition: the register and the backend run at one
   participant ([Q-49](traceability/open-questions.md#q-49)).
-- **Related**: [REQ-76](requirements/consent.md#req-76) (the status
-  listener goes over FSC).
+- **Related**: [REQ-76](requirements/consent.md#req-76) (the PDP fetches
+  the status list over FSC).
 
-### R34: Any connected peer can read any consent status {#r34}
+### R34: Any connected peer can fetch the status list {#r34}
 
-- **Risk**: The status service over FSC answers every peer that has a
-  contract for it. It does not check that the caller is the PDP of a
-  source in the consent.
-- **Impact**: A connected peer with a `consent_id` learns its status.
-- **Follow-up**: Restrict the status answer to the PDPs of the sources in
-  the consent ([REQ-76](requirements/consent.md#req-76)).
-- **Related**: [ADR-0032](decisions/0032-consent-proof.md).
+- **Risk**: The status list is only for the PDPs of the sources
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). But
+  contract acceptance does not see the service, so a peer with another role
+  can also get a contract for `consent-status`
+  ([F-100](traceability/findings.md#f-100)).
+- **Impact**: The list names nobody, and it holds the status of all
+  positions. A party that has seen a proof knows its position. With the
+  list, that party can follow the status of the proof.
+- **Follow-up**: Let the register check that the caller is the PDP of a
+  source. It is open whether
+  [REQ-76](requirements/consent.md#req-76) must change, because it limits a
+  status to a source of the service.
+- **Related**: [ADR-0051](decisions/0051-client-proof-per-source-status-list.md).
 
 ## Privacy and audit
 
@@ -265,7 +276,8 @@ Each risk belongs to one group:
     - The record does not name the policy version
       ([REQ-59](requirements/logging-audit.md#req-59)).
     - The record holds only the allow and the reason. It does not hold the
-      consent status answer ([F-72](traceability/findings.md#f-72)).
+      consent status that the PDP used
+      ([F-72](traceability/findings.md#f-72)).
 - **Impact**: An auditor finds the record only through the stored request
   header. The auditor cannot replay the decision against a known policy.
 - **Follow-up**: Fix the trace headers upstream in open-fsc
@@ -353,24 +365,29 @@ Each risk belongs to one group:
 
 ## DvTP consent
 
-### R24: The consent proof freezes at consent {#r24}
+### R24: The parties are fixed at consent, and the proof has no version {#r24}
 
-- **Risk**: BSNk transforms only while the citizen is logged in
-  ([BSNK-04](requirements/pseudonymization.md#bsnk-04)). As a result,
-  the proof fixes the parties, the key versions, the BSN authorization,
-  and the proof form for its whole validity period. The proof has no
+- **Risk**: The parties of a consent are fixed at consent. A refresh gives a
+  proof with the current key version, BSN authorization, and proof form
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). This rests on an
+  assumption: BSNk allows a transformation without the citizen. BSNk did not
+  answer this question ([Q-91](traceability/open-questions.md#q-91),
+  [BSNK-04](requirements/pseudonymization.md#bsnk-04)). The proof has no
   version.
 - **Impact**: A new source needs a new consent. A re-keyed source must
-  keep its old keys ([AV-09](requirements/admission.md#av-09)).
-  A new proof form makes all outstanding proofs fail with
-  `CONSENT_CONTEXT_INVALID`.
-- **Follow-up**: Give the proof a version. Extend the service catalog
-  with OIN, key version, and BSN authorization per party
+  keep its old keys for one proof lifetime
+  ([AV-09](requirements/admission.md#av-09)). A new proof form makes a proof
+  fail with `CONSENT_CONTEXT_INVALID` until the consumer refreshes it. If
+  the assumption is wrong, the encrypted values stay fixed for the whole
+  consent.
+- **Follow-up**: Get the answer of BSNk. Give the proof a version. Extend
+  the service catalog with OIN, key version, and BSN authorization per party
   ([REQ-82](requirements/pseudonymization.md#req-82),
   [Q-77](traceability/open-questions.md#q-77)).
 - **Related**: [F-78](traceability/findings.md#f-78),
+  [Q-103](traceability/open-questions.md#q-103),
   [ADR-0032](decisions/0032-consent-proof.md),
-  [the proof freezes at consent](concepts/consent.md#the-proof-freezes-at-consent).
+  [what a refresh renews](concepts/consent.md#the-proof-freezes-at-consent).
 
 ### R31: Withdrawn {#r31}
 
@@ -379,26 +396,33 @@ REQ-109 requires a refusal with `CONSENT_NOT_REVOCABLE`
 ([REQ-109](requirements/consent.md#req-109),
 [F-97](traceability/findings.md#f-97)).
 
-### R33: A suspended consumer keeps access {#r33}
+### R33: A suspended consumer keeps access until the status list changes {#r33}
 
-- **Risk**: The request policy does not read the admission status of a
-  direct consumer. A suspended consumer with an existing contract can
-  still send queries under a valid consent.
-- **Impact**: Suspension takes effect only at the revocation of the
-  contract.
-- **Follow-up**: [REQ-110](requirements/admission.md#req-110).
-  [Q-53](traceability/open-questions.md#q-53) covers the time until the
-  suspension takes effect.
-- **Related**: [ADR-0015](decisions/0015-contract-acceptance-by-policy.md).
+- **Risk**: A suspension of the consumer or the integrator reaches the source
+  through the status list
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). Until
+  the PDP has the new list, the suspended party can still send queries under
+  a valid consent. Its FSC contract also stays in force.
+- **Impact**: A suspension takes effect only within the propagation time.
+  The value of that time is open
+  ([Q-47](traceability/open-questions.md#q-47)).
+- **Follow-up**: Set the period of
+  [REQ-110](requirements/admission.md#req-110).
+  [Q-53](traceability/open-questions.md#q-53) covers that period, and who
+  revokes the contract.
+- **Related**: [REQ-75](requirements/consent.md#req-75),
+  [ADR-0015](decisions/0015-contract-acceptance-by-policy.md).
 
 ### R35: The consumer sets the consent validity {#r35}
 
-- **Risk**: The consumer sends the validity period, with no upper limit.
-  The citizen cannot change it.
-- **Impact**: A proof can live longer than the purpose needs. This makes
-  [R4](#r4) and [R24](#r24) worse.
-- **Follow-up**: Register a maximum period for each service
-  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed). Decide
+- **Risk**: The consumer sends the validity period. The registration of the
+  service holds a maximum
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). It is
+  open who sets that maximum. The citizen cannot change the period.
+- **Impact**: If the maximum is too high, a consent runs longer than the
+  purpose needs. The refresh token is valid for the same period, and this
+  makes [R4](#r4) and [R24](#r24) worse.
+- **Follow-up**: Set the maximum period for each service. Decide
   who sets the validity period
   ([Q-13](traceability/open-questions.md#q-13),
   [Q-76](traceability/open-questions.md#q-76)).
@@ -450,17 +474,21 @@ PKIoverheid ([ADR-0023](decisions/0023-identity-convergence.md)). For the
 properties of BSNk, see
 [BSNk properties](concepts/pseudonymization.md#bsnk-properties).
 
-### R10: The consent register is a dependency of every DvTP decision {#r10}
+### R10: A long outage of the consent register stops all DvTP traffic {#r10}
 
-- **Risk**: For every request, the policy asks for the consent status
-  online, without a cache.
-- **Impact**: A register outage stops all consent-based traffic (fail
-  closed).
-- **Follow-up**: Set the availability, latency, and propagation targets
-  ([REQ-75](requirements/consent.md#req-75),
-  [Q-47](traceability/open-questions.md#q-47)). Replicate the register.
-  A status list takes the register out of the query path
-  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
+- **Risk**: The register is not in the query path. Each PDP checks a request
+  against its own copy of the status list, and that copy has a maximum age
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). A
+  refresh of a proof needs the register and BSNk.
+- **Impact**: If an outage lasts longer than the maximum age, every PDP
+  denies all consent-based traffic (fail closed). A consumer whose proof
+  ends during an outage of the register or BSNk loses its access.
+- **Follow-up**: Set the availability target, the propagation time, and the
+  maximum age of the copy ([REQ-75](requirements/consent.md#req-75),
+  [Q-47](traceability/open-questions.md#q-47)). A higher maximum age bridges
+  a longer outage, but a revocation can then take longer. Replicate the
+  register. The consumer refreshes some days before the proof ends
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md)).
 - **Related**: [F-61](traceability/findings-closed.md#f-61),
   [ADR-0032](decisions/0032-consent-proof.md).
 
@@ -547,11 +575,12 @@ PDP at each bronhouder
       ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
 
-    Two points are open ([Q-46](traceability/open-questions.md#q-46)).
-    The first is whether the proof names the integrator, as
-    [ADR-0047](decisions/0047-consent-proof-lifetime.md) (proposed) says.
-    The second is the playbook for a move of running consents to another
-    integrator.
+    The proof names the integrator, so a running consent needs a migration
+    before another integrator can use it
+    ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). Two
+    points of that migration are open
+    ([Q-46](traceability/open-questions.md#q-46)): the grant that the new
+    integrator uses, and who writes the playbook.
 - **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
   Under the working assumption in [Q-94](traceability/open-questions.md#q-94),
@@ -578,6 +607,9 @@ PDP at each bronhouder
     - LDV records by the ASIP are open
     - no pointer leads from the ADL to the consent logbook
       ([Q-25](traceability/open-questions.md#q-25))
+    - the consent register does not see which source uses which consent,
+      because the PDP checks a status list
+      ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md))
     - no retention, access model, or tamper evidence exists for the ADL
       the logbooks, and the FSC transaction logs
       ([REQ-32](requirements/logging-audit.md#req-32)).
@@ -640,7 +672,8 @@ The design accepts the following technical debt on purpose:
   [F-86](traceability/findings.md#f-86) (open),
   [F-92](traceability/findings.md#f-92) (open),
   [F-93](traceability/findings.md#f-93) (open),
-  [F-94](traceability/findings.md#f-94) (open)
+  [F-94](traceability/findings.md#f-94) (open),
+  [F-100](traceability/findings.md#f-100) (open)
 - Open questions: [Q-08](traceability/open-questions.md#q-08),
   [Q-13](traceability/open-questions.md#q-13),
   [Q-21](traceability/answered-questions.md#q-21) (answered),
@@ -648,6 +681,11 @@ The design accepts the following technical debt on purpose:
   [Q-34](traceability/open-questions.md#q-34),
   [Q-36](traceability/open-questions.md#q-36),
   [Q-40](traceability/open-questions.md#q-40),
+  [Q-46](traceability/open-questions.md#q-46),
+  [Q-47](traceability/open-questions.md#q-47),
   [Q-49](traceability/open-questions.md#q-49),
+  [Q-53](traceability/open-questions.md#q-53),
   [Q-58](traceability/open-questions.md#q-58),
-  [Q-75](traceability/open-questions.md#q-75) (all open unless marked)
+  [Q-75](traceability/open-questions.md#q-75),
+  [Q-91](traceability/open-questions.md#q-91),
+  [Q-103](traceability/open-questions.md#q-103) (all open unless marked)

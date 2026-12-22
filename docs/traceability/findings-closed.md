@@ -343,7 +343,7 @@ These findings are closed, superseded, or no longer apply. Each entry says where
 
 - **Status**: closed
 - **Point**: the consent proof is a signed, audience-bound artifact. The PDP verifies the proof locally. On every request, the PDP fetches the consent status online. The PDP can cache keys, but it cannot cache a status. If the status is unknown, the PDP denies.
-- **Outcome**: "status online, fail-closed" is the norm (GO, [PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), FR-11 v0.9). The policy itself verifies the proof and fetches the status. Keys stay in the cache for five minutes, with no stale fallback. [REQ-75](../requirements/consent.md#req-75) gives the numbers. To replay a decision, the record must hold the status answer (see [F-72](findings.md#f-72)).
+- **Outcome**: "status online, fail-closed" is the norm (GO, [PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), FR-11 v0.9). The policy itself verifies the proof and fetches the status. Keys stay in the cache for five minutes, with no stale fallback. [REQ-75](../requirements/consent.md#req-75) gives the numbers. To replay a decision, the record must hold the status answer (see [F-72](findings.md#f-72)). Since December 22, 2026, [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md) replaces the online status with a signed status list.
 - **Landed in**: [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [Q-05](answered-questions.md#q-05), [ADR-0032](../decisions/0032-consent-proof.md).
 
 ### F-62: The additional-claims service is a version-compatibility workaround, and the contract-properties route is open again {#f-62}

@@ -23,12 +23,13 @@ The design works in four steps:
 1. At consent time, the consent portal (toestemmingsportaal) backend asks BSNk PP for a value
    for each receiving source. Every source gets an encrypted pseudonym
    (VP). Only a source on the BSN Authorization List (Autorisatielijst BSN)
-   also gets an encrypted identity (VI). BSNk transforms only while the
-   citizen is logged in ([BSNK-04](pseudonymization.md#bsnk-04)).
-2. The consent register (toestemmingsregister) signs these values into the proof as
-   `encrypted_subject`, keyed by the OIN of each source. It does not keep
-   the values. It keeps the polymorphic identity (PI) and the polymorphic
-   pseudonym (PP) of the portal under a reference to the citizen.
+   also gets an encrypted identity (VI). At each refresh of a proof, BSNk
+   makes new values for that source, without the citizen.
+2. The consent register (toestemmingsregister) signs a separate proof for each source. The
+   values for that source are in `encrypted_subject`, keyed by its OIN. The
+   register does not keep the values. It keeps the polymorphic identity (PI)
+   and the polymorphic pseudonym (PP) of the portal under a reference to the
+   citizen.
 3. The consumer names the subject with a placeholder. It uses
    `consent:identity` for a BSN API and `consent:pseudonym` for an API on
    the own pseudonym of the source. The PDP sees no identifier of the
@@ -39,9 +40,17 @@ The design works in four steps:
    recipient. Then the gateway puts the result in the place of the
    placeholder. There is no BSNk call at query time.
 
+The refresh in step 1 rests on an assumption. The design assumes that BSNk
+transforms for a running consent while the citizen is not logged in. BSNk
+did not confirm this ([BSNK-04](pseudonymization.md#bsnk-04),
+[Q-91](../traceability/open-questions.md#q-91)).
+
 [ADR 0032](../decisions/0032-consent-proof.md) records the proof and the
 placeholder. [ADR 0033](../decisions/0033-gateway-decrypts-after-allow.md)
 records the decryption at the gateway.
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) records the refresh,
+and [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md) the
+proof for each source.
 [BSNk preconditions](pseudonymization.md#bsnk-preconditions) lists what BSNk PP imposes.
 
 ### REQ-20: In the consent path the consumer gets no BSN in the proof or in the response {#req-20}
@@ -50,7 +59,7 @@ records the decryption at the gateway.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | The consumer reads the consent proof | only the consent ID and the scopes. The citizen is in the proof only as values that the sources can read. |
+| 1 | The consumer reads the consent proof | only the consent ID, the parties, the service, and the scopes. The citizen is in the proof only as values that the source can read. |
 | 2 | Under consent, the consumer asks for the BSN field of the source | denied with `NO_APPLICABLE_RULE`. The consumer sees `FIELD_NOT_PERMITTED`. |
 
 - **Verification**: test
@@ -113,9 +122,9 @@ records the decryption at the gateway.
           toegestane dienst en gegevensvraag"), with the provision "veilige
           omzetting aan de kant van de bronhouder"
         - FR-35 criterion 3
-        - precondition [BSNK-04](pseudonymization.md#bsnk-04): BSNk
-          transforms only while the citizen is logged in, so it does not
-          transform at query time
+        - precondition [BSNK-04](pseudonymization.md#bsnk-04): BSNk asks for
+          an authentication of the citizen before a transformation, and the
+          citizen is absent at query time
     - **Addressee**: GBO-delivered component: the source gateway and its link
       with the decryption component of the source.
     - **Related**: [REQ-04](authorization.md#req-04), [REQ-20](#req-20),
@@ -143,6 +152,8 @@ records the decryption at the gateway.
 
 > The consent register MUST NOT record more identifying data about the citizen than it needs to manage and show consents. It MAY keep the polymorphic identity and the polymorphic pseudonym of the first activation under its own reference to the citizen. This reference is not a BSN. It MUST NOT keep the encrypted identity and the encrypted pseudonym for a receiving party. Those values travel in the signed proof to that party.
 
+> One exception is limited. The consent facility MAY hold the first proof for each source until the consumer fetches it. It MUST NOT hold that proof longer than a set maximum of some minutes.
+
 - **Status**: ready for review
 
 ??? note "Source and notes"
@@ -163,8 +174,14 @@ records the decryption at the gateway.
       [Q-49](../traceability/open-questions.md#q-49),
       [Q-56](../traceability/open-questions.md#q-56),
       [Q-57](../traceability/open-questions.md#q-57),
-      [ADR 0040](../decisions/0040-route-d-citizen-recognition.md).
+      [ADR 0040](../decisions/0040-route-d-citizen-recognition.md),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
     - **Notes**:
+        - Design choice: the consent facility makes the first proof for every
+          source at the decision, while the citizen is logged in. The consumer
+          fetches them one by one. After the set maximum, the consumer gets a
+          proof with a refresh, with new values from BSNk
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - Design choice: the register keeps PI and PP, so the portal activates
           a citizen once and not at every consent
           ([route D](pseudonymization.md#route-d)).
@@ -175,7 +192,8 @@ records the decryption at the gateway.
           van toestemming"). The design differs from that text in three ways:
             - The register keeps PI and PP under its own reference.
             - The register keeps no party-specific values.
-            - The register does not keep the proof, but signs it.
+            - The register signs the proof and does not keep it. Only the
+              first proofs stay for some minutes.
         - [F-98](../traceability/findings.md#f-98) reports this deviation to
           the owner of FR-DvTP.
         - A polymorphic value is specific to the party that requested it, and
@@ -294,6 +312,9 @@ records the decryption at the gateway.
         - An own pseudonym for the consumer is outside this requirement.
         - [BSNK-09](pseudonymization.md#bsnk-09) covers how a source gets its
           keys.
+        - Each source has its own proof, with the values for that source only.
+          So a source does not see which other sources the consent covers
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - A source keeps the keys of an older version as long as proofs for
           that version are valid
           ([AV-09](admission.md#av-09)). For more information, see
@@ -360,9 +381,10 @@ records the decryption at the gateway.
     - **Source**: derived. The requirement serves
       [PSA S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering).
       Without the OIN, the key version, and the BSN authorization of every
-      source, BSNk cannot make a value that the source can read. BSNk cannot
-      make that value later either, because BSNk transforms only while the
-      citizen is logged in ([BSNK-04](pseudonymization.md#bsnk-04)).
+      source, BSNk cannot make a value that the source can read. Whether BSNk
+      makes a value later, without the citizen, is an assumption
+      ([BSNK-04](pseudonymization.md#bsnk-04),
+      [Q-91](../traceability/open-questions.md#q-91)).
       Preconditions: [BSNK-06](pseudonymization.md#bsnk-06),
       [BSNK-07](pseudonymization.md#bsnk-07), and
       [BSNK-08](pseudonymization.md#bsnk-08).
@@ -382,10 +404,13 @@ records the decryption at the gateway.
         - BSNk takes at most four recipients per request
           ([BSNK-05](pseudonymization.md#bsnk-05)). The portal splits the
           request.
-        - The proof fixes parties and key versions for its whole life
-          ([F-78](../traceability/findings.md#f-78)). If a source changes
-          keys, it must keep the old keys as long as proofs for them are
-          valid. The proof itself carries no version.
+        - The parties are fixed for the whole consent. The key version and the
+          BSN authorization are fixed for one proof
+          ([F-78](../traceability/findings.md#f-78)). A refresh uses the
+          current key version and the current list
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). If a
+          source changes keys, it must keep the old keys as long as proofs for
+          them are valid. The proof itself carries no version.
         - [Q-49](../traceability/open-questions.md#q-49) covers who is the
           BSNk participant: the portal or the register.
 
@@ -393,8 +418,8 @@ records the decryption at the gateway.
 
 BSNk PP is the polymorphic pseudonymization of the BSN connection point.
 Logius runs it. BSNk PP sets preconditions for the DvTP design. In
-that design, the consent proof holds an encrypted value per party. The
-source decrypts its value itself, after the authorization decision.
+that design, each source has its own consent proof with an encrypted value.
+The source decrypts its value itself, after the authorization decision.
 
 This page also holds the analysis of how the consent facility recognizes a
 citizen at a later login (routes A, B, C, and D). That analysis is the
@@ -412,14 +437,16 @@ The main source is the BSNk technical specifications v11.2 (December 2025).
 In this page, "p. n" refers to a page in that document. Two documents
 describe the Logius decryption component: the Design Specification v1.2 and
 the Software Architecture Document v1.0. The GBO team wrote this page on
-September 30, 2026. The working assumptions date from October 5, 2026.
+September 30, 2026. The working assumptions date from October 5, 2026. The
+refresh of a proof was added later, by
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md).
 
 ### Assumptions
 
-The design starts from four working assumptions:
+The design starts from five working assumptions:
 
 - The design is the one on this page: values per recipient, made at
-  consent time.
+  consent time and again at each refresh of a proof.
 - The citizen logs in at MijnOverheid. The consent portal and the
   consent register are behind MijnOverheid.
 - After the login, MijnOverheid passes the BSN to the consent portal.
@@ -427,6 +454,9 @@ The design starts from four working assumptions:
   part of the [open design choice](#recognition).
 - The consent register becomes a recognized BSNk participant and
   requests activation and transformation itself.
+- BSNk transforms for a running consent while the citizen is not logged in.
+  BSNk did not confirm this
+  ([Q-91](../traceability/open-questions.md#q-91)).
 
 In this design, the consent portal backend activates and transforms, and
 the register stores the polymorphic values. In the rest of this page, "the
@@ -484,14 +514,21 @@ sequenceDiagram
     Note over TR: per party: BSN-authorized? [BSNK-06]<br/>which key version? [BSNK-08]
     TR->>K: transform, citizen is logged in [BSNK-04, BSNK-05]
     K-->>TR: VI per source, optionally VP for the consumer
-    TR-->>A: signed proof with the values per party
-    A->>BR: request with placeholder and proof
+    TR-->>A: signed proof for each source, with its values
+    A->>BR: request with placeholder and the proof for this source
     Note over BR: first the PDP, then decrypt<br/>with its own key [BSNK-07, BSNK-08, BSNK-09]
     BR-->>A: data
+    Note over TR,A: refresh, the citizen is not logged in
+    A->>TR: asks a new proof for one source
+    TR->>K: transform again [BSNK-12], BSNK-04 is an assumption (Q-91)
+    K-->>TR: new values for this source
+    TR-->>A: new signed proof for this source
 ```
 
-BSNk takes part only when the citizen gives consent. It has no part in the
-query. The [open design choice](#recognition)
+BSNk takes part when the citizen gives consent, and at each refresh of a
+proof. It has no part in the query. That BSNk accepts the refresh is an
+assumption ([Q-91](../traceability/open-questions.md#q-91)). The
+[open design choice](#recognition)
 covers how the register finds the citizen again at a later login, and
 whether it keeps the PI.
 
@@ -647,14 +684,19 @@ BSNk sets 12 preconditions for the design, as listed in the following table:
     - **Why**: the specification gives no reason. The GBO team reads it as
       follows: a transformation delivers an identity to a recipient. The link
       to a fresh login stops a Participant from handing out identities of
-      citizens who are not present. Thus the GBO team reads "before" as
-      "while the citizen is logged in". Whether a login at consent time also
-      covers a later transformation for the same consent is open
-      ([Q-91](../traceability/open-questions.md#q-91)).
-    - **Consequence for the design**: BSNk makes all values in the proof when
-      the citizen gives consent. At query time, days later and
-      without the citizen, no party is allowed to transform. This design
-      does not transform at query time either. This has two consequences:
+      citizens who are not present. In a strict reading, "before" is "while
+      the citizen is logged in".
+    - **Assumption**: the login at consent time also covers a later
+      transformation for the same consent
+      ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). BSNk did not
+      confirm this ([Q-91](../traceability/open-questions.md#q-91)). If BSNk
+      does not allow it, the register signs the values of the previous proof
+      again.
+    - **Consequence for the design**: BSNk makes the first values for every
+      source when the citizen gives consent. Under the assumption, it makes
+      new values at each refresh of a proof. This design does not transform at
+      query time. The assumption covers only the same consent, with two
+      consequences:
         - All parties of a service must be known at consent time.
         - To extend a consent to an extra source, the citizen must log in
           again.
@@ -714,6 +756,8 @@ BSNk sets 12 preconditions for the design, as listed in the following table:
       the copy of the list is expired and cannot be renewed, no consent is
       given ([REQ-82](#req-82)). How the list is delivered, and for how long a copy is valid, is
       open ([Q-26](../traceability/open-questions.md#q-26), sub-question 8).
+      A refresh of a proof uses the current list
+      ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
     - **Related**: [REQ-82](pseudonymization.md#req-82),
       [REQ-117](consent.md#req-117).
     - **Kind**: technical.
@@ -778,7 +822,11 @@ BSNk sets 12 preconditions for the design, as listed in the following table:
         - The register must know the current key version per party. The
           key provision list gives it.
         - The source must keep old keys as long as proofs encrypted with them
-          are in use. That is as long as the longest consent.
+          are in use. That is one proof lifetime, with a starting value of
+          30 days ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
+          This depends on the assumption of
+          [Q-91](../traceability/open-questions.md#q-91). Without it, that is
+          as long as the longest consent.
         - If a consumer gets a VP, its pseudonyms change with a new closing
           key. The decryption component has a conversion function for that.
     - **Related**: [REQ-80](pseudonymization.md#req-80),
@@ -894,8 +942,9 @@ BSNk sets 12 preconditions for the design, as listed in the following table:
     - **Consequence for the design**: the register randomizes the PI and the
       PP before each transformation. Without this step, BSNk gets the same
       value at each transformation for one citizen. BSNk can then link all
-      consents of that citizen. If the register transforms again to refresh
-      a proof, BSNk can also link every refresh
+      consents of that citizen. The register also transforms at each refresh
+      of a proof ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)), so
+      BSNk can then link every refresh too. That refresh is an assumption
       ([Q-91](../traceability/open-questions.md#q-91)).
     - **Related**: [BSNK-03](#bsnk-03),
       [BSNK-04](#bsnk-04),
@@ -998,8 +1047,8 @@ Route D works as follows:
 - The consent portal backend derives its stable key with an HMAC of the
   BSN under its own secret key (versioned).
 - At the first consent, the backend activates and keeps PI and PP under
-  that key in the consent register. At every later consent, it only has
-  values transformed.
+  that key in the consent register. At every later consent, and at each
+  refresh of a proof, it only has values transformed.
 - Viewing and revoking do not call BSNk.
 - A new secret key gives every citizen a new stable key. For this reason,
   the key version is part of the key. Migration of existing data is open
@@ -1086,8 +1135,10 @@ The route decides whether storing PI and PP is useful:
 
 Three points do not depend on the route:
 
-- Transformation is possible only when the citizen gives consent, with the
-  citizen logged in ([BSNK-04](#bsnk-04)).
+- A transformation for a new consent needs a logged-in citizen
+  ([BSNK-04](#bsnk-04)). For a refresh of a running consent, the design
+  assumes that BSNk transforms without the citizen
+  ([Q-91](../traceability/open-questions.md#q-91)).
 - The PI stays in the register and does not go into the proof
   ([BSNK-03](#bsnk-03)).
 - The register must be a recognized party ([BSNK-01](#bsnk-01)).
@@ -1279,10 +1330,14 @@ The GBO team did not verify the following points:
   can it encrypt the BSN for BSNk?
 - Can the register get on the exception list for the BRP check?
 - Does the login at MijnOverheid meet [BSNK-04](#bsnk-04)?
+- Does BSNk transform for a running consent while the citizen is not logged
+  in ([Q-91](../traceability/open-questions.md#q-91))? The design assumes
+  that it does.
 - For which recipient must BSNk make an encrypted identity that is the
   input for activation (p. 93)?
 - How long does a VI stay usable? It carries an issue month and no end
-  date (p. 177). The specification says nothing about this.
+  date (p. 177). The specification says nothing about this
+  ([Q-103](../traceability/open-questions.md#q-103)).
 - Do bronhouders already have BSNk keys from their DigiD connection?
 - Can a party use the certificate that it already has for FSC for the key
   request? The certificate must have the OIN in `Subject.serialNumber`

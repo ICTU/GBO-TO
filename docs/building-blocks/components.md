@@ -67,14 +67,15 @@ graph TB
     CONS --> OUT
     INTG -->|delegated grant| OUT
     PORTAL --> CREG
-    PORTAL -->|consent time only| BSNK
+    PORTAL -->|at consent and refresh| BSNK
+    PORTAL -.->|parties, mandates| ADM
     OUT --> IN
     IN -->|AuthZEN| PDP
     MGR -->|AuthZEN contract decision| PDP
     PDP --- POL
-    PDP -.->|PIP pull| ADM
     PDP -->|JWKS| CREG
-    PDP -->|status over FSC| CREG
+    PDP -.->|status list, at a set<br/>interval over FSC| CREG
+    PDP -.->|client list| CONSENT
     PDP --> ADL
     IN --> SIDE
     SIDE --> DEC
@@ -106,8 +107,10 @@ not in this view ([ADR-0020](../decisions/0020-as4-bridge-for-oots.md)).
 The QTSP and the Discover Interface are external roles. The
 [context view](../context.md) shows them.
 
-The status lookup is one edge in the diagram. It runs from the PDP's own
-Outway to the register's Inway, as the FSC service `consent-status`. The
+The fetch of the status list is one edge in the diagram. It runs from the
+PDP's own Outway to the register's Inway, as the FSC service
+`consent-status`, apart from any request
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). The
 dotted LDV edges stand for every component that writes processing records
 ([Level 2: logging and audit](#level-2-logging-and-audit)).
 
@@ -121,12 +124,12 @@ The authorization chain has the following components:
 | FTV GraphQL mapper | Implements the mapping function of the FTV GraphQL profile (`ftv-graphql/0.1`). It parses the raw body and resolves parent types from the bundled schema of the FSC service in the access token. It returns the field list with arguments as the source executes them, or `COVERAGE_UNVERIFIABLE` with a subcode. It accepts only queries. For any other operation it returns `OPERATION_NOT_SUPPORTED`. It applies fixed limits to body size, depth, and the number of field records. It verifies no token, reads no flow, and calls no external service. |
 | Bundled schemas and pins | One directive-free schema per FSC service. The policy bundle pins the digest of each schema. The policy denies an evaluation against another schema (`SCHEMA_MISMATCH`). A drift check compares the bundled schemas with the source schemas. |
 | Policy entrypoint | Allows the source-metadata fetch for known peers, on the metadata services only. It sends every other request to the rule engine. It passes only `allow` and the consumer's reason code to OpenFTV. |
-| Rule engine | Selects the regime from the evidence. If the request carries a consent token, the regime is consent. Without a token, the regime is PID. The engine binds a field to the rules of that regime that serve the FSC service and name the field key. It denies a field that no rule covers (`NO_APPLICABLE_RULE`). The first bound rule without a reason grants the field. The engine checks the integrator mandate on every delegated call. It returns a coarse reason code to the consumer and keeps the per-field codes for the operator. |
+| Rule engine | Selects the regime from the evidence. If the request carries a consent token, the regime is consent. Without a token, the regime is PID. The engine binds a field to the rules of that regime that serve the FSC service and name the field key. It denies a field that no rule covers (`NO_APPLICABLE_RULE`). The first bound rule without a reason grants the field. In the consent regime, the engine compares the consumer and the integrator in the proof with the parties of the FSC call. It returns a coarse reason code to the consumer and keeps the per-field codes for the operator. |
 | Request reader | Reads the field list, the arguments, the caller, the represented party, and the time from the input. It does no checks. |
-| Consent PIP | Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with a bounded clock skew, and required claims. It fetches the JWKS directly from the register and caches it for a bounded time. It fetches the status for each evaluation over FSC, through the PDP's Outway. The status fetch has no cache and a short timeout. Every failure has its own reason code. The engine copies the resolved consent into its response. |
+| Consent PIP | Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with a bounded clock skew, and required claims. It fetches the JWKS directly from the register and caches it for a bounded time. It checks the status in the PDP's own copy of the status list. The PDP fetches that list over FSC at a set interval, through its own Outway. If the copy is too old, the PDP denies. Every failure has its own reason code. The engine copies the resolved consent into its response. |
 | Authorization rules | Plain-Rego rules, listed in the next table. Each rule names its regime, its FSC services, and its fields. It also states its own reasons to deny. |
-| Contract acceptance policy | Decides whether a provider's FSC Manager signs a submitted contract. It accepts grant types service connection and delegated service connection. It applies eight ordered refusal codes, from `NOT_AN_AUTOSIGN_REQUEST` to `DELEGATION_NOT_REGISTERED`. It keeps a missing register (`ADMISSION_REGISTER_UNAVAILABLE`) apart from a missing entry (`PARTY_NOT_IN_REGISTRY`). |
-| Admission register (toelatingsregister) | Holds the admitted participants: bronhouders, GBO system participants (EDI issuer, PDP, ASIP), and consumers. Each entry has `active` and `allowed_source_peer_ids`. The register also holds integrator mandates (`integrations`) and serves them as `acts_for`. The PDP pulls it as a PIP, and only the PDP reaches it. The register deactivates an entry and never deletes it. It records every change of an entry ([REQ-123](../requirements/admission.md#req-123)). |
+| Contract acceptance policy | Decides whether a provider's FSC Manager signs a submitted contract. It accepts grant types service connection and delegated service connection. It applies eight ordered refusal codes, from `NOT_AN_AUTOSIGN_REQUEST` to `DELEGATION_NOT_REGISTERED`. For DvTP, it uses the client list that the consent facility signs for the source. For EUDI and ASI, it uses the actor lists. It keeps a missing list (`ADMISSION_REGISTER_UNAVAILABLE`) apart from a missing entry (`PARTY_NOT_IN_REGISTRY`). |
+| Admission register (toelatingsregister) | Holds the admitted participants: bronhouders, GBO system participants (EDI issuer, PDP, ASIP), and consumers. Each entry has `active` and the registered services. The register also holds the integrator mandates. Only the consent facility reads it. The facility derives the status of a proof and the client list of each source from it. The register deactivates an entry and never deletes it. It records every change of an entry ([REQ-123](../requirements/admission.md#req-123)). |
 
 The PID regime has no positive evidence of its own. A request without a
 consent token enters it ([F-70](../traceability/findings.md#f-70)). For this
@@ -194,9 +197,9 @@ The consent chain has the following components:
 | Component | Responsibility |
 |---|---|
 | Consent portal (toestemmingsportaal) frontend | The citizen UI. The citizen logs in with DigiD through MijnOverheid ([Q-50](../traceability/open-questions.md#q-50)). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (`client_id`, `request_uri`), shows what the backend resolves, and follows the return that the backend decides ([ADR-0045](../decisions/0045-pushed-consent-request.md)). |
-| Consent portal backend | Keeps the BSN away from the register and the consumer. It never sends a BSN to the register. It derives `subject_ref` as a keyed HMAC of the BSN, with a key version. It activates a citizen at BSNk once and stores PI and PP in the register. At each consent, it reads the BSN authorization list and has BSNk transform the values. Every configured source gets a VP. Only a source on the list also gets a VI. |
-| Consent register (toestemmingsregister) | Stores consent records: `subject_ref`, consumer, scopes, scope entries per source, purpose (`use_case`), validity, and status. It also stores the portal's PI and PP per `subject_ref` (route D, [ADR-0040](../decisions/0040-route-d-citizen-recognition.md)). It stores no BSN, no VI, and no VP. It signs the consent proof and serves the JWKS. A separate listener serves only the status, published as the FSC service `consent-status`. The register keeps its records and its signing key in a persistent store. |
-| Consent proof | ES256 JWT, type `gbo-consent+jwt`. Claims: `consent_id`, `encrypted_subject`, `scopes`, `scope_entries`, `dienstverlener_oin`, `valid_until`, `exp` (at most `valid_until`), `iss`, `aud`, `iat`, `nbf`, `jti`. `encrypted_subject` holds a `pseudonym` per source OIN. For a source on the BSN authorization list, it also holds an `identity`. Each value has a `key_set_version`. `dienstverlener_oin` holds the consumer's FSC Peer ID ([Q-68](../traceability/open-questions.md#q-68)). |
+| Consent portal backend | Answers the pushed request and the token requests of a consumer. It checks the consumer, the integrator, and the service against the admission register. It keeps the BSN away from the register and the consumer. It never sends a BSN to the register. It derives `subject_ref` as a keyed HMAC of the BSN, with a key version. It activates a citizen at BSNk once and stores PI and PP in the register. At each consent and at each refresh, it reads the BSN authorization list and has BSNk transform the values ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). Every configured source gets a VP. Only a source on the list also gets a VI. |
+| Consent register (toestemmingsregister) | Stores consent records: `subject_ref`, client, consumer, service, scopes per source, purpose (`use_case`), validity, and status. It also stores the portal's PI and PP per `subject_ref` (route D, [ADR-0040](../decisions/0040-route-d-citizen-recognition.md)). It stores no BSN, no VI, and no VP. Of a refresh token, it keeps only a hash. It signs a consent proof for each source and serves the JWKS. A separate listener serves only the signed status list, published as the FSC service `consent-status`. The register keeps its records and its signing key in a persistent store. |
+| Consent proof | ES256 JWT for one source, type `gbo-consent+jwt`. Claims: `consent_id`, `encrypted_subject`, `authorization_details` (the service and its scopes at this source), `client_id`, `azp`, `dienstverlener_oin`, `act.sub` (the integrator), `valid_until`, `exp`, `status` (the position in the status list), `iss`, `aud` (the source), `iat`, `nbf`, `jti`. `exp` is the earlier of the issue time plus the proof lifetime, and `valid_until`. `encrypted_subject` holds a `pseudonym` for the source. For a source on the BSN authorization list, it also holds an `identity`. Each value has a `key_set_version`. `dienstverlener_oin` holds the consumer's FSC Peer ID ([Q-68](../traceability/open-questions.md#q-68)). |
 
 The consumer holds no citizen identifier. Its query names the subject with
 the placeholder `consent:identity` or `consent:pseudonym`. The source
@@ -204,7 +207,9 @@ gateway replaces the placeholder after the allow decision (see the next
 section).
 [Consent](../concepts/consent.md) explains the record and its lifecycle.
 [Pseudonymization](../concepts/pseudonymization.md) explains the values. The
-decision is [ADR-0032](../decisions/0032-consent-proof.md).
+decisions are [ADR-0032](../decisions/0032-consent-proof.md),
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md), and
+[ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
 
 ## Level 2: bronhouder {#level-2-bronhouder}
 
@@ -414,8 +419,8 @@ group has the following components:
 | Inway (per provider) | The Inway of a source is the PEP. Its AuthZEN plugin sends every request with its body to the PDP before the request reaches the source gateway. The Inway of the consent register has no AuthZEN hook. There, the contract authorizes `consent-status`, and the register reads the calling peer from the `Fsc-Authorization` token. |
 | Outway (per consumer) | Opens mTLS connections to Inways under a grant hash. Grant links give each contracted service a path, for example `/bri` or `/consent-status`. |
 | Grants | Service-connection grants carry no properties. The regime follows from the evidence on the request ([ADR-0031](../decisions/0031-regime-from-evidence.md)). |
-| Delegated grants | An integrator connects under a `DelegatedServiceConnectionGrant`. The integrator, the represented consumer and the provider sign it. The provider's Manager admits it only for a registered integration ([ADR-0034](../decisions/0034-integrator-delegation.md)). |
-| Consent-status service | The register's peer publishes `consent-status`. The PDP's peer connects to it. The register's Manager signs the connection only for peers in the admission register. |
+| Delegated grants | An integrator connects under a `DelegatedServiceConnectionGrant`. The integrator, the represented consumer and the provider sign it. The provider's Manager admits it only if a client combines the consumer and the integrator ([ADR-0034](../decisions/0034-integrator-delegation.md)). |
+| Consent-status service | The register's peer publishes `consent-status`. It serves the signed status list. The PDP's peer connects to it. The register's Manager signs the connection only for peers in the admission register. |
 | ASIP peer | The ASIP has its own peer with an Outway only. It holds a contract for the BRP data service. |
 | Txlog API (per peer) | Records each transport transaction (FSC-Logging). It is the authoritative transport record. The ADL records the decisions, and the LDV logbooks record the processings. |
 
@@ -487,7 +492,7 @@ chain has the following components:
 
 | Component | Responsibility |
 |---|---|
-| Authorization Decision Log (ADL) | The authoritative record of each PDP decision, contract decisions included. OpenFTV writes it to its own store. Readers get a read-only role. It holds the request and `{allow, reason}`. It has no policy version ([REQ-59](../requirements/logging-audit.md#req-59)) and no consent-status answer ([F-72](../traceability/findings.md#f-72)). For decisions behind the Inway, it has no trace ID and no transaction ID ([R23](../risks.md#r23)). |
+| Authorization Decision Log (ADL) | The authoritative record of each PDP decision, contract decisions included. OpenFTV writes it to its own store. Readers get a read-only role. It holds the request and `{allow, reason}`. It has no policy version ([REQ-59](../requirements/logging-audit.md#req-59)) and no consent status ([F-72](../traceability/findings.md#f-72)). For decisions behind the Inway, it has no trace ID and no transaction ID ([R23](../risks.md#r23)). |
 | LDV logbook | The logbook of each controller (Verantwoordelijke). It accepts one record per processing and serves the read extension. It refuses any record with a run of nine digits that passes the BSN check digit test (elfproef). Write and read take separate tokens. The register of processing activities is open ([Q-08](../traceability/open-questions.md#q-08)). |
 | LDV client | A shared client library that GBO ships to chain participants. GBO does not ship the logbook. The client takes the trace from `traceparent`. It writes records and waits for the logbook to acknowledge them. It derives the subject in the controller's own pseudonym space. It sets `nextLogbookId` on outbound calls. A local durable outbox stores each record before delivery. As a result, a logbook outage delays records but does not fail requests. |
 | FSC txlog | Authoritative transport record per peer (see FSC group). |
@@ -505,9 +510,10 @@ Each controller logs its own processings in its own logbook
 | Consumer | The consumer application |
 
 GBO does not build these logbooks. Each controller runs its own logbook,
-and GBO ships the client. The register logs each status lookup with the
-verified FSC peer of the PDP as processor
-([REQ-76](../requirements/consent.md#req-76)). The consumer logbooks
+and GBO ships the client. The register logs each fetch of the status list
+with the verified FSC peer of the PDP
+([REQ-76](../requirements/consent.md#req-76)). That record names no consent.
+The consumer logbooks
 follow candidate condition [AV-02](../requirements/admission.md#av-02).
 
 ## Level 2: external services
@@ -516,14 +522,15 @@ GBO components depend on the following external services:
 
 | Service | Role |
 |---|---|
-| BSNk PP | Activates a citizen, transforms values for the sources, and serves the BSN authorization list. The interface is SOAP. A PI or PP belongs to its requester. A transformation has at most four parties. Only a party on the BSN authorization list gets an identity. Only the portal backend calls BSNk, at consent time. |
+| BSNk PP | Activates a citizen, transforms values for the sources, and serves the BSN authorization list. The interface is SOAP. A PI or PP belongs to its requester. A transformation has at most four parties. Only a party on the BSN authorization list gets an identity. Only the portal backend calls BSNk, at the consent and at a refresh. |
 | DigiD through MijnOverheid | Authenticates the citizen for the consent portal ([Q-50](../traceability/open-questions.md#q-50)). The ASI authorization server uses DigiD as a means of identification (see the ASI chain). |
 | Register of relying parties | Holds the entitlements of QTSPs (see the ASI chain). |
 | Discover Interface | Finds the data services of the ASIP (see the ASI chain). |
 | QTSP | Client of the ASI chain. It is not an FSC participant. |
-| Consumers and integrators | Start the consent flow, receive the proof and send the DvTP query with the placeholder. An integrator calls for a consumer under a delegated grant. Each consumer logs its own processings. |
+| Consumers and integrators | Start the consent flow, receive the proofs and a refresh token, and send the DvTP query with the placeholder. An integrator calls for a consumer under a delegated grant. Each consumer logs its own processings. |
 
-Admission runs through the admission register and the contract decision.
+Admission runs through the admission register, the lists that the consent
+facility derives from it, and the contract decision.
 The sector PIP has no role in the design. The decision in
 [ADR-0022](../decisions/0022-sector-grants.md) is deferred.
 

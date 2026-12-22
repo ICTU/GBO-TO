@@ -11,14 +11,17 @@ for the consent register (toestemmingsregister) and capability
 [S02](https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal)
 for the consent portal (toestemmingsportaal).
 
-The main decision is [ADR-0032](../decisions/0032-consent-proof.md). It
-defines the consent proof in five points:
+Three decisions define the consent proof.
+[ADR-0032](../decisions/0032-consent-proof.md) sets its basis:
 
 - The register signs the proof.
-- The proof carries a value per source.
 - The consumer can name the citizen only with a placeholder.
-- The status stays online over FSC.
 - The policy verifies the proof.
+
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) sets the lifetime of
+the proof and its refresh.
+[ADR-0051](../decisions/0051-client-proof-per-source-status-list.md) sets
+one proof for each source, the parties in the proof, and the status list.
 
 For the scenarios, see the runtime view:
 [DvTP consent](../runtime/dvtp-consent.md),
@@ -32,9 +35,9 @@ Five roles take part in consent:
 | Role | Does |
 |---|---|
 | Consent portal (S02) | Shows the request, logs the citizen in, makes the values per source at BSNk, and lets the citizen view and revoke consents |
-| Consent register (S01) | Stores the consent record, signs the proof, and answers the status over FSC |
-| Consumer | Starts the request, receives the proof, and sends it unchanged with every query |
-| PDP of the source | Verifies the proof and gets the status at every request |
+| Consent register (S01) | Stores the consent record, signs a proof for each source, and publishes the status list |
+| Consumer | Starts the request, receives the proofs and one refresh token, and sends the proof for a source unchanged with every query |
+| PDP of the source | Verifies the proof at every request, and checks the status in its own copy of the status list |
 | Source gateway | After the allow, decrypts its own value from the proof |
 
 It is an open question whether the register and the portal backend are
@@ -46,8 +49,8 @@ requirements on the roles, see
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: citizen gives consent<br/>register signs the proof
-    Active --> Active: consumer queries<br/>(repeated use)
+    [*] --> Active: citizen gives consent<br/>register signs a proof per source
+    Active --> Active: consumer queries<br/>or refreshes a proof
     Active --> Revoked: citizen revokes
     Active --> Expired: valid_until passes
     Revoked --> [*]
@@ -76,62 +79,80 @@ cannot describe. For the record model, see
 
 ## The consent proof
 
-When the citizen gives consent, the consent register signs a JWT with
-these parts:
+When the citizen gives consent, the consent register signs a JWT for each
+source. A refresh gives a new JWT for one source. Each proof has these
+parts:
 
 | Part | Content |
 |---|---|
 | Header | `alg=ES256`, `typ=gbo-consent+jwt`, `kid`. The public keys are in the JWKS of the register |
 | `consent_id`, `jti` | The consent and a unique token ID |
-| `scopes`, `scope_entries` | The data sets, per source |
-| `dienstverlener_oin` | The represented party. Whether this field can hold the FSC Peer ID is open ([Q-68](../traceability/open-questions.md#q-68)) |
-| `valid_until`, `exp` | The end of the consent, and the end of the proof. `exp` is at most `valid_until` |
-| `iss`, `aud`, `iat`, `nbf` | Issuer, audience (default `gbo:dvtp:pdp`), and times |
-| `encrypted_subject` | For each source OIN: a `pseudonym` (VP) and, only for a source on the BSN authorization list, an `identity` (VI). Each value has its `key_set_version` |
+| `client_id`, `azp` | The OAuth client: the combination of the consumer and its integrator, if there is one |
+| `authorization_details` | The service, and the scopes of that service at this source |
+| `dienstverlener_oin` | The consumer. On a delegated call, this is the represented party. Whether this field can hold the FSC Peer ID is open ([Q-68](../traceability/open-questions.md#q-68)) |
+| `act.sub` | The integrator, if there is one |
+| `valid_until`, `exp` | The end of the consent, and the end of the proof. `exp` is the earlier of the issue time plus the proof lifetime, and `valid_until` |
+| `iss`, `aud`, `iat`, `nbf` | Issuer, audience (the source that the proof is for), and times |
+| `status` | The position of the proof in the status list |
+| `encrypted_subject` | For the OIN of this source: a `pseudonym` (VP) and, only if the source is on the BSN authorization list, an `identity` (VI). Each value has its `key_set_version` |
 
 The proof holds no BSN and no PI
 ([REQ-20](../requirements/pseudonymization.md#req-20)). Only the source
 that a value in `encrypted_subject` was made for can read that value
 ([REQ-80](../requirements/pseudonymization.md#req-80)). The register
-refuses a proof without a pseudonym for every party.
+refuses a proof without a pseudonym for its source.
 The PDP denies such a proof too, with `CONSENT_CONTEXT_INVALID`. For how
 the values are made, see [Pseudonymization](pseudonymization.md).
+
+A source does not see which other sources the consent covers. The proof
+names the service, and with it the purpose. As a result, the PDP can check
+the purpose ([Q-69](../traceability/answered-questions.md#q-69), answered).
 
 The proof does not pass through the browser. The return carries a
 one-time code, and the consumer exchanges it over FSC for the proof
 ([ADR-0045](../decisions/0045-pushed-consent-request.md),
-[Q-44](../traceability/answered-questions.md#q-44)).
+[Q-44](../traceability/answered-questions.md#q-44)). The code gives the
+proof for one source and a refresh token. The refresh token gives the
+proofs for the other sources ([Refresh](../runtime/dvtp-consent.md#refresh)).
 
 The consumer sends the proof unchanged in `X-GBO-Consent-Token`
 ([AV-05](../requirements/admission.md#av-05)). In its query,
 the consumer names the citizen only with a placeholder: `consent:identity`
 for a BSN API, `consent:pseudonym` for a source-pseudonym API
 ([REQ-79](../requirements/pseudonymization.md#req-79)). The consumer can
-read `consent_id` and `scopes` from the proof. It cannot read who the
+read `consent_id` and the scopes from the proof. It cannot read who the
 citizen is ([F-76](../traceability/findings.md#f-76)).
 
 ### The integrator in the proof
 
 An integrator calls the source for a consumer under FSC delegation
 ([ADR-0034](../decisions/0034-integrator-delegation.md)). The consent binds
-the represented party, which is the consumer. The integrator needs its own
-mandate for each consumer and service in the admission register
-([REQ-106](../requirements/consent.md#req-106)). If this mandate is
-absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`. The scope of the
+the represented party, which is the consumer. The proof also names the
+integrator, so another integrator of the same consumer cannot use it
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). The
+PDP compares both with the parties of the FSC call. If one of them differs,
+it denies with `CONSENT_ACTOR_MISMATCH`.
+
+The integrator needs its own mandate for each consumer and service in the
+admission register ([REQ-106](../requirements/consent.md#req-106)). The
+consent facility checks this mandate at the pushed request and at each
+refresh. If the mandate ends, the proofs become invalid in the status list,
+and the PDP denies with `CONSENT_WITHDRAWN`. The scope of the
 mandate is in [Q-94](../traceability/open-questions.md#q-94).
 
-[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed) also
-names the integrator in the proof, so another integrator of the same
-consumer cannot use it. The consent belongs to the consumer, so it
+The consent belongs to the consumer, so it
 survives a change of integrator. The new integrator needs its own proofs,
 through a migration ([Q-46](../traceability/open-questions.md#q-46)).
 
 ### Bearer token
 
 The proof is a bearer token. The actor binding stops use by another
-consumer. It does not stop replay by the same consumer.
-Production needs a shorter validity and proof-of-possession binding to the
-FSC identity ([Risks](../risks.md)).
+consumer or another integrator. It does not stop replay by the same client.
+A leaked proof is usable for one proof lifetime at most. The refresh token
+is the long-lived secret of the consumer
+([AV-18](../requirements/admission.md#av-18)). A binding of the proof to a
+key of the FSC identity is not part of the design
+([Risks](../risks.md)).
 
 The location and the rotation of the signing key are open
 ([Q-55](../traceability/open-questions.md#q-55)). If the register uses a
@@ -144,7 +165,8 @@ The PDP of the source decides only on a consent that it checked itself
 ([REQ-68](../requirements/consent.md#req-68)). It establishes the origin,
 the binding, and the status at evaluation time. The policy does this work.
 The request mapper has no part in it.
-The policy verifies the proof and gets the status in this sequence:
+The PDP fetches the status list apart from the requests, and checks each
+request against its own copy:
 
 ```mermaid
 sequenceDiagram
@@ -157,72 +179,92 @@ sequenceDiagram
     box rgb(254,220,216) DvTP
       participant CR as Consent register
     end
+    loop At a set interval
+        PDP->>OUT: Get the status list (FSC service consent-status)
+        OUT->>CRIN: FSC (mTLS + access token)
+        CRIN->>CR: status listener
+        CR-->>PDP: One signed status list for all sources
+        Note over PDP: verify the signature,<br/>replace the own copy
+    end
     IN->>PDP: AuthZEN evaluation with X-GBO-Consent-Token
     opt JWKS not cached, older than 300 s, or unknown kid
         PDP->>CR: GET /.well-known/jwks.json
     end
     Note over PDP: verify ES256 signature,<br/>then claims (30 s skew)
-    PDP->>OUT: GET /consent-status/consents/{id}/status<br/>(no cache, 2 s timeout)
-    OUT->>CRIN: FSC (mTLS + access token)
-    CRIN->>CR: status listener (port 4012)
-    CR-->>PDP: ACTIVE, REVOKED or 404
-    Note over PDP: actor binding, scope,<br/>placeholder, years, fields
+    Note over PDP: status of the position<br/>in the own copy
+    Note over PDP: consumer, integrator, scope,<br/>placeholder, years, fields
     PDP-->>IN: allow or deny
 ```
 
 The policy handles keys, claims, and status as follows:
 
-- Keys: the policy gets the JWKS directly from the register. It caches
-  the JWKS for 300 seconds and fetches it again on an unknown `kid`, so a
-  new key works at once. No stale-key fallback exists, because the
-  register that serves the keys also answers the status.
+- Keys: the policy gets the JWKS from the register together with the status
+  list, and keeps it as long as its copy of that list. It fetches the JWKS
+  again on an unknown `kid`, so a new key works at once. If the policy has no
+  usable keys, the PDP denies with `CONSENT_KEYS_UNAVAILABLE`.
 - Claims: the policy verifies type, issuer, audience, required claims,
   `nbf`, `iat`, and `exp` at most `valid_until`, with 30 seconds of clock skew.
-  The policy reads the claims only after the signature verifies, so a
-  forged token never reaches the register.
-- Status: the policy gets the status for each evaluation, with no cache,
-  a 2-second timeout, and `raise_error: false`. The call carries
-  `traceparent` and `Fsc-Transaction-Id`.
-  It goes over FSC, from the Outway of the PDP (peer `…0800`) to the
-  Inway of the register (peer `…0700`, FSC service `consent-status`).
+  The policy reads the claims only after the signature verifies.
+- Status: the policy reads the status of the position that the proof names,
+  in its own copy of the status list. If there is no copy, or the copy is
+  too old, the PDP denies with `CONSENT_STATUS_UNAVAILABLE`.
+- Fetch of the list: the call goes over FSC, from the Outway of the PDP to
+  the Inway of the register (FSC service `consent-status`). It belongs to
+  no request.
+
+The list holds one status for each position. It names no citizen, no
+consumer, and no consent. The PDP maps the status to a reason code:
+
+| Status of the position | Cause | Reason code |
+|---|---|---|
+| Valid | — | — |
+| Invalid | The citizen revoked the consent, the mandate or the service ended, or BSNk revoked the key version of the source | `CONSENT_WITHDRAWN` |
+| Suspended | The consumer or the integrator is suspended | `PARTY_NOT_ACTIVE` |
+
+The list does not say why a proof is invalid or suspended. The register
+holds the reason.
 
 The register serves the status on its own listener. This listener serves
 nothing else.
-A lookup without an FSC peer gets 401. The register logs each lookup as a
-processing, with the calling peer as processor
-([REQ-76](../requirements/consent.md#req-76)).
+A fetch without an FSC peer gets 401. The register logs each fetch with the
+calling peer ([REQ-76](../requirements/consent.md#req-76)). It does not see
+which source uses which consent.
 
-The FSC Manager of the register signs a contract only for the peer of the
-PDP. Still, any connected peer can get the status of a consent if it holds
-the consent ID. Only the PDP of a source of that service gets the
-status ([ADR-0032](../decisions/0032-consent-proof.md)).
+The list is only for the PDP of a source. Contract acceptance does not see
+the service, so another connected peer can also reach this service
+([F-100](../traceability/findings.md#f-100)). With one list, every PDP gets
+the status of all positions. REQ-76 limits a status to a source that offers
+the service of the consent. Whether REQ-76 must change for one list is open
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 Each failure has its own reason code. For the table of codes, see
 [Authorization](authorization.md#consent-verification-in-policy).
 
 ### Freshness is asymmetric on purpose
 
-The legal basis travels as a proof, and the status stays online
-([F-61](../traceability/findings-closed.md#f-61)). Each part has its own
-freshness:
+The legal basis travels as a proof, and the status comes from the status
+list. Each part has its own freshness:
 
 | What | Freshness | Why |
 |---|---|---|
-| Proof content (scopes, party, validity) | Fixed at consent, verified locally | The register signed it. The PDP needs no lookup for it |
-| Verification keys | Up to 300 seconds old | Keys change rarely. An unknown `kid` causes a fetch at once |
-| Status | Live at every request | A revocation then denies the next request ([ADR-0032](../decisions/0032-consent-proof.md), [REQ-14](../requirements/consent.md#req-14)) |
+| Proof content: scopes, parties, end of the consent | Fixed at consent, verified locally | The register signed it. The PDP needs no call for it |
+| Proof content: encrypted values and key versions | At most one proof lifetime old, with a starting value of 30 days | A refresh gives new values ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)) |
+| Verification keys | As old as the copy of the status list | Keys change rarely. An unknown `kid` causes a fetch at once |
+| Status | As old as the last fetch of the status list, with a set maximum age | A revocation then denies within the propagation time ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md), [REQ-14](../requirements/consent.md#req-14)) |
 
-If the status is unknown, the PDP denies. So the register is a dependency
-of every DvTP request ([REQ-75](../requirements/consent.md#req-75)). The
+If the register does not answer, the PDP continues with its copy of the
+list until that copy is too old. After that, it denies
+([REQ-75](../requirements/consent.md#req-75)). The
 values for propagation time, availability, and latency are open
-([Q-47](../traceability/open-questions.md#q-47)). The question of who is
-authoritative for revocation and expiry is answered: the register, with
-the status online and fail closed
-([Q-05](../traceability/answered-questions.md#q-05)).
+([Q-47](../traceability/open-questions.md#q-47)). The register is
+authoritative for revocation and expiry
+([Q-05](../traceability/answered-questions.md#q-05)). The Globaal Ontwerp
+says that a revocation has direct effect. The wording for this delay is
+open.
 
-The status answer is not in the PDP input. As a result, the input, the
-policy, and the data do not reproduce a decision. The ADL does not hold
-the answer ([F-72](../traceability/findings.md#f-72)).
+The status is not in the PDP input. As a result, the input and the policy
+do not reproduce a decision. The ADL does not hold the status or the list
+that the PDP used ([F-72](../traceability/findings.md#f-72)).
 
 ## Validity
 
@@ -230,22 +272,27 @@ A consent has a finite validity. After the validity ends, the PDP denies
 ([REQ-19](../requirements/consent.md#req-19)). Three rules set
 the validity:
 
-- The register sets `valid_until` at creation. The `exp` of the proof is at
-  most `valid_until`.
+- The register sets `valid_until` at creation. This is the end of the
+  consent.
+- Each proof ends at `exp`. This is the earlier of the issue time plus the
+  proof lifetime, and `valid_until`. The proof lifetime is a setting with a
+  starting value of 30 days
+  ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 - The PDP checks both values. Within 30 seconds after `valid_until`, it
-  denies with `CONSENT_EXPIRED`. After that, the token check denies first,
-  with `CONSENT_TOKEN_EXPIRED`.
+  denies with `CONSENT_EXPIRED`. More than 30 seconds after `exp`, the token
+  check denies first, with `CONSENT_TOKEN_EXPIRED`.
 
-[ADR-0047](../decisions/0047-consent-proof-lifetime.md) proposes a
-proof that ends before the consent, with a starting value of 30 days. The
-consumer refreshes it without the citizen. The renewal and the client
-registration are open
+If `exp` passes while the consent still runs, the consumer needs a refresh.
+The consumer refreshes some days before `exp`, without the citizen
+([Refresh](../runtime/dvtp-consent.md#refresh)). The deviation from the NL
+GOV OAuth profile at a refresh is a point for Logius
 ([Q-102](../traceability/open-questions.md#q-102)).
 
 Since November 2, 2026, the question of who sets the validity period is
 open again ([Q-13](../traceability/open-questions.md#q-13)). Under FR-11,
 the default can come from the service catalog, and the citizen can adjust
-it within bounds. It is a policy and UX choice whether the citizen must be
+it within bounds. The registration of a service holds its maximum validity
+period ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). It is a policy and UX choice whether the citizen must be
 able to do this. It is also open whether the validity can differ per
 source within one consent
 ([Q-76](../traceability/open-questions.md#q-76)). The working assumption
@@ -262,11 +309,13 @@ need no BSNk call.
 
 The register sets the status to `REVOKED` and keeps the record. It writes
 the processing record in the same transaction.
-For the next request on that proof, the status is `REVOKED`, and the PDP
-denies with `CONSENT_WITHDRAWN`
-([REQ-14](../requirements/consent.md#req-14)). Another active consent of
+The positions of the proofs of that consent become invalid in the status
+list. The PDP of each source gets the change at its next fetch, and denies
+with `CONSENT_WITHDRAWN`
+([REQ-14](../requirements/consent.md#req-14)). The consumer learns of the
+revocation at its next refresh. Another active consent of
 the same citizen cannot take its place, because the PDP checks only the
-`consent_id` from the signed proof.
+position that the signed proof names.
 
 Three points on revocation are open:
 
@@ -285,30 +334,37 @@ removed single use ([Q-04](../traceability/answered-questions.md#q-04),
 answered, after FR-11). A reuse check waits for the
 "retrieved" status ([Q-42](../traceability/open-questions.md#q-42)).
 
-The LVG pilot uses repeated use. The Installatie Register keeps the proof.
+The LVG pilot uses repeated use. The Installatie Register keeps the proof
+and refreshes it before it ends.
 It sends a new request at every installer access, under one consent.
 Revocation stops this use.
 
-## The proof freezes at consent
+## What a refresh renews {#the-proof-freezes-at-consent}
 
-BSNk transforms only while the citizen is logged in
-([BSNK-04](../requirements/pseudonymization.md#bsnk-04)). So all values
-in the proof are made at consent time. Parties, key versions, BSN
-authorization, and proof form are fixed for the whole validity period
-([F-78](../traceability/findings.md#f-78)). This has four consequences:
+BSNk makes the values for the first proof of every source while the citizen
+is logged in ([BSNK-04](../requirements/pseudonymization.md#bsnk-04)). A
+refresh makes new values later, without the citizen
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). BSNk did not
+confirm that it allows this
+([Q-91](../traceability/open-questions.md#q-91)).
 
-- A source that joins later needs a new consent.
-- If a source gets a new key version, it keeps its old keys while proofs
-  for the old version are valid
-  ([AV-09](../requirements/admission.md#av-09)).
-- A source that joins the BSN authorization list later has only a
-  pseudonym in older consents.
-- A new proof form makes every outstanding proof fail with
-  `CONSENT_CONTEXT_INVALID`. The proof has no version field.
+A refresh renews a part of the proof. The rest is fixed for the whole
+consent ([F-78](../traceability/findings.md#f-78)):
+
+| Part | Fixed for | Effect |
+|---|---|---|
+| Sources, consumer, service, scopes, `valid_until` | The consent | A source that joins later needs a new consent |
+| Key version of the source | One proof lifetime | The source keeps its old keys while proofs for the old version are valid ([AV-09](../requirements/admission.md#av-09)) |
+| BSN authorization of the source | One proof lifetime | A source that joins the BSN authorization list later gets an `identity` at the next refresh |
+| Proof form | One proof lifetime | After a change of the form, an older proof fails with `CONSENT_CONTEXT_INVALID`. The proof has no version field |
+
+If BSNk revokes a key version of a source, the proofs for that source become
+invalid in the status list. A refresh then gives a proof with new values
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 It is an open question what counts as a change of a consent
-([Q-77](../traceability/open-questions.md#q-77)). When consent is given,
-the register must know the OIN, the key version, and the BSN
+([Q-77](../traceability/open-questions.md#q-77)). At the consent and at a
+refresh, the register must know the OIN, the key version, and the BSN
 authorization of each source
 ([REQ-82](../requirements/pseudonymization.md#req-82)).
 
@@ -332,8 +388,10 @@ the same tags. The tags are in order of sensitivity:
 | OIN / Peer ID | Organization identifier of the consumer | low | FSC token, PDP input, decision logs |
 | scope | Data-set code in the form `<source>:<data set>:<part>`, for example `bd:ib:2025` | low | Every DvTP and EUDI hop |
 | FSC token | Certificate-bound JWT of the FSC Manager of the provider. It carries no grant properties | medium (transport authentication) | Outway, Inway, PDP. The source gateway reads only the caller, for its logbook |
-| `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the status lookup and the citizen UI |
-| consent proof | Signed (ES256), audience-bound JWT with `consent_id`, `encrypted_subject`, `scopes`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values per source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
+| `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the token response and the citizen UI |
+| status list | Signed list with one status for each position. It names no citizen, no consumer, and no consent | low (a position has a meaning only with the proof) | Register → FSC → PDP, at a set interval |
+| refresh token | Long-lived secret of one client for one consent | medium-high (gives new proofs until the consent ends) | Consent facility → consumer or its integrator, and back at a refresh. The register keeps only a hash |
+| consent proof | Signed (ES256) JWT for one source, with `consent_id`, `encrypted_subject`, `authorization_details`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values for the source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
 | VI (encrypted identity) | Value that BSNk makes for one party and key version. That party decrypts it to the BSN. Only for a party on the BSN authorization list | high at the recipient, unreadable for others | Only inside the proof. The source gateway takes its own value after the allow |
 | VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others | Only inside the proof. A VP for the consumer is open ([Q-01](../traceability/open-questions.md#q-01)). Until a decision, the consumer gets none |
 | placeholder | `consent:identity` or `consent:pseudonym` in the place of the subject | none (identifies nobody) | Consumer → FSC → PDP → source gateway, which replaces it |
@@ -343,9 +401,11 @@ the same tags. The tags are in order of sensitivity:
 
 ## Open points
 
-Eleven points on consent are open:
+These points on consent are open:
 
-- Purpose binding in the proof ([Q-69](../traceability/open-questions.md#q-69)).
+- Who owns a service with scopes of several sources. The working assumption
+  is the management organization
+  ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 - Proof of what the citizen saw at consent ([Q-51](../traceability/open-questions.md#q-51),
   [REQ-107](../requirements/consent.md#req-107),
   [REQ-117](../requirements/consent.md#req-117)).
@@ -370,6 +430,6 @@ Eleven points on consent are open:
 
 ## Traceability
 
-- Requirements: [REQ-10](../requirements/consent.md#req-10), [REQ-12](../requirements/consent.md#req-12), [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-38](../requirements/consent.md#req-38), [REQ-40](../requirements/consent.md#req-40), [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [REQ-106](../requirements/consent.md#req-106), [REQ-107](../requirements/consent.md#req-107), [REQ-109](../requirements/consent.md#req-109), [REQ-117](../requirements/consent.md#req-117), [REQ-118](../requirements/consent.md#req-118), [REQ-120](../requirements/consent.md#req-120), [AV-05](../requirements/admission.md#av-05), [AV-09](../requirements/admission.md#av-09), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
-- Findings: [F-11](../traceability/findings-closed.md#f-11) (closed), [F-19](../traceability/findings.md#f-19) (open), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-78](../traceability/findings.md#f-78) (open), [F-83](../traceability/findings.md#f-83) (open), [F-97](../traceability/findings.md#f-97) (open), [F-101](../traceability/findings.md#f-101) (open), [F-102](../traceability/findings.md#f-102) (open), [F-109](../traceability/findings.md#f-109) (open)
-- Open questions: [Q-04](../traceability/answered-questions.md#q-04) (answered), [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-42](../traceability/open-questions.md#q-42) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-45](../traceability/open-questions.md#q-45) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-54](../traceability/open-questions.md#q-54) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-59](../traceability/open-questions.md#q-59) (open), [Q-61](../traceability/open-questions.md#q-61) (open), [Q-62](../traceability/open-questions.md#q-62) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-73](../traceability/open-questions.md#q-73) (open), [Q-76](../traceability/open-questions.md#q-76) (open), [Q-77](../traceability/open-questions.md#q-77) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open)
+- Requirements: [REQ-10](../requirements/consent.md#req-10), [REQ-12](../requirements/consent.md#req-12), [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-38](../requirements/consent.md#req-38), [REQ-40](../requirements/consent.md#req-40), [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [REQ-106](../requirements/consent.md#req-106), [REQ-107](../requirements/consent.md#req-107), [REQ-109](../requirements/consent.md#req-109), [REQ-117](../requirements/consent.md#req-117), [REQ-118](../requirements/consent.md#req-118), [REQ-120](../requirements/consent.md#req-120), [AV-05](../requirements/admission.md#av-05), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
+- Findings: [F-11](../traceability/findings-closed.md#f-11) (closed), [F-19](../traceability/findings.md#f-19) (open), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-78](../traceability/findings.md#f-78) (open), [F-83](../traceability/findings.md#f-83) (open), [F-97](../traceability/findings.md#f-97) (open), [F-100](../traceability/findings.md#f-100) (open), [F-101](../traceability/findings.md#f-101) (open), [F-102](../traceability/findings.md#f-102) (open), [F-109](../traceability/findings.md#f-109) (open)
+- Open questions: [Q-04](../traceability/answered-questions.md#q-04) (answered), [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-42](../traceability/open-questions.md#q-42) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-45](../traceability/open-questions.md#q-45) (open), [Q-46](../traceability/open-questions.md#q-46) (partly answered), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-54](../traceability/open-questions.md#q-54) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-59](../traceability/open-questions.md#q-59) (open), [Q-61](../traceability/open-questions.md#q-61) (open), [Q-62](../traceability/open-questions.md#q-62) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-69](../traceability/answered-questions.md#q-69) (answered), [Q-73](../traceability/open-questions.md#q-73) (open), [Q-76](../traceability/open-questions.md#q-76) (open), [Q-77](../traceability/open-questions.md#q-77) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-94](../traceability/open-questions.md#q-94) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open)

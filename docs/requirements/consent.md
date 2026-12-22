@@ -24,11 +24,14 @@ requirements on this page cover three topics:
 
 The consent portal is the portal UI inside MijnOverheid plus the
 consent portal backend. It records the choice of the citizen. The
-consent register stores the consent and issues a signed consent proof.
+consent register stores the consent and issues a signed consent proof for
+each source.
+
 The consumer sends that proof with each request. The PDP of the source
-checks the proof itself, and asks the register for the current status over
-FSC ([ADR 0032](../decisions/0032-consent-proof.md)). If an integrator
-connects, the consent binds the represented party
+checks the proof itself ([ADR 0032](../decisions/0032-consent-proof.md)). It
+checks the status in its own copy of the status list of the register
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). If
+an integrator connects, the consent binds the represented party
 ([ADR 0034](../decisions/0034-integrator-delegation.md)).
 
 The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
@@ -124,16 +127,20 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [REQ-111](consent.md#req-111),
       [Q-46](../traceability/open-questions.md#q-46),
       [Q-49](../traceability/open-questions.md#q-49),
-      [Q-69](../traceability/open-questions.md#q-69).
+      [Q-69](../traceability/answered-questions.md#q-69).
     - **Notes**:
-        - The purpose is in the record but not in the proof, so the PDP does
-          not check it.
+        - The proof names the service, and with it the purpose. So the PDP
+          can check the purpose (FR-17 criterion 1,
+          [Q-69](../traceability/answered-questions.md#q-69),
+          [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - The service catalog adds a service identifier, so the service does
           not follow only from the set.
-        - FR-09 criterion 2 also names the integrator in the record. This
-          point is open in [Q-46](../traceability/open-questions.md#q-46).
-        - [Q-69](../traceability/open-questions.md#q-69) asks whether the proof
-          must bind the purpose, so that the PDP checks it (FR-17 criterion 1).
+        - FR-09 criterion 2 also names the integrator in the record. In this
+          design, the integrator is in the proof, and the consent belongs to
+          the consumer
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+          The migration to another integrator is open in
+          [Q-46](../traceability/open-questions.md#q-46).
 
 ### REQ-14: After revocation, the chain denies every later request on that consent {#req-14}
 
@@ -146,7 +153,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | # | Case | Outcome |
 |---|---|---|
 | 1 | Consent revoked, and a request with the proof after the propagation time | denied: `CONSENT_WITHDRAWN` |
-| 2 | The same proof before and after the revocation | first allowed, then denied. The proof itself does not change |
+| 2 | The same proof before the revocation, and after the propagation time | first allowed, then denied. The proof itself does not change |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -173,16 +180,23 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-42](../traceability/open-questions.md#q-42),
       [Q-48](../traceability/open-questions.md#q-48).
     - **Notes**: design choices:
-        - A revocation changes only the status in the register. The record
-          stays, and the citizen sees it as revoked (shown as "Ingetrokken").
+        - A revocation changes only the status, in the register and in the
+          status list. The record stays, and the citizen sees it as revoked
+          (shown as "Ingetrokken").
         - The revocation does not touch the proof, the FSC contract, or
-          sessions at the consumer. The consumer gets no message.
-        - The deny follows because the PDP checks the status at every request
-          ([REQ-68](#req-68)). [REQ-75](#req-75) sets how fast this must work,
-          and allows more than one mechanism.
-        - [ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed)
-          uses a status list, with a propagation time of more than zero. The
-          GO and FR-17 say "direct". The ADR records this deviation.
+          sessions at the consumer. The consumer gets no message. It learns
+          of the revocation at its next refresh, which the facility refuses
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
+        - The deny follows because the PDP checks every request against its
+          own copy of the status list ([REQ-68](#req-68),
+          [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+          [REQ-75](#req-75) sets how fast this must work, and allows more than
+          one mechanism.
+        - The status list has a propagation time of more than zero. The GO
+          and FR-17 say "direct", and PSA S01 asks for the status at the time
+          of the request.
+          [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)
+          records this deviation.
         - The chain does not recall data that the consumer got before the
           revocation (FR-24). For that data, the portal refers the citizen to
           the consumer (FR-25, [REQ-120](consent.md#req-120)).
@@ -192,17 +206,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 ### REQ-68: The PDP decides only on a consent whose origin, binding, and current status it establishes itself {#req-68}
 
 > The consent proof of a request MUST bind at least these items: the
-> citizen, the granted sets, the consumer, the authorization service, and
-> the validity. The proof MUST bind the citizen as a value per receiving
-> party ([REQ-80](pseudonymization.md#req-80)). The consumer is the party to
-> whom the citizen gave the consent. The authorization service is the
-> service for which the proof is meant.
+> citizen, the granted sets, the consumer, the source, and the validity. The
+> proof MUST bind the citizen as a value per receiving party
+> ([REQ-80](pseudonymization.md#req-80)). The consumer is the party to whom
+> the citizen gave the consent. The source is the source for which the proof
+> is meant.
 
 > Before it allows, the PDP MUST establish itself that the register issued
 > the proof, and that the proof is unchanged. It MUST establish that the
 > binding is complete. It MUST establish that the consumer is the party on
-> whose behalf the request is made. It MUST also establish the current
-> status of the consent.
+> whose behalf the request is made. It MUST also establish the status of the
+> consent, within the propagation time of [REQ-75](#req-75).
 
 > If the PDP cannot establish one of these points, it MUST deny. The sets,
 > the citizen, and the consumer on which the PDP decides MUST come from that
@@ -213,10 +227,9 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 1 | Valid proof, consent active, consumer matches | allowed |
 | 2 | Signature does not verify, unknown key, or another algorithm | denied: `CONSENT_SIGNATURE_INVALID` |
 | 3 | The PDP cannot get the verification keys | denied: `CONSENT_KEYS_UNAVAILABLE`. The consumer sees `ACCESS_DENIED` |
-| 4 | Another issuer, another audience, another type, or a mandatory claim is missing | denied: `CONSENT_CONTEXT_INVALID` |
+| 4 | Another issuer, a proof for another source, another type, or a mandatory claim is missing | denied: `CONSENT_CONTEXT_INVALID` |
 | 5 | Consent given to another consumer | denied: `CONSENT_ACTOR_MISMATCH` |
-| 6 | The register does not know the consent | denied: `CONSENT_NOT_FOUND` |
-| 7 | The PDP cannot establish the status (time-out, error, unexpected answer) | denied: `CONSENT_STATUS_UNAVAILABLE`. The consumer sees `ACCESS_DENIED` |
+| 7 | The PDP cannot establish the status (no status list, or a copy that is too old) | denied: `CONSENT_STATUS_UNAVAILABLE`. The consumer sees `ACCESS_DENIED` |
 
 - **Verification**: test
 - **Status**: draft
@@ -252,27 +265,38 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-44](../traceability/answered-questions.md#q-44),
       [Q-55](../traceability/open-questions.md#q-55),
       [Q-68](../traceability/open-questions.md#q-68),
-      [ADR 0032](../decisions/0032-consent-proof.md).
-    - **Notes**: [ADR 0032](../decisions/0032-consent-proof.md) records the
-      design choice. The proof is a token that the register signs
-      (`gbo-consent+jwt`, ES256). The consumer sends it with each request. The
-      token works as follows:
+      [ADR 0032](../decisions/0032-consent-proof.md),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
+    - **Notes**: [ADR 0032](../decisions/0032-consent-proof.md) and
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)
+      record the design choice. The proof is a token that the register signs
+      (`gbo-consent+jwt`, ES256). Each source has its own proof. The consumer
+      sends it with each request. The token works as follows:
         - The Rego policy verifies the token itself. The request mapper only
           maps GraphQL.
-        - The claims are `consent_id`, `encrypted_subject`, `scopes`,
-          `scope_entries`, `dienstverlener_oin`, and `valid_until`, plus
-          `iss`, `aud`, `iat`, `nbf`, `exp`, and `jti`.
+        - The claims are `consent_id`, `encrypted_subject`, `client_id`,
+          `azp`, `dienstverlener_oin`, `act.sub`, `authorization_details`,
+          and `valid_until`, plus `iss`, `aud`, `iat`, `nbf`, `exp`, and
+          `jti`.
+        - The `aud` is the source. The service and the scopes for that source
+          are in `authorization_details`. The integrator is in `act.sub`.
+        - The proof refers to its position in the status list.
         - The policy allows 30 s clock skew.
-        - The policy keeps the verification keys (JWKS) in a cache for five
-          minutes. On an unknown key ID, it gets them again at once, without a
-          fallback to old keys.
-        - The policy asks the status at every request, without a cache.
+        - The policy keeps the verification keys (JWKS) as long as its copy of
+          the status list. On an unknown key ID, it gets them again at once.
+        - The policy checks every request against its own copy of the status
+          list. The PDP fetches that list at a set interval. No request leads
+          to a call to the register.
+        - If the position in the list is invalid, the policy denies with
+          `CONSENT_WITHDRAWN` ([REQ-14](#req-14)). If it is suspended, the
+          policy denies with `PARTY_NOT_ACTIVE`
+          ([REQ-110](admission.md#req-110)).
         - The policy compares the consumer with the represented party. For an
           integrator, see [REQ-106](#req-106).
           [Q-68](../traceability/open-questions.md#q-68) asks whether the FSC
           Peer ID can count as the OIN.
         - The status is not in the PDP input. For this reason, the PDP puts
-          the consent that it got in its answer
+          the verified consent with its status in its answer
           ([F-72](../traceability/findings.md#f-72)).
         - The proof carries no version
           ([F-78](../traceability/findings.md#f-78)).
@@ -320,12 +344,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-47](../traceability/open-questions.md#q-47).
     - **Notes**:
         - The management organization sets the values with the owner of the
-          register. The volumes are unknown
+          register. The propagation time is open, and the volumes are unknown
           ([Q-47](../traceability/open-questions.md#q-47)).
-        - The mechanism also affects the audit. With a status call per request, the
-          LDV records of the register show which sources one processing
-          touched (FR-31, [F-68](../traceability/findings.md#f-68)). A status
-          list removes that information.
+        - Design choice: the mechanism is one signed status list for all
+          sources, which the PDP fetches at a set interval
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+          If the register does not answer, the PDP continues with its copy
+          until that copy is too old.
+        - The mechanism also affects the audit. The register does not see
+          which source uses which consent. So its LDV records do not show
+          which sources one processing touched (FR-31,
+          [F-68](../traceability/findings.md#f-68)).
 
 ### REQ-76: The register gives consent status only to an authenticated, authorized PDP, over FSC, and records who asked {#req-76}
 
@@ -370,6 +399,11 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-23](../traceability/answered-questions.md#q-23),
       [Q-58](../traceability/open-questions.md#q-58).
     - **Notes**:
+        - [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)
+          replaces the question about one consent with one status list for all
+          sources. Every PDP then gets the status of all positions, and the
+          list names nobody. Whether this requirement must change for that is
+          not decided.
         - The PDP queries through its own Outway and the Inway of the
           register (service `consent-status`).
         - The register serves the status on its own listener, which serves
@@ -394,14 +428,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 
 > If an integrator calls on behalf of a service provider, the authorization
 > decision MUST check the consent against the represented party. It MUST NOT
-> check the consent against the party that makes the connection.
+> check the consent against the party that makes the connection. The consent
+> proof MUST name the integrator. If another integrator makes the
+> connection, the request MUST be denied.
 
 > The connecting party MUST have a registered mandate for that
 > service provider and for the service. A service is a use case, with
-> its purpose and its data sets. If there is no mandate, the request MUST
-> be denied.
-> A mandate MUST have a validity. Outside that validity, a request MUST
-> be denied as if there is no mandate.
+> its purpose and its data sets. A mandate MUST have a validity. If no
+> mandate is in force, the consent facility MUST refuse a consent request
+> and a refresh of the proof. If a mandate ends, the chain MUST deny every
+> data request with its proofs, within the propagation time of
+> [REQ-75](#req-75).
 
 > A contract in which a party connects on behalf of another party MAY come
 > into force only if that representation is registered.
@@ -410,16 +447,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 |---|---|---|
 | 1 | Consent for service provider X, and integrator with a valid mandate for X and this service | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
-| 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
-| 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal)* |
-| 6 | The admission register delivers no data | denied: `INTEGRATOR_REGISTER_UNAVAILABLE` |
+| 4 | Integrator suspended | pushed request refused, and data request denied: `PARTY_NOT_ACTIVE` |
+| 5 | Mandate ended while the consent runs | data request denied: `CONSENT_WITHDRAWN`. Refresh refused: `invalid_grant` |
+| 6 | The admission register delivers no data | pushed request refused: HTTP 503 with `ADMISSION_REGISTER_UNAVAILABLE`. A data request does not depend on that register |
 | 7 | Consent given to the integrator itself instead of the service provider | denied: `CONSENT_ACTOR_MISMATCH` |
 | 8 | No registration of the representation | contract stays proposed: `DELEGATION_NOT_REGISTERED` |
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
-| 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
-| 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
+| 10 | The service provider calls itself, with a proof that names no integrator | allowed |
+| 11 | Integrator registered only for another service provider | pushed request refused: `INITIATION_MISMATCH` |
 | 12 | Integrator with a mandate for X, but not for this service | pushed request refused: `INITIATION_MISMATCH` |
-| 13 | Proof that names another integrator of X | denied: `CONSENT_ACTOR_MISMATCH` *(proposal, [ADR-0047](../decisions/0047-consent-proof-lifetime.md))* |
+| 13 | Proof that names another integrator of X, or an integrator on only one side (the proof or the call) | denied: `CONSENT_ACTOR_MISMATCH` |
+| 14 | Mandate for X and this service that ended, or that starts later | pushed request refused: `INITIATION_MISMATCH` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -450,13 +488,13 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           is the service: a use case, with its purpose and its data
           sets. FR-37 criterion 3 asks for a registration for each service
           provider and use case.
-    - **Addressee**: GBO-delivered component: the reference policy for
-      requests and contracts, and the admission register with the mandates.
-      Interface agreement: the FSC delegation
+    - **Addressee**: GBO-delivered component: the consent facility, the
+      reference policy for requests and contracts, and the admission register
+      with the mandates. Interface agreement: the FSC delegation
       (`DelegatedServiceConnectionGrant`). The consent facility checks the
-      service at a pushed request and at a refresh, and names the integrator
-      in the proof ([ADR-0047](../decisions/0047-consent-proof-lifetime.md),
-      proposed).
+      mandate and the service at a pushed request and at a refresh. It names
+      the integrator in the proof
+      ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
     - **Related**: [REQ-61](admission.md#req-61), [REQ-68](#req-68),
       [REQ-110](admission.md#req-110), [AV-06](admission.md#av-06),
       [F-56](../traceability/findings-closed.md#f-56),
@@ -465,18 +503,21 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-46](../traceability/open-questions.md#q-46),
       [Q-68](../traceability/open-questions.md#q-68),
       [Q-94](../traceability/open-questions.md#q-94),
-      [ADR 0034](../decisions/0034-integrator-delegation.md).
+      [ADR 0034](../decisions/0034-integrator-delegation.md),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
     - **Notes**:
         - The represented party is the FSC delegator. If there is no
           delegator, it is the subject ID of the caller.
-        - The mandates are in the admission register and reach the PDP as
-          `acts_for`.
+        - The mandates are in the admission register. Only the consent
+          facility reads them, at a pushed request and at a refresh. An ended
+          mandate or a suspension reaches the PDP through the status list.
         - [Q-94](../traceability/open-questions.md#q-94) asks for the scope
           of the mandate. The working assumption is the service provider and
           one or more of its services.
-        - [Q-46](../traceability/open-questions.md#q-46) asks whether the
-          integrator belongs in the proof. The working assumption is that it
-          does.
+        - A proof belongs to the combination of the service provider and the
+          integrator. A new integrator needs its own proofs, and the citizen
+          does not consent again. The grant and the playbook for that
+          migration are open ([Q-46](../traceability/open-questions.md#q-46)).
         - The design does not enforce the processor side of FR-18 (processor
           agreement, no lasting storage) technically. That side is in
           [AV-06](admission.md#av-06).
@@ -726,7 +767,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [Q-21](../traceability/answered-questions.md#q-21),
       [Q-45](../traceability/open-questions.md#q-45),
       [Q-62](../traceability/open-questions.md#q-62),
-      [Q-69](../traceability/open-questions.md#q-69).
+      [Q-69](../traceability/answered-questions.md#q-69).
     - **Notes**:
         - A source with its own policy
           ([Q-21](../traceability/answered-questions.md#q-21)) is bound to
@@ -803,10 +844,15 @@ statuses that a citizen sees and revocation are in
 "Actief"), expired (shown as "Verlopen"), and revoked.
 
 The consent register sets an absolute valid-until moment when it records
-the consent. It writes that moment into the consent proof as `valid_until`. The expiry
-time `exp` of the proof is at most that moment. The PDP checks it at every
-request. A consumer can use a consent again and again within its
-validity. Who sets the validity period is open
+the consent. It writes that moment into the consent proof as `valid_until`.
+The expiry time `exp` of the proof is the earlier of that moment and the end
+of the proof lifetime
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The PDP checks
+both at every request. A consumer can use a consent again and again within
+its validity.
+
+While the consent runs, the consumer refreshes the proof without the
+citizen. Who sets the validity period of a consent is open
 ([Q-13](../traceability/open-questions.md#q-13)).
 
 ### REQ-19: A consent has a finite validity, and after that the PDP denies {#req-19}
@@ -818,11 +864,12 @@ validity. Who sets the validity period is open
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Within the validity | allowed |
+| 1 | Within the validity, with a proof that is not expired | allowed |
 | 2 | Second request within the validity | allowed (design FR-11 criterion 2) |
 | 3 | After the valid-until moment, within 30 s clock skew | denied: `CONSENT_EXPIRED` |
 | 4 | More than 30 s after the valid-until moment | denied: `CONSENT_TOKEN_EXPIRED` |
 | 5 | Valid-until missing, or earlier than the expiry time of the proof | denied: `CONSENT_CONTEXT_INVALID` |
+| 6 | Within the validity, more than 30 s after the expiry time of the proof | denied: `CONSENT_TOKEN_EXPIRED`. A refreshed proof works again |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -856,12 +903,15 @@ validity. Who sets the validity period is open
           moment, expiry gives two reason codes, depending on the moment:
           `CONSENT_EXPIRED` within the skew, and `CONSENT_TOKEN_EXPIRED`
           after it. The design accepts that.
-        - [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
-          (proposed) makes the expiry time of the proof earlier than the
-          valid-until moment. The consumer refreshes the proof while the
-          consent runs. Before the valid-until moment,
-          `CONSENT_TOKEN_EXPIRED` then means that the proof needs a
-          refresh.
+        - Design choice: a proof lives for a set time, with a starting value
+          of 30 days
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). So the
+          proof can end before the valid-until moment. The consumer refreshes
+          the proof while the consent runs. Before the valid-until moment,
+          `CONSENT_TOKEN_EXPIRED` means that the proof needs a refresh.
+        - The refresh assumes that BSNk transforms for a running consent
+          while the citizen is not logged in. BSNk did not confirm this
+          ([Q-91](../traceability/open-questions.md#q-91)).
         - FR-11 criterion 2 also asks to record when a consumer first fetched
           data: [Q-42](../traceability/open-questions.md#q-42).
 
@@ -877,9 +927,11 @@ The consumer pushes its request over FSC, and the browser carries only a
 short reference to the portal
 ([ADR-0045](../decisions/0045-pushed-consent-request.md)). The consent
 portal backend checks the request against the registration before any
-consent screen. On a given consent, the return carries a one-time code
-that the consumer exchanges over FSC for the proof. On a refusal or an
-error, the return carries `error=access_denied` or `error=server_error`.
+consent screen. On a given consent, the return carries a one-time code.
+The consumer exchanges it over FSC for the proof for one source and a
+refresh token, which gives the proofs for the other sources
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). On a refusal or
+an error, the return carries `error=access_denied` or `error=server_error`.
 
 ### REQ-37: A consent request names the consumer, the service, and the return address, and can name data sets {#req-37}
 
@@ -909,7 +961,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 | 2 | One of the mandatory items is missing | refused: `INITIATION_INCOMPLETE`, no consent screen |
 | 3 | Unknown data set | refused: `UNKNOWN_SCOPE`, no consent screen |
 | 4 | Known data set that does not belong to the requested service, or is not recorded for this consumer | refused: `SCOPE_NOT_REGISTERED`, no consent screen |
-| 5 | Request on behalf of a consumer through an integrator | the request also names the integrator *(proposal from FR-12 criterion 2)* |
+| 5 | Request on behalf of a consumer through an integrator | the request also names the integrator, through the FSC grant |
 | 6 | Complete request without data sets | after the login, the consent screen with all data sets of the service *(proposal)* |
 
 - **Verification**: test
@@ -941,6 +993,9 @@ error, the return carries `error=access_denied` or `error=server_error`.
           ([ADR-0045](../decisions/0045-pushed-consent-request.md),
           [Q-60](../traceability/answered-questions.md#q-60),
           [Q-61](../traceability/open-questions.md#q-61)).
+        - The consent facility takes the parties from the FSC grant. The
+          delegator is the consumer, and the delegatee is the integrator
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - Name and purpose come from the registration ([REQ-111](#req-111)).
           The request does not need them.
         - `SCOPE_NOT_REGISTERED` is a reason of its own next to
@@ -994,7 +1049,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
       [Q-53](../traceability/open-questions.md#q-53),
       [Q-59](../traceability/open-questions.md#q-59),
       [Q-60](../traceability/answered-questions.md#q-60),
-      [Q-69](../traceability/open-questions.md#q-69),
+      [Q-69](../traceability/answered-questions.md#q-69),
       [Q-95](../traceability/open-questions.md#q-95).
     - **Notes**:
         - With these checks, a forged request can lead only to a consent to
@@ -1010,8 +1065,14 @@ error, the return carries `error=access_denied` or `error=server_error`.
           for each consumer, the services for which it is admitted (FR-30,
           FR-32). [REQ-61](admission.md#req-61) records the admission for each
           bronhouder.
-        - [Q-69](../traceability/open-questions.md#q-69) asks whether the PDP
-          also checks this at the request to the source.
+        - The PDP does not repeat the admission check at the request to the
+          source. If a consumer is suspended or a service ends, the PDP learns
+          it from the status list
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md),
+          [Q-69](../traceability/answered-questions.md#q-69)).
+        - The consent facility checks the parties, the mandate, and the
+          service again at every refresh
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 ### REQ-119: After every outcome the citizen returns to the consumer with that outcome {#req-119}
 
@@ -1051,8 +1112,8 @@ error, the return carries `error=access_denied` or `error=server_error`.
     - **Notes**:
         - [Q-44](../traceability/answered-questions.md#q-44) fixes the
           outcomes and the transfer of the proof
-          ([ADR-0045](../decisions/0045-pushed-consent-request.md)). The
-          allowed sets come back with the proof.
+          ([ADR-0045](../decisions/0045-pushed-consent-request.md)). Each
+          proof names the allowed sets of its source.
         - "Aborted" is not an outcome.
         - The `iss` parameter follows RFC 9207. It protects a consumer that
           uses more than one authorization server against a mix-up attack.
@@ -1067,7 +1128,8 @@ error, the return carries `error=access_denied` or `error=server_error`.
 
 > The backend MUST refuse the reference before the consent screen if it is
 > unknown, expired, or spent. The same applies to another `client_id` than
-> the consumer that pushed it, and to another citizen than the bound one.
+> that of the client that pushed it, and to another citizen than the bound
+> one.
 > The backend MUST accept a decision only from the citizen who resolved the
 > reference. Exactly one decision MUST spend it.
 
@@ -1078,7 +1140,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 | 3 | Unknown reference | refused: `REQUEST_URI_UNKNOWN` |
 | 4 | Expired reference | refused: `REQUEST_URI_EXPIRED` |
 | 5 | Reference after a decision | refused: `REQUEST_URI_SPENT` |
-| 6 | Another `client_id` than the consumer that pushed it | refused: `CLIENT_ID_MISMATCH` |
+| 6 | Another `client_id` than that of the client that pushed it | refused: `CLIENT_ID_MISMATCH` |
 | 7 | Another citizen than the one bound to it | refused: `REQUEST_URI_OTHER_CITIZEN`, for resolve and decision |
 | 8 | Decision without a resolve by this citizen | refused: `REQUEST_URI_NOT_RESOLVED`, the reference stays usable |
 | 9 | Two decisions at the same time | exactly one spends the reference |
@@ -1114,17 +1176,17 @@ error, the return carries `error=access_denied` or `error=server_error`.
 > browser. The code MUST be valid for at most 60 seconds.
 
 > The consent facility MUST give the proof for the code only to the
-> consumer that pushed the request, over FSC. The exchange MUST name the
-> redirect URI of the request and a PKCE verifier that matches the
-> challenge, with method S256. A code MUST work once. A failed exchange
-> MUST NOT give the proof.
+> client that pushed the request, over FSC. The client is the consumer, with
+> its integrator if there is one. The exchange MUST name the redirect URI of
+> the request and a PKCE verifier that matches the challenge, with method
+> S256. A code MUST work once. A failed exchange MUST NOT give the proof.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consumer exchanges the code in time, with the right verifier | the consent proof as `access_token` |
+| 1 | Consumer exchanges the code in time, with the right verifier | the consent proof for one source as `access_token`, and a refresh token |
 | 2 | Second exchange of the same code | refused: `invalid_grant` |
 | 3 | Code expired | refused: `invalid_grant` |
-| 4 | Code presented by another consumer | refused: `invalid_grant` |
+| 4 | Code presented by another consumer, or by the same consumer through another integrator | refused: `invalid_grant` |
 | 5 | Another `redirect_uri` | refused: `invalid_grant` |
 | 6 | Wrong or missing verifier | refused: `invalid_grant`, the code stays usable for its consumer |
 | 7 | Another `grant_type` | refused: `unsupported_grant_type` |
@@ -1145,8 +1207,16 @@ error, the return carries `error=access_denied` or `error=server_error`.
     - **Addressee**: GBO-delivered component: the consent portal backend.
       Interface agreement: the token exchange over FSC.
     - **Related**: [REQ-119](#req-119), [REQ-126](#req-126),
-      [AV-16](admission.md#av-16), [F-101](../traceability/findings.md#f-101).
+      [AV-16](admission.md#av-16), [AV-18](admission.md#av-18),
+      [F-101](../traceability/findings.md#f-101).
     - **Notes**:
+        - The client names the source in the `resource` parameter (RFC 8707).
+          The code gives the proof for that source. The refresh token gives
+          the proofs for the other sources
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+        - The refresh token belongs to one consent and to the client that
+          exchanged the code
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
         - A reused code does not revoke the consent it gave. RFC 6749 says
           that the server SHOULD do so. [ADR-0045](../decisions/0045-pushed-consent-request.md)
           gives the reason.
@@ -1290,9 +1360,10 @@ active, expired, or revoked. On a
 revocation, the backend checks ownership and asks the register to set the
 status to revoked. The record stays.
 
-Viewing and revoking do not call BSNk. The authorization chain denies the
-next request on a revoked consent with `CONSENT_WITHDRAWN`
-([REQ-14](consent.md#req-14)). The status names follow
+Viewing and revoking do not call BSNk. After a revocation, the
+authorization chain denies a request with `CONSENT_WITHDRAWN`, within the
+propagation time ([REQ-14](consent.md#req-14),
+[REQ-75](consent.md#req-75)). The status names follow
 [F-97](../traceability/findings.md#f-97). The status retrieved (shown as
 "Opgehaald") waits for [Q-42](../traceability/open-questions.md#q-42).
 
@@ -1365,6 +1436,10 @@ next request on a revoked consent with `CONSENT_WITHDRAWN`
         - [Q-53](../traceability/open-questions.md#q-53) asks whether the
           overview shows a consent of a suspended consumer differently from
           active.
+        - The status of a proof can differ from the status of its consent. If
+          the mandate of an integrator ends, its proofs become invalid, and
+          the consent stays active
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ### REQ-39: Only the consent backend can create, query, and revoke the consents of a citizen in the register {#req-39}
 
@@ -1379,7 +1454,7 @@ next request on a revoked consent with `CONSENT_WITHDRAWN`
 |---|---|---|
 | 1 | The consent portal backend creates, queries, or revokes | allowed |
 | 2 | The portal UI or the browser calls the register directly | not reachable *(proposal)* |
-| 3 | The PDP of a source asks for the status | only through the entry for the status ([REQ-76](consent.md#req-76)), no other actions |
+| 3 | The PDP of a source fetches the status list | only through the entry for the status ([REQ-76](consent.md#req-76)), no other actions |
 
 - **Verification**: test
 - **Status**: draft
@@ -1607,7 +1682,10 @@ The register does not keep the BSN. It also does not keep the encrypted
 identity (VI) and the encrypted pseudonym (VP) for each receiving party.
 It signs those into the proof and forgets them
 ([REQ-69](pseudonymization.md#req-69),
-[REQ-80](pseudonymization.md#req-80)).
+[REQ-80](pseudonymization.md#req-80)). There is one limited exception. The
+consent facility holds the first proof for each source until the consumer
+fetches it, for a set maximum of some minutes
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ### Consent
 
@@ -1615,7 +1693,7 @@ The register keeps these data items for each consent:
 
 | Data item | Content | Basis |
 |---|---|---|
-| Consent ID | Own ID of the register. It is in the proof and is the key for the status query. | [REQ-68](consent.md#req-68) |
+| Consent ID | Own ID of the register. It is in every proof of the consent. The status list does not hold it. | [REQ-68](consent.md#req-68) |
 | Citizen | The reference to the citizen. | [REQ-20](pseudonymization.md#req-20) |
 | Consumer | OIN of the service provider to whom the citizen gave the consent. For an integrator, the represented party. | [REQ-12](consent.md#req-12), [REQ-106](consent.md#req-106) |
 | Use case | The service from the catalog for which the consent applies. | [REQ-12](consent.md#req-12), FR-32 |
@@ -1623,6 +1701,8 @@ The register keeps these data items for each consent:
 | Created | Moment of granting. | FR-22 |
 | Valid until | Absolute moment. The register keeps only the result. Where the period comes from (a default period for each service, bounds, and whether the citizen changes it) is open: [Q-13](../traceability/open-questions.md#q-13). | FR-05, FR-11, FR-32, [REQ-19](consent.md#req-19) |
 | Status | Active or revoked. An expired consent follows from "valid until". | FR-22, FR-24, [REQ-68](consent.md#req-68) |
+| Refresh token | For each client: the client and a hash of its refresh token. | [ADR-0047](../decisions/0047-consent-proof-lifetime.md) |
+| Position in the status list | For each proof: its position, chosen at random, with the status and the reason. The list itself does not give the reason. | [REQ-75](consent.md#req-75), [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md) |
 
 ### Log of processings
 
@@ -1642,7 +1722,7 @@ Open questions decide these places in the model:
 | Authorized representative | In whose name a consent given by a representative is, and whether the register records the representative with it. | [Q-73](../traceability/open-questions.md#q-73) |
 | Refusal | A record of the refusal, a count for each consumer, or nothing in the register. | [Q-43](../traceability/open-questions.md#q-43) |
 | Mandatory set | Whether the register records for each consent which fields were mandatory, or whether this comes from the catalog. | [Q-45](../traceability/open-questions.md#q-45) |
-| Integrator | With option (a), a field for the integrator with the consent. With option (b), nothing in the register: the mandate is in the admission register. | [Q-46](../traceability/open-questions.md#q-46) |
+| Integrator | The integrator is in the proof and belongs to the client of the refresh token. The mandate is in the admission register. It is open what the register needs for a migration to another integrator. | [Q-46](../traceability/open-questions.md#q-46) |
 | Volumes | Size and load. This decides storage and indexes, and does not change the data. | [Q-47](../traceability/open-questions.md#q-47) |
 | Moment of revocation | A field with the consent, or only in the LDV log. | [Q-48](../traceability/open-questions.md#q-48) |
 | Proof of the interaction | PSA S01 asks for it in the record. The record that the citizen saw the information follows from [REQ-107](consent.md#req-107). It is open whether the register records the version of the information shown. | [Q-51](../traceability/open-questions.md#q-51) |

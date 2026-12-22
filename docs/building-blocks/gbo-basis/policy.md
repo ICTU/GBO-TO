@@ -34,12 +34,13 @@ flowchart LR
     end
     auto("fsc/autosign.rego<br/>contract policy")
   end
-  tr[("Consent<br/>register")]
+  tr[("Consent<br/>facility")]
   pep -- "AuthZEN" --> entry --> e
   e --> r1 & r2 & r3
   e --- con
   e --- pins
-  con -. "status over FSC" .-> tr
+  con -. "status list over FSC" .-> tr
+  auto -. "client list over FSC" .-> tr
   mgr -- "AuthZEN autosign" --> auto
 --8<-- "mermaid/classes.mmd"
   class pep,mgr,entry,e,con,pins,r1,r2,r3,auto basis
@@ -77,9 +78,10 @@ request policy, in the same bundle
 
 Rules use data with four lifecycles. Some data is in the rule itself, for
 example the years of EUD0001 and the actor lists of the PID rules. The
-schema digests are in the bundle. The admission register is a PIP that
-the PDP pulls every five seconds. The consent proof and its status arrive
-with each request.
+schema digests are in the bundle. The status list and the client list are
+signed lists that the PDP fetches at a set interval
+([ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md)).
+The consent proof arrives with each request.
 
 ## Ownership
 

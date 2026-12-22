@@ -45,15 +45,15 @@ flowchart LR
     reg[("Source registry")]
     tools("GBO tools<br/><i>undecided</i>")
   end
-  tr[("Consent register")]
+  tr[("Consent facility")]
 
   caller -- "FSC request" --> inway
   caller -. "contract proposal" .-> mgr
   inway -- "AuthZEN" --> pdp
   mgr -- "AuthZEN autosign" --> pdp
   pdp --- pol
-  adm -. "PIP pull" .-> pdp
-  pdp -. "status (DvTP only)" .-> tr
+  adm -.-> tr
+  tr -. "status list, client list<br/>(DvTP only)" .-> pdp
   inway -- "after allow" --> gw
   gw --> dec
   gw --> api
@@ -92,7 +92,7 @@ The parts have the following roles:
 | Part | Components | Role | Zoom in |
 |---|---|---|---|
 | Standard interface | FSC Inway, FSC Manager, FSC Outway of the caller | Every connection to a source runs over FSC, with mTLS and a contract ([ADR-0003](../../decisions/0003-fsc-connectivity.md)). The Inway is the PEP. | [FSC group](../components.md#level-2-fsc-group) |
-| Configurable authorization | PDP, policy set, admission register | The PDP decides on every request and on every contract proposal. Policy is configuration, not code. | [Authorization](authorization.md) |
+| Configurable authorization | PDP, policy set | The PDP decides on every request and on every contract proposal. Policy is configuration, not code. For DvTP, the PDP uses a status list and a client list of the consent facility ([ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md)). | [Authorization](authorization.md) |
 | Generic source access | Source gateway, decryption component, source API | The source answers one GraphQL query. Under consent, the gateway first puts the citizen in the query. | [Source access](source-access.md) |
 | Policy rules | Policy set, its tests and its distribution | The rules are data for the PDP. Each bronhouder manages its own set. | [Policy rules](policy.md) |
 | Records | ADL, LDV logbooks, FSC txlog | Every decision, processing and transport leaves a record, linked by one trace ID. | [Records](records.md) |

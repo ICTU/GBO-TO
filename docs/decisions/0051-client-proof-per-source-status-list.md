@@ -4,7 +4,7 @@
 - Date: 2026-12-22 (split from [ADR-0047](0047-consent-proof-lifetime.md))
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie)
 - Amends: [ADR-0032](0032-consent-proof.md) (the claims and the audience of the proof, and the status check), [ADR-0034](0034-integrator-delegation.md) (the mandate check at each request), and [ADR-0015](0015-contract-acceptance-by-policy.md) (the data for contract acceptance)
-- Deliberation: [ADR-0032](0032-consent-proof.md) (option 3), [R10](../risks.md#r10), [Q-46](../traceability/open-questions.md#q-46), [Q-69](../traceability/open-questions.md#q-69), [Q-102](../traceability/open-questions.md#q-102)
+- Deliberation: [ADR-0032](0032-consent-proof.md) (option 3), [R10](../risks.md#r10), [Q-46](../traceability/open-questions.md#q-46), [Q-69](../traceability/answered-questions.md#q-69), [Q-102](../traceability/open-questions.md#q-102)
 
 ## Context and problem statement
 
@@ -104,6 +104,9 @@ consent and one refresh token, and differs on the proof.
   decided yet.
 - The PDP fetches the list over FSC at a set interval, through the FSC
   service `consent-status`. It checks every request against its own copy.
+- The PDP fetches the public keys of the register together with the list. It
+  keeps them as long as its copy of the list is usable. On an unknown `kid`,
+  it fetches the keys again.
 - A change takes effect within the propagation time of
   [REQ-75](../requirements/consent.md#req-75). Its value is open
   ([Q-47](../traceability/open-questions.md#q-47)).
@@ -116,8 +119,12 @@ status from everything that the proof depends on:
 | The citizen revokes the consent | invalid | refused |
 | The consumer or the integrator is suspended | suspended | refused until the suspension ends |
 | The mandate of the integrator ends | invalid | refused |
+| The admission of the consumer or the integrator ends | invalid | refused |
 | A service ends for the client | invalid, only for that service | refused |
 | BSNk revokes a key version of a source | invalid, only for that source | gives a new proof with new values |
+
+What happens if only a data set leaves a service is open
+([Q-95](../traceability/open-questions.md#q-95)).
 
 The PDP uses these reason codes:
 
@@ -141,9 +148,10 @@ integrator.
 
 A source accepts an FSC contract before the first proof exists, so the
 status list does not cover it. The consent facility publishes a second
-signed list for each source, the client list. It holds the active clients
-with a scope at that source: the consumer, the integrator if there is one,
-and the scopes. The PDP fetches it in the same way as the status list.
+signed list for each source, the client list. It holds every client that
+has, or had, a scope at that source. Each entry has the consumer, the
+integrator if there is one, the current scopes, and the status: active or
+suspended. The PDP fetches it in the same way as the status list.
 
 The FSC Manager gives the contract policy the peer IDs and the grant types
 ([ADR-0015](0015-contract-acceptance-by-policy.md)). The policy accepts the
@@ -154,7 +162,7 @@ stay the same:
 |---|---|
 | `PARTY_NOT_IN_REGISTRY` | No client names this party |
 | `PARTY_NOT_ACTIVE` | The client is suspended |
-| `SOURCE_NOT_ALLOWED` | The client has no scope at this source |
+| `SOURCE_NOT_ALLOWED` | The client has no scope at this source any more |
 | `DELEGATION_NOT_REGISTERED` | No client combines this consumer and this integrator |
 
 A contract belongs to the parties and one FSC service of a source. So a
@@ -243,4 +251,4 @@ These points are open:
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-68](../requirements/consent.md#req-68), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-106](../requirements/consent.md#req-106), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123)
 - Findings: [F-68](../traceability/findings.md#f-68) (open)
-- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open)
+- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (partly answered), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-69](../traceability/answered-questions.md#q-69) (answered), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open)

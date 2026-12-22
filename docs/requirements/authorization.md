@@ -73,7 +73,7 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
 |---|---|---|
 | 1 | Field is outside the rule | consumer: `FIELD_NOT_PERMITTED`. Operator: per field the rule and the reason, for example `YEAR_NOT_COVERED`. |
 | 2 | Query cannot be verified | consumer: `COVERAGE_UNVERIFIABLE` with a subcode. For `INVALID_QUERY`, the consumer gets `FIELD_NOT_PERMITTED`. |
-| 3 | Register unreachable, rule cannot be evaluated | consumer: `ACCESS_DENIED`. Operator: `PIP_UNAVAILABLE` or `CONFIG_ERROR` with trace. |
+| 3 | An information source gives no usable data, for example a status list that is too old, or a rule cannot be evaluated | consumer: `ACCESS_DENIED`. Operator: `PIP_UNAVAILABLE` or `CONFIG_ERROR` with trace. |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -99,14 +99,14 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
 
 ### REQ-18: The PDP decides on facts that it established itself, and never on what the consumer declares {#req-18}
 
-> The PDP MUST decide on facts that it verified itself or fetched from a trusted source. The PDP MUST take the caller and the service from the transport token that the source signed. It MUST take the consent from a proof whose signature and status the PDP checks itself. It MUST take the admission from the register.
+> The PDP MUST decide on facts that it verified itself or fetched from a trusted source. The PDP MUST take the caller and the service from the transport token that the source signed. It MUST take the consent from a proof whose signature and status the PDP checks itself. It MUST take the admission from the register, or from a signed list that follows from it.
 
 > What the consumer sends (header, body, query argument) MUST state only what is asked. It MUST NOT carry a decision without that own check. The PDP MUST ignore decision information that arrives in the question as a ready-made fact.
 
 | # | Case | Outcome |
 |---|---|---|
 | 1 | Consent record sent in the question, no token | ignored. The PID regime applies, and the placeholder names nobody: `PID_NOT_PRESENT`. |
-| 2 | Register gives no status | denied: `CONSENT_STATUS_UNAVAILABLE` |
+| 2 | No status list, or a copy that is too old | denied: `CONSENT_STATUS_UNAVAILABLE` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -125,12 +125,15 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
     - **Related**: [REQ-68](consent.md#req-68), [REQ-61](admission.md#req-61),
       [REQ-79](pseudonymization.md#req-79), [REQ-74](#req-74),
       [REQ-45](eudi-issuance.md#req-45), [F-32](../traceability/findings-closed.md#f-32),
-      [ADR 0032](../decisions/0032-consent-proof.md).
+      [ADR 0032](../decisions/0032-consent-proof.md),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
     - **Notes**: in the PID regime, the BSN is a statement of the adapter
       until the PID is verified
-      ([REQ-45](eudi-issuance.md#req-45)). The fetched consent is not in the
-      question. For that reason, the PDP adds it to its answer, for the
-      decision record.
+      ([REQ-45](eudi-issuance.md#req-45)). The verified consent and its
+      status are not in the question. For that reason, the PDP adds them to
+      its answer, for the decision record. The PDP takes the status from its
+      own copy of the signed status list
+      ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ### REQ-42: The authorization request follows an open PEP-PDP profile, and the PEP passes the request on unchanged {#req-42}
 
@@ -208,7 +211,7 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
 | 4 | PID regime, year outside the rule | denied: `YEAR_NOT_ALLOWED` |
 | 5 | ASI rule, caller is not the ASIP | denied: `ACTOR_NOT_ALLOWED` |
 | 7 | One field denied, the rest allowed | the whole request denied |
-| 8 | Integrator without a mandate for the represented party | denied: `INTEGRATOR_NOT_REGISTERED` |
+| 8 | Integrator that the consent proof does not name, for example without a mandate for the represented party | denied: `CONSENT_ACTOR_MISMATCH` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -232,6 +235,9 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
           requirement is the compensating control. A rule without its own
           actor check, or an actor list derived from the contract, reopens
           that decision.
+        - In the consent regime, the actor check compares the consumer and the
+          integrator in the proof with the parties of the FSC call
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - If designated issuers and allowed years are fixed in the rules,
           more parties or years need a register
           ([REQ-61](admission.md#req-61)).
@@ -277,6 +283,9 @@ reasons to deny ([REQ-48](#req-48)). The reference policy has five rules:
           necessary.
         - With positive PID evidence ([REQ-45](eudi-issuance.md#req-45)),
           these two sentences lapse.
+        - A source holds the actor lists of the PID regime and the client list
+          of DvTP. So its contract policy can check that no party is on both
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - Grants carry no properties, such as `flow` or `subject_id_type`.
 
 ### REQ-97: Every rule names the FSC services it applies to {#req-97}

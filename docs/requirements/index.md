@@ -40,7 +40,7 @@ own place:
 |---|---|---|
 | Stand-in | mocks, seeds, provisioning, a fake login | nowhere |
 | Implementation detail | a switch, a design pattern, a library | in the code |
-| Design decision | never cache the status, or keep keys for at most five minutes | an ADR, or a note on the requirement that it serves |
+| Design decision | fetch one status list at a set interval, or keep keys for at most five minutes | an ADR, or a note on the requirement that it serves |
 
 **Need or decision**: ask *can another solution meet the same need?* If
 yes, the need is the requirement, and the chosen solution is a design

@@ -70,11 +70,15 @@ Each record answers one question:
 | Transport | FSC-Logging (draft) | Which FSC transaction took place between which peers? | FSC Inway and Outway | Transaction log per FSC peer |
 
 A PDP decision is not a processing, so it gets no LDV record. On the
-DvTP path, the LDV records are at three processings:
+DvTP path, the LDV records of GBO are at two processings:
 
-- The consent status lookup at the register.
 - The decryption at the source gateway.
 - The query at the source.
+
+The PDP checks the consent status in its own copy of the status list. The
+consent register logs that a source fetched the list. It does not see the
+use of one consent
+([ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md)).
 
 Traces and logs are for debugging. They are sampled or best effort, and
 nobody cites them as evidence
@@ -101,9 +105,6 @@ sequenceDiagram
     participant PDP as PDP
     participant GW as Source gateway
   end
-  box rgb(254,220,216) DvTP
-    participant CR as Consent register
-  end
   box rgb(237,233,254) Records
     participant TX as FSC txlogs
     participant ADL as ADL
@@ -114,8 +115,7 @@ sequenceDiagram
   OW->>IN: mTLS, T, X1
   IN->>TX: transaction X1
   IN->>PDP: AuthZEN on a fresh context (no T, no X1)
-  PDP->>CR: status lookup with T and X1
-  CR->>LDV: consent logbook: lookup, trace T
+  Note over PDP: status from the own copy<br/>of the status list, no call
   PDP->>ADL: decision, random trace, request headers stored
   PDP-->>IN: allow
   IN->>GW: the judged request, T
@@ -147,8 +147,8 @@ over several sources, and at every extra FSC hop
 ([F-67](../../traceability/findings-closed.md#f-67)).
 
 The Inway copies the headers of the request into the AuthZEN context.
-From there, the policy sends T and X1 on the status lookup. As a result,
-the record of the register lands in the trace of the request.
+The ADL record stores them, so a reader can find it through T and X1. The
+fetch of the status list belongs to no request, so it has its own trace.
 
 ## Decision records (ADL)
 
@@ -224,9 +224,7 @@ sequenceDiagram
   TX-->>R: transport records
   R->>ADL: SELECT on X1 in the stored request headers
   ADL-->>R: decision record
-  Note over R,LT: no record points here (Q-25)
-  R->>LT: read trace ID T
-  LT-->>R: status lookup record
+  Note over R,LT: no record of this query here, and no pointer (Q-25).<br/>Grant, refresh and revocation have their own traces.
 ```
 
 *Figure 3: Reading the chain of one DvTP query.*
@@ -241,13 +239,14 @@ Two gaps limit this route
   because it has no citizen identifier
   ([Q-27](../../traceability/open-questions.md#q-27)).
 - No pointer leads from the decision to the consent logbook. The ADL has
-  no field like `nextLogbookId`. The working assumption of
-  [Q-25](../../traceability/open-questions.md#q-25) is that a reader calls
-  the consent logbook by trace ID.
+  no field like `nextLogbookId`, and the trace ID of the query does not
+  occur in the consent logbook. The `consent_id` in the proof is the only
+  link. This step is open
+  ([Q-25](../../traceability/open-questions.md#q-25)).
 
-The register records form a second index over the chain. Every source
-call leads to a status lookup, and the register logs it with trace ID and
-consent ID.
+The register records are no second index over the chain. The register logs
+the fetch of the status list by a source, and not the use of one consent.
+This helps privacy, and it removes information from the audit.
 
 ## Compared with the Globaal Ontwerp
 

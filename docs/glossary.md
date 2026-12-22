@@ -30,8 +30,8 @@ These terms follow the [building block view](building-blocks/index.md):
 | Facility | voorziening | A shared function that GBO or another party provides, for example the consent facility. | voorziening |
 | Consent facility | toestemmingsvoorziening | The GBO facility of the DvTP channel where the citizen gives, views, and revokes consent. It consists of the consent portal and the consent register ([Consent facility](building-blocks/dvtp/consent-service.md)). | toestemmingsvoorziening, consent service |
 | Consent portal | toestemmingsportaal | The citizen-facing application of the consent facility (PSA S02). It has a frontend and a backend. The short form "portal backend" is allowed. | toestemmingsportaal |
-| Consent register | toestemmingsregister | The register of consents (PSA S01). It signs the consent proof and answers the consent status. | toestemmingsregister |
-| Pseudonymization facility | pseudonimiseervoorziening | BSNk PP: the Logius facility that the DvTP channel uses at consent time. | pseudonimiseervoorziening |
+| Consent register | toestemmingsregister | The register of consents (PSA S01). It signs the consent proof and publishes the status list. | toestemmingsregister |
+| Pseudonymization facility | pseudonimiseervoorziening | BSNk PP: the Logius facility that the DvTP channel uses at consent time and at a refresh of a proof. | pseudonimiseervoorziening |
 | PuB-EAA provider | PubEAA-voorziening | The GBO block of the EUDI wallet channel that issues an attestation from source data to the wallet ([PuB-EAA provider](building-blocks/eudi/pubeaa.md)). Legally, the bronhouder is the provider. | PubEAA |
 | Issuance facility | — | The technical part of the PuB-EAA provider that GBO runs: the issuance server and the EUDI adapter ([ADR-0028](decisions/0028-pubeaa-productization.md)). | — |
 | ASI | — | Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e). | — |
@@ -39,7 +39,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | OOTS adapter | OOTS-adapter | The GBO block of the OOTS channel that answers EU evidence requests. Design only ([OOTS channel](building-blocks/oots.md)). | — |
 | Source gateway | — | The component in front of a source API. After the allow decision, it decrypts the value for its own OIN ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)). | sidecar |
 | Decryption component | — | The component of a source that reads the VI or VP for that source with its own keys. The source gateway calls it after the allow decision. | — |
-| Admission register | toelatingsregister | The register of admitted participants and integrator mandates. The PDP pulls it as a PIP (code name `dvtp-onboarding-register`). | onboarding register |
+| Admission register | toelatingsregister | The register of admitted participants and integrator mandates. The consent facility reads it, and a source does not (code name `dvtp-onboarding-register`). | onboarding register |
 | Source registry | — | The store of source descriptions: candidates, immutable releases, and the active release. | — |
 | Source metadata | — | The description that a source publishes of its own services, at `/.well-known/gbo` ([Source configuration](building-blocks/gbo-basis/source-configuration.md)). | — |
 | EUDI adapter | — | The component between the issuance server and the FSC chain. | — |
@@ -72,12 +72,15 @@ These terms follow the [building block view](building-blocks/index.md):
 
 | Term | Meaning | Do not use |
 |---|---|---|
-| Consent proof | The signed `gbo-consent+jwt` that the toestemmingsregister issues. It carries an encrypted value per source (`encrypted_subject`), the scopes, and the consumer ([ADR-0032](decisions/0032-consent-proof.md)). | — |
+| Consent proof | The signed `gbo-consent+jwt` that the toestemmingsregister issues. It is for one source. It carries the encrypted value for that source (`encrypted_subject`), the service with its scopes, the consumer, and the integrator if there is one ([ADR-0032](decisions/0032-consent-proof.md), [ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). | — |
+| Refresh token | The secret with which a consumer gets a new consent proof while the consent runs. It belongs to one consent and one OAuth client ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). | — |
+| Status list | The signed list of the toestemmingsregister with the status of every consent proof: valid, invalid, or suspended. It names nobody. The PDP checks each request against its own copy ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). | — |
+| Client list | The signed list of the toestemmingsvoorziening for one source, with the OAuth clients that have a scope there. The source uses it for contract acceptance ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). | — |
 | Consent token | The same JWT as it travels in `X-GBO-Consent-Token`, before the PDP verified it. The evidence that selects the consent regime is a consent token. | — |
 | Placeholder | The value that a dienstverlener puts in the query in place of the citizen: `consent:identity` or `consent:pseudonym`. The source gateway replaces it after the allow decision ([REQ-79](requirements/pseudonymization.md#req-79)). | — |
 | Regime | The basis on which the PDP judges a request. The evidence in the request selects it ([ADR-0031](decisions/0031-regime-from-evidence.md)). With a consent token, the consent regime applies. Without one, the PID regime applies. | — |
 | Designated issuer | An FSC peer on the actor list of the EUDI rules. Only a designated issuer can ask for source data under the PID regime. | — |
-| Mandate (`acts_for`) | The authority of an integrator to act for a consumer in one or more services. The admission register records it ([Q-94](traceability/open-questions.md#q-94)). | — |
+| Mandate | The authority of an integrator to act for a consumer in one or more services. The admission register records it, and the consent facility checks it ([Q-94](traceability/open-questions.md#q-94)). | — |
 | BSN authorization list | The BSNk list (Autorisatielijst BSN) of the parties that are allowed to receive the BSN. A source on the list gets a VI in the consent proof. Other sources get only a VP. | — |
 | PI | Polymorphic identity. A BSNk value made for the requester (the toestemmingsportaal) from the BSN. The toestemmingsregister stores it under the `subject_ref`. Recipients get a VI made from it. | — |
 | PP | Polymorphic pseudonym. Like the PI, but for pseudonyms. Recipients get a VP made from it. | — |
@@ -106,7 +109,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | AVG | Algemene verordening gegevensbescherming (GDPR). |
 | AZSP | The ASI authorization server. It registers QTSPs, lets the citizen approve by logging in, and issues DPoP-bound access tokens. |
 | BSN | Burgerservicenummer. The citizen identification number, restricted to authorized parties. |
-| BSNk PP | BSN-koppelregister polymorphic pseudonymization. The Logius facility that turns a BSN into encrypted values per recipient. GBO uses it only at consent time ([ADR-0005](decisions/0005-bsnk-pp.md)). |
+| BSNk PP | BSN-koppelregister polymorphic pseudonymization. The Logius facility that turns a BSN into encrypted values per recipient. GBO uses it at consent time and at each refresh of a proof ([ADR-0005](decisions/0005-bsnk-pp.md)). |
 | DIP | Discover Interface Provider. The party that publishes the data service records of ASIPs. |
 | DPoP | Demonstrating Proof of Possession (RFC 9449). It binds an access token to a key of the client. |
 | DvTP | Delen van gegevens via Toestemming met Private dienstverleners. The consent-based channel. |
@@ -126,7 +129,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | PDP | Policy Decision Point. It evaluates authorization requests. |
 | PEP | Policy Enforcement Point. It enforces PDP decisions. In this design, the FSC Inway is the PEP. |
 | PID | Person Identification Data. The identity attestation in the EUDI wallet. |
-| PIP | Policy Information Point. It supplies data to the PDP: the consent status and the admission register. |
+| PIP | Policy Information Point. It supplies data to the PDP, for example the status list and the client list. |
 | PuB-EAA | Public Body Electronic Attestation of Attributes. |
 | QEAA | Qualified Electronic Attestation of Attributes. |
 | QTSP | Qualified Trust Service Provider. In the ASI route, the QTSP is an OAuth client of the AZSP, not an FSC participant. |
