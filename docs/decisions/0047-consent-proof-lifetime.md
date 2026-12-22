@@ -49,9 +49,9 @@ needs a new transformation.
 - The source publishes its scopes
   ([ADR-0016](0016-source-owned-metadata.md)). A scope for a year is
   published as the pattern `bd:ib:<year>` with the allowed years.
-- Who owns a service with scopes of several sources is open
-  ([Q-104](../traceability/open-questions.md#q-104)). The working assumption
-  is that the management organization registers the services.
+- Who owns a service with scopes of several sources is not decided yet. The
+  working assumption is that the management organization registers the
+  services.
 - The registration of a service holds its maximum validity period
   ([Q-13](../traceability/open-questions.md#q-13)).
 - A request names one service, in `authorization_details`
@@ -346,4 +346,4 @@ does not allow it, option 4 remains.
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open), [Q-104](../traceability/open-questions.md#q-104) (open)
+- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

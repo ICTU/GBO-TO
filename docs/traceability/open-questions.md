@@ -1113,34 +1113,3 @@ proof lifetime of 30 days, the source keeps an old key for 30 days
 transformation without the citizen is [Q-91](#q-91).
 
 Forum, options, working assumption and links: [issue #203](https://github.com/ICTU/GBO-TO/issues/203).
-
-### Q-104: Who owns a DvTP service that uses data of several sources? {#q-104}
-
-- **Status**: open
-
-One consent can cover data of more than one source. For example, the
-purchase of a house needs income data from the Belastingdienst and the
-student debt from DUO. Each source can publish its own scopes. But no
-single source owns the purpose, the combination of scopes, and the maximum
-period of the service.
-
-The working assumption is that the management organization registers the
-service, and that each source allows its scope for it
-([ADR-0016](../decisions/0016-source-owned-metadata.md)).
-[PR #202](https://github.com/ICTU/GBO-TO/pull/202) raises a similar
-question for a definition that joins several sources.
-
-Forum, options, working assumption and links: [issue #204](https://github.com/ICTU/GBO-TO/issues/204).
-
-### Q-105: When does GBO report DvTP to Logius as a use case for RFC 9396? {#q-105}
-
-- **Status**: open
-
-A consumer names the service in `authorization_details` (RFC 9396) in its
-pushed request ([ADR-0045](../decisions/0045-pushed-consent-request.md)).
-Version 1.1.0 of the NL GOV OAuth profile does not mention RFC 9396, and
-Logius collects use cases for it. The question is whether GBO reports DvTP
-there, and when. The working assumption is to report it after the text is
-merged.
-
-Forum, options, working assumption and links: [issue #205](https://github.com/ICTU/GBO-TO/issues/205).

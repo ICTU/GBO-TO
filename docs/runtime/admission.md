@@ -211,6 +211,10 @@ Contract admission has these properties and open points:
   also with a valid consent
   ([REQ-110](../requirements/admission.md#req-110),
   [Q-53](../traceability/open-questions.md#q-53)).
+- **A revoked contract stays usable until the token expires.** The
+  Manager issues no new token for a revoked contract. The Inway does not
+  check the contract of a token. A token that the Manager issued before
+  the revocation stays valid until its expiry time (`exp`).
 - **Traceable register changes are open.** REQ-123 asks for a record of
   who changed which admission
   ([REQ-123](../requirements/admission.md#req-123)). The task

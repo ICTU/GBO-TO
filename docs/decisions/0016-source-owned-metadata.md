@@ -48,15 +48,13 @@ The document holds capabilities for each channel:
     - the form in which the source needs the citizen (BSN or pseudonym)
     - the services for which the source allows the scope
 
-A source can also publish this part in its FSC service publication. The
-choice is open ([issue #123](https://github.com/ICTU/GBO-TO/issues/123)),
-and the content is the same for both routes.
+A source can also publish this part in its FSC service publication. This
+choice is not made yet. The content is the same for both routes.
 
 A service, such as the purchase of a house, can use scopes of more than
-one source. Who owns such a service is open
-([Q-104](../traceability/open-questions.md#q-104)). The working assumption
-is that the management organization registers it, and that each source
-allows its scope for it.
+one source. Who owns such a service is not decided yet. The working
+assumption is that the management organization registers it, and that each
+source allows its scope for it.
 
 The consent facility reads the active release in the same way as the EUDI
 adapter and the ASIP. The source makes the data for its own policy from
@@ -228,5 +226,4 @@ The following points are open:
 - Open questions: [Q-17](../traceability/open-questions.md#q-17),
   [Q-19](../traceability/answered-questions.md#q-19),
   [Q-38](../traceability/open-questions.md#q-38),
-  [Q-99](../traceability/open-questions.md#q-99),
-  [Q-104](../traceability/open-questions.md#q-104)
+  [Q-99](../traceability/open-questions.md#q-99)
