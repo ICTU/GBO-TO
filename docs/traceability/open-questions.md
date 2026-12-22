@@ -985,8 +985,8 @@ mandate for the service provider only, for one or more of its services, or
 for a use case.
 
 The working assumption is a mandate for the service provider and a role. A
-role is one registered service, with its purpose and its data sets. The
-combination of service provider, integrator, and role is one OAuth client
+role is one registered service, with its purpose and its data sets, at one
+or more sources. The combination of service provider, integrator, and role is one OAuth client
 ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).

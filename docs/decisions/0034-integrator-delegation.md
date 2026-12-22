@@ -49,7 +49,8 @@ The decision has four parts:
 ## Scope of the mandate
 
 The mandate names the service provider and a role. A role is one
-registered service, with its purpose and its data sets. The consent
+registered service, with its purpose and its data sets. The data sets can
+come from more than one source. The consent
 facility checks the role when it receives a pushed request, and at every
 refresh. It refuses a data set outside the role.
 

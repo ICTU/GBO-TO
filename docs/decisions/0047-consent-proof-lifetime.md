@@ -38,6 +38,11 @@ needs a new transformation.
   is one, and a role. Each combination has its own `client_id`.
 - A role is one registered service, with its purpose and its data sets.
   The data sets are the OAuth scopes that the client can request.
+- A scope names a data set at a source, for example `bd:ib:<year>`. One
+  role can hold scopes of more than one source, as FR-38 asks. The citizen
+  gives one consent for them.
+- The role holds the pattern `bd:ib:<year>` and the allowed years, so a new
+  year does not need a new role.
 - The consent facility takes the parties from the FSC grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
   delegation, the calling peer is the consumer.
