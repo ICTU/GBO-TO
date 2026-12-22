@@ -1078,3 +1078,23 @@ token that is valid until `valid_until`. The consumer registers
 dynamically, with a statement that the admission register signs.
 
 Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).
+
+### Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change? {#q-103}
+
+- **Status**: open
+
+The consent proof holds an encrypted identity or pseudonym for each
+source, and a consent can run for months. The BSNk specification gives
+these values no end date, but the keys behind them can change. A source
+gets a new key version with a new certificate, and BSNk can change the
+keys of the whole scheme. BSNk has a limited capacity, and guarantees its
+availability only on working days from 8:00 to 17:00.
+
+The question is which limits BSNk sets on the age of the values, the
+overlap of keys, and the volume after a key change. The working
+assumption is that the facility transforms only after a change.
+The source keeps its old keys until the last proof with them ends
+([AV-09](../requirements/admission.md#av-09)). Whether BSNk allows a
+transformation without the citizen is [Q-91](#q-91).
+
+Forum, options, working assumption and links: [issue #203](https://github.com/ICTU/GBO-TO/issues/203).

@@ -784,7 +784,8 @@ BSNk sets 12 preconditions for the design, as listed in the following table:
     - **Related**: [REQ-80](pseudonymization.md#req-80),
       [REQ-82](pseudonymization.md#req-82),
       [AV-09](admission.md#av-09),
-      [F-78](../traceability/findings.md#f-78).
+      [F-78](../traceability/findings.md#f-78),
+      [Q-103](../traceability/open-questions.md#q-103).
     - **Kind**: technical.
 
 ### BSNK-09: The recipient gets its keys through an Access Service or Key Requester {#bsnk-09}

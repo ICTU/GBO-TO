@@ -140,6 +140,9 @@ These points are open:
 
 - Does BSNk allow a transformation without the citizen, and at which
   volume ([Q-91](../traceability/open-questions.md#q-91))?
+- Which limits does BSNk set on the age of the values, the overlap of
+  keys, and the volume after a key change
+  ([Q-103](../traceability/open-questions.md#q-103))?
 - What is the proof lifetime
   ([Q-47](../traceability/open-questions.md#q-47))?
 - Where is the signing key, and how is it retired
@@ -152,4 +155,4 @@ option 3, or option 2 replaces it.
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open)
+- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)
