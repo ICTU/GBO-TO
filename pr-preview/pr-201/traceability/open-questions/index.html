@@ -5617,12 +5617,13 @@ admission register. The question is whether the consent proof must also
 name the integrator, or whether that mandate is enough. With only the
 mandate, every registered integrator of that consumer can use the proof.
 With the integrator in the proof, only that integrator can use it. A
-change of integrator then makes running consents unusable.</p>
+change of integrator then needs new proofs.</p>
 <p>The working assumption is that the proof names the integrator
 (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). The consent
 facility takes the consumer and the integrator from the <abbr title="Federated Service Connectivity">FSC</abbr> grant, as
-delegator and delegatee. How a consumer moves running consents to another
-integrator is open.</p>
+delegator and delegatee. A consent belongs to the consumer, so it can move
+to another integrator without the citizen. The steps of that migration
+need a playbook.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/48">issue #48</a>.</p>
 <h3 id="q-47">Q-47: Which volumes must the chain handle, at start and later?<a class="headerlink" href="#q-47" title="Permanent link">&para;</a></h3>
 <ul>

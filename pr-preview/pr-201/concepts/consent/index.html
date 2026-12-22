@@ -4805,9 +4805,9 @@ absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INT
 mandate is in <a href="../../traceability/open-questions/#q-94">Q-94</a>.</p>
 <p><a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> (proposed) also
 names the integrator in the proof, so another integrator of the same
-consumer cannot use it. A change of integrator then makes the running
-consents unusable. How a consumer moves them is open
-(<a href="../../traceability/open-questions/#q-46">Q-46</a>).</p>
+consumer cannot use it. The consent belongs to the consumer, so it
+survives a change of integrator. The new integrator needs its own proofs,
+through a migration (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</p>
 <h3 id="bearer-token">Bearer token<a class="headerlink" href="#bearer-token" title="Permanent link">&para;</a></h3>
 <p>The proof is a bearer token. The actor binding stops use by another
 consumer. It does not stop replay by the same consumer.

@@ -8535,7 +8535,7 @@ open (<a href="#traceability-open-questions-q-49">Q-49</a>,
   BSNk <abbr title="Polymorphic pseudonym">PP</abbr> at all (<a href="#traceability-open-questions-q-01">Q-01</a>).</li>
 <li>Who sets the validity period of a consent
   (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
-<li>How a consumer moves running consents to another integrator
+<li>The playbook for a move of running consents to another integrator
   (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 <li>The values in the proof are fixed at consent: a source that joins later
   needs a new consent (<a href="#traceability-findings-f-78">F-78</a>).</li>
@@ -16904,9 +16904,9 @@ absent, the <abbr title="Policy Decision Point">PDP</abbr> denies with <code>INT
 mandate is in <a href="#traceability-open-questions-q-94">Q-94</a>.</p>
 <p><a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) also
 names the integrator in the proof, so another integrator of the same
-consumer cannot use it. A change of integrator then makes the running
-consents unusable. How a consumer moves them is open
-(<a href="#traceability-open-questions-q-46">Q-46</a>).</p>
+consumer cannot use it. The consent belongs to the consumer, so it
+survives a change of integrator. The new integrator needs its own proofs,
+through a migration (<a href="#traceability-open-questions-q-46">Q-46</a>).</p>
 <h3 aria-level="5" id="concepts-consent-bearer-token">Bearer token<a class="headerlink" href="#concepts-consent-bearer-token" title="Permanent link">&para;</a></h3>
 <p>The proof is a bearer token. The actor binding stops use by another
 consumer. It does not stop replay by the same consumer.
@@ -20285,6 +20285,8 @@ become rejected.</p>
   separate from the request question ("may this field be read now") on
   purpose (<a href="#requirements-admission-req-62">REQ-62</a>). The request
   policy reads the same register only for integrator mandates.</li>
+<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) replaces
+  the register at the source by a client list of the consent facility.</li>
 <li>The autosign input of the Manager carries only peer IDs and grant types.
   So the policy decides about the parties and not about the services.
   Admission per service is a known limitation
@@ -22942,8 +22944,72 @@ status from everything that the proof depends on:</p>
 as <a href="#requirements-admission-req-110">REQ-110</a> asks.</p>
 <p>For a data request, the <abbr title="Policy Decision Point">PDP</abbr> then does not read the admission register. Only
 the consent facility reads it. This works because the proof names the
-integrator. A contract request has no
-proof. How the source decides on a contract without the register is open.</p>
+integrator.</p>
+<h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-contract-acceptance">Contract acceptance<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-contract-acceptance" title="Permanent link">&para;</a></h3>
+<p>A source accepts an <abbr title="Federated Service Connectivity">FSC</abbr> contract before the first proof exists, so the
+status list does not cover it. The consent facility publishes a second
+signed list for each source, the client list. It holds the active clients
+with a scope at that source: the consumer, the integrator if there is one,
+and the scopes. The <abbr title="Policy Decision Point">PDP</abbr> fetches it in the same way as the status list.</p>
+<p>The <abbr title="Federated Service Connectivity">FSC</abbr> Manager gives the contract policy the peer IDs and the grant types
+(<a href="#decisions-0015-contract-acceptance-by-policy">ADR-0015</a>). The policy accepts the
+contract if the list holds a client with the same parties. The reason codes
+stay the same:</p>
+<table>
+<thead>
+<tr>
+<th>Reason code</th>
+<th>Refuses when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PARTY_NOT_IN_REGISTRY</code></td>
+<td>No client names this party</td>
+</tr>
+<tr>
+<td><code>PARTY_NOT_ACTIVE</code></td>
+<td>The client is suspended</td>
+</tr>
+<tr>
+<td><code>SOURCE_NOT_ALLOWED</code></td>
+<td>The client has no scope at this source</td>
+</tr>
+<tr>
+<td><code>DELEGATION_NOT_REGISTERED</code></td>
+<td>No client combines this consumer and this integrator</td>
+</tr>
+</tbody>
+</table>
+<p>A contract belongs to the parties and one service of a source. A client
+belongs to the parties and a role. So one contract can serve more than one
+client.</p>
+<p>The issuance facility and the <abbr title="Authentic Source Interface Provider">ASIP</abbr> also need contracts with sources, and
+they are not clients of the consent facility. How a source accepts them
+without the admission register is open.</p>
+<h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-change-of-integrator">Change of integrator<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-change-of-integrator" title="Permanent link">&para;</a></h3>
+<p>A consent belongs to the consumer, so it survives a change of integrator.
+A proof and a refresh token belong to the client, so the new integrator
+needs its own. The citizen does not consent again. A migration has these
+steps:</p>
+<ol>
+<li>The consumer registers the new integrator for the same role, with the
+   end date of the old one. This creates a new client.</li>
+<li>The consumer, the new integrator, and each source sign new <abbr title="Federated Service Connectivity">FSC</abbr>
+   contracts. The consent facility does the same.</li>
+<li>The consumer gives the new integrator the <code>consent_id</code> of each running
+   consent.</li>
+<li>The new integrator requests a refresh token and a proof for each
+   consent. The consent facility checks the consumer, the role, and the
+   status of the consent. It then has BSNk transform the values.</li>
+<li>Until the end date, both clients work. After it, the proofs of the old
+   client are invalid, and the facility refuses its refresh tokens.</li>
+</ol>
+<p>The consent facility records the migration
+(<a href="#requirements-admission-req-123">REQ-123</a>). The consumer must keep
+each <code>consent_id</code> itself, so that it does not depend on the old integrator.
+If the old integrator is suspended, there is no overlap. The access then
+stops until step 4 is complete.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-refresh-token">Refresh token<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
 <li>At the code exchange, the consumer gets a refresh token with the first
@@ -23052,9 +23118,8 @@ lowers the volume.</p>
   current status at the time of the request. This is a deviation.</li>
 <li>The token endpoint gets the refresh grant. This changes the interface
   for the consumer.</li>
-<li>The refresh token belongs to one client. If a consumer changes its
-  integrator, that is another client, and the citizen must consent again.
-  A way to move running consents is open
+<li>The refresh token belongs to one client, and the consent belongs to the
+  consumer. A change of integrator needs a migration
   (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 </ul>
 <p>These points are open:</p>
@@ -23066,8 +23131,10 @@ lowers the volume.</p>
   (<a href="#traceability-open-questions-q-103">Q-103</a>)?</li>
 <li>Do the owners of the GO, the PSA, and FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> accept a set propagation
   time as "direct effect"?</li>
-<li>How does a source accept an <abbr title="Federated Service Connectivity">FSC</abbr> contract, if only the consent facility
-  reads the admission register?</li>
+<li>How does a source accept the <abbr title="Federated Service Connectivity">FSC</abbr> contracts of the issuance facility and
+  the <abbr title="Authentic Source Interface Provider">ASIP</abbr>, if only the consent facility reads the admission register?</li>
+<li>Which grant does the new integrator use in a migration, and who writes
+  the migration playbook (<a href="#traceability-open-questions-q-46">Q-46</a>)?</li>
 <li>What is the propagation time of the status list
   (<a href="#traceability-open-questions-q-47">Q-47</a>)?</li>
 <li>Where is the signing key, and how is it retired
@@ -23077,7 +23144,7 @@ lowers the volume.</p>
 does not allow it, option 4 remains.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-traceability">Traceability<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
+<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-req-123">REQ-123</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="#traceability-findings-f-68">F-68</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
 </ul>
@@ -24726,8 +24793,8 @@ properties of BSNk, see
   (<a href="#requirements-consent-req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>One point is open: how a consumer moves running consents to another
-integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).
+<p>One point is open: the playbook for a move of running consents to
+another integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="#requirements-admission-av-06">AV-06</a>).
   Under the working assumption in <a href="#traceability-open-questions-q-94">Q-94</a>,
@@ -37816,12 +37883,13 @@ admission register. The question is whether the consent proof must also
 name the integrator, or whether that mandate is enough. With only the
 mandate, every registered integrator of that consumer can use the proof.
 With the integrator in the proof, only that integrator can use it. A
-change of integrator then makes running consents unusable.</p>
+change of integrator then needs new proofs.</p>
 <p>The working assumption is that the proof names the integrator
 (<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>). The consent
 facility takes the consumer and the integrator from the <abbr title="Federated Service Connectivity">FSC</abbr> grant, as
-delegator and delegatee. How a consumer moves running consents to another
-integrator is open.</p>
+delegator and delegatee. A consent belongs to the consumer, so it can move
+to another integrator without the citizen. The steps of that migration
+need a playbook.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/48">issue #48</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-47">Q-47: Which volumes must the chain handle, at start and later?<a class="headerlink" href="#traceability-open-questions-q-47" title="Permanent link">&para;</a></h3>
 <ul>
