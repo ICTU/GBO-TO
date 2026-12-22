@@ -17121,7 +17121,7 @@ the same tags. The tags are in order of sensitivity:</p>
 </tr>
 <tr>
 <td>scope</td>
-<td>Data-set code, for example <code>bd:ib:2025</code></td>
+<td>Data-set code in the form <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>, for example <code>bd:ib:2025</code></td>
 <td>low</td>
 <td>Every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> and EUDI hop</td>
 </tr>
@@ -22826,7 +22826,9 @@ needs a new transformation.</p>
   is one, and a role. Each combination has its own <code>client_id</code>.</li>
 <li>A role is one registered service, with its purpose and its data sets.
   The data sets are the OAuth scopes that the client can request.</li>
-<li>A scope names a data set at a source, for example <code>bd:ib:&lt;year&gt;</code>. One
+<li>A scope names a data set at a source, in the form
+  <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code> (<a href="#glossary">glossary</a>). Examples are
+  <code>bd:ib:2025</code> and <code>duo:studieschuld</code>, which has no part. One
   role can hold scopes of more than one source, as FR-38 asks. The citizen
   gives one consent for them.</li>
 <li>The role holds the pattern <code>bd:ib:&lt;year&gt;</code> and the allowed years, so a new
@@ -25124,6 +25126,12 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <td>gegevensset</td>
 <td>A named group of fields that a consent covers as a whole (<a href="#requirements-consent-req-10">REQ-10</a>).</td>
 <td>gegevensset</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>—</td>
+<td>The code of a data set at a source, in the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Service catalog</td>
