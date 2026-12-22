@@ -85,7 +85,7 @@ these parts:
 | `consent_id`, `jti` | The consent and a unique token ID |
 | `scopes`, `scope_entries` | The data sets, per source |
 | `dienstverlener_oin` | The represented party. Whether this field can hold the FSC Peer ID is open ([Q-68](../traceability/open-questions.md#q-68)) |
-| `valid_until`, `exp` | The end of the validity. The two values are equal |
+| `valid_until`, `exp` | The end of the consent, and the end of the proof. `exp` is at most `valid_until` |
 | `iss`, `aud`, `iat`, `nbf` | Issuer, audience (default `gbo:dvtp:pdp`), and times |
 | `encrypted_subject` | For each source OIN: a `pseudonym` (VP) and, only for a source on the BSN authorization list, an `identity` (VI). Each value has its `key_set_version` |
 
@@ -177,7 +177,7 @@ The policy handles keys, claims, and status as follows:
   new key works at once. No stale-key fallback exists, because the
   register that serves the keys also answers the status.
 - Claims: the policy verifies type, issuer, audience, required claims,
-  `nbf`, `iat`, and `valid_until == exp`, with 30 seconds of clock skew.
+  `nbf`, `iat`, and `exp` at most `valid_until`, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
   forged token never reaches the register.
 - Status: the policy gets the status for each evaluation, with no cache,
@@ -210,7 +210,7 @@ freshness:
 |---|---|---|
 | Proof content (scopes, party, validity) | Fixed at consent, verified locally | The register signed it. The PDP needs no lookup for it |
 | Verification keys | Up to 300 seconds old | Keys change rarely. An unknown `kid` causes a fetch at once |
-| Status | Live at every request | A revocation must deny the next request ([REQ-14](../requirements/consent.md#req-14)) |
+| Status | Live at every request | A revocation then denies the next request ([ADR-0032](../decisions/0032-consent-proof.md), [REQ-14](../requirements/consent.md#req-14)) |
 
 If the status is unknown, the PDP denies. So the register is a dependency
 of every DvTP request ([REQ-75](../requirements/consent.md#req-75)). The
@@ -230,8 +230,8 @@ A consent has a finite validity. After the validity ends, the PDP denies
 ([REQ-19](../requirements/consent.md#req-19)). Three rules set
 the validity:
 
-- The register sets `valid_until` at creation, and the proof has
-  `exp = valid_until`.
+- The register sets `valid_until` at creation. The `exp` of the proof is at
+  most `valid_until`.
 - The PDP checks both values. Within 30 seconds after `valid_until`, it
   denies with `CONSENT_EXPIRED`. After that, the token check denies first,
   with `CONSENT_TOKEN_EXPIRED`.

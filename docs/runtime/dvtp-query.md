@@ -157,7 +157,7 @@ The integrator variant differs from the direct call in these hops:
 
 | # | What differs from the direct call |
 |---|---|
-| 1 | The admission register supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and the rules ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
+| 1 | The admission register supplies `integrations` as `acts_for` on the entry of the integrator. A mandate names the represented party and its services ([REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06)) |
 | 2 | The integrator backend is behind the own Outway of the integrator. The proof is the proof that the portal gave to Hypotheek-BV |
 | 3 to 4 | The contract is a `DelegatedServiceConnectionGrant` between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager (v2.9.1 and later) puts the delegator in `sub` and the integrator in `act.sub`, as RFC 8693 does |
 | 6 | The Inway maps the delegator to `subject.attributes.outway_delegator_peer_id`. The policy reads that field and does not read the claim |
@@ -261,7 +261,7 @@ The error paths have these triggers and codes:
 | `valid_until` passed, within the 30-second skew | `FIELD_NOT_PERMITTED` | `CONSENT_EXPIRED` |
 | `exp` passed by more than 30 seconds | `FIELD_NOT_PERMITTED` | `CONSENT_TOKEN_EXPIRED` |
 | Forged or tampered proof, unknown `kid`, an algorithm other than ES256, no signature, or no JWT | `FIELD_NOT_PERMITTED` | `CONSENT_SIGNATURE_INVALID` |
-| The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no `encrypted_subject`, a party without a pseudonym, or a `valid_until` other than `exp` | `FIELD_NOT_PERMITTED` | `CONSENT_CONTEXT_INVALID` |
+| The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no `encrypted_subject`, a party without a pseudonym, or an `exp` after `valid_until` | `FIELD_NOT_PERMITTED` | `CONSENT_CONTEXT_INVALID` |
 | The PDP cannot fetch the JWKS | `ACCESS_DENIED` | `PIP_UNAVAILABLE`, trace `CONSENT_KEYS_UNAVAILABLE` |
 | The status lookup fails, times out, or gives an unexpected answer | `ACCESS_DENIED` | `PIP_UNAVAILABLE`, trace `CONSENT_STATUS_UNAVAILABLE` |
 | The register does not know the consent | `FIELD_NOT_PERMITTED` | `CONSENT_NOT_FOUND` |

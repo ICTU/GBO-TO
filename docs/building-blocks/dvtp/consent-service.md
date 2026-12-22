@@ -92,7 +92,7 @@ flowchart LR
       id["consent_id · jti"]
       sc["scopes · scope_entries<br/>data sets per source"]
       who["dienstverlener_oin<br/>the party it is for"]
-      t["valid_until = exp<br/>iss · aud · iat · nbf"]
+      t["valid_until · exp<br/>iss · aud · iat · nbf"]
       subgraph es["encrypted_subject: one entry per source OIN"]
         direction LR
         vp["pseudonym (VP)<br/>for every source"]
@@ -150,7 +150,9 @@ date in the proof. A consent can be used again within its validity: the
 design does not require single use
 ([Q-04](../../traceability/answered-questions.md#q-04)). A revocation
 takes effect on the next request, because the PDP asks the status every
-time ([REQ-14](../../requirements/consent.md#req-14)).
+time ([ADR-0032](../../decisions/0032-consent-proof.md)).
+[ADR-0047](../../decisions/0047-consent-proof-lifetime.md) proposes a
+status list instead, and a separate proof for each source.
 
 ## Why the status stays online
 

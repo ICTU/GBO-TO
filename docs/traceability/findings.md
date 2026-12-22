@@ -690,10 +690,11 @@ Evidence, impact, proposal and links: [issue #188](https://github.com/ICTU/GBO-T
 
 - **Status**: open
 
-[Q-44](answered-questions.md#q-44) says that there is no working assumption
-for the return of the proof, but four pages return it in the URL
-fragment. [Q-50](open-questions.md#q-50) says the same for the login,
-but the REQ-24 note assumes that MijnOverheid passes the BSN after the
+The part on [Q-44](answered-questions.md#q-44) is solved:
+[ADR-0045](../decisions/0045-pushed-consent-request.md) returns a code, and
+no page uses the URL fragment for the proof.
+[Q-50](open-questions.md#q-50) says that there is no working assumption for
+the login, but the REQ-24 note assumes that MijnOverheid passes the BSN after the
 login. [Q-17](open-questions.md#q-17) says that key custody has no
 working assumption, but several pages put the private keys on the
 issuance server. A reader cannot tell which text is the design. The

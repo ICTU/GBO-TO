@@ -51,8 +51,9 @@ The decision has four parts:
 The mandate names the service provider and one or more of its services. A
 service is a use case, with its purpose and its data sets. The data sets can
 come from more than one source. The consent
-facility checks the service when it receives a pushed request, and at every
-refresh. It refuses a data set outside the service.
+facility checks the service when it receives a pushed request. It refuses a
+data set outside the service. With [ADR-0047](0047-consent-proof-lifetime.md)
+(proposed), it also checks the service at every refresh.
 
 Each source defines its own rule IDs, so a rule cannot be the shared
 unit. A service and its data sets are in the shared registration.

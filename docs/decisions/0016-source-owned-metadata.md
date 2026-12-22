@@ -56,8 +56,8 @@ one source. Who owns such a service is not decided yet. The working
 assumption is that the management organization registers it, and that each
 source allows its scope for it.
 
-The consent facility reads the active release in the same way as the EUDI
-adapter and the ASIP. The source makes the data for its own policy from
+In this proposal, the consent facility reads the active release in the same
+way as the EUDI adapter and the ASIP. The source makes the data for its own policy from
 the same document, so the consent screen and the policy cannot differ. If
 a source adds a field to a scope, it publishes a new version. A running
 consent stays on the version that the citizen saw.
@@ -196,7 +196,7 @@ The following points are open:
   findability ([F-57](../traceability/findings.md#f-57),
   [F-68](../traceability/findings.md#f-68),
   [AV-07](../requirements/admission.md#av-07)).
-- DvTP does not use the description. The DvTP offer of a
+- DvTP does not use the description until the proposed `dvtp` part is accepted. The DvTP offer of a
   source is in the GBO rules. The DvTP scope comes from the demand side
   ([F-74](../traceability/findings.md#f-74)).
 - Who can do the activation action, and how the admission decision is

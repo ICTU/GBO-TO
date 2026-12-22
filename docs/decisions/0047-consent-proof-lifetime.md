@@ -3,14 +3,14 @@
 - Status: proposed (waits for [Q-91](../traceability/open-questions.md#q-91))
 - Date: 2026-12-08
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie)
-- Amends: [ADR-0032](0032-consent-proof.md) (the expiry of the proof, and the status check)
+- Amends: [ADR-0032](0032-consent-proof.md) (the claims, the audience, and the expiry of the proof, and the status check), [ADR-0034](0034-integrator-delegation.md) (the mandate check at each request), [ADR-0015](0015-contract-acceptance-by-policy.md) (the data for contract acceptance), and [ADR-0005](0005-bsnk-pp.md) (BSNk calls outside the consent moment)
 - Deliberation: [ADR-0032](0032-consent-proof.md) (consequence "bearer token"), [R4](../risks.md#r4), [Q-55](../traceability/open-questions.md#q-55), [Q-91](../traceability/open-questions.md#q-91)
 
 ## Context and problem statement
 
-In [ADR-0032](0032-consent-proof.md), the expiry `exp` of the consent
-proof is equal to `valid_until`. A consent can run for months. This has
-two effects:
+In [ADR-0032](0032-consent-proof.md), a consent proof can stay valid until
+the consent ends, because `exp` is at most `valid_until`. A consent can run
+for months. This has two effects:
 
 - The register must publish the public key of a proof for as long as
   the proof is valid. So a new signing key replaces the old key only when
@@ -83,8 +83,10 @@ Thus the PDP can tell the purpose from the proof
   values of that source only. So a source does not see which other sources
   the consent covers.
 - The consent facility makes the first proof for every source at the
-  decision, while the citizen is logged in. It holds these proofs for some
-  minutes, until the consumer fetches them.
+  decision, while the citizen is logged in. It holds these proofs until the
+  consumer fetches them, for a set maximum of some minutes. After that, the
+  consumer gets the proof with a refresh. This is a limited exception to
+  [REQ-69](../requirements/pseudonymization.md#req-69).
 - The value of `resource` is a URI with the OIN of the source. Its form is
   open.
 
@@ -122,9 +124,12 @@ so it does not wait for `exp`.
 
 ### Status list
 
-- The register publishes a signed status list (Token Status List,
-  `draft-ietf-oauth-status-list`). The proof refers to its place in the
-  list.
+- The register publishes a signed status list for each source (Token Status
+  List, `draft-ietf-oauth-status-list`). The proof refers to its place in
+  the list.
+- The list of a source holds only the proofs for that source, and only the
+  PDP of that source can fetch it
+  ([REQ-76](../requirements/consent.md#req-76)).
 - The PDP fetches the list over FSC at a set interval, and checks every
   request against its own copy. If the copy is too old, the PDP denies.
 - A change takes effect within the propagation time of
@@ -211,9 +216,10 @@ stops until step 4 is complete.
 
 - At the code exchange, the consumer gets a refresh token with the first
   proof. The token belongs to one consent.
-- The token belongs to the FSC peer that exchanged the code. The binding
-  uses the peer that the Inway authenticated.
-- The register keeps only a hash of the token and the peer. The token
+- The token belongs to the client that exchanged the code: the combination
+  of the consumer and its integrator, if there is one. The facility takes
+  both from the FSC grant.
+- The register keeps only a hash of the token and the client. The token
   does not rotate. It is valid until the consent ends or is revoked.
 - The [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)
   excludes routine rotation (section 5.3.2.1). The NL GOV OAuth profile
@@ -224,7 +230,8 @@ stops until step 4 is complete.
 ### Refresh
 
 The consumer sends the refresh token over FSC to the token endpoint, with
-the grant type `refresh_token` (RFC 6749, section 6). It authenticates
+the grant type `refresh_token` (RFC 6749, section 6). The request also has
+its `client_id`, and the source in `resource` (RFC 8707). It authenticates
 with mutual TLS (`tls_client_auth`, RFC 8705) and sends no
 `client_assertion`. Mutual TLS already authenticates the client, and binds
 the refresh token to it (RFC 8705, section 7.1). The NL GOV OAuth profile
@@ -234,24 +241,33 @@ deviation is a point for Logius
 
 The consent facility then does three steps:
 
-1. The register checks the token, the peer, the status of the consent,
-   and `valid_until`. It answers with the consent, without an encrypted
-   value.
+1. The register checks the token, the client, the status of the consent,
+   and `valid_until`. The facility checks that the consumer and the
+   integrator are active, and that the mandate and the service are in
+   force. The register answers with the consent, without an encrypted value.
 2. The facility has BSNk transform the stored polymorphic identity and
-   pseudonym for the sources of the consent
+   pseudonym for the source in `resource`
    ([BSNK-04](../requirements/pseudonymization.md#bsnk-04),
    [BSNK-12](../requirements/pseudonymization.md#bsnk-12)). It records
    the transformation in the processing log
    ([REQ-72](../requirements/logging-audit.md#req-72)).
 3. The register checks the token and the consent again. It signs a new
-   proof of the same consent over the new values, and records the
+   proof for that source over the new values, and records the
    signing in the processing log. Without a record, it signs no proof.
 
-A refresh covers the whole consent. The facility refuses a refresh with
-`invalid_grant` for an unknown token, another peer, or a consent that is
-revoked or ended. If BSNk or the register does not answer, the answer is
-`server_error`. The consumer then keeps its proof until `exp` and tries
-again.
+A refresh gives a proof for one source. For a consent with three sources,
+the consumer sends three refreshes with the same refresh token. The
+facility refuses a refresh as follows:
+
+| Situation | Error code |
+|---|---|
+| Unknown token, another client, or a consent that is revoked or ended | `invalid_grant` |
+| The mandate or the service ended | `invalid_grant` |
+| The consumer or the integrator is suspended | `unauthorized_client`. The refresh token works again after the suspension |
+| The consent does not cover the source | `invalid_target` (RFC 8707) |
+
+If BSNk or the register does not answer, the answer is HTTP 503. The
+consumer then keeps its proof until `exp` and tries again.
 
 ## Considered options
 
@@ -292,8 +308,8 @@ lowers the volume.
 - After a key replacement, no proof with the old key is valid longer than
   one proof lifetime ([Q-55](../traceability/open-questions.md#q-55)).
 - A leaked proof is usable for one proof lifetime at most. The refresh
-  token becomes the long-lived secret. The consumer keeps it secret and
-  refreshes only with its own FSC identity
+  token becomes the long-lived secret. The consumer or its integrator keeps
+  it secret, and refreshes only with its own FSC identity
   ([AV-18](../requirements/admission.md#av-18), [R4](../risks.md#r4)).
 - A refresh uses the current BSN Authorization List and the current key
   version of each source
@@ -344,6 +360,6 @@ does not allow it, option 4 remains.
 
 ## Traceability
 
-- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
+- Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
 - Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

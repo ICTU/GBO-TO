@@ -217,7 +217,7 @@ These requirements apply to GBO-delivered components and interface agreements:
 | [REQ-23](consent.md#req-23) | The consent register (toestemmingsregister) gets no BSN, not even temporarily | DvTP | [Consent roles](consent.md#consent-roles) | design | draft |
 | [REQ-24](consent.md#req-24) | The citizen identity comes from the authentication service assertion at the required assurance level and not from client input | DvTP | [Consent roles](consent.md#consent-roles) | design | ready for review |
 | [REQ-32](logging-audit.md#req-32) | Audit records are protected, complete, and stored apart from operational logs | GBO Basis | [Decision audit](logging-audit.md#decision-audit) | design | ready for review |
-| [REQ-37](consent.md#req-37) | A consent request names the consumer, the service, the requested data sets, and the return address | DvTP | [Consent initiation](consent.md#consent-initiation) | design | draft |
+| [REQ-37](consent.md#req-37) | A consent request names the consumer, the service, and the return address, and can name data sets | DvTP | [Consent initiation](consent.md#consent-initiation) | design | draft |
 | [REQ-38](consent.md#req-38) | A logged-in citizen can view consents with status and revoke them | DvTP | [Citizen access](consent.md#citizen-access) | design | draft |
 | [REQ-39](consent.md#req-39) | Only the consent backend can create, query, and revoke the consents of a citizen in the register | DvTP | [Citizen access](consent.md#citizen-access) | design | draft |
 | [REQ-40](consent.md#req-40) | A citizen sees and revokes only their own consents | DvTP | [Citizen access](consent.md#citizen-access) | design | draft |

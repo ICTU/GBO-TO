@@ -486,8 +486,8 @@ Forum, options, working assumption and links: [issue #51](https://github.com/ICT
 
 - **Status**: open
 
-The citizen logs in at MijnOverheid, and the backend of the
-consent portal runs inside it. The question is which evidence of
+The citizen logs in at MijnOverheid. Whether the backend of the consent
+portal runs inside MijnOverheid is open ([Q-61](#q-61)). The question is which evidence of
 that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
@@ -761,6 +761,8 @@ proof does not carry it, so the PDP does not check it. The question is
 whether the proof must bind the purpose or service, and whether the PDP
 must check the admission of the consumer for it. The working assumption
 is that the service follows from the data set only.
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) proposes to put the
+service in the proof.
 
 Forum, options, working assumption and links: [issue #71](https://github.com/ICTU/GBO-TO/issues/71).
 
@@ -862,7 +864,7 @@ period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
 per source changes the screen, gives the proof a valid-until per source,
 and lets a consent expire for one source only. The working assumption is
-one validity per consent, equal to the expiry time of the proof.
+one validity per consent. The proof expires at that moment at the latest.
 
 Forum, options, working assumption and links: [issue #78](https://github.com/ICTU/GBO-TO/issues/78).
 
@@ -1064,7 +1066,7 @@ Forum, options, working assumption and links: [issue #195](https://github.com/IC
 all domestic traffic. The deployment view has three calls between
 organizations outside FSC. The PDP pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend in MijnOverheid calls the portal API of the register.
+The portal backend calls the portal API of the register.
 The working assumption is that all three calls go over FSC, because
 Digikoppeling makes FSC mandatory ("pas toe of leg uit").
 

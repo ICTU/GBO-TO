@@ -417,8 +417,8 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
 | 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
 | 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
-| 12 | Integrator with a mandate for X, but not for this service or this data set | pushed request refused: `SCOPE_NOT_REGISTERED` |
-| 13 | Proof that names another integrator of X | denied: `CONSENT_ACTOR_MISMATCH` |
+| 12 | Integrator with a mandate for X, but not for this service | pushed request refused: `INITIATION_MISMATCH` |
+| 13 | Proof that names another integrator of X | denied: `CONSENT_ACTOR_MISMATCH` *(proposal, [ADR-0047](../decisions/0047-consent-proof-lifetime.md))* |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -572,7 +572,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 4 | Admitted, active consumer | the screen states that the consumer is admitted *(proposal)* |
 | 5 | Mandatory and optional sets | the screen shows a mandatory set as mandatory, and the citizen cannot switch it off *(proposal)* |
 | 6 | Voluntariness and alternative | stated on the screen *(proposal)* |
-| 7 | The citizen refuses | back to the consumer with `status=denied`, and no consent |
+| 7 | The citizen refuses | back to the consumer with `error=access_denied`, `state`, and `iss`, and no consent ([REQ-119](#req-119)) |
 
 - **Verification**: test
 - **Status**: draft
@@ -802,8 +802,8 @@ statuses that a citizen sees and revocation are in
 "Actief"), expired (shown as "Verlopen"), and revoked.
 
 The consent register sets an absolute valid-until moment when it records
-the consent. It writes that moment into the consent proof as both
-`valid_until` and the expiry time `exp`. The PDP checks it at every
+the consent. It writes that moment into the consent proof as `valid_until`. The expiry
+time `exp` of the proof is at most that moment. The PDP checks it at every
 request. A consumer can use a consent again and again within its
 validity. Who sets the validity period is open
 ([Q-13](../traceability/open-questions.md#q-13)).
@@ -880,13 +880,14 @@ consent screen. On a given consent, the return carries a one-time code
 that the consumer exchanges over FSC for the proof. On a refusal or an
 error, the return carries `error=access_denied` or `error=server_error`.
 
-### REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address {#req-37}
+### REQ-37: A consent request names the consumer, the service, and the return address, and can name data sets {#req-37}
 
 > A request of a consumer for consent MUST name at least the consumer, the
-> service, the requested data sets, and the return address. If an
+> service, and the return address. It MAY name data sets of that service.
+> Without them, the request covers all data sets of the service. If an
 > integrator acts on behalf of the consumer, the request MUST also name
 > the integrator. These data MUST still be available after the citizen
-> logged in. If an item is missing, the citizen MUST NOT see a consent
+> logged in. If a mandatory item is missing, the citizen MUST NOT see a consent
 > screen. The same applies if the request asks for a data set that the
 > consent facility does not know.
 
@@ -908,6 +909,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 | 3 | Unknown data set | refused: `UNKNOWN_SCOPE`, no consent screen |
 | 4 | Known data set that does not belong to the requested service, or is not recorded for this consumer | refused: `SCOPE_NOT_REGISTERED`, no consent screen |
 | 5 | Request on behalf of a consumer through an integrator | the request also names the integrator *(proposal from FR-12 criterion 2)* |
+| 6 | Complete request without data sets | after the login, the consent screen with all data sets of the service *(proposal)* |
 
 - **Verification**: test
 - **Status**: draft
@@ -980,7 +982,8 @@ error, the return carries `error=access_denied` or `error=server_error`.
           (trust anchors and participant status can be checked by machine:
           "vertrouwensankers en deelnemersstatus zijn machineleesbaar controleerbaar").
         - Tightened: the requirement fixes which data come from the
-          registration. Provable origin of the request is out of scope.
+          registration. The FSC peer identity proves the origin of the request
+          ([ADR-0045](../decisions/0045-pushed-consent-request.md)).
     - **Addressee**: GBO-delivered component: the consent portal backend.
       Management organization: the return addresses in the admission
       register.

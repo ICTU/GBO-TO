@@ -278,8 +278,8 @@ on one of these groups:
 | Channel | Obliged party | Candidates |
 |---|---|---|
 | All channels | bronhouder | [AV-07](#av-07) |
-| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15), [AV-18](#av-18) |
-| DvTP | integrator | [AV-06](#av-06) |
+| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15), [AV-16](#av-16), [AV-18](#av-18) |
+| DvTP | integrator | [AV-06](#av-06), [AV-18](#av-18) |
 | DvTP | bronhouder | [AV-09](#av-09) |
 | EUDI | bronhouder | [AV-08](#av-08), [AV-10](#av-10), [AV-11](#av-11), [AV-12](#av-12), [AV-13](#av-13) |
 
@@ -595,11 +595,11 @@ on one of these groups:
 
 ### AV-16: Consumer requests consent with a pushed request and keeps the proof on its server {#av-16}
 
-> A private consumer MUST push its consent request over FSC, with `state`
-> and a PKCE challenge with method S256. It MUST send the browser of the
-> citizen only with `client_id` and `request_uri`. On the return, it MUST
+> A private consumer SHOULD push its consent request over FSC, with `state`
+> and a PKCE challenge with method S256. It SHOULD send the browser of the
+> citizen only with `client_id` and `request_uri`. On the return, it SHOULD
 > check `state` and `iss`, and exchange the code over FSC from its server.
-> It MUST keep the consent proof on its server, and MUST NOT put it in a
+> It SHOULD keep the consent proof on its server, and SHOULD NOT put it in a
 > URL or in browser storage. It SHOULD remove the code from the address bar and send
 > no referrer from its return page.
 
@@ -616,8 +616,9 @@ on one of these groups:
 
 ### AV-18: Consumer keeps the refresh token secret and refreshes with its own FSC identity {#av-18}
 
-> A private consumer SHOULD keep the refresh token of a consent secret. It
-> SHOULD send a refresh only over FSC, with its own FSC identity.
+> A private consumer, or the integrator that acts for it, SHOULD keep the
+> refresh token of a consent secret. It SHOULD send a refresh only over FSC,
+> with its own FSC identity.
 
 - **Status**: candidate, depends on [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
 
@@ -630,8 +631,8 @@ on one of these groups:
       (proposed) lets the proof end before the consent. The refresh token is valid
       until the consent ends, so it becomes the long-lived secret
       ([R4](../risks.md#r4)).
-    - **Notes**: the register binds the token to the FSC peer that
-      exchanged the code. The binding stops use by another peer. It does
+    - **Notes**: the register binds the token to the client that
+      exchanged the code. The binding stops use by another party. It does
       not stop use by a party that also controls the FSC identity of the
       consumer.
     - **Related**: [AV-05](admission.md#av-05),

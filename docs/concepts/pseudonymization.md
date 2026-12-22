@@ -152,7 +152,7 @@ government:
 1. Portal backend, at login: the backend derives `subject_ref`. At the
    first consent, it sends the BSN to BSNk. After that step, no component
    holds a BSN, because the draft consent has no field for one.
-   It is open how the backend inside MijnOverheid gets the verified
+   It is open how the backend gets the verified
    identity ([Q-50](../traceability/open-questions.md#q-50)).
 2. BSNk, at activation: BSNk records every activation in its
    inspection register, the Inzageregister ([BSNK-10](../requirements/pseudonymization.md#bsnk-10)).

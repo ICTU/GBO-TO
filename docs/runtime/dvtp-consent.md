@@ -51,7 +51,7 @@ sequenceDiagram
     PF->>PB: GET /portal/requests/{request_uri}?client_id
     PB-->>PF: Name, service, purpose, data sets, valid_until
     B->>PF: Choose data sets (one toggle per set) and give consent
-    PF->>PB: POST /portal/requests/{request_uri}/decision<br/>{grant, scopes}
+    PF->>PB: POST /portal/requests/{request_uri}/decision<br/>{decision, scopes}
     PB->>PB: subject_ref = HMAC of the BSN (own versioned key)
     PB->>CR: GET /subjects/{subject_ref}/polymorphic
     alt First consent of this citizen
@@ -74,8 +74,8 @@ sequenceDiagram
     PB-->>PF: outcome, redirect_to (return URL with code, state and iss)
     PF->>DVF: Redirect to the return URL with code, state and iss
     DVF->>DVB: POST /api/consent/complete {code, state, iss}
-    DVB->>PB: POST /token over FSC<br/>code, redirect_uri, code_verifier
-    PB-->>DVB: access_token (the proof), scope, consent_id
+    DVB->>PB: POST /token over FSC<br/>client_id, code, redirect_uri, code_verifier
+    PB-->>DVB: access_token (the proof), token_type,<br/>authorization_details, consent_id
     Note over DVB: Keeps the proof in its server-side session.
 ```
 
@@ -118,8 +118,8 @@ carries the following data:
 | 29 | Portal backend → portal frontend | — | — | `outcome`, `redirect_to` | The return URL with a one-time `code`, `state`, and `iss`. The code is valid for at most 60 seconds. The answer holds no proof ([REQ-127](../requirements/consent.md#req-127)) |
 | 30 | Portal frontend → consumer frontend | Redirect to the return URL | `code`, `state`, `iss` | — | Low. The consumer frontend removes the code from the address bar and sends no referrer ([AV-16](../requirements/admission.md#av-16)) |
 | 31 | Consumer frontend → consumer backend | `POST /api/consent/complete` | `code`, `state`, `iss` | — | The consumer backend checks `state` against its session, and `iss` against the issuer of the consent facility |
-| 32 | Consumer backend → portal backend | `POST /token`, over FSC | `grant_type=authorization_code`, `code`, `redirect_uri`, `code_verifier` | — | The code works once, for a short time, only for the consumer that pushed the request ([REQ-127](../requirements/consent.md#req-127)) |
-| 33 | Portal backend → consumer backend | — | — | `access_token` (the consent proof), `scope`, `consent_id` | Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof ([F-76](../traceability/findings.md#f-76)) |
+| 32 | Consumer backend → portal backend | `POST /token`, over FSC | `grant_type=authorization_code`, `client_id`, `code`, `redirect_uri`, `code_verifier` | — | The code works once, for a short time, only for the consumer that pushed the request ([REQ-127](../requirements/consent.md#req-127)) |
+| 33 | Portal backend → consumer backend | — | — | `access_token` (the consent proof), `token_type`, `authorization_details` (what the citizen granted), `consent_id` | Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof ([F-76](../traceability/findings.md#f-76)) |
 
 ## Error paths
 
@@ -131,7 +131,7 @@ without a return. A failure after the decision returns the citizen with
 
 | Trigger | What the consumer sees |
 |---|---|
-| The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, names an unknown data set, or has an unregistered return address | The consumer backend gets an OAuth error with the reason: `INITIATION_INCOMPLETE`, `PARTY_NOT_ACTIVE`, `INITIATION_MISMATCH`, `UNKNOWN_SCOPE`, or `RETURN_URL_NOT_REGISTERED`. The citizen is not sent to the portal |
+| The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, or has an unregistered return address. Or it names a data set that is unknown or not registered for the service | The consumer backend gets an OAuth error with the reason: `INITIATION_INCOMPLETE`, `PARTY_NOT_ACTIVE`, `INITIATION_MISMATCH`, `UNKNOWN_SCOPE`, `SCOPE_NOT_REGISTERED`, or `RETURN_URL_NOT_REGISTERED`. An unknown type or field in `authorization_details` gives `invalid_authorization_details`. The citizen is not sent to the portal |
 | The admission register cannot be read | The consumer backend gets `503 temporarily_unavailable` (`ADMISSION_REGISTER_UNAVAILABLE`) |
 | The reference is unknown, expired, spent, used with another `client_id`, or bound to another citizen | The citizen sees an error page, without a return: `REQUEST_URI_UNKNOWN`, `REQUEST_URI_EXPIRED`, `REQUEST_URI_SPENT`, `CLIENT_ID_MISMATCH`, or `REQUEST_URI_OTHER_CITIZEN` |
 | The citizen refuses consent | A return with `error=access_denied`, `state`, and `iss`. The portal does not record the refusal ([Q-43](../traceability/open-questions.md#q-43)) |
@@ -148,6 +148,9 @@ without a return. A failure after the decision returns the citizen with
 
 The consent flow has these properties and open points:
 
+- One proof covers all sources of the consent.
+  [ADR-0047](../decisions/0047-consent-proof-lifetime.md) proposes a
+  separate proof for each source, with a set lifetime and a refresh.
 - **The BSN boundary.** The BSN occurs only in these places:
     - the login (hops 7 to 8),
     - the portal backend (hop 14),

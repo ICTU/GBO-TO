@@ -1,7 +1,7 @@
 # ADR-0045: A consent flow starts with a pushed request over FSC and ends with a code that the consumer exchanges over FSC
 
 - Status: accepted
-- Date: 2026-11-23
+- Date: 2026-11-23 (updated 2026-12-22: `iss`, both lifetimes, and `authorization_details`)
 - Satisfies: [S02](https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal), [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)
 - Deliberation: [Q-60](../traceability/answered-questions.md#q-60), [Q-44](../traceability/answered-questions.md#q-44), [Q-61](../traceability/open-questions.md#q-61) sub-question 2, [REQ-37](../requirements/consent.md#req-37), [REQ-111](../requirements/consent.md#req-111), and [REQ-119](../requirements/consent.md#req-119)
 ## Context and problem statement
@@ -45,9 +45,7 @@ requests (RFC 9126). The consent facility is the authorization server.
    refuses a return without `iss`, or with another issuer.
 6. The consumer exchanges the code over FSC, with its PKCE verifier, for
    the consent proof. The proof comes back as `access_token` in a token
-   response. It never passes through the browser. If the consent covers
-   more than one source, the consumer gets the other proofs with its
-   refresh token ([ADR-0047](0047-consent-proof-lifetime.md), proposed).
+   response. It never passes through the browser.
 
 The [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)
 limits both lifetimes. The `request_uri` is valid for less than
@@ -67,7 +65,7 @@ The consent facility publishes one `type` for DvTP, with these fields:
 | `type` | The identifier of the DvTP type, a URI | yes |
 | `service` | One registered service | yes |
 | `datatypes` | Scopes of that service. Without it, the request is for all of them | no |
-| `valid_until` | An end date within the maximum period of the service | no |
+| `valid_until` | An end date. [ADR-0047](0047-consent-proof-lifetime.md) (proposed) sets a maximum period for each service | no |
 
 The facility refuses an unknown type or field with
 `invalid_authorization_details`. The request has no `scope` parameter,
@@ -96,12 +94,15 @@ holds a value per source.
 
 ## Consequences
 
-- The design deviates from a plain OAuth setup in three points. The
+- The design deviates from a plain OAuth setup in four points. The
   start page belongs to the consent portal, and not to a separate
   authorization endpoint. The consumer authenticates with mutual TLS
   (`tls_client_auth`, RFC 8705), but the Inway ends the TLS connection.
   The consent facility reads the peer from the `Fsc-Authorization` token.
   The token response carries the consent proof as `access_token`.
+  The proof is not bound to a key of the consumer, while FAPI 2.0 asks for
+  sender-constrained access tokens (section 5.3.2.1). Instead, the PDP
+  compares the consumer in the proof with the parties of the FSC call.
 - If the login takes longer than the lifetime of the reference, the
   citizen sees an error page without a return
   ([REQ-126](../requirements/consent.md#req-126)). The consumer must then
@@ -130,14 +131,14 @@ holds a value per source.
 - An integrator starts the flow over an FSC delegated connection. The
   `Fsc-Authorization` token names the represented consumer (`sub`) and the
   integrator (`act.sub`), as [REQ-37](../requirements/consent.md#req-37)
-  asks. The combination of the two is one OAuth client
-  ([ADR-0047](0047-consent-proof-lifetime.md)).
+  asks. [ADR-0047](0047-consent-proof-lifetime.md) (proposed) makes the
+  combination of the two one OAuth client.
 - A consumer without an FSC Manager of its own can sign the grant through
   a Signing Service, an FSC extension. The token names it as the consumer
   in the same way.
-- The proof is valid for the whole consent.
-  [ADR-0047](0047-consent-proof-lifetime.md) proposes a proof with
-  a set lifetime and a refresh.
+- One proof covers all sources of the consent, for the whole consent.
+  [ADR-0047](0047-consent-proof-lifetime.md) proposes a separate proof for
+  each source, with a set lifetime and a refresh.
 - The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.
 
