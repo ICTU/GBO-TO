@@ -3274,14 +3274,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4693,9 +4693,9 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
    the only source of the evidence. The consumer presents nothing that
    the <abbr title="Policy Decision Point">PDP</abbr> can verify.</li>
 <li>A status list that the <abbr title="Policy Decision Point">PDP</abbr> fetches periodically. A revocation takes
-   effect only after the next fetch.
-   <a href="../../requirements/consent/#req-14">REQ-14</a> needs a deny on the next
-   request.</li>
+   effect only after the next fetch. This decision required a deny on the
+   next request. <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed)
+   takes up this option again.</li>
 <li>A verifiable credential or presentation. This is a wallet format for
    a server-to-server proof. It adds a holder role that the consumer
    does not have.</li>
@@ -4741,8 +4741,8 @@ placeholder (<a href="../0033-gateway-decrypts-after-allow/">ADR-0033</a>).</p>
   consumer, but it does not stop replay by the same consumer. Production
   needs a shorter validity and a proof-of-possession binding to the <abbr title="Federated Service Connectivity">FSC</abbr>
   identity (<a href="../../risks/">Risks and technical debt</a>).
-  <a href="../0047-short-lived-consent-proof/">ADR-0047</a> (proposed) gives a short
-  proof with a refresh per consent.</li>
+  <a href="../0047-consent-proof-lifetime/">ADR-0047</a> (proposed) gives a proof
+  that ends before the consent, with a refresh per consent.</li>
 <li>The consumer holds no citizen identifier
   (<a href="../../traceability/findings/#f-76">F-76</a>). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the

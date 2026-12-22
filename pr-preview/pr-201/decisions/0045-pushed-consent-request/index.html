@@ -3095,14 +3095,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4461,12 +4461,14 @@ holds a value per source.</p>
 <li>Contract acceptance does not see the service. A party admitted to the
   peer of the consent register can therefore also connect to the consent
   status (<a href="../../traceability/findings/#f-100">F-100</a>).</li>
-<li>An integrator cannot start the flow yet. <a href="../../requirements/consent/#req-37">REQ-37</a>
-  asks the request to name the integrator. How the pushed request
-  carries it is open.</li>
+<li>An integrator starts the flow over an <abbr title="Federated Service Connectivity">FSC</abbr> delegated connection. The
+  <code>Fsc-Authorization</code> token names the represented consumer (<code>sub</code>) and the
+  integrator (<code>act.sub</code>), as <a href="../../requirements/consent/#req-37">REQ-37</a>
+  asks. The client registration of an integrator is open
+  (<a href="../../traceability/open-questions/#q-102">Q-102</a>).</li>
 <li>The proof is valid for the whole consent.
-  <a href="../0047-short-lived-consent-proof/">ADR-0047</a> proposes a short-lived
-  proof with a refresh.</li>
+  <a href="../0047-consent-proof-lifetime/">ADR-0047</a> proposes a proof with
+  a set lifetime and a refresh.</li>
 <li>The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.</li>
 </ul>

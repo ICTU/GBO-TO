@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://ictu.github.io/GBO-TO/decisions/0047-short-lived-consent-proof/">
+        <link rel="canonical" href="https://ictu.github.io/GBO-TO/decisions/0047-consent-proof-lifetime/">
       
       
         <link rel="prev" href="../0043-identifiers-out-of-pdp-input/">
@@ -25,7 +25,7 @@
     
     
       
-        <title>ADR-0047 Short-lived consent proof - Gemeenschappelijke Bronontsluiting</title>
+        <title>ADR-0047 Lifetime of the consent proof - Gemeenschappelijke Bronontsluiting</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0047-short-lived-consent-proof-with-a-refresh-per-consent" class="md-skip">
+        <a href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list" class="md-skip">
           Ga naar inhoud
         </a>
       
@@ -164,7 +164,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ADR-0047 Short-lived consent proof
+              ADR-0047 Lifetime of the consent proof
             
           </span>
         </div>
@@ -3138,7 +3138,7 @@
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -3156,7 +3156,7 @@
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -3209,6 +3209,17 @@
     <span class="md-ellipsis">
       
         Lifetime of the proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status list
       
     </span>
   </a>
@@ -4587,12 +4598,12 @@
   
 
 
-<h1 id="adr-0047-short-lived-consent-proof-with-a-refresh-per-consent">ADR-0047: Short-lived consent proof with a refresh per consent<a class="headerlink" href="#adr-0047-short-lived-consent-proof-with-a-refresh-per-consent" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh per consent, and a status list<a class="headerlink" href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: proposed (waits for <a href="../../traceability/open-questions/#q-91">Q-91</a>)</li>
 <li>Date: 2026-12-08</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a></li>
-<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the expiry of the proof)</li>
+<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the expiry of the proof, and the status check)</li>
 <li>Deliberation: <a href="../0032-consent-proof/">ADR-0032</a> (consequence "bearer token"), <a href="../../risks/#r4">R4</a>, <a href="../../traceability/open-questions/#q-55">Q-55</a>, <a href="../../traceability/open-questions/#q-91">Q-91</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
@@ -4606,13 +4617,16 @@ two effects:</p>
 <li>The proof is a bearer token. A leaked proof stays usable by its
   consumer until the consent ends (<a href="../../risks/#r4">R4</a>).</li>
 </ul>
-<p>Revocation is not the problem. The <abbr title="Policy Decision Point">PDP</abbr> asks the status of the consent at
-every request (<a href="../../requirements/consent/#req-14">REQ-14</a>).</p>
-<p>A shorter proof needs a refresh while the consent runs, without the
-citizen. The register keeps the polymorphic identity and pseudonym, but
-no encrypted value for each party
-(<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). So a refresh
-needs new values.</p>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> asks the register for the status of the consent at every request.
+So the register is a dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision
+(<a href="../../risks/#r10">R10</a>). A proof that lives for minutes does not remove
+that load. Every consent in use then needs a refresh every few minutes, at
+the register and at BSNk.</p>
+<p>A proof that ends before the consent needs a refresh while the consent
+runs, without the citizen. The register keeps the polymorphic identity and
+pseudonym, but no encrypted value for each party
+(<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). So every refresh
+needs a new transformation.</p>
 <h2 id="proposed-decision">Proposed decision<a class="headerlink" href="#proposed-decision" title="Permanent link">&para;</a></h2>
 <h3 id="lifetime-of-the-proof">Lifetime of the proof<a class="headerlink" href="#lifetime-of-the-proof" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4620,9 +4634,63 @@ needs new values.</p>
   the proof lifetime, and <code>valid_until</code>.</li>
 <li><code>valid_until</code> stays the end of the consent
   (<a href="../../requirements/consent/#req-19">REQ-19</a>).</li>
-<li>The proof lifetime is a setting of the register. Its value is open
-  (<a href="../../traceability/open-questions/#q-47">Q-47</a>,
-  <a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
+<li>The proof lifetime is a setting of the register. The starting value is
+  30 days.</li>
+<li>The consumer refreshes some days before <code>exp</code>. An outage of BSNk or the
+  register then does not stop its access.</li>
+</ul>
+<p>The lifetime balances load against exposure:</p>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Longer lifetime</th>
+<th>Shorter lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load on the register and BSNk</td>
+<td>lower</td>
+<td>higher</td>
+</tr>
+<tr>
+<td>Overlap after a change of the signing key (<a href="../../traceability/open-questions/#q-55">Q-55</a>)</td>
+<td>longer</td>
+<td>shorter</td>
+</tr>
+<tr>
+<td>Overlap after a new key version of a source (<a href="../../requirements/admission/#av-09">AV-09</a>)</td>
+<td>longer</td>
+<td>shorter</td>
+</tr>
+<tr>
+<td>Age of the encrypted values (<a href="../../traceability/open-questions/#q-103">Q-103</a>)</td>
+<td>higher</td>
+<td>lower</td>
+</tr>
+<tr>
+<td>Use of a leaked proof (<a href="../../risks/#r4">R4</a>)</td>
+<td>longer</td>
+<td>shorter</td>
+</tr>
+</tbody>
+</table>
+<p>The NL GOV OAuth profile v1.1.0 recommends at most one hour for an access
+token, and lets a specific application differ (section 3.4). The FAPI 2.0
+Security Profile advises short access tokens (section 6.1). This design
+differs because of the load. A revocation works through the status list,
+so it does not wait for <code>exp</code>.</p>
+<h3 id="status-list">Status list<a class="headerlink" href="#status-list" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The register publishes a signed status list (Token Status List,
+  <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in the
+  list.</li>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
+  request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
+<li>A revocation takes effect within the propagation time of
+  <a href="../../requirements/consent/#req-75">REQ-75</a>. Its value is open
+  (<a href="../../traceability/open-questions/#q-47">Q-47</a>).</li>
 </ul>
 <h3 id="refresh-token">Refresh token<a class="headerlink" href="#refresh-token" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4669,8 +4737,9 @@ revoked or ended. If BSNk or the register does not answer, the answer is
 again.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
-<li>A short proof, and a refresh with a new transformation (proposed).</li>
-<li>A short proof, and a refresh that signs the values of the previous
+<li>A proof with a set lifetime, a refresh with a new transformation, and a
+   status list (proposed).</li>
+<li>A proof with a set lifetime, and a refresh that signs the values of the previous
    proof again. The consumer sends its previous proof, and there is no
    BSNk call. The register must keep its old public keys until the
    longest consent ends. The values stay fixed for the whole consent
@@ -4684,12 +4753,21 @@ again.</p>
 <li>A proof bound to the <abbr title="Federated Service Connectivity">FSC</abbr> identity of the consumer with proof of
    possession, without a short lifetime. This stops use of a leaked proof
    by another party. It does not make a key replacement faster.</li>
-<li>The register keeps the encrypted values for each party and signs them
+<li>
+<p>The register keeps the encrypted values for each party and signs them
    again. This conflicts with
-   <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</li>
+   <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</p>
+</li>
+<li>
+<p>A proof that lives for minutes, with a refresh and without a status
+   list. The lifetime then limits the delay of a revocation. Every consent
+   in use needs a refresh and a transformation every few minutes.</p>
+</li>
 </ol>
-<p>Options 2 and 3 are the answers to Q-91 if BSNk does not allow a
-transformation without the citizen, or allows it only sparingly.</p>
+<p>Options 2 and 3 need the previous proof from the consumer, because the
+register keeps no encrypted values. This design does not choose them. If
+BSNk allows a transformation only sparingly, a longer proof lifetime
+lowers the volume.</p>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
 <li>After a key replacement, no proof with the old key is valid longer than
@@ -4706,11 +4784,20 @@ transformation without the citizen, or allows it only sparingly.</p>
   consent (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
 <li>BSNk is in the refresh path, but not in the query path.
   <a href="../0005-bsnk-pp/">ADR-0005</a> calls BSNk only at consent time. If BSNk
-  does not answer, a consumer loses access one proof lifetime later,
-  until BSNk is back.</li>
+  does not answer until <code>exp</code>, the consumer loses access until BSNk is
+  back.</li>
+<li>The register is not in the query path. If the register does not answer,
+  the <abbr title="Policy Decision Point">PDP</abbr> continues with its copy of the status list until that copy is
+  too old.</li>
+<li>The register does not see which source uses which consent. This helps
+  privacy, and it removes information from the audit
+  (<a href="../../traceability/findings/#f-68">F-68</a>).</li>
 <li>The consumer learns of a revocation or of the end of a consent at its
-  next refresh. The <abbr title="Policy Decision Point">PDP</abbr> still denies at the first request after a
-  revocation (<a href="../../requirements/consent/#req-14">REQ-14</a>).</li>
+  next refresh. The <abbr title="Policy Decision Point">PDP</abbr> denies within the propagation time
+  (<a href="../../requirements/consent/#req-14">REQ-14</a>).</li>
+<li>The status list has a delay. The GO says that a revocation has direct
+  effect, and FR-17 criterion 4 asks the same. PSA S01 asks for the
+  current status at the time of the request. This is a deviation.</li>
 <li>The token endpoint gets the refresh grant. This changes the interface
   for the consumer.</li>
 <li>The refresh token belongs to the <abbr title="Federated Service Connectivity">FSC</abbr> peer, also when an integrator acts
@@ -4724,17 +4811,19 @@ transformation without the citizen, or allows it only sparingly.</p>
 <li>Which limits does BSNk set on the age of the values, the overlap of
   keys, and the volume after a key change
   (<a href="../../traceability/open-questions/#q-103">Q-103</a>)?</li>
-<li>What is the proof lifetime
+<li>Do the owners of the GO, the PSA, and FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> accept a set propagation
+  time as "direct effect"?</li>
+<li>What is the propagation time of the status list
   (<a href="../../traceability/open-questions/#q-47">Q-47</a>)?</li>
 <li>Where is the signing key, and how is it retired
   (<a href="../../traceability/open-questions/#q-55">Q-55</a>)?</li>
 </ul>
-<p>When Q-91 has an answer, this ADR becomes accepted with option 1 or
-option 3, or option 2 replaces it.</p>
+<p>If BSNk allows the transformation, this ADR can become accepted. If BSNk
+does not allow it, option 4 remains.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
-<li>Findings: <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
+<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
+<li>Findings: <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->

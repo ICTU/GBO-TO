@@ -3118,14 +3118,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -5276,8 +5276,8 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   It does not stop replay by the same consumer within the validity
   period.</li>
 <li><strong>Impact</strong>: A stolen proof gives data access for its remaining life.</li>
-<li><strong>Follow-up</strong>: Make the validity period shorter
-  (<a href="../decisions/0047-short-lived-consent-proof/">ADR-0047</a>, proposed).
+<li><strong>Follow-up</strong>: Let the proof end before the consent
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, proposed).
   Then the refresh token is the long-lived secret
   (<a href="../requirements/admission/#av-18">AV-18</a>). Bind the proof to the
   <abbr title="Federated Service Connectivity">FSC</abbr> identity with proof of possession
@@ -5609,7 +5609,9 @@ properties of BSNk, see
   closed).</li>
 <li><strong>Follow-up</strong>: Set the availability, latency, and propagation targets
   (<a href="../requirements/consent/#req-75">REQ-75</a>,
-  <a href="../traceability/open-questions/#q-47">Q-47</a>). Replicate the register.</li>
+  <a href="../traceability/open-questions/#q-47">Q-47</a>). Replicate the register.
+  A status list takes the register out of the query path
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, proposed).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
@@ -5695,9 +5697,8 @@ properties of BSNk, see
   (<a href="../requirements/consent/#req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>Two points are open: whether the integrator is in the proof
-(<a href="../traceability/open-questions/#q-46">Q-46</a>), and the upstream
-<code>act.sub</code>, which deviates from RFC 8693.
+<p>One point is open: whether the integrator is in the proof
+(<a href="../traceability/open-questions/#q-46">Q-46</a>).
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="../requirements/admission/#av-06">AV-06</a>).
   Under the working assumption in <a href="../traceability/open-questions/#q-94">Q-94</a>,

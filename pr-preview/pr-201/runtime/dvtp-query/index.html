@@ -3244,14 +3244,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4855,7 +4855,7 @@ mandate open.</p>
     REG--&gt;&gt;PDP: acts_for of the integrator (PIP pull, every 5 s)
     INT-&gt;&gt;IO: POST /bri/graphql with the proof of Hypotheek-BV
     IO-&gt;&gt;BDM: Request an access token for the delegated grant
-    BDM--&gt;&gt;IO: Access token, sub = integrator, act.sub = Hypotheek-BV
+    BDM--&gt;&gt;IO: Access token, sub = Hypotheek-BV, act.sub = integrator
     IO-&gt;&gt;BDI: Body, headers and token
     BDI-&gt;&gt;PDP: AuthZEN, subject.id = integrator,&lt;br/&gt;outway_delegator_peer_id = Hypotheek-BV
     PDP-&gt;&gt;PDP: Proof names Hypotheek-BV?&lt;br/&gt;Integrator active and mandated for Hypotheek-BV?
@@ -4880,7 +4880,7 @@ mandate open.</p>
 </tr>
 <tr>
 <td>3 to 4</td>
-<td>The contract is a <code>DelegatedServiceConnectionGrant</code> between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager puts the delegator in <code>act.sub</code>. This is the reverse of RFC 8693</td>
+<td>The contract is a <code>DelegatedServiceConnectionGrant</code> between the integrator, Hypotheek-BV, and the source. The OpenFSC Manager (v2.9.1 and later) puts the delegator in <code>sub</code> and the integrator in <code>act.sub</code>, as RFC 8693 does</td>
 </tr>
 <tr>
 <td>6</td>

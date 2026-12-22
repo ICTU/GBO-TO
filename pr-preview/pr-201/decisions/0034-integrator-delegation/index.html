@@ -3235,14 +3235,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4639,9 +4639,9 @@ services or a use case.</p>
   contract-time input. A suspended consumer with a valid contract can
   still query directly. <a href="../../requirements/admission/#req-110">REQ-110</a>
   covers that gap.</li>
-<li>OpenFSC puts the delegator in <code>act.sub</code> and the connecting peer in
-  <code>sub</code>. That is the reverse of RFC 8693. A reader must take the values
-  as OpenFSC writes them.</li>
+<li>OpenFSC v2.9.1 and later puts the delegator in <code>sub</code> and the connecting
+  peer in <code>act.sub</code>, as RFC 8693 does. Older versions swap the two values.
+  A reader of the token must know the version.</li>
 <li>The autosign input has no grant data. For this reason, the contract
   decision admits the pair, but not the direction of the delegation. The
   mandate check at request time closes that gap.</li>

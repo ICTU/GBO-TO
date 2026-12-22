@@ -3344,14 +3344,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../decisions/0047-short-lived-consent-proof/" class="md-nav__link">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ADR-0047 Short-lived consent proof
+    ADR-0047 Lifetime of the consent proof
   
 
     
@@ -4924,9 +4924,10 @@ the validity:</p>
   denies with <code>CONSENT_EXPIRED</code>. After that, the token check denies first,
   with <code>CONSENT_TOKEN_EXPIRED</code>.</li>
 </ul>
-<p><a href="../../decisions/0047-short-lived-consent-proof/">ADR-0047</a> proposes a
-shorter proof, which the consumer refreshes without the citizen. The
-renewal and the client registration are open
+<p><a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> proposes a
+proof that ends before the consent, with a starting value of 30 days. The
+consumer refreshes it without the citizen. The renewal and the client
+registration are open
 (<a href="../../traceability/open-questions/#q-102">Q-102</a>).</p>
 <p>Since November 2, 2026, the question of who sets the validity period is
 open again (<a href="../../traceability/open-questions/#q-13">Q-13</a>). Under FR-11,
