@@ -2804,6 +2804,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5107,7 +5135,7 @@ the interfaces of the outline routes.</p>
 <tr>
 <td>Consent initiation</td>
 <td>Consumer → consent portal (toestemmingsportaal), and back</td>
-<td>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr>, then an HTTPS redirect with only <code>client_id</code> and <code>request_uri</code>. The return carries a one-time code, or <code>error=access_denied</code> or <code>error=server_error</code>. The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="#requirements-consent-req-37">REQ-37</a>, <a href="#requirements-consent-req-119">REQ-119</a>).</td>
+<td>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr>, then an HTTPS redirect with only <code>client_id</code> and <code>request_uri</code>. The return carries a one-time code, or <code>error=access_denied</code> or <code>error=server_error</code>. The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>, <a href="#requirements-consent-req-37">REQ-37</a>, <a href="#requirements-consent-req-119">REQ-119</a>).</td>
 </tr>
 <tr>
 <td>Citizen login</td>
@@ -8540,8 +8568,10 @@ open (<a href="#traceability-open-questions-q-49">Q-49</a>,
   BSNk <abbr title="Polymorphic pseudonym">PP</abbr> at all (<a href="#traceability-open-questions-q-01">Q-01</a>).</li>
 <li>Who sets the validity period of a consent
   (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
-<li>The playbook for a move of running consents to another integrator
-  (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
+<li>Whether the proof names the integrator, as
+  <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed)
+  says, and the playbook for a move of running consents to another
+  integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).</li>
 <li>The values in the proof are fixed at consent: a source that joins later
   needs a new consent (<a href="#traceability-findings-f-78">F-78</a>).</li>
 </ul>
@@ -10863,7 +10893,7 @@ binding, and the two layers of reason codes. The decisions are in
 <tbody>
 <tr>
 <td>Consent portal (toestemmingsportaal) frontend</td>
-<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="#traceability-open-questions-q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (<code>client_id</code>, <code>request_uri</code>), shows what the backend resolves, and follows the return that the backend decides (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>).</td>
+<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="#traceability-open-questions-q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (<code>client_id</code>, <code>request_uri</code>), shows what the backend resolves, and follows the return that the backend decides (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>).</td>
 </tr>
 <tr>
 <td>Consent portal backend</td>
@@ -11633,7 +11663,7 @@ see <a href="#building-blocks-components-level-2-consent-chain">Level 2: consent
 The main decisions are <a href="#decisions-0032-consent-proof">ADR-0032</a> (the
 consent proof),
 <a href="#decisions-0040-route-d-citizen-recognition">ADR-0040</a> (route D,
-proposed), and <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>
+proposed), and <a href="#decisions-0045-pushed-consent-request">ADR-0045</a>
 (the pushed request and the code exchange).</p>
 <h2 aria-level="4" id="runtime-dvtp-consent-sequence">Sequence<a class="headerlink" href="#runtime-dvtp-consent-sequence" title="Permanent link">&para;</a></h2>
 <div class="mermaid">sequenceDiagram
@@ -12086,7 +12116,7 @@ without a return. A failure after the decision returns the citizen with
   consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr>. The name, the purpose and the
   return address come from the registration
   (<a href="#requirements-consent-req-111">REQ-111</a>,
-  <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consumer
+  <a href="#decisions-0045-pushed-consent-request">ADR-0045</a>). The consumer
   gets the proof over <abbr title="Federated Service Connectivity">FSC</abbr> for a one-time code. The consent is recorded at
   the decision, before the consumer holds the proof. The record holds
   the purpose as <code>use_case</code>. The proof does not hold the purpose
@@ -16904,7 +16934,7 @@ The <abbr title="Policy Decision Point">PDP</abbr> denies such a proof too, with
 the values are made, see <a href="#concepts-pseudonymization">Pseudonymization</a>.</p>
 <p>The proof does not pass through the browser. The return carries a
 one-time code, and the consumer exchanges it over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof
-(<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+(<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>,
 <a href="../traceability/answered-questions/#q-44">Q-44</a>).</p>
 <p>The consumer sends the proof unchanged in <code>X-GBO-Consent-Token</code>
 (<a href="#requirements-admission-av-05">AV-05</a>). In its query,
@@ -17201,7 +17231,7 @@ the same tags. The tags are in order of sensitivity:</p>
 </tbody>
 </table>
 <h2 aria-level="4" id="concepts-consent-open-points">Open points<a class="headerlink" href="#concepts-consent-open-points" title="Permanent link">&para;</a></h2>
-<p>Ten points on consent are open:</p>
+<p>Eleven points on consent are open:</p>
 <ul>
 <li>Purpose binding in the proof (<a href="#traceability-open-questions-q-69">Q-69</a>).</li>
 <li>Proof of what the citizen saw at consent (<a href="#traceability-open-questions-q-51">Q-51</a>,
@@ -19544,7 +19574,7 @@ full list is in the ADR.</p>
 <td></td>
 </tr>
 <tr>
-<td><a href="../decisions/0045-pushed-consent-request/">0045</a></td>
+<td><a href="#decisions-0045-pushed-consent-request">0045</a></td>
 <td>A consent flow starts with a pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and ends with a code that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr></td>
 <td><a href="#requirements-consent-req-126">REQ-126</a>, <a href="#requirements-consent-req-127">REQ-127</a>, <a href="#requirements-admission-av-16">AV-16</a></td>
 <td>Answers <a href="../traceability/answered-questions/#q-44">Q-44</a> and <a href="../traceability/answered-questions/#q-60">Q-60</a></td>
@@ -22262,6 +22292,172 @@ is a house number made of three BRP fields.</p>
   <a href="#traceability-open-questions-q-70">Q-70</a>,
   <a href="#traceability-open-questions-q-71">Q-71</a></li>
 </ul>
+<!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="decisions-0045-pushed-consent-request" heading-number="1.9.2.25"><h1 aria-level="4" id="decisions-0045-pushed-consent-request-adr-0045-a-consent-flow-starts-with-a-pushed-request-over-fsc-and-ends-with-a-code-that-the-consumer-exchanges-over-fsc">ADR-0045: A consent flow starts with a pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and ends with a code that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr><a class="headerlink" href="#decisions-0045-pushed-consent-request-adr-0045-a-consent-flow-starts-with-a-pushed-request-over-fsc-and-ends-with-a-code-that-the-consumer-exchanges-over-fsc" title="Permanent link">&para;</a></h1>
+<ul>
+<li>Status: accepted</li>
+<li>Date: 2026-11-23 (updated 2026-12-22: <code>iss</code>, both lifetimes, and <code>authorization_details</code>)</li>
+<li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">S02</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel">S04</a></li>
+<li>Deliberation: <a href="../traceability/answered-questions/#q-60">Q-60</a>, <a href="../traceability/answered-questions/#q-44">Q-44</a>, <a href="#traceability-open-questions-q-61">Q-61</a> sub-question 2, <a href="#requirements-consent-req-37">REQ-37</a>, <a href="#requirements-consent-req-111">REQ-111</a>, and <a href="#requirements-consent-req-119">REQ-119</a></li>
+</ul>
+<h2 aria-level="5" id="decisions-0045-pushed-consent-request-context-and-problem-statement">Context and problem statement<a class="headerlink" href="#decisions-0045-pushed-consent-request-context-and-problem-statement" title="Permanent link">&para;</a></h2>
+<p>A consumer sends the citizen to the consent portal to give consent, and
+the citizen returns to the consumer with the outcome
+(<a href="#requirements-consent-req-37">REQ-37</a>,
+<a href="#requirements-consent-req-119">REQ-119</a>). The name and purpose
+that the citizen sees, and the return address, come from the
+registration (<a href="#requirements-consent-req-111">REQ-111</a>).</p>
+<p>Two questions were open. Must the origin of the request be provable
+(<a href="../traceability/answered-questions/#q-60">Q-60</a>)? How does the
+consent proof reach the consumer, and which outcomes does the consumer
+tell apart (<a href="../traceability/answered-questions/#q-44">Q-44</a>)? The
+earlier design carried the whole request in the URL, through the
+browser and the login, and returned the proof in the URL.</p>
+<h2 aria-level="5" id="decisions-0045-pushed-consent-request-decision">Decision<a class="headerlink" href="#decisions-0045-pushed-consent-request-decision" title="Permanent link">&para;</a></h2>
+<p>The flow follows the pattern of OAuth 2.0 with pushed authorization
+requests (RFC 9126). The consent facility is the authorization server.</p>
+<ol>
+<li>The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr> to the consent facility:
+   <code>authorization_details</code> with the service, return address, <code>state</code>, and a
+   PKCE challenge with method S256. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves which consumer sent
+   it.</li>
+<li>The consent facility checks the request against the registration
+   before any citizen sees it, and answers with a short-lived
+   <code>request_uri</code>.</li>
+<li>The browser carries only <code>client_id</code> and <code>request_uri</code> to the start
+   page of the consent portal. Only this reference has to survive the
+   login.</li>
+<li>The portal resolves the reference for the logged-in citizen. The
+   first citizen who resolves it is bound to it. One decision spends it.</li>
+<li>The consent facility decides the return. On a given consent, the
+   return address carries a one-time <code>code</code> and <code>state</code>. On a refusal,
+   it carries <code>error=access_denied</code> and <code>state</code>. On an error, it carries
+   <code>error=server_error</code> and <code>state</code>. Every return also carries <code>iss</code>, the
+   issuer identifier of the consent facility (RFC 9207). The consumer
+   refuses a return without <code>iss</code>, or with another issuer.</li>
+<li>The consumer exchanges the code over <abbr title="Federated Service Connectivity">FSC</abbr>, with its PKCE verifier, for
+   the consent proof. The proof comes back as <code>access_token</code> in a token
+   response. It never passes through the browser.</li>
+</ol>
+<p>The <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>
+limits both lifetimes. The <code>request_uri</code> is valid for less than
+600 seconds (section 5.3.2.2). The code is valid for at most 60 seconds
+(section 5.3.2.1). Within these limits, the values are configuration. The
+reference must outlive the login.</p>
+<h3 aria-level="6" id="decisions-0045-pushed-consent-request-the-service-in-the-request">The service in the request<a class="headerlink" href="#decisions-0045-pushed-consent-request-the-service-in-the-request" title="Permanent link">&para;</a></h3>
+<p>The request names the service in <code>authorization_details</code> (RFC 9396). OAuth
+has no parameter <code>service</code>, and a <code>scope</code> cannot hold a purpose or a
+period. FAPI 2.0 recommends RFC 9396 if <code>scope</code> is not expressive enough.
+The consent facility publishes one <code>type</code> for <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, with these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+<th>Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>The identifier of the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> type, a URI</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>One registered service</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>datatypes</code></td>
+<td>Scopes of that service. Without it, the request is for all of them</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>valid_until</code></td>
+<td>An end date. <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) sets a maximum period for each service</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The facility refuses an unknown type or field with
+<code>invalid_authorization_details</code>. The request has no <code>scope</code> parameter,
+because RFC 9396 recommends one form. Version 1.1.0 of the NL GOV OAuth
+profile does not mention RFC 9396.</p>
+<h2 aria-level="5" id="decisions-0045-pushed-consent-request-considered-options">Considered options<a class="headerlink" href="#decisions-0045-pushed-consent-request-considered-options" title="Permanent link">&para;</a></h2>
+<ol>
+<li>A pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> and a code exchange over <abbr title="Federated Service Connectivity">FSC</abbr> (chosen).</li>
+<li>The request as parameters in the URL. Nothing proves its origin,
+   and the whole request travels through the browser and the login.</li>
+<li>A signed request object in the URL (RFC 9101). The origin is
+   provable without an <abbr title="Federated Service Connectivity">FSC</abbr> call. But the long request still travels
+   through the browser and the login. Every consumer also needs a
+   registered signing key.</li>
+<li>The portal of the consent facility as the OAuth party of another
+   organization, which runs the protocol for consumers. The consent
+   facility then depends on that organization for its interface.</li>
+<li>No redirect: the consumer registers the request, and the citizen
+   finds it in the portal. Nothing has to survive the login, but the
+   citizen leaves the flow of the consumer.</li>
+</ol>
+<p>For the proof, the alternative was the proof in the URL fragment of the
+return. A URL has a limited length, and the proof
+holds a value per source.</p>
+<h2 aria-level="5" id="decisions-0045-pushed-consent-request-consequences">Consequences<a class="headerlink" href="#decisions-0045-pushed-consent-request-consequences" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The design deviates from a plain OAuth setup in four points. The
+  start page belongs to the consent portal, and not to a separate
+  authorization endpoint. The consumer authenticates with mutual TLS
+  (<code>tls_client_auth</code>, RFC 8705), but the Inway ends the TLS connection.
+  The consent facility reads the peer from the <code>Fsc-Authorization</code> token.
+  The token response carries the consent proof as <code>access_token</code>.
+  The proof is not bound to a key of the consumer, while FAPI 2.0 asks for
+  sender-constrained access tokens (section 5.3.2.1). Instead, the <abbr title="Policy Decision Point">PDP</abbr>
+  compares the consumer in the proof with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call.</li>
+<li>If the login takes longer than the lifetime of the reference, the
+  citizen sees an error page without a return
+  (<a href="#requirements-consent-req-126">REQ-126</a>). The consumer must then
+  push a new request.</li>
+<li>A consumer that uses one authorization server is not open to a mix-up
+  attack. The <code>iss</code> parameter protects the consumer that adds a second
+  authorization server (RFC 9207).</li>
+<li>The consent facility publishes two <abbr title="Federated Service Connectivity">FSC</abbr> services for consumers: the
+  pushed request and the token exchange. A consumer needs a server-side
+  session to keep <code>state</code>, the verifier and the proof
+  (<a href="#requirements-admission-av-16">AV-16</a>).</li>
+<li>A code that is used twice is refused, but the consent it gave is not
+  revoked. RFC 6749 section 4.1.2 says that the server SHOULD revoke
+  the tokens of a reused code. Only the consumer can exchange a code,
+  over <abbr title="Federated Service Connectivity">FSC</abbr> and with its verifier, so a second use points to an error of
+  the consumer. A failed exchange leaves the code usable until it
+  expires.</li>
+<li>The consent is recorded at the decision, before the consumer holds
+  the proof. A consent can therefore exist that no consumer holds
+  (<a href="#traceability-findings-f-101">F-101</a>).</li>
+<li>The confirmation before the return is a time limit
+  (<a href="#traceability-findings-f-102">F-102</a>).</li>
+<li>Contract acceptance does not see the service. A party admitted to the
+  peer of the consent register can therefore also connect to the consent
+  status (<a href="#traceability-findings-f-100">F-100</a>).</li>
+<li>An integrator starts the flow over an <abbr title="Federated Service Connectivity">FSC</abbr> delegated connection. The
+  <code>Fsc-Authorization</code> token names the represented consumer (<code>sub</code>) and the
+  integrator (<code>act.sub</code>), as <a href="#requirements-consent-req-37">REQ-37</a>
+  asks. <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) makes the
+  combination of the two one OAuth client.</li>
+<li>A consumer without an <abbr title="Federated Service Connectivity">FSC</abbr> Manager of its own can sign the grant through
+  a Signing Service, an <abbr title="Federated Service Connectivity">FSC</abbr> extension. The token names it as the consumer
+  in the same way.</li>
+<li>One proof covers all sources of the consent, for the whole consent.
+  <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> proposes a separate proof for
+  each source, with a set lifetime and a refresh.</li>
+<li>The GO (figure 4) shows the earlier redirect with the request in the
+  URL. This decision replaces that step.</li>
+</ul>
+<h2 aria-level="5" id="decisions-0045-pushed-consent-request-traceability">Traceability<a class="headerlink" href="#decisions-0045-pushed-consent-request-traceability" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Requirements: <a href="#requirements-consent-req-37">REQ-37</a>, <a href="#requirements-consent-req-111">REQ-111</a>, <a href="#requirements-consent-req-119">REQ-119</a>, <a href="#requirements-consent-req-126">REQ-126</a>, <a href="#requirements-consent-req-127">REQ-127</a>, <a href="#requirements-admission-av-16">AV-16</a></li>
+<li>Findings: <a href="#traceability-findings-f-100">F-100</a> (open), <a href="#traceability-findings-f-101">F-101</a> (open), <a href="#traceability-findings-f-102">F-102</a> (open)</li>
+<li>Open questions: <a href="../traceability/answered-questions/#q-44">Q-44</a> (answered), <a href="../traceability/answered-questions/#q-60">Q-60</a> (answered), <a href="#traceability-open-questions-q-61">Q-61</a> (partly answered), <a href="#traceability-open-questions-q-102">Q-102</a> (open)</li>
+</ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section></section><section class='print-page md-section' id='section-1-9-3' heading-number='1.9.3'><h1 aria-level="3">Proposed<a class='headerlink' href='#section-1-9-3' title='Permanent link'></a></h1><section class="print-page" id="decisions-0024-canonical-semantic-models" heading-number="1.9.3.1"><h1 aria-level="4" id="decisions-0024-canonical-semantic-models-adr-0024-canonical-semantic-models-per-bronhouder">ADR-0024: Canonical semantic models per bronhouder<a class="headerlink" href="#decisions-0024-canonical-semantic-models-adr-0024-canonical-semantic-models-per-bronhouder" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: proposed</li>
@@ -22887,7 +23083,7 @@ still held.</p>
 <li>The registration of a service holds its maximum validity period
   (<a href="#traceability-open-questions-q-13">Q-13</a>).</li>
 <li>A request names one service, in <code>authorization_details</code>
-  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consent facility
+  (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>). The consent facility
   refuses a service or a data set that is not registered for the client.</li>
 <li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
@@ -22983,9 +23179,10 @@ so it does not wait for <code>exp</code>.</p>
 <li>The register publishes a signed status list for each source (Token Status
   List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in
   the list.</li>
-<li>The list is anonymous. It holds one status for each position, and no
+<li>The list names nobody. It holds one status for each position, and no
   citizen, consumer, or consent. The register chooses the positions at
-  random, so only a party with the proof knows which position belongs to it.</li>
+  random. Apart from the register, only a party that has seen the proof
+  knows its position.</li>
 <li>The list of a source holds only the proofs for that source, and only the
   <abbr title="Policy Decision Point">PDP</abbr> of that source can fetch it
   (<a href="#requirements-consent-req-76">REQ-76</a>).</li>
@@ -24925,8 +25122,11 @@ properties of BSNk, see
   (<a href="#requirements-consent-req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>One point is open: the playbook for a move of running consents to
-another integrator (<a href="#traceability-open-questions-q-46">Q-46</a>).
+<p>Two points are open (<a href="#traceability-open-questions-q-46">Q-46</a>).
+The first is whether the proof names the integrator, as
+<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) says.
+The second is the playbook for a move of running consents to another
+integrator.
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="#requirements-admission-av-06">AV-06</a>).
   Under the working assumption in <a href="#traceability-open-questions-q-94">Q-94</a>,
@@ -29235,7 +29435,7 @@ no referrer from its return page.</p>
 <ul>
 <li><strong>Obliged party</strong>: private consumer</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
-<li><strong>Source</strong>: <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+<li><strong>Source</strong>: <a href="#decisions-0045-pushed-consent-request">ADR-0045</a>,
   <a href="#requirements-consent-req-127">REQ-127</a>.</li>
 <li><strong>Related</strong>: <a href="#requirements-admission-av-04">AV-04</a>, <a href="#requirements-admission-av-05">AV-05</a>,
   <a href="#requirements-consent-req-126">REQ-126</a>.</li>
@@ -31123,7 +31323,7 @@ outcome. The requirements cover that request, the data that the portal
 takes from the registration instead of the request, and the return.</p>
 <p>The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr>, and the browser carries only a
 short reference to the portal
-(<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>). The consent
+(<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>). The consent
 portal backend checks the request against the registration before any
 consent screen. On a given consent, the return carries a one-time code
 that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof. On a refusal or an
@@ -31207,7 +31407,7 @@ registration (<a href="#requirements-consent-req-111">REQ-111</a>).</p>
 </li>
 <li><strong>Addressee</strong>: interface agreement: the pushed request between
   consumer and consent facility
-  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>).
+  (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>).
   <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend, which refuses
   the request before any consent screen.</li>
 <li><strong>Related</strong>: <a href="#requirements-consent-req-10">REQ-10</a>, <a href="#requirements-consent-req-106">REQ-106</a>,
@@ -31219,7 +31419,7 @@ registration (<a href="#requirements-consent-req-111">REQ-111</a>).</p>
 <li><strong>Notes</strong>:<ul>
 <li>The consumer pushes the request over <abbr title="Federated Service Connectivity">FSC</abbr>. Only a short reference
   has to survive the login
-  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+  (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>,
   <a href="../traceability/answered-questions/#q-60">Q-60</a>,
   <a href="#traceability-open-questions-q-61">Q-61</a>).</li>
 <li>Name and purpose come from the registration (<a href="#requirements-consent-req-111">REQ-111</a>).
@@ -31298,7 +31498,7 @@ differs from the registration.</p>
   "vertrouwensankers en deelnemersstatus zijn machineleesbaar controleerbaar").</li>
 <li>Tightened: the requirement fixes which data come from the
   registration. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the origin of the request
-  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>).</li>
+  (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>).</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.
@@ -31317,7 +31517,7 @@ differs from the registration.</p>
   the real consumer, with the right name. The return also goes only to
   the address of that consumer.</li>
 <li>The pushed request over <abbr title="Federated Service Connectivity">FSC</abbr> also proves which consumer made the
-  request (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>,
+  request (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>,
   <a href="../traceability/answered-questions/#q-60">Q-60</a>).</li>
 <li>The return addresses are in the admission register and not in the
   service catalog. They belong to the consumer, and the admission is
@@ -31404,7 +31604,7 @@ MUST NOT return the citizen.</p>
 <li><strong>Notes</strong>:<ul>
 <li><a href="../traceability/answered-questions/#q-44">Q-44</a> fixes the
   outcomes and the transfer of the proof
-  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>). The
+  (<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>). The
   allowed sets come back with the proof.</li>
 <li>"Aborted" is not an outcome.</li>
 <li>The <code>iss</code> parameter follows RFC 9207. It protects a consumer that
@@ -31495,7 +31695,7 @@ reference. Exactly one decision MUST spend it.</p>
 <summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
-<li><a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>.</li>
+<li><a href="#decisions-0045-pushed-consent-request">ADR-0045</a>.</li>
 <li>RFC 9126 section 2.2 (the reference "MUST contain some part
   generated using a cryptographically strong pseudorandom
   algorithm") and section 4 (one-time use, with room for a reload).</li>
@@ -31597,7 +31797,7 @@ MUST NOT give the proof.</p>
 <summary>Source and notes</summary>
 <ul>
 <li><strong>Source</strong>: design:<ul>
-<li><a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>.</li>
+<li><a href="#decisions-0045-pushed-consent-request">ADR-0045</a>.</li>
 <li>RFC 6749 section 4.1.2 (a code is used once and is bound to the
   client identifier and redirection URI) and section 4.1.3.</li>
 <li>RFC 7636 (PKCE).</li>
@@ -31609,7 +31809,7 @@ MUST NOT give the proof.</p>
   <a href="#requirements-admission-av-16">AV-16</a>, <a href="#traceability-findings-f-101">F-101</a>.</li>
 <li><strong>Notes</strong>:<ul>
 <li>A reused code does not revoke the consent it gave. RFC 6749 says
-  that the server SHOULD do so. <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>
+  that the server SHOULD do so. <a href="#decisions-0045-pushed-consent-request">ADR-0045</a>
   gives the reason.</li>
 <li>The limit of 60 seconds comes from the
   <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>,
@@ -37522,7 +37722,7 @@ of organizations, each with its operator to be designated.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>The part on <a href="../traceability/answered-questions/#q-44">Q-44</a> is solved:
-<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a> returns a code, and
+<a href="#decisions-0045-pushed-consent-request">ADR-0045</a> returns a code, and
 no page uses the URL fragment for the proof.
 <a href="#traceability-open-questions-q-50">Q-50</a> says that there is no working assumption for
 the login, but the REQ-24 note assumes that MijnOverheid passes the <abbr title="Burgerservicenummer">BSN</abbr> after the
@@ -38211,7 +38411,7 @@ protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
 delegation. The redirect protocol
 (sub-question 2) is answered by
-<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>, and the request
+<a href="#decisions-0045-pushed-consent-request">ADR-0045</a>, and the request
 context across the login is a short reference.</p>
 <p>The proposal for the interface is a route in MijnOverheid. It passes the
 calls of the portal UI to the consent facility, through an <abbr title="Federated Service Connectivity">FSC</abbr> Outway of
@@ -39211,6 +39411,10 @@ mechanism. The items fall into two groups:</p>
 .print-site-enumerate-headings [id="decisions-0039-asi-source-described-attributes"] h2 { counter-reset: counter-1-9-2-24-h3; counter-increment: counter-1-9-2-24-h2 }
 .print-site-enumerate-headings [id="decisions-0039-asi-source-described-attributes"] h3:before { content: '1.9.2.24.' counter(counter-1-9-2-24-h2) '.' counter(counter-1-9-2-24-h3) ' ' }
 .print-site-enumerate-headings [id="decisions-0039-asi-source-described-attributes"] h3 { counter-increment: counter-1-9-2-24-h3 }
+.print-site-enumerate-headings [id="decisions-0045-pushed-consent-request"] h2:before { content: '1.9.2.25.' counter(counter-1-9-2-25-h2) ' ' }
+.print-site-enumerate-headings [id="decisions-0045-pushed-consent-request"] h2 { counter-reset: counter-1-9-2-25-h3; counter-increment: counter-1-9-2-25-h2 }
+.print-site-enumerate-headings [id="decisions-0045-pushed-consent-request"] h3:before { content: '1.9.2.25.' counter(counter-1-9-2-25-h2) '.' counter(counter-1-9-2-25-h3) ' ' }
+.print-site-enumerate-headings [id="decisions-0045-pushed-consent-request"] h3 { counter-increment: counter-1-9-2-25-h3 }
 .print-site-enumerate-headings [id="decisions-0024-canonical-semantic-models"] h2:before { content: '1.9.3.1.' counter(counter-1-9-3-1-h2) ' ' }
 .print-site-enumerate-headings [id="decisions-0024-canonical-semantic-models"] h2 { counter-reset: counter-1-9-3-1-h3; counter-increment: counter-1-9-3-1-h2 }
 .print-site-enumerate-headings [id="decisions-0024-canonical-semantic-models"] h3:before { content: '1.9.3.1.' counter(counter-1-9-3-1-h2) '.' counter(counter-1-9-3-1-h3) ' ' }
