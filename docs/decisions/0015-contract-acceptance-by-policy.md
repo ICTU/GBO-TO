@@ -57,7 +57,9 @@ become rejected.
   purpose ([REQ-62](../requirements/admission.md#req-62)). The request
   policy reads the same register only for integrator mandates.
 - For DvTP, [ADR-0047](0047-consent-proof-lifetime.md) (proposed) replaces
-  the register at the source by a client list of the consent facility.
+  the register at the source by a client list of the consent facility. The
+  contracts of the issuance facility and the ASIP then use the actor lists
+  of the EUDI rules.
 - The autosign input of the Manager carries only peer IDs and grant types.
   So the policy decides about the parties and not about the services.
   Admission per service is a known limitation
