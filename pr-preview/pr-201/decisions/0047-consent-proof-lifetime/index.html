@@ -4645,6 +4645,11 @@ needs a new transformation.</p>
   is one, and a role. Each combination has its own <code>client_id</code>.</li>
 <li>A role is one registered service, with its purpose and its data sets.
   The data sets are the OAuth scopes that the client can request.</li>
+<li>A scope names a data set at a source, for example <code>bd:ib:&lt;year&gt;</code>. One
+  role can hold scopes of more than one source, as FR-38 asks. The citizen
+  gives one consent for them.</li>
+<li>The role holds the pattern <code>bd:ib:&lt;year&gt;</code> and the allowed years, so a new
+  year does not need a new role.</li>
 <li>The consent facility takes the parties from the <abbr title="Federated Service Connectivity">FSC</abbr> grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
   delegation, the calling peer is the consumer.</li>
