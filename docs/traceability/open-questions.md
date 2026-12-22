@@ -421,12 +421,16 @@ Forum, options, working assumption and links: [issue #47](https://github.com/ICT
 
 An integrator acts on behalf of a consumer, with a mandate in the
 admission register. The question is whether the consent proof must also
-name the integrator, or whether that mandate is enough. With the
-integrator in the proof, only that integrator can use it, but a change
-of integrator makes running consents unusable. With only the mandate,
-every registered integrator of that consumer can use the proof. In the
-working assumption, the proof binds the consumer, and the PDP denies an
-integrator without a mandate.
+name the integrator, or whether that mandate is enough. With only the
+mandate, every registered integrator of that consumer can use the proof.
+With the integrator in the proof, only that integrator can use it. A
+change of integrator then makes running consents unusable.
+
+The working assumption is that the proof names the integrator
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The consent
+facility takes the consumer and the integrator from the FSC grant, as
+delegator and delegatee. How a consumer moves running consents to another
+integrator is open.
 
 Forum, options, working assumption and links: [issue #48](https://github.com/ICTU/GBO-TO/issues/48).
 
@@ -978,8 +982,12 @@ register ([REQ-106](../requirements/consent.md#req-106),
 of that authority. A policy rule ID belongs to one source, so different
 sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
-for a use case. The working assumption is a mandate for the service provider
-only, with any narrower assignment in the processing agreement.
+for a use case.
+
+The working assumption is a mandate for the service provider and a role. A
+role is one registered service, with its purpose and its data sets. The
+combination of service provider, integrator, and role is one OAuth client
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).
 
@@ -1071,8 +1079,8 @@ OAuth profile asks for a signed `client_assertion` at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal
 and which client registration the consumer uses. The working assumption
 follows FAPI 2.0: mutual TLS without a `client_assertion`, and a refresh
-token that is valid until `valid_until`. The consumer registers
-dynamically, with a statement that the admission register signs.
+token that is valid until `valid_until`. Each
+combination of consumer, integrator, and role registers as one client.
 
 Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).
 

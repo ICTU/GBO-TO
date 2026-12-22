@@ -383,7 +383,8 @@ on one of these groups:
 > An integrator SHOULD be admitted separately, with its own organization
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
-> SHOULD have a registration for each service provider it represents.
+> SHOULD have a registration for each service provider it represents, and
+> for each role.
 
 - **Status**: candidate
 
@@ -403,8 +404,8 @@ on one of these groups:
       [ADR 0034](../decisions/0034-integrator-delegation.md)
     - **Notes**: [Q-94](../traceability/open-questions.md#q-94) asks whether
       the registration also names services or a use case. The working
-      assumption is that it names only the service provider. The processing
-      agreement sets any narrower limits.
+      assumption is a role: one registered service, with its purpose and its
+      data sets.
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}
 

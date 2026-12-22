@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-11-02
-- Amended: 2026-11-23. The mandate covers the service provider, not a rule of a source ([REQ-106](../requirements/consent.md#req-106)).
+- Amended: 2026-11-23. The mandate covers the service provider and a role. It does not name a rule of a source ([REQ-106](../requirements/consent.md#req-106)).
 - Satisfies: [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Deliberation: [REQ-106](../requirements/consent.md#req-106), [F-20](../traceability/findings-closed.md#f-20), [F-73](../traceability/findings-closed.md#f-73), [Q-12](../traceability/answered-questions.md#q-12), and [Q-94](../traceability/open-questions.md#q-94)
 
@@ -48,16 +48,15 @@ The decision has four parts:
 
 ## Scope of the mandate
 
-[Q-94](../traceability/open-questions.md#q-94) remains open. The working
-assumption is that the mandate names only the service provider. The
-processing agreement sets any narrower limits on the assignment. Under
-this assumption, the mandate check cannot distinguish between two
-services of the same provider. The source still checks the consent and
-its own policy for each request.
+The mandate names the service provider and a role. A role is one
+registered service, with its purpose and its data sets. The consent
+facility checks the role when it receives a pushed request, and at every
+refresh. It refuses a data set outside the role.
 
 Each source defines its own rule IDs, so a rule cannot be the shared
-unit. The open question is whether the register also needs to name
-services or a use case.
+unit. A service and its data sets are in the shared registration.
+[Q-94](../traceability/open-questions.md#q-94) stays open until the
+management organization and the PSA confirm this scope.
 
 ## Considered options
 
@@ -67,8 +66,9 @@ services or a use case.
    integrator gets access of its own.
 3. The integrator in the consent proof. With this option, the citizen
    also consents to the integrator. FR-DvTP v0.9 does not ask any more to
-   tell the citizen about the integrator. It stays open whether the proof
-   names the integrator ([Q-46](../traceability/open-questions.md#q-46)).
+   tell the citizen about the integrator. [ADR-0047](0047-consent-proof-lifetime.md)
+   (proposed) names the integrator in the proof, without a consent to the
+   integrator ([Q-46](../traceability/open-questions.md#q-46)).
 4. No integrator role (the earlier TO). Real consumers use software
    parties, so the design must say how they connect
    ([F-20](../traceability/findings-closed.md#f-20)).

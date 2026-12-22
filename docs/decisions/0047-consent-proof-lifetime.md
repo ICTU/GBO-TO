@@ -32,6 +32,25 @@ needs a new transformation.
 
 ## Proposed decision
 
+### Client and parties
+
+- An OAuth client is one combination of a consumer, an integrator if there
+  is one, and a role. Each combination has its own `client_id`.
+- A role is one registered service, with its purpose and its data sets.
+  The data sets are the OAuth scopes that the client can request.
+- The consent facility takes the parties from the FSC grant. The delegator
+  is the consumer, and the delegatee is the integrator. Without a
+  delegation, the calling peer is the consumer.
+- The proof names the client (`client_id`, and `azp` for the NL GOV
+  profile), the consumer (`dienstverlener_oin`), and the integrator
+  (`act.sub`). The claim `sub` of an access token stands for the citizen
+  (RFC 9068), so it does not hold the consumer.
+- The PDP compares the consumer and the integrator with the parties of the
+  FSC call. If they differ, the PDP denies.
+
+Thus the PDP can tell the service and the purpose from the client
+([Q-69](../traceability/open-questions.md#q-69)).
+
 ### Lifetime of the proof
 
 - The expiry `exp` is the earlier of two moments: the issue time plus
@@ -84,9 +103,8 @@ A suspension changes the status of the proof. The consent does not change,
 as [REQ-110](../requirements/admission.md#req-110) asks.
 
 For a data request, the PDP then does not read the admission register. Only
-the consent facility reads it. For this, the facility must know the
-integrator of each proof, and the PDP must be able to check it
-([Q-46](../traceability/open-questions.md#q-46)). A contract request has no
+the consent facility reads it. This works because the proof names the
+integrator. A contract request has no
 proof. How the source decides on a contract without the register is open.
 
 ### Refresh token
@@ -198,8 +216,9 @@ lowers the volume.
   current status at the time of the request. This is a deviation.
 - The token endpoint gets the refresh grant. This changes the interface
   for the consumer.
-- The refresh token belongs to the FSC peer, also when an integrator acts
-  for a provider. How that relates to a change of integrator is open
+- The refresh token belongs to one client. If a consumer changes its
+  integrator, that is another client, and the citizen must consent again.
+  A way to move running consents is open
   ([Q-46](../traceability/open-questions.md#q-46)).
 
 These points are open:
@@ -225,4 +244,4 @@ does not allow it, option 4 remains.
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)
+- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

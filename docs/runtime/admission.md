@@ -150,9 +150,9 @@ counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.
 
 At request time, the provider Manager puts the represented party in the
-`act` claim of the access token. The engine then requires a mandate for
+`sub` claim of the access token, and the integrator in `act.sub`. The engine then requires a mandate for
 the represented party ([ADR-0034](../decisions/0034-integrator-delegation.md)).
-Its scope is open ([Q-94](../traceability/open-questions.md#q-94)). The engine
+Its scope is in [Q-94](../traceability/open-questions.md#q-94). The engine
 decides as follows:
 
 | Situation at request time | Code |

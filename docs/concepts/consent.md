@@ -110,23 +110,21 @@ for a BSN API, `consent:pseudonym` for a source-pseudonym API
 read `consent_id` and `scopes` from the proof. It cannot read who the
 citizen is ([F-76](../traceability/findings.md#f-76)).
 
-### The integrator is not in the proof
+### The integrator in the proof
 
 An integrator calls the source for a consumer under FSC delegation
-([ADR-0034](../decisions/0034-integrator-delegation.md)). The proof binds
-only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer in the admission register
+([ADR-0034](../decisions/0034-integrator-delegation.md)). The consent binds
+the represented party, which is the consumer. The integrator needs its own
+mandate for each consumer and role in the admission register
 ([REQ-106](../requirements/consent.md#req-106)). If this mandate is
-absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`.
-[Q-94](../traceability/open-questions.md#q-94) asks whether the mandate
-also names services or a use case.
+absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`. The scope of the
+mandate is in [Q-94](../traceability/open-questions.md#q-94).
 
-It is an open question whether the proof must also bind the integrator
-([Q-46](../traceability/open-questions.md#q-46)). The working assumption
-is that it does not. If the integrator is in the proof, a change of
-integrator makes all running consents unusable. If the integrator is not
-in the proof, every registered integrator of that consumer can use the
-proof.
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed) also
+names the integrator in the proof, so another integrator of the same
+consumer cannot use it. A change of integrator then makes the running
+consents unusable. How a consumer moves them is open
+([Q-46](../traceability/open-questions.md#q-46)).
 
 ### Bearer token
 

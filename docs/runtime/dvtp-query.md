@@ -123,8 +123,8 @@ numbers refer to the steps of the sequence:
 An integrator is a software party that calls the source for a consumer
 under FSC delegation ([ADR-0034](../decisions/0034-integrator-delegation.md)).
 The consent stays a consent to the consumer (Hypotheek-BV).
-[Q-94](../traceability/open-questions.md#q-94) leaves the scope of the
-mandate open.
+The scope of the mandate is in
+[Q-94](../traceability/open-questions.md#q-94).
 
 ```mermaid
 sequenceDiagram
@@ -166,8 +166,9 @@ The integrator variant differs from the direct call in these hops:
 At the source, the source gateway and the source log the integrator as
 `foreignOperation.processor`. The LDV record has no field for "on behalf
 of". The FSC transaction log of the source records both peers.
-It is open whether the proof must name the integrator
-([Q-46](../traceability/open-questions.md#q-46)).
+The proof names the integrator in
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed,
+[Q-46](../traceability/open-questions.md#q-46)).
 
 ## Variant: the Installatie Register asks LVG about ownership
 

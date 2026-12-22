@@ -540,19 +540,18 @@ PDP at each bronhouder
 - **Risk**: The integrator route has three parts
   ([ADR-0034](decisions/0034-integrator-delegation.md)):
     - an FSC delegated grant
-    - a mandate per integrator and provider in the admission
+    - a mandate per integrator, provider, and role in the admission
       register, with a validity
       ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
 
-    One point is open: whether the integrator is in the proof
-    ([Q-46](traceability/open-questions.md#q-46)).
+    One point is open: how a consumer moves running consents to another
+    integrator ([Q-46](traceability/open-questions.md#q-46)).
 - **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
   Under the working assumption in [Q-94](traceability/open-questions.md#q-94),
-  the mandate covers the service provider. An integrator hired for one
-  service can use consents for other services of that provider.
-  The processing agreement sets any narrower limits.
+  the mandate covers the service provider and a role. An integrator hired
+  for one service cannot request the data sets of another service.
 - **Follow-up**: Mandate scope ([Q-94](traceability/open-questions.md#q-94)),
   admission governance ([Q-74](traceability/open-questions.md#q-74)),
   and a change log for admissions

@@ -109,8 +109,11 @@ holds a value per source.
 - An integrator starts the flow over an FSC delegated connection. The
   `Fsc-Authorization` token names the represented consumer (`sub`) and the
   integrator (`act.sub`), as [REQ-37](../requirements/consent.md#req-37)
-  asks. The client registration of an integrator is open
-  ([Q-102](../traceability/open-questions.md#q-102)).
+  asks. The combination of the two and a role is one OAuth client
+  ([ADR-0047](0047-consent-proof-lifetime.md)).
+- A consumer without an FSC Manager of its own can sign the grant through
+  a Signing Service, an FSC extension. The token names it as the consumer
+  in the same way.
 - The proof is valid for the whole consent.
   [ADR-0047](0047-consent-proof-lifetime.md) proposes a proof with
   a set lifetime and a refresh.

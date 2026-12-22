@@ -396,7 +396,9 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 > check the consent against the party that makes the connection.
 
 > The connecting party MUST have a registered mandate for that
-> service provider. If there is no mandate, the request MUST be denied.
+> service provider and for the role. A role is one registered service, with
+> its purpose and its data sets. If there is no mandate, the request MUST
+> be denied.
 > A mandate MUST have a validity. Outside that validity, a request MUST
 > be denied as if there is no mandate.
 
@@ -405,7 +407,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent for service provider X, and integrator with a valid mandate for X | allowed |
+| 1 | Consent for service provider X, and integrator with a valid mandate for X and this role | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
 | 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal)* |
@@ -415,6 +417,8 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
 | 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
 | 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
+| 12 | Integrator with a mandate for X, but not for the role with this data set | pushed request refused: `SCOPE_NOT_REGISTERED` |
+| 13 | Proof that names another integrator of X | denied: `CONSENT_ACTOR_MISMATCH` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -442,15 +446,16 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
         - Tightened: the requirement also applies when the contract comes into
           force.
         - Interpretation of PSA S05: the scope of the authority ("reikwijdte")
-          is the represented service provider. The mandate does not narrow it
-          to a use or a rule. A narrower limit is part of the processing
-          agreement.
+          is the role: one registered service, with its purpose and its data
+          sets. FR-37 criterion 3 asks for a registration for each service
+          provider and use case.
     - **Addressee**: GBO-delivered component: the reference policy for
       requests and contracts, and the admission register with the mandates.
       Interface agreement: the FSC delegation
-      (`DelegatedServiceConnectionGrant`). Nothing changes for the consent
-      components, because the proof already binds the service provider
-      ([REQ-68](#req-68)).
+      (`DelegatedServiceConnectionGrant`). The consent facility checks the
+      role at a pushed request and at a refresh, and names the integrator
+      in the proof ([ADR-0047](../decisions/0047-consent-proof-lifetime.md),
+      proposed).
     - **Related**: [REQ-61](admission.md#req-61), [REQ-68](#req-68),
       [REQ-110](admission.md#req-110), [AV-06](admission.md#av-06),
       [F-56](../traceability/findings-closed.md#f-56),
@@ -465,13 +470,12 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           delegator, it is the subject ID of the caller.
         - The mandates are in the admission register and reach the PDP as
           `acts_for`.
-        - [Q-94](../traceability/open-questions.md#q-94) leaves the scope
-          of the mandate open. The working assumption is that the mandate
-          names only the service provider. The processing agreement sets
-          any narrower limits on the assignment.
+        - [Q-94](../traceability/open-questions.md#q-94) asks for the scope
+          of the mandate. The working assumption is the service provider and
+          a role.
         - [Q-46](../traceability/open-questions.md#q-46) asks whether the
-          integrator also belongs in the proof, or whether the mandate in the
-          register is sufficient.
+          integrator belongs in the proof. The working assumption is that it
+          does.
         - The design does not enforce the processor side of FR-18 (processor
           agreement, no lasting storage) technically. That side is in
           [AV-06](admission.md#av-06).

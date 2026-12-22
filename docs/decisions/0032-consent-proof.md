@@ -167,6 +167,7 @@ These points are open:
   ([Q-69](../traceability/open-questions.md#q-69))?
 - Is the integrator in the proof
   ([Q-46](../traceability/open-questions.md#q-46))?
+  [ADR-0047](0047-consent-proof-lifetime.md) (proposed) says yes.
 - Who sets the validity period
   ([Q-13](../traceability/open-questions.md#q-13))?
 - Does BSNk allow a new transformation to refresh a running consent,
