@@ -4872,7 +4872,7 @@ The scope of the mandate is in
 <tbody>
 <tr>
 <td>1</td>
-<td>The admission register supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and the rules (<a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>)</td>
+<td>The admission register supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and its services (<a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -5026,7 +5026,7 @@ The error paths have these triggers and codes:</p>
 <td><code>CONSENT_SIGNATURE_INVALID</code></td>
 </tr>
 <tr>
-<td>The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no <code>encrypted_subject</code>, a party without a pseudonym, or a <code>valid_until</code> other than <code>exp</code></td>
+<td>The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no <code>encrypted_subject</code>, a party without a pseudonym, or an <code>exp</code> after <code>valid_until</code></td>
 <td><code>FIELD_NOT_PERMITTED</code></td>
 <td><code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>

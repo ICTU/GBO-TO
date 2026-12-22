@@ -4183,7 +4183,7 @@
   <a href="#req-37" class="md-nav__link">
     <span class="md-ellipsis">
       
-        REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address
+        REQ-37: A consent request names the consumer, the service, and the return address, and can name data sets
       
     </span>
   </a>
@@ -5051,7 +5051,8 @@ deny it.</p>
 <blockquote>
 <p>Every consent MUST be bound to one consumer (<abbr title="Organisatie-identificatienummer">OIN</abbr>), one service with its
 purpose, and at least one named data set. The portal MUST NOT offer
-consent for a request without a purpose or a data set. The
+consent if no purpose or no data set follows from the request and the
+registration (<a href="#req-37">REQ-37</a>). The
 consent register MUST NOT record a consent without a consumer, a
 service, or a data set. If a consent has no data set or no purpose, the
 consent portal backend MUST refuse it with <code>CONSENT_SCOPE_MISSING</code>. The
@@ -5088,8 +5089,8 @@ UI then offers no button.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>A set that the portal does not know</td>
-<td>no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek")</td>
+<td>A set that the consent facility does not know</td>
+<td>the pushed request is refused with <code>UNKNOWN_SCOPE</code>, and there is no consent question (<a href="#req-37">REQ-37</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -5567,13 +5568,13 @@ into force only if that representation is registered.</p>
 </tr>
 <tr>
 <td>12</td>
-<td>Integrator with a mandate for X, but not for this service or this data set</td>
-<td>pushed request refused: <code>SCOPE_NOT_REGISTERED</code></td>
+<td>Integrator with a mandate for X, but not for this service</td>
+<td>pushed request refused: <code>INITIATION_MISMATCH</code></td>
 </tr>
 <tr>
 <td>13</td>
 <td>Proof that names another integrator of X</td>
-<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code> <em>(proposal, <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>)</em></td>
 </tr>
 </tbody>
 </table>
@@ -5802,7 +5803,7 @@ request of the consumer.</p>
 <tr>
 <td>7</td>
 <td>The citizen refuses</td>
-<td>back to the consumer with <code>status=denied</code>, and no consent</td>
+<td>back to the consumer with <code>error=access_denied</code>, <code>state</code>, and <code>iss</code>, and no consent (<a href="#req-119">REQ-119</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -6132,8 +6133,8 @@ statuses that a citizen sees and revocation are in
 <a href="./#req-14">REQ-14</a>. These statuses are active (shown as
 "Actief"), expired (shown as "Verlopen"), and revoked.</p>
 <p>The consent register sets an absolute valid-until moment when it records
-the consent. It writes that moment into the consent proof as both
-<code>valid_until</code> and the expiry time <code>exp</code>. The <abbr title="Policy Decision Point">PDP</abbr> checks it at every
+the consent. It writes that moment into the consent proof as <code>valid_until</code>. The expiry
+time <code>exp</code> of the proof is at most that moment. The <abbr title="Policy Decision Point">PDP</abbr> checks it at every
 request. A consumer can use a consent again and again within its
 validity. Who sets the validity period is open
 (<a href="../../traceability/open-questions/#q-13">Q-13</a>).</p>
@@ -6239,13 +6240,14 @@ portal backend checks the request against the registration before any
 consent screen. On a given consent, the return carries a one-time code
 that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof. On a refusal or an
 error, the return carries <code>error=access_denied</code> or <code>error=server_error</code>.</p>
-<h3 id="req-37">REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address<a class="headerlink" href="#req-37" title="Permanent link">&para;</a></h3>
+<h3 id="req-37">REQ-37: A consent request names the consumer, the service, and the return address, and can name data sets<a class="headerlink" href="#req-37" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>A request of a consumer for consent MUST name at least the consumer, the
-service, the requested data sets, and the return address. If an
+service, and the return address. It MAY name data sets of that service.
+Without them, the request covers all data sets of the service. If an
 integrator acts on behalf of the consumer, the request MUST also name
 the integrator. These data MUST still be available after the citizen
-logged in. If an item is missing, the citizen MUST NOT see a consent
+logged in. If a mandatory item is missing, the citizen MUST NOT see a consent
 screen. The same applies if the request asks for a data set that the
 consent facility does not know.</p>
 <p>The consent portal backend MUST refuse such a request:
@@ -6291,6 +6293,11 @@ registration (<a href="#req-111">REQ-111</a>).</p>
 <td>5</td>
 <td>Request on behalf of a consumer through an integrator</td>
 <td>the request also names the integrator <em>(proposal from FR-12 criterion 2)</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Complete request without data sets</td>
+<td>after the login, the consent screen with all data sets of the service <em>(proposal)</em></td>
 </tr>
 </tbody>
 </table>
@@ -6402,7 +6409,8 @@ differs from the registration.</p>
   (trust anchors and participant status can be checked by machine:
   "vertrouwensankers en deelnemersstatus zijn machineleesbaar controleerbaar").</li>
 <li>Tightened: the requirement fixes which data come from the
-  registration. Provable origin of the request is out of scope.</li>
+  registration. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the origin of the request
+  (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>).</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.

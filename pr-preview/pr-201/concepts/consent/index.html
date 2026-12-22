@@ -4765,7 +4765,7 @@ these parts:</p>
 </tr>
 <tr>
 <td><code>valid_until</code>, <code>exp</code></td>
-<td>The end of the validity. The two values are equal</td>
+<td>The end of the consent, and the end of the proof. <code>exp</code> is at most <code>valid_until</code></td>
 </tr>
 <tr>
 <td><code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code></td>
@@ -4851,7 +4851,7 @@ The policy verifies the proof and gets the status in this sequence:</p>
   new key works at once. No stale-key fallback exists, because the
   register that serves the keys also answers the status.</li>
 <li>Claims: the policy verifies type, issuer, audience, required claims,
-  <code>nbf</code>, <code>iat</code>, and <code>valid_until == exp</code>, with 30 seconds of clock skew.
+  <code>nbf</code>, <code>iat</code>, and <code>exp</code> at most <code>valid_until</code>, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
   forged token never reaches the register.</li>
 <li>Status: the policy gets the status for each evaluation, with no cache,
@@ -4897,7 +4897,7 @@ freshness:</p>
 <tr>
 <td>Status</td>
 <td>Live at every request</td>
-<td>A revocation must deny the next request (<a href="../../requirements/consent/#req-14">REQ-14</a>)</td>
+<td>A revocation then denies the next request (<a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -4916,8 +4916,8 @@ the answer (<a href="../../traceability/findings/#f-72">F-72</a>).</p>
 (<a href="../../requirements/consent/#req-19">REQ-19</a>). Three rules set
 the validity:</p>
 <ul>
-<li>The register sets <code>valid_until</code> at creation, and the proof has
-  <code>exp = valid_until</code>.</li>
+<li>The register sets <code>valid_until</code> at creation. The <code>exp</code> of the proof is at
+  most <code>valid_until</code>.</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> checks both values. Within 30 seconds after <code>valid_until</code>, it
   denies with <code>CONSENT_EXPIRED</code>. After that, the token check denies first,
   with <code>CONSENT_TOKEN_EXPIRED</code>.</li>

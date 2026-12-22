@@ -4590,13 +4590,14 @@ service provider never gets a <abbr title="Burgerservicenummer">BSN</abbr>. This
   end
 
   burger -- "uses a service" --&gt; dv
-  dv -- "① redirect" --&gt; pf
+  dv -- "① request&lt;br/&gt;over FSC" --&gt; pb
+  dv -- "② redirect with&lt;br/&gt;a reference" --&gt; pf
   pf -. "login" .-&gt; digid
   pb -. "at consent only" .-&gt; bsnk
-  dv &lt;-- "② consent proof" --- tr
-  dv -- "③ query + proof&lt;br/&gt;over FSC" --&gt; pdp
+  pb -- "③ proof for a code&lt;br/&gt;over FSC" --&gt; dv
+  dv -- "④ query + proof&lt;br/&gt;over FSC" --&gt; pdp
   int -. "on behalf of" .-&gt; pdp
-  pdp -- "④ status&lt;br/&gt;over FSC" --&gt; tr
+  pdp -- "⑤ status&lt;br/&gt;over FSC" --&gt; tr
 
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
@@ -4692,13 +4693,17 @@ under that consent, as often as the consent allows:</p>
   rect rgb(255,248,246)
   Note over B,BK: Phase 1: consent
   B-&gt;&gt;DV: start a service
-  DV-&gt;&gt;P: redirect with consumer, service, data sets
+  DV-&gt;&gt;P: push the request (over FSC)
+  P--&gt;&gt;DV: reference to the request
+  DV-&gt;&gt;P: redirect with the reference
   B-&gt;&gt;P: log in (DigiD) and give consent
   P-&gt;&gt;BK: make a value per source
   BK--&gt;&gt;P: encrypted values (VI, VP)
   P-&gt;&gt;TR: store the consent
   TR--&gt;&gt;P: signed consent proof
-  P--&gt;&gt;DV: redirect back with the proof
+  P--&gt;&gt;DV: redirect back with a one-time code
+  DV-&gt;&gt;P: exchange the code (over FSC)
+  P--&gt;&gt;DV: signed consent proof
   end
 
   rect rgb(246,252,248)

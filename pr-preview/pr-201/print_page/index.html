@@ -7548,7 +7548,7 @@ in three places:</p>
 <tr>
 <td>Channels</td>
 <td>Every channel reads the configuration</td>
-<td>EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> read it. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not: the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules hold the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer (<a href="#traceability-findings-f-74">F-74</a>)</td>
+<td>EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> read it. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not yet: the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules hold the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer, and <a href="#decisions-0016-source-owned-metadata">ADR-0016</a> proposes a <code>dvtp</code> part (<a href="#traceability-findings-f-74">F-74</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -8317,13 +8317,14 @@ service provider never gets a <abbr title="Burgerservicenummer">BSN</abbr>. This
   end
 
   burger -- "uses a service" --&gt; dv
-  dv -- "① redirect" --&gt; pf
+  dv -- "① request&lt;br/&gt;over FSC" --&gt; pb
+  dv -- "② redirect with&lt;br/&gt;a reference" --&gt; pf
   pf -. "login" .-&gt; digid
   pb -. "at consent only" .-&gt; bsnk
-  dv &lt;-- "② consent proof" --- tr
-  dv -- "③ query + proof&lt;br/&gt;over FSC" --&gt; pdp
+  pb -- "③ proof for a code&lt;br/&gt;over FSC" --&gt; dv
+  dv -- "④ query + proof&lt;br/&gt;over FSC" --&gt; pdp
   int -. "on behalf of" .-&gt; pdp
-  pdp -- "④ status&lt;br/&gt;over FSC" --&gt; tr
+  pdp -- "⑤ status&lt;br/&gt;over FSC" --&gt; tr
 
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
@@ -8419,13 +8420,17 @@ under that consent, as often as the consent allows:</p>
   rect rgb(255,248,246)
   Note over B,BK: Phase 1: consent
   B-&gt;&gt;DV: start a service
-  DV-&gt;&gt;P: redirect with consumer, service, data sets
+  DV-&gt;&gt;P: push the request (over FSC)
+  P--&gt;&gt;DV: reference to the request
+  DV-&gt;&gt;P: redirect with the reference
   B-&gt;&gt;P: log in (DigiD) and give consent
   P-&gt;&gt;BK: make a value per source
   BK--&gt;&gt;P: encrypted values (VI, VP)
   P-&gt;&gt;TR: store the consent
   TR--&gt;&gt;P: signed consent proof
-  P--&gt;&gt;DV: redirect back with the proof
+  P--&gt;&gt;DV: redirect back with a one-time code
+  DV-&gt;&gt;P: exchange the code (over FSC)
+  P--&gt;&gt;DV: signed consent proof
   end
 
   rect rgb(246,252,248)
@@ -8589,7 +8594,8 @@ the links to the code.</p>
   pdp("PDP of a source")
   log[("LDV logbook&lt;br/&gt;consent facility")]
 
-  dv -- "pushed request over FSC,&lt;br/&gt;then redirect with request_uri" --&gt; pf
+  dv -- "pushed request over FSC" --&gt; pb
+  dv -- "redirect with request_uri" --&gt; pf
   burger --&gt; pf
   pf -- "login" --&gt; digid
   pf --&gt; pb
@@ -8675,7 +8681,7 @@ service provider (dienstverlener) keeps it and sends it unchanged with every que
       id["consent_id · jti"]
       sc["scopes · scope_entries&lt;br/&gt;data sets per source"]
       who["dienstverlener_oin&lt;br/&gt;the party it is for"]
-      t["valid_until = exp&lt;br/&gt;iss · aud · iat · nbf"]
+      t["valid_until · exp&lt;br/&gt;iss · aud · iat · nbf"]
       subgraph es["encrypted_subject: one entry per source OIN"]
         direction LR
         vp["pseudonym (VP)&lt;br/&gt;for every source"]
@@ -8731,7 +8737,9 @@ date in the proof. A consent can be used again within its validity: the
 design does not require single use
 (<a href="../traceability/answered-questions/#q-04">Q-04</a>). A revocation
 takes effect on the next request, because the <abbr title="Policy Decision Point">PDP</abbr> asks the status every
-time (<a href="#requirements-consent-req-14">REQ-14</a>).</p>
+time (<a href="#decisions-0032-consent-proof">ADR-0032</a>).
+<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> proposes a
+status list instead, and a separate proof for each source.</p>
 <h2 aria-level="5" id="building-blocks-dvtp-consent-service-why-the-status-stays-online">Why the status stays online<a class="headerlink" href="#building-blocks-dvtp-consent-service-why-the-status-stays-online" title="Permanent link">&para;</a></h2>
 <p>The proof carries the content of the consent, and the register keeps the
 status. Each part has its own freshness:</p>
@@ -10867,7 +10875,7 @@ binding, and the two layers of reason codes. The decisions are in
 </tr>
 <tr>
 <td>Consent proof</td>
-<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code> (equal to <code>exp</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="#traceability-open-questions-q-68">Q-68</a>).</td>
+<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code>, <code>exp</code> (at most <code>valid_until</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="#traceability-open-questions-q-68">Q-68</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -11659,7 +11667,7 @@ proposed), and <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>
     PF-&gt;&gt;PB: GET /portal/requests/{request_uri}?client_id
     PB--&gt;&gt;PF: Name, service, purpose, data sets, valid_until
     B-&gt;&gt;PF: Choose data sets (one toggle per set) and give consent
-    PF-&gt;&gt;PB: POST /portal/requests/{request_uri}/decision&lt;br/&gt;{grant, scopes}
+    PF-&gt;&gt;PB: POST /portal/requests/{request_uri}/decision&lt;br/&gt;{decision, scopes}
     PB-&gt;&gt;PB: subject_ref = HMAC of the BSN (own versioned key)
     PB-&gt;&gt;CR: GET /subjects/{subject_ref}/polymorphic
     alt First consent of this citizen
@@ -11682,8 +11690,8 @@ proposed), and <a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>
     PB--&gt;&gt;PF: outcome, redirect_to (return URL with code, state and iss)
     PF-&gt;&gt;DVF: Redirect to the return URL with code, state and iss
     DVF-&gt;&gt;DVB: POST /api/consent/complete {code, state, iss}
-    DVB-&gt;&gt;PB: POST /token over FSC&lt;br/&gt;code, redirect_uri, code_verifier
-    PB--&gt;&gt;DVB: access_token (the proof), scope, consent_id
+    DVB-&gt;&gt;PB: POST /token over FSC&lt;br/&gt;client_id, code, redirect_uri, code_verifier
+    PB--&gt;&gt;DVB: access_token (the proof), token_type,&lt;br/&gt;authorization_details, consent_id
     Note over DVB: Keeps the proof in its server-side session.</div>
 <h2 aria-level="4" id="runtime-dvtp-consent-data-per-hop">Data per hop<a class="headerlink" href="#runtime-dvtp-consent-data-per-hop" title="Permanent link">&para;</a></h2>
 <p>The tags in the last column are the data classes of
@@ -11953,7 +11961,7 @@ carries the following data:</p>
 <td>32</td>
 <td>Consumer backend → portal backend</td>
 <td><code>POST /token</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
-<td><code>grant_type=authorization_code</code>, <code>code</code>, <code>redirect_uri</code>, <code>code_verifier</code></td>
+<td><code>grant_type=authorization_code</code>, <code>client_id</code>, <code>code</code>, <code>redirect_uri</code>, <code>code_verifier</code></td>
 <td>—</td>
 <td>The code works once, for a short time, only for the consumer that pushed the request (<a href="#requirements-consent-req-127">REQ-127</a>)</td>
 </tr>
@@ -11962,7 +11970,7 @@ carries the following data:</p>
 <td>Portal backend → consumer backend</td>
 <td>—</td>
 <td>—</td>
-<td><code>access_token</code> (the consent proof), <code>scope</code>, <code>consent_id</code></td>
+<td><code>access_token</code> (the consent proof), <code>token_type</code>, <code>authorization_details</code> (what the citizen granted), <code>consent_id</code></td>
 <td>Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof (<a href="#traceability-findings-f-76">F-76</a>)</td>
 </tr>
 </tbody>
@@ -11982,8 +11990,8 @@ without a return. A failure after the decision returns the citizen with
 </thead>
 <tbody>
 <tr>
-<td>The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, names an unknown data set, or has an unregistered return address</td>
-<td>The consumer backend gets an OAuth error with the reason: <code>INITIATION_INCOMPLETE</code>, <code>PARTY_NOT_ACTIVE</code>, <code>INITIATION_MISMATCH</code>, <code>UNKNOWN_SCOPE</code>, or <code>RETURN_URL_NOT_REGISTERED</code>. The citizen is not sent to the portal</td>
+<td>The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, or has an unregistered return address. Or it names a data set that is unknown or not registered for the service</td>
+<td>The consumer backend gets an OAuth error with the reason: <code>INITIATION_INCOMPLETE</code>, <code>PARTY_NOT_ACTIVE</code>, <code>INITIATION_MISMATCH</code>, <code>UNKNOWN_SCOPE</code>, <code>SCOPE_NOT_REGISTERED</code>, or <code>RETURN_URL_NOT_REGISTERED</code>. An unknown type or field in <code>authorization_details</code> gives <code>invalid_authorization_details</code>. The citizen is not sent to the portal</td>
 </tr>
 <tr>
 <td>The admission register cannot be read</td>
@@ -12034,6 +12042,9 @@ without a return. A failure after the decision returns the citizen with
 <h2 aria-level="4" id="runtime-dvtp-consent-properties-and-open-points">Properties and open points<a class="headerlink" href="#runtime-dvtp-consent-properties-and-open-points" title="Permanent link">&para;</a></h2>
 <p>The consent flow has these properties and open points:</p>
 <ul>
+<li>One proof covers all sources of the consent.
+  <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> proposes a
+  separate proof for each source, with a set lifetime and a refresh.</li>
 <li>
 <p><strong>The <abbr title="Burgerservicenummer">BSN</abbr> boundary.</strong> The <abbr title="Burgerservicenummer">BSN</abbr> occurs only in these places:</p>
 <ul>
@@ -12424,7 +12435,7 @@ The scope of the mandate is in
 <tbody>
 <tr>
 <td>1</td>
-<td>The admission register supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and the rules (<a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-admission-av-06">AV-06</a>)</td>
+<td>The admission register supplies <code>integrations</code> as <code>acts_for</code> on the entry of the integrator. A mandate names the represented party and its services (<a href="#requirements-consent-req-106">REQ-106</a>, <a href="#requirements-admission-av-06">AV-06</a>)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -12578,7 +12589,7 @@ The error paths have these triggers and codes:</p>
 <td><code>CONSENT_SIGNATURE_INVALID</code></td>
 </tr>
 <tr>
-<td>The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no <code>encrypted_subject</code>, a party without a pseudonym, or a <code>valid_until</code> other than <code>exp</code></td>
+<td>The request has two tokens. Or the token has a wrong type, issuer, or audience, or misses a claim. Or it has no <code>encrypted_subject</code>, a party without a pseudonym, or an <code>exp</code> after <code>valid_until</code></td>
 <td><code>FIELD_NOT_PERMITTED</code></td>
 <td><code>CONSENT_CONTEXT_INVALID</code></td>
 </tr>
@@ -12966,7 +12977,7 @@ carries the following data:</p>
 <td>—</td>
 <td>—</td>
 <td><code>REVOKED</code></td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> does not cache the status, so the revocation takes effect at the next request (<a href="#requirements-consent-req-14">REQ-14</a>)</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> does not cache the status, so the revocation takes effect at the next request (<a href="#decisions-0032-consent-proof">ADR-0032</a>, <a href="#requirements-consent-req-14">REQ-14</a>)</td>
 </tr>
 <tr>
 <td>22</td>
@@ -14623,8 +14634,10 @@ check, but the request policy denies it on every call.</p>
 <p>At request time, the provider Manager puts the represented party in the
 <code>sub</code> claim of the access token, and the integrator in <code>act.sub</code>. The engine then requires a mandate for
 the represented party (<a href="#decisions-0034-integrator-delegation">ADR-0034</a>).
-Its scope is in <a href="#traceability-open-questions-q-94">Q-94</a>. The engine
-decides as follows:</p>
+The mandate also names services
+(<a href="#traceability-open-questions-q-94">Q-94</a>). The consent facility
+checks the service when it receives a pushed request, and the engine does
+not. The engine decides as follows:</p>
 <table>
 <thead>
 <tr>
@@ -14634,11 +14647,11 @@ decides as follows:</p>
 </thead>
 <tbody>
 <tr>
-<td>Registered integrator, mandate for the represented party and the rule</td>
+<td>Registered integrator, mandate for the represented party</td>
 <td>allow</td>
 </tr>
 <tr>
-<td>No mandate for the represented party or the rule</td>
+<td>No mandate for the represented party</td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
@@ -14995,7 +15008,9 @@ Source activation handles each failure as follows:</p>
   see <a href="#runtime-policy-distribution">Policy distribution</a>.</li>
 <li><strong><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> is not covered.</strong> For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules hold the offer of a
   source. A publication of the source does not hold it
-  (<a href="#requirements-sources-identity-req-64">REQ-64</a>). The question of
+  (<a href="#requirements-sources-identity-req-64">REQ-64</a>).
+  <a href="#decisions-0016-source-owned-metadata">ADR-0016</a> proposes a <code>dvtp</code>
+  part for it. The question of
   how a source connects to the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is partly answered
   (<a href="#traceability-open-questions-q-38">Q-38</a>).</li>
 </ul>
@@ -16868,7 +16883,7 @@ these parts:</p>
 </tr>
 <tr>
 <td><code>valid_until</code>, <code>exp</code></td>
-<td>The end of the validity. The two values are equal</td>
+<td>The end of the consent, and the end of the proof. <code>exp</code> is at most <code>valid_until</code></td>
 </tr>
 <tr>
 <td><code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code></td>
@@ -16954,7 +16969,7 @@ The policy verifies the proof and gets the status in this sequence:</p>
   new key works at once. No stale-key fallback exists, because the
   register that serves the keys also answers the status.</li>
 <li>Claims: the policy verifies type, issuer, audience, required claims,
-  <code>nbf</code>, <code>iat</code>, and <code>valid_until == exp</code>, with 30 seconds of clock skew.
+  <code>nbf</code>, <code>iat</code>, and <code>exp</code> at most <code>valid_until</code>, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
   forged token never reaches the register.</li>
 <li>Status: the policy gets the status for each evaluation, with no cache,
@@ -17000,7 +17015,7 @@ freshness:</p>
 <tr>
 <td>Status</td>
 <td>Live at every request</td>
-<td>A revocation must deny the next request (<a href="#requirements-consent-req-14">REQ-14</a>)</td>
+<td>A revocation then denies the next request (<a href="#decisions-0032-consent-proof">ADR-0032</a>, <a href="#requirements-consent-req-14">REQ-14</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -17019,8 +17034,8 @@ the answer (<a href="#traceability-findings-f-72">F-72</a>).</p>
 (<a href="#requirements-consent-req-19">REQ-19</a>). Three rules set
 the validity:</p>
 <ul>
-<li>The register sets <code>valid_until</code> at creation, and the proof has
-  <code>exp = valid_until</code>.</li>
+<li>The register sets <code>valid_until</code> at creation. The <code>exp</code> of the proof is at
+  most <code>valid_until</code>.</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> checks both values. Within 30 seconds after <code>valid_until</code>, it
   denies with <code>CONSENT_EXPIRED</code>. After that, the token check denies first,
   with <code>CONSENT_TOKEN_EXPIRED</code>.</li>
@@ -17409,7 +17424,7 @@ government:</p>
 <li>Portal backend, at login: the backend derives <code>subject_ref</code>. At the
    first consent, it sends the <abbr title="Burgerservicenummer">BSN</abbr> to BSNk. After that step, no component
    holds a <abbr title="Burgerservicenummer">BSN</abbr>, because the draft consent has no field for one.
-   It is open how the backend inside MijnOverheid gets the verified
+   It is open how the backend gets the verified
    identity (<a href="#traceability-open-questions-q-50">Q-50</a>).</li>
 <li>BSNk, at activation: BSNk records every activation in its
    inspection register, the Inzageregister (<a href="#requirements-pseudonymization-bsnk-10">BSNK-10</a>).</li>
@@ -18152,8 +18167,9 @@ conditions:</p>
   <a href="#requirements-admission-av-07">AV-07</a>). Without the
   read API, a caller cannot fill <code>dpl.read.nextLogbookId</code> from the
   description.</li>
-<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a source is in the
-  <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scope comes from the demand side. EUDI scope comes from
+<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description until the <code>dvtp</code> part that
+  <a href="#decisions-0016-source-owned-metadata">ADR-0016</a> proposes is
+  accepted. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a source is in the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scope comes from the demand side. EUDI scope comes from
   the supply side (<a href="#traceability-findings-f-74">F-74</a>).</li>
 <li>Traceability of versions: no record shows which versions of the
   mapping, the source schema, and the attestation schema an attestation
@@ -19604,7 +19620,7 @@ These decisions are proposed:</p>
 </tr>
 <tr>
 <td><a href="#decisions-0047-consent-proof-lifetime">0047</a></td>
-<td>Consent proof with a set lifetime, a refresh per consent, and a status list</td>
+<td>Consent proof with a set lifetime, a refresh token per consent, and a status list</td>
 <td><a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a></td>
 <td><a href="#traceability-open-questions-q-91">Q-91</a></td>
 </tr>
@@ -20363,8 +20379,8 @@ choice is not made yet. The content is the same for both routes.</p>
 one source. Who owns such a service is not decided yet. The working
 assumption is that the management organization registers it, and that each
 source allows its scope for it.</p>
-<p>The consent facility reads the active release in the same way as the EUDI
-adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
+<p>In this proposal, the consent facility reads the active release in the same
+way as the EUDI adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
 the same document, so the consent screen and the policy cannot differ. If
 a source adds a field to a scope, it publishes a new version. A running
 consent stays on the version that the citizen saw.</p>
@@ -20483,7 +20499,7 @@ status separately (<code>transport_authenticated</code>,
   findability (<a href="#traceability-findings-f-57">F-57</a>,
   <a href="#traceability-findings-f-68">F-68</a>,
   <a href="#requirements-admission-av-07">AV-07</a>).</li>
-<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a
+<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description until the proposed <code>dvtp</code> part is accepted. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a
   source is in the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scope comes from the demand side
   (<a href="#traceability-findings-f-74">F-74</a>).</li>
 <li>Who can do the activation action, and how the admission decision is
@@ -21336,7 +21352,7 @@ placeholder (<a href="#decisions-0033-gateway-decrypts-after-allow">ADR-0033</a>
   needs a shorter validity and a proof-of-possession binding to the <abbr title="Federated Service Connectivity">FSC</abbr>
   identity (<a href="#risks">Risks and technical debt</a>).
   <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> (proposed) gives a proof
-  that ends before the consent, for one source, with a refresh per consent.</li>
+  that ends before the consent, for one source, with a refresh token per consent.</li>
 <li>The consumer holds no citizen identifier
   (<a href="#traceability-findings-f-76">F-76</a>). What the consumer records
   about "this person" hangs on the consent ID. A pseudonym for the
@@ -21528,8 +21544,9 @@ registered it (<a href="#requirements-consent-req-106">REQ-106</a>).</p>
 <p>The mandate names the service provider and one or more of its services. A
 service is a use case, with its purpose and its data sets. The data sets can
 come from more than one source. The consent
-facility checks the service when it receives a pushed request, and at every
-refresh. It refuses a data set outside the service.</p>
+facility checks the service when it receives a pushed request. It refuses a
+data set outside the service. With <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>
+(proposed), it also checks the service at every refresh.</p>
 <p>Each source defines its own rule IDs, so a rule cannot be the shared
 unit. A service and its data sets are in the shared registration.
 <a href="#traceability-open-questions-q-94">Q-94</a> stays open until the
@@ -22816,18 +22833,18 @@ it says "never rely only on masking".</p>
 <li>Findings: <a href="#traceability-findings-f-54">F-54</a> (open)</li>
 <li>Open questions: <a href="#traceability-open-questions-q-08">Q-08</a> (open)</li>
 </ul>
-<!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="decisions-0047-consent-proof-lifetime" heading-number="1.9.3.9"><h1 aria-level="4" id="decisions-0047-consent-proof-lifetime-adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh per consent, and a status list<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
+<!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. --></section><section class="print-page" id="decisions-0047-consent-proof-lifetime" heading-number="1.9.3.9"><h1 aria-level="4" id="decisions-0047-consent-proof-lifetime-adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh token per consent, and a status list<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: proposed (waits for <a href="#traceability-open-questions-q-91">Q-91</a>)</li>
 <li>Date: 2026-12-08</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a></li>
-<li>Amends: <a href="#decisions-0032-consent-proof">ADR-0032</a> (the expiry of the proof, and the status check)</li>
+<li>Amends: <a href="#decisions-0032-consent-proof">ADR-0032</a> (the claims, the audience, and the expiry of the proof, and the status check), <a href="#decisions-0034-integrator-delegation">ADR-0034</a> (the mandate check at each request), <a href="#decisions-0015-contract-acceptance-by-policy">ADR-0015</a> (the data for contract acceptance), and <a href="#decisions-0005-bsnk-pp">ADR-0005</a> (BSNk calls outside the consent moment)</li>
 <li>Deliberation: <a href="#decisions-0032-consent-proof">ADR-0032</a> (consequence "bearer token"), <a href="#risks-r4">R4</a>, <a href="#traceability-open-questions-q-55">Q-55</a>, <a href="#traceability-open-questions-q-91">Q-91</a></li>
 </ul>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-context-and-problem-statement">Context and problem statement<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-context-and-problem-statement" title="Permanent link">&para;</a></h2>
-<p>In <a href="#decisions-0032-consent-proof">ADR-0032</a>, the expiry <code>exp</code> of the consent
-proof is equal to <code>valid_until</code>. A consent can run for months. This has
-two effects:</p>
+<p>In <a href="#decisions-0032-consent-proof">ADR-0032</a>, a consent proof can stay valid until
+the consent ends, because <code>exp</code> is at most <code>valid_until</code>. A consent can run
+for months. This has two effects:</p>
 <ul>
 <li>The register must publish the public key of a proof for as long as
   the proof is valid. So a new signing key replaces the old key only when
@@ -22844,7 +22861,8 @@ the register and at BSNk.</p>
 runs, without the citizen. The register keeps the polymorphic identity and
 pseudonym, but no encrypted value for each party
 (<a href="#requirements-pseudonymization-req-69">REQ-69</a>). So every refresh
-needs a new transformation.</p>
+needs a new transformation, except if the first proof for that source is
+still held.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-proposed-decision">Proposed decision<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-proposed-decision" title="Permanent link">&para;</a></h2>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-client-and-parties">Client and parties<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-client-and-parties" title="Permanent link">&para;</a></h3>
 <ul>
@@ -22896,8 +22914,10 @@ needs a new transformation.</p>
   values of that source only. So a source does not see which other sources
   the consent covers.</li>
 <li>The consent facility makes the first proof for every source at the
-  decision, while the citizen is logged in. It holds these proofs for some
-  minutes, until the consumer fetches them.</li>
+  decision, while the citizen is logged in. It holds these proofs until the
+  consumer fetches them, for a set maximum of some minutes. After that, the
+  consumer gets the proof with a refresh. This is a limited exception to
+  <a href="#requirements-pseudonymization-req-69">REQ-69</a>.</li>
 <li>The value of <code>resource</code> is a URI with the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source. Its form is
   open.</li>
 </ul>
@@ -22960,9 +22980,12 @@ differs because of the load. A revocation works through the status list,
 so it does not wait for <code>exp</code>.</p>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-status-list">Status list<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-status-list" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The register publishes a signed status list (Token Status List,
-  <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in the
-  list.</li>
+<li>The register publishes a signed status list for each source (Token Status
+  List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in
+  the list.</li>
+<li>The list of a source holds only the proofs for that source, and only the
+  <abbr title="Policy Decision Point">PDP</abbr> of that source can fetch it
+  (<a href="#requirements-consent-req-76">REQ-76</a>).</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
   request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
 <li>A change takes effect within the propagation time of
@@ -23086,9 +23109,10 @@ stops until step 4 is complete.</p>
 <ul>
 <li>At the code exchange, the consumer gets a refresh token with the first
   proof. The token belongs to one consent.</li>
-<li>The token belongs to the <abbr title="Federated Service Connectivity">FSC</abbr> peer that exchanged the code. The binding
-  uses the peer that the Inway authenticated.</li>
-<li>The register keeps only a hash of the token and the peer. The token
+<li>The token belongs to the client that exchanged the code: the combination
+  of the consumer and its integrator, if there is one. The facility takes
+  both from the <abbr title="Federated Service Connectivity">FSC</abbr> grant.</li>
+<li>The register keeps only a hash of the token and the client. The token
   does not rotate. It is valid until the consent ends or is revoked.</li>
 <li>The <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>
   excludes routine rotation (section 5.3.2.1). The NL GOV OAuth profile
@@ -23098,7 +23122,8 @@ stops until step 4 is complete.</p>
 </ul>
 <h3 aria-level="6" id="decisions-0047-consent-proof-lifetime-refresh">Refresh<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-refresh" title="Permanent link">&para;</a></h3>
 <p>The consumer sends the refresh token over <abbr title="Federated Service Connectivity">FSC</abbr> to the token endpoint, with
-the grant type <code>refresh_token</code> (RFC 6749, section 6). It authenticates
+the grant type <code>refresh_token</code> (RFC 6749, section 6). The request also has
+its <code>client_id</code>, and the source in <code>resource</code> (RFC 8707). It authenticates
 with mutual TLS (<code>tls_client_auth</code>, RFC 8705) and sends no
 <code>client_assertion</code>. Mutual TLS already authenticates the client, and binds
 the refresh token to it (RFC 8705, section 7.1). The NL GOV OAuth profile
@@ -23107,24 +23132,53 @@ deviation is a point for Logius
 (<a href="#traceability-open-questions-q-102">Q-102</a>).</p>
 <p>The consent facility then does three steps:</p>
 <ol>
-<li>The register checks the token, the peer, the status of the consent,
-   and <code>valid_until</code>. It answers with the consent, without an encrypted
-   value.</li>
+<li>The register checks the token, the client, the status of the consent,
+   and <code>valid_until</code>. The facility checks that the consumer and the
+   integrator are active, and that the mandate and the service are in
+   force. The register answers with the consent, without an encrypted value.
+   If the facility still holds the first proof for the source, it returns
+   that proof and skips the other steps.</li>
 <li>The facility has BSNk transform the stored polymorphic identity and
-   pseudonym for the sources of the consent
+   pseudonym for the source in <code>resource</code>
    (<a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>,
    <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a>). It records
    the transformation in the processing log
    (<a href="#requirements-logging-audit-req-72">REQ-72</a>).</li>
 <li>The register checks the token and the consent again. It signs a new
-   proof of the same consent over the new values, and records the
+   proof for that source over the new values, and records the
    signing in the processing log. Without a record, it signs no proof.</li>
 </ol>
-<p>A refresh covers the whole consent. The facility refuses a refresh with
-<code>invalid_grant</code> for an unknown token, another peer, or a consent that is
-revoked or ended. If BSNk or the register does not answer, the answer is
-<code>server_error</code>. The consumer then keeps its proof until <code>exp</code> and tries
-again.</p>
+<p>A refresh gives a proof for one source. For a consent with three sources,
+the consumer sends three refreshes with the same refresh token. The
+facility refuses a refresh as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Error code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown token, another client, or a consent that is revoked or ended</td>
+<td><code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>The mandate or the service ended</td>
+<td><code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>The consumer or the integrator is suspended</td>
+<td><code>unauthorized_client</code>. The refresh token works again after the suspension</td>
+</tr>
+<tr>
+<td>The consent does not cover the source</td>
+<td><code>invalid_target</code> (RFC 8707)</td>
+</tr>
+</tbody>
+</table>
+<p>If BSNk or the register does not answer, the answer is HTTP 503. The
+consumer then keeps its proof until <code>exp</code> and tries again.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-considered-options">Considered options<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li>A proof with a set lifetime, a refresh with a new transformation, and a
@@ -23166,8 +23220,8 @@ lowers the volume.</p>
 <li>After a key replacement, no proof with the old key is valid longer than
   one proof lifetime (<a href="#traceability-open-questions-q-55">Q-55</a>).</li>
 <li>A leaked proof is usable for one proof lifetime at most. The refresh
-  token becomes the long-lived secret. The consumer keeps it secret and
-  refreshes only with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity
+  token becomes the long-lived secret. The consumer or its integrator keeps
+  it secret, and refreshes only with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity
   (<a href="#requirements-admission-av-18">AV-18</a>, <a href="#risks-r4">R4</a>).</li>
 <li>A refresh uses the current <abbr title="Burgerservicenummer">BSN</abbr> Authorization List and the current key
   version of each source
@@ -23217,7 +23271,7 @@ lowers the volume.</p>
 does not allow it, option 4 remains.</p>
 <h2 aria-level="5" id="decisions-0047-consent-proof-lifetime-traceability">Traceability<a class="headerlink" href="#decisions-0047-consent-proof-lifetime-traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-authorization-req-74">REQ-74</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-req-123">REQ-123</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
+<li>Requirements: <a href="#requirements-consent-req-14">REQ-14</a>, <a href="#requirements-consent-req-19">REQ-19</a>, <a href="#requirements-consent-req-23">REQ-23</a>, <a href="#requirements-pseudonymization-req-69">REQ-69</a>, <a href="#requirements-logging-audit-req-72">REQ-72</a>, <a href="#requirements-authorization-req-74">REQ-74</a>, <a href="#requirements-consent-req-75">REQ-75</a>, <a href="#requirements-consent-req-76">REQ-76</a>, <a href="#requirements-admission-req-110">REQ-110</a>, <a href="#requirements-admission-req-123">REQ-123</a>, <a href="#requirements-admission-av-09">AV-09</a>, <a href="#requirements-admission-av-18">AV-18</a>, <a href="#requirements-pseudonymization-bsnk-04">BSNK-04</a>, <a href="#requirements-pseudonymization-bsnk-06">BSNK-06</a>, <a href="#requirements-pseudonymization-bsnk-08">BSNK-08</a>, <a href="#requirements-pseudonymization-bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="#traceability-findings-f-68">F-68</a> (open), <a href="#traceability-findings-f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="#traceability-open-questions-q-13">Q-13</a> (open), <a href="#traceability-open-questions-q-46">Q-46</a> (open), <a href="#traceability-open-questions-q-47">Q-47</a> (open), <a href="#traceability-open-questions-q-55">Q-55</a> (open), <a href="#traceability-open-questions-q-69">Q-69</a> (open), <a href="#traceability-open-questions-q-91">Q-91</a> (open), <a href="#traceability-open-questions-q-95">Q-95</a> (open), <a href="#traceability-open-questions-q-102">Q-102</a> (open), <a href="#traceability-open-questions-q-103">Q-103</a> (open)</li>
 </ul>
@@ -23847,7 +23901,7 @@ the code at the layer where the test checks it.</p>
 <tr>
 <td>QS-10</td>
 <td>The citizen revokes a consent between grant and use</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> denies the next request. Rule code <code>CONSENT_WITHDRAWN</code> (<a href="#requirements-consent-req-14">REQ-14</a>).</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> denies the next request, because it asks the status every time (<a href="#decisions-0032-consent-proof">ADR-0032</a>). Rule code <code>CONSENT_WITHDRAWN</code> (<a href="#requirements-consent-req-14">REQ-14</a>).</td>
 </tr>
 <tr>
 <td>QS-11</td>
@@ -25203,7 +25257,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <tr>
 <td>Scope</td>
 <td>—</td>
-<td>The code of a data set at a source. The source publishes it, and it is the maximum that a consumer can ask under consent. It has the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
+<td>The code of a data set at a source. The source publishes it (proposed in <a href="#decisions-0016-source-owned-metadata">ADR-0016</a>), and it is the maximum that a consumer can ask under consent. It has the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
 <td>—</td>
 </tr>
 <tr>
@@ -25922,7 +25976,7 @@ another page, its number does not change.</p>
 </tr>
 <tr>
 <td><a href="#requirements-consent-req-37">REQ-37</a></td>
-<td>A consent request names the consumer, the service, the requested data sets, and the return address</td>
+<td>A consent request names the consumer, the service, and the return address, and can name data sets</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td><a href="#requirements-consent-consent-initiation">Consent initiation</a></td>
 <td>design</td>
@@ -28778,12 +28832,12 @@ on one of these groups:</p>
 <tr>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>private consumer</td>
-<td><a href="#requirements-admission-av-01">AV-01</a>, <a href="#requirements-admission-av-02">AV-02</a>, <a href="#requirements-admission-av-03">AV-03</a>, <a href="#requirements-admission-av-04">AV-04</a>, <a href="#requirements-admission-av-05">AV-05</a>, <a href="#requirements-admission-av-14">AV-14</a>, <a href="#requirements-admission-av-15">AV-15</a>, <a href="#requirements-admission-av-18">AV-18</a></td>
+<td><a href="#requirements-admission-av-01">AV-01</a>, <a href="#requirements-admission-av-02">AV-02</a>, <a href="#requirements-admission-av-03">AV-03</a>, <a href="#requirements-admission-av-04">AV-04</a>, <a href="#requirements-admission-av-05">AV-05</a>, <a href="#requirements-admission-av-14">AV-14</a>, <a href="#requirements-admission-av-15">AV-15</a>, <a href="#requirements-admission-av-16">AV-16</a>, <a href="#requirements-admission-av-18">AV-18</a></td>
 </tr>
 <tr>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>integrator</td>
-<td><a href="#requirements-admission-av-06">AV-06</a></td>
+<td><a href="#requirements-admission-av-06">AV-06</a>, <a href="#requirements-admission-av-18">AV-18</a></td>
 </tr>
 <tr>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
@@ -29162,11 +29216,11 @@ screen can name it.</p>
 </details>
 <h3 aria-level="5" id="requirements-admission-av-16">AV-16: Consumer requests consent with a pushed request and keeps the proof on its server<a class="headerlink" href="#requirements-admission-av-16" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>A private consumer MUST push its consent request over <abbr title="Federated Service Connectivity">FSC</abbr>, with <code>state</code>
-and a PKCE challenge with method S256. It MUST send the browser of the
-citizen only with <code>client_id</code> and <code>request_uri</code>. On the return, it MUST
+<p>A private consumer SHOULD push its consent request over <abbr title="Federated Service Connectivity">FSC</abbr>, with <code>state</code>
+and a PKCE challenge with method S256. It SHOULD send the browser of the
+citizen only with <code>client_id</code> and <code>request_uri</code>. On the return, it SHOULD
 check <code>state</code> and <code>iss</code>, and exchange the code over <abbr title="Federated Service Connectivity">FSC</abbr> from its server.
-It MUST keep the consent proof on its server, and MUST NOT put it in a
+It SHOULD keep the consent proof on its server, and SHOULD NOT put it in a
 URL or in browser storage. It SHOULD remove the code from the address bar and send
 no referrer from its return page.</p>
 </blockquote>
@@ -29186,8 +29240,9 @@ no referrer from its return page.</p>
 </details>
 <h3 aria-level="5" id="requirements-admission-av-18">AV-18: Consumer keeps the refresh token secret and refreshes with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity<a class="headerlink" href="#requirements-admission-av-18" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>A private consumer SHOULD keep the refresh token of a consent secret. It
-SHOULD send a refresh only over <abbr title="Federated Service Connectivity">FSC</abbr>, with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity.</p>
+<p>A private consumer, or the integrator that acts for it, SHOULD keep the
+refresh token of a consent secret. It SHOULD send a refresh only over <abbr title="Federated Service Connectivity">FSC</abbr>,
+with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity.</p>
 </blockquote>
 <ul>
 <li><strong>Status</strong>: candidate, depends on <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a></li>
@@ -29195,17 +29250,17 @@ SHOULD send a refresh only over <abbr title="Federated Service Connectivity">FSC
 <details class="note">
 <summary>Source, evidence and notes</summary>
 <ul>
-<li><strong>Obliged party</strong>: private consumer</li>
+<li><strong>Obliged party</strong>: private consumer, integrator</li>
 <li><strong>Channel</strong>: <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></li>
 <li><strong>Source</strong>: design.
   <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>
   (proposed) lets the proof end before the consent. The refresh token is valid
   until the consent ends, so it becomes the long-lived secret
   (<a href="#risks-r4">R4</a>).</li>
-<li><strong>Notes</strong>: the register binds the token to the <abbr title="Federated Service Connectivity">FSC</abbr> peer that
-  exchanged the code. The binding stops use by another peer. It does
+<li><strong>Notes</strong>: the register binds the token to the client that
+  exchanged the code. The binding stops use by another party. It does
   not stop use by a party that also controls the <abbr title="Federated Service Connectivity">FSC</abbr> identity of the
-  consumer.</li>
+  consumer or its integrator.</li>
 <li><strong>Related</strong>: <a href="#requirements-admission-av-05">AV-05</a>,
   <a href="#requirements-consent-req-68">REQ-68</a></li>
 </ul>
@@ -29372,7 +29427,9 @@ mechanism.</p>
     value schemas with <code>pointer</code>, <code>join</code>, <code>const</code>, and <code>each</code>.
     <code>gbo-simple-v1</code> applies to the <code>eudi</code> capability only
     (<a href="#decisions-0039-asi-source-described-attributes">ADR 0039</a>).</li>
-<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the source does not publish its offer.
+<li>For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the source does not publish its offer yet.
+    <a href="#decisions-0016-source-owned-metadata">ADR-0016</a> proposes a
+    <code>dvtp</code> part for it.
     For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the requirement covers the
     supply side. The legal ceiling per service, and whether a data set is
     mandatory or optional, come from the catalogue (FR-32,
@@ -29677,8 +29734,8 @@ NOT be disabled.</p>
 <li>The time within which a revocation must take effect is
     <a href="#traceability-open-questions-q-53">Q-53</a>.</li>
 <li>The consent process blocks through the status in the register
-    (<a href="#requirements-consent-req-111">REQ-111</a>), as long as the initiation
-    is not bound to the certificate
+    (<a href="#requirements-consent-req-111">REQ-111</a>). The pushed request comes over
+    <abbr title="Federated Service Connectivity">FSC</abbr>, so the certificate check of <abbr title="Federated Service Connectivity">FSC</abbr> applies to it too
     (<a href="../traceability/answered-questions/#q-60">Q-60</a>).</li>
 </ul>
 </li>
@@ -29879,7 +29936,8 @@ deny it.</p>
 <blockquote>
 <p>Every consent MUST be bound to one consumer (<abbr title="Organisatie-identificatienummer">OIN</abbr>), one service with its
 purpose, and at least one named data set. The portal MUST NOT offer
-consent for a request without a purpose or a data set. The
+consent if no purpose or no data set follows from the request and the
+registration (<a href="#requirements-consent-req-37">REQ-37</a>). The
 consent register MUST NOT record a consent without a consumer, a
 service, or a data set. If a consent has no data set or no purpose, the
 consent portal backend MUST refuse it with <code>CONSENT_SCOPE_MISSING</code>. The
@@ -29916,8 +29974,8 @@ UI then offers no button.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>A set that the portal does not know</td>
-<td>no consent question. The citizen sees the message unknown request (shown as "Onbekend verzoek")</td>
+<td>A set that the consent facility does not know</td>
+<td>the pushed request is refused with <code>UNKNOWN_SCOPE</code>, and there is no consent question (<a href="#requirements-consent-req-37">REQ-37</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -30395,13 +30453,13 @@ into force only if that representation is registered.</p>
 </tr>
 <tr>
 <td>12</td>
-<td>Integrator with a mandate for X, but not for this service or this data set</td>
-<td>pushed request refused: <code>SCOPE_NOT_REGISTERED</code></td>
+<td>Integrator with a mandate for X, but not for this service</td>
+<td>pushed request refused: <code>INITIATION_MISMATCH</code></td>
 </tr>
 <tr>
 <td>13</td>
 <td>Proof that names another integrator of X</td>
-<td>denied: <code>CONSENT_ACTOR_MISMATCH</code></td>
+<td>denied: <code>CONSENT_ACTOR_MISMATCH</code> <em>(proposal, <a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>)</em></td>
 </tr>
 </tbody>
 </table>
@@ -30630,7 +30688,7 @@ request of the consumer.</p>
 <tr>
 <td>7</td>
 <td>The citizen refuses</td>
-<td>back to the consumer with <code>status=denied</code>, and no consent</td>
+<td>back to the consumer with <code>error=access_denied</code>, <code>state</code>, and <code>iss</code>, and no consent (<a href="#requirements-consent-req-119">REQ-119</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -30960,8 +31018,8 @@ statuses that a citizen sees and revocation are in
 <a href="#requirements-consent-req-14">REQ-14</a>. These statuses are active (shown as
 "Actief"), expired (shown as "Verlopen"), and revoked.</p>
 <p>The consent register sets an absolute valid-until moment when it records
-the consent. It writes that moment into the consent proof as both
-<code>valid_until</code> and the expiry time <code>exp</code>. The <abbr title="Policy Decision Point">PDP</abbr> checks it at every
+the consent. It writes that moment into the consent proof as <code>valid_until</code>. The expiry
+time <code>exp</code> of the proof is at most that moment. The <abbr title="Policy Decision Point">PDP</abbr> checks it at every
 request. A consumer can use a consent again and again within its
 validity. Who sets the validity period is open
 (<a href="#traceability-open-questions-q-13">Q-13</a>).</p>
@@ -31067,13 +31125,14 @@ portal backend checks the request against the registration before any
 consent screen. On a given consent, the return carries a one-time code
 that the consumer exchanges over <abbr title="Federated Service Connectivity">FSC</abbr> for the proof. On a refusal or an
 error, the return carries <code>error=access_denied</code> or <code>error=server_error</code>.</p>
-<h3 aria-level="5" id="requirements-consent-req-37">REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address<a class="headerlink" href="#requirements-consent-req-37" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="requirements-consent-req-37">REQ-37: A consent request names the consumer, the service, and the return address, and can name data sets<a class="headerlink" href="#requirements-consent-req-37" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>A request of a consumer for consent MUST name at least the consumer, the
-service, the requested data sets, and the return address. If an
+service, and the return address. It MAY name data sets of that service.
+Without them, the request covers all data sets of the service. If an
 integrator acts on behalf of the consumer, the request MUST also name
 the integrator. These data MUST still be available after the citizen
-logged in. If an item is missing, the citizen MUST NOT see a consent
+logged in. If a mandatory item is missing, the citizen MUST NOT see a consent
 screen. The same applies if the request asks for a data set that the
 consent facility does not know.</p>
 <p>The consent portal backend MUST refuse such a request:
@@ -31119,6 +31178,11 @@ registration (<a href="#requirements-consent-req-111">REQ-111</a>).</p>
 <td>5</td>
 <td>Request on behalf of a consumer through an integrator</td>
 <td>the request also names the integrator <em>(proposal from FR-12 criterion 2)</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Complete request without data sets</td>
+<td>after the login, the consent screen with all data sets of the service <em>(proposal)</em></td>
 </tr>
 </tbody>
 </table>
@@ -31230,7 +31294,8 @@ differs from the registration.</p>
   (trust anchors and participant status can be checked by machine:
   "vertrouwensankers en deelnemersstatus zijn machineleesbaar controleerbaar").</li>
 <li>Tightened: the requirement fixes which data come from the
-  registration. Provable origin of the request is out of scope.</li>
+  registration. The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves the origin of the request
+  (<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a>).</li>
 </ul>
 </li>
 <li><strong>Addressee</strong>: <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>-delivered component: the consent portal backend.
@@ -37453,10 +37518,11 @@ of organizations, each with its operator to be designated.</p>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p><a href="../traceability/answered-questions/#q-44">Q-44</a> says that there is no working assumption
-for the return of the proof, but four pages return it in the URL
-fragment. <a href="#traceability-open-questions-q-50">Q-50</a> says the same for the login,
-but the REQ-24 note assumes that MijnOverheid passes the <abbr title="Burgerservicenummer">BSN</abbr> after the
+<p>The part on <a href="../traceability/answered-questions/#q-44">Q-44</a> is solved:
+<a href="../decisions/0045-pushed-consent-request/">ADR-0045</a> returns a code, and
+no page uses the URL fragment for the proof.
+<a href="#traceability-open-questions-q-50">Q-50</a> says that there is no working assumption for
+the login, but the REQ-24 note assumes that MijnOverheid passes the <abbr title="Burgerservicenummer">BSN</abbr> after the
 login. <a href="#traceability-open-questions-q-17">Q-17</a> says that key custody has no
 working assumption, but several pages put the private keys on the
 issuance server. A reader cannot tell which text is the design. The
@@ -38012,8 +38078,8 @@ backend stay two systems is open.</p>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>The citizen logs in at MijnOverheid, and the backend of the
-consent portal runs inside it. The question is which evidence of
+<p>The citizen logs in at MijnOverheid. Whether the backend of the consent
+portal runs inside MijnOverheid is open (<a href="#traceability-open-questions-q-61">Q-61</a>). The question is which evidence of
 that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
@@ -38249,7 +38315,9 @@ one data set. The purpose is in the register record, but the consent
 proof does not carry it, so the <abbr title="Policy Decision Point">PDP</abbr> does not check it. The question is
 whether the proof must bind the purpose or service, and whether the <abbr title="Policy Decision Point">PDP</abbr>
 must check the admission of the consumer for it. The working assumption
-is that the service follows from the data set only.</p>
+is that the service follows from the data set only.
+<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a> proposes to put the
+service in the proof.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/71">issue #71</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-70">Q-70: Which normalization applies in fuzzy matching per kind of value, and who sets it?<a class="headerlink" href="#traceability-open-questions-q-70" title="Permanent link">&para;</a></h3>
 <ul>
@@ -38337,7 +38405,7 @@ period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
 per source changes the screen, gives the proof a valid-until per source,
 and lets a consent expire for one source only. The working assumption is
-one validity per consent, equal to the expiry time of the proof.</p>
+one validity per consent. The proof expires at that moment at the latest.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/78">issue #78</a>.</p>
 <h3 aria-level="5" id="traceability-open-questions-q-77">Q-77: What is a change of a consent: a new consent or an amendment of the existing one?<a class="headerlink" href="#traceability-open-questions-q-77" title="Permanent link">&para;</a></h3>
 <ul>
@@ -38510,8 +38578,9 @@ assumption is that no deployment turns it on until the team decides.</p>
 all domestic traffic. The deployment view has three calls between
 organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend in MijnOverheid calls the portal API of the register.
-The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
+The portal backend calls the portal API of the register. That is a call
+between organizations only if the backend runs in MijnOverheid
+(<a href="#traceability-open-questions-q-61">Q-61</a>). The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
 Digikoppeling makes <abbr title="Federated Service Connectivity">FSC</abbr> mandatory ("pas toe of leg uit").</p>
 <p>The open question is how private consumers join. They can use the <abbr title="Federated Service Connectivity">FSC</abbr>
 Group and Directory of the government, or a separate Group. A third option
@@ -38524,7 +38593,7 @@ Directory.</p>
 </ul>
 <p>A consumer authenticates to the consent facility with mutual TLS over <abbr title="Federated Service Connectivity">FSC</abbr>,
 so a refresh token adds no client authentication. The refresh token points
-to the consent and names the peer that can renew it
+to the consent and names the client that can renew it
 (<a href="#decisions-0047-consent-proof-lifetime">ADR-0047</a>). The NL GOV
 OAuth profile asks for a signed <code>client_assertion</code> at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal

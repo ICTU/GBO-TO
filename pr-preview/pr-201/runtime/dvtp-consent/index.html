@@ -4576,7 +4576,7 @@ proposed), and <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</
     PF-&gt;&gt;PB: GET /portal/requests/{request_uri}?client_id
     PB--&gt;&gt;PF: Name, service, purpose, data sets, valid_until
     B-&gt;&gt;PF: Choose data sets (one toggle per set) and give consent
-    PF-&gt;&gt;PB: POST /portal/requests/{request_uri}/decision&lt;br/&gt;{grant, scopes}
+    PF-&gt;&gt;PB: POST /portal/requests/{request_uri}/decision&lt;br/&gt;{decision, scopes}
     PB-&gt;&gt;PB: subject_ref = HMAC of the BSN (own versioned key)
     PB-&gt;&gt;CR: GET /subjects/{subject_ref}/polymorphic
     alt First consent of this citizen
@@ -4599,8 +4599,8 @@ proposed), and <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</
     PB--&gt;&gt;PF: outcome, redirect_to (return URL with code, state and iss)
     PF-&gt;&gt;DVF: Redirect to the return URL with code, state and iss
     DVF-&gt;&gt;DVB: POST /api/consent/complete {code, state, iss}
-    DVB-&gt;&gt;PB: POST /token over FSC&lt;br/&gt;code, redirect_uri, code_verifier
-    PB--&gt;&gt;DVB: access_token (the proof), scope, consent_id
+    DVB-&gt;&gt;PB: POST /token over FSC&lt;br/&gt;client_id, code, redirect_uri, code_verifier
+    PB--&gt;&gt;DVB: access_token (the proof), token_type,&lt;br/&gt;authorization_details, consent_id
     Note over DVB: Keeps the proof in its server-side session.</div>
 <h2 id="data-per-hop">Data per hop<a class="headerlink" href="#data-per-hop" title="Permanent link">&para;</a></h2>
 <p>The tags in the last column are the data classes of
@@ -4870,7 +4870,7 @@ carries the following data:</p>
 <td>32</td>
 <td>Consumer backend → portal backend</td>
 <td><code>POST /token</code>, over <abbr title="Federated Service Connectivity">FSC</abbr></td>
-<td><code>grant_type=authorization_code</code>, <code>code</code>, <code>redirect_uri</code>, <code>code_verifier</code></td>
+<td><code>grant_type=authorization_code</code>, <code>client_id</code>, <code>code</code>, <code>redirect_uri</code>, <code>code_verifier</code></td>
 <td>—</td>
 <td>The code works once, for a short time, only for the consumer that pushed the request (<a href="../../requirements/consent/#req-127">REQ-127</a>)</td>
 </tr>
@@ -4879,7 +4879,7 @@ carries the following data:</p>
 <td>Portal backend → consumer backend</td>
 <td>—</td>
 <td>—</td>
-<td><code>access_token</code> (the consent proof), <code>scope</code>, <code>consent_id</code></td>
+<td><code>access_token</code> (the consent proof), <code>token_type</code>, <code>authorization_details</code> (what the citizen granted), <code>consent_id</code></td>
 <td>Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof (<a href="../../traceability/findings/#f-76">F-76</a>)</td>
 </tr>
 </tbody>
@@ -4899,8 +4899,8 @@ without a return. A failure after the decision returns the citizen with
 </thead>
 <tbody>
 <tr>
-<td>The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, names an unknown data set, or has an unregistered return address</td>
-<td>The consumer backend gets an OAuth error with the reason: <code>INITIATION_INCOMPLETE</code>, <code>PARTY_NOT_ACTIVE</code>, <code>INITIATION_MISMATCH</code>, <code>UNKNOWN_SCOPE</code>, or <code>RETURN_URL_NOT_REGISTERED</code>. The citizen is not sent to the portal</td>
+<td>The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, or has an unregistered return address. Or it names a data set that is unknown or not registered for the service</td>
+<td>The consumer backend gets an OAuth error with the reason: <code>INITIATION_INCOMPLETE</code>, <code>PARTY_NOT_ACTIVE</code>, <code>INITIATION_MISMATCH</code>, <code>UNKNOWN_SCOPE</code>, <code>SCOPE_NOT_REGISTERED</code>, or <code>RETURN_URL_NOT_REGISTERED</code>. An unknown type or field in <code>authorization_details</code> gives <code>invalid_authorization_details</code>. The citizen is not sent to the portal</td>
 </tr>
 <tr>
 <td>The admission register cannot be read</td>
@@ -4951,6 +4951,9 @@ without a return. A failure after the decision returns the citizen with
 <h2 id="properties-and-open-points">Properties and open points<a class="headerlink" href="#properties-and-open-points" title="Permanent link">&para;</a></h2>
 <p>The consent flow has these properties and open points:</p>
 <ul>
+<li>One proof covers all sources of the consent.
+  <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> proposes a
+  separate proof for each source, with a set lifetime and a refresh.</li>
 <li>
 <p><strong>The <abbr title="Burgerservicenummer">BSN</abbr> boundary.</strong> The <abbr title="Burgerservicenummer">BSN</abbr> occurs only in these places:</p>
 <ul>

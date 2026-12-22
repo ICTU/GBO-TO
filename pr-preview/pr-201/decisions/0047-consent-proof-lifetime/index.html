@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list" class="md-skip">
+        <a href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list" class="md-skip">
           Ga naar inhoud
         </a>
       
@@ -4642,18 +4642,18 @@
   
 
 
-<h1 id="adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh per consent, and a status list<a class="headerlink" href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list">ADR-0047: Consent proof with a set lifetime, a refresh token per consent, and a status list<a class="headerlink" href="#adr-0047-consent-proof-with-a-set-lifetime-a-refresh-token-per-consent-and-a-status-list" title="Permanent link">&para;</a></h1>
 <ul>
 <li>Status: proposed (waits for <a href="../../traceability/open-questions/#q-91">Q-91</a>)</li>
 <li>Date: 2026-12-08</li>
 <li>Satisfies: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">S01</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering">S03</a>, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a></li>
-<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the expiry of the proof, and the status check)</li>
+<li>Amends: <a href="../0032-consent-proof/">ADR-0032</a> (the claims, the audience, and the expiry of the proof, and the status check), <a href="../0034-integrator-delegation/">ADR-0034</a> (the mandate check at each request), <a href="../0015-contract-acceptance-by-policy/">ADR-0015</a> (the data for contract acceptance), and <a href="../0005-bsnk-pp/">ADR-0005</a> (BSNk calls outside the consent moment)</li>
 <li>Deliberation: <a href="../0032-consent-proof/">ADR-0032</a> (consequence "bearer token"), <a href="../../risks/#r4">R4</a>, <a href="../../traceability/open-questions/#q-55">Q-55</a>, <a href="../../traceability/open-questions/#q-91">Q-91</a></li>
 </ul>
 <h2 id="context-and-problem-statement">Context and problem statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
-<p>In <a href="../0032-consent-proof/">ADR-0032</a>, the expiry <code>exp</code> of the consent
-proof is equal to <code>valid_until</code>. A consent can run for months. This has
-two effects:</p>
+<p>In <a href="../0032-consent-proof/">ADR-0032</a>, a consent proof can stay valid until
+the consent ends, because <code>exp</code> is at most <code>valid_until</code>. A consent can run
+for months. This has two effects:</p>
 <ul>
 <li>The register must publish the public key of a proof for as long as
   the proof is valid. So a new signing key replaces the old key only when
@@ -4670,7 +4670,8 @@ the register and at BSNk.</p>
 runs, without the citizen. The register keeps the polymorphic identity and
 pseudonym, but no encrypted value for each party
 (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>). So every refresh
-needs a new transformation.</p>
+needs a new transformation, except if the first proof for that source is
+still held.</p>
 <h2 id="proposed-decision">Proposed decision<a class="headerlink" href="#proposed-decision" title="Permanent link">&para;</a></h2>
 <h3 id="client-and-parties">Client and parties<a class="headerlink" href="#client-and-parties" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4722,8 +4723,10 @@ needs a new transformation.</p>
   values of that source only. So a source does not see which other sources
   the consent covers.</li>
 <li>The consent facility makes the first proof for every source at the
-  decision, while the citizen is logged in. It holds these proofs for some
-  minutes, until the consumer fetches them.</li>
+  decision, while the citizen is logged in. It holds these proofs until the
+  consumer fetches them, for a set maximum of some minutes. After that, the
+  consumer gets the proof with a refresh. This is a limited exception to
+  <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>.</li>
 <li>The value of <code>resource</code> is a URI with the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source. Its form is
   open.</li>
 </ul>
@@ -4786,9 +4789,12 @@ differs because of the load. A revocation works through the status list,
 so it does not wait for <code>exp</code>.</p>
 <h3 id="status-list">Status list<a class="headerlink" href="#status-list" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The register publishes a signed status list (Token Status List,
-  <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in the
-  list.</li>
+<li>The register publishes a signed status list for each source (Token Status
+  List, <code>draft-ietf-oauth-status-list</code>). The proof refers to its place in
+  the list.</li>
+<li>The list of a source holds only the proofs for that source, and only the
+  <abbr title="Policy Decision Point">PDP</abbr> of that source can fetch it
+  (<a href="../../requirements/consent/#req-76">REQ-76</a>).</li>
 <li>The <abbr title="Policy Decision Point">PDP</abbr> fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks every
   request against its own copy. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
 <li>A change takes effect within the propagation time of
@@ -4912,9 +4918,10 @@ stops until step 4 is complete.</p>
 <ul>
 <li>At the code exchange, the consumer gets a refresh token with the first
   proof. The token belongs to one consent.</li>
-<li>The token belongs to the <abbr title="Federated Service Connectivity">FSC</abbr> peer that exchanged the code. The binding
-  uses the peer that the Inway authenticated.</li>
-<li>The register keeps only a hash of the token and the peer. The token
+<li>The token belongs to the client that exchanged the code: the combination
+  of the consumer and its integrator, if there is one. The facility takes
+  both from the <abbr title="Federated Service Connectivity">FSC</abbr> grant.</li>
+<li>The register keeps only a hash of the token and the client. The token
   does not rotate. It is valid until the consent ends or is revoked.</li>
 <li>The <a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">FAPI 2.0 Security Profile</a>
   excludes routine rotation (section 5.3.2.1). The NL GOV OAuth profile
@@ -4924,7 +4931,8 @@ stops until step 4 is complete.</p>
 </ul>
 <h3 id="refresh">Refresh<a class="headerlink" href="#refresh" title="Permanent link">&para;</a></h3>
 <p>The consumer sends the refresh token over <abbr title="Federated Service Connectivity">FSC</abbr> to the token endpoint, with
-the grant type <code>refresh_token</code> (RFC 6749, section 6). It authenticates
+the grant type <code>refresh_token</code> (RFC 6749, section 6). The request also has
+its <code>client_id</code>, and the source in <code>resource</code> (RFC 8707). It authenticates
 with mutual TLS (<code>tls_client_auth</code>, RFC 8705) and sends no
 <code>client_assertion</code>. Mutual TLS already authenticates the client, and binds
 the refresh token to it (RFC 8705, section 7.1). The NL GOV OAuth profile
@@ -4933,24 +4941,53 @@ deviation is a point for Logius
 (<a href="../../traceability/open-questions/#q-102">Q-102</a>).</p>
 <p>The consent facility then does three steps:</p>
 <ol>
-<li>The register checks the token, the peer, the status of the consent,
-   and <code>valid_until</code>. It answers with the consent, without an encrypted
-   value.</li>
+<li>The register checks the token, the client, the status of the consent,
+   and <code>valid_until</code>. The facility checks that the consumer and the
+   integrator are active, and that the mandate and the service are in
+   force. The register answers with the consent, without an encrypted value.
+   If the facility still holds the first proof for the source, it returns
+   that proof and skips the other steps.</li>
 <li>The facility has BSNk transform the stored polymorphic identity and
-   pseudonym for the sources of the consent
+   pseudonym for the source in <code>resource</code>
    (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>,
    <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a>). It records
    the transformation in the processing log
    (<a href="../../requirements/logging-audit/#req-72">REQ-72</a>).</li>
 <li>The register checks the token and the consent again. It signs a new
-   proof of the same consent over the new values, and records the
+   proof for that source over the new values, and records the
    signing in the processing log. Without a record, it signs no proof.</li>
 </ol>
-<p>A refresh covers the whole consent. The facility refuses a refresh with
-<code>invalid_grant</code> for an unknown token, another peer, or a consent that is
-revoked or ended. If BSNk or the register does not answer, the answer is
-<code>server_error</code>. The consumer then keeps its proof until <code>exp</code> and tries
-again.</p>
+<p>A refresh gives a proof for one source. For a consent with three sources,
+the consumer sends three refreshes with the same refresh token. The
+facility refuses a refresh as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Error code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown token, another client, or a consent that is revoked or ended</td>
+<td><code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>The mandate or the service ended</td>
+<td><code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>The consumer or the integrator is suspended</td>
+<td><code>unauthorized_client</code>. The refresh token works again after the suspension</td>
+</tr>
+<tr>
+<td>The consent does not cover the source</td>
+<td><code>invalid_target</code> (RFC 8707)</td>
+</tr>
+</tbody>
+</table>
+<p>If BSNk or the register does not answer, the answer is HTTP 503. The
+consumer then keeps its proof until <code>exp</code> and tries again.</p>
 <h2 id="considered-options">Considered options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
 <ol>
 <li>A proof with a set lifetime, a refresh with a new transformation, and a
@@ -4992,8 +5029,8 @@ lowers the volume.</p>
 <li>After a key replacement, no proof with the old key is valid longer than
   one proof lifetime (<a href="../../traceability/open-questions/#q-55">Q-55</a>).</li>
 <li>A leaked proof is usable for one proof lifetime at most. The refresh
-  token becomes the long-lived secret. The consumer keeps it secret and
-  refreshes only with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity
+  token becomes the long-lived secret. The consumer or its integrator keeps
+  it secret, and refreshes only with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity
   (<a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../risks/#r4">R4</a>).</li>
 <li>A refresh uses the current <abbr title="Burgerservicenummer">BSN</abbr> Authorization List and the current key
   version of each source
@@ -5043,7 +5080,7 @@ lowers the volume.</p>
 does not allow it, option 4 remains.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
+<li>Requirements: <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a></li>
 <li>Findings: <a href="../../traceability/findings/#f-68">F-68</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-13">Q-13</a> (open), <a href="../../traceability/open-questions/#q-46">Q-46</a> (open), <a href="../../traceability/open-questions/#q-47">Q-47</a> (open), <a href="../../traceability/open-questions/#q-55">Q-55</a> (open), <a href="../../traceability/open-questions/#q-69">Q-69</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open), <a href="../../traceability/open-questions/#q-95">Q-95</a> (open), <a href="../../traceability/open-questions/#q-102">Q-102</a> (open), <a href="../../traceability/open-questions/#q-103">Q-103</a> (open)</li>
 </ul>

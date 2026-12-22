@@ -4928,9 +4928,9 @@
 <td><a href="../answered-questions/#q-44">Q-44</a>, <a href="../answered-questions/#q-60">Q-60</a>, <strong><a href="../open-questions/#q-61">Q-61</a></strong>, <strong><a href="../open-questions/#q-102">Q-102</a></strong></td>
 </tr>
 <tr>
-<td><a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> Consent proof with a set lifetime, a refresh per consent, and a status list</td>
+<td><a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> Consent proof with a set lifetime, a refresh token per consent, and a status list</td>
 <td>proposed (waits for Q-91)</td>
-<td><a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a></td>
+<td><a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/admission/#av-18">AV-18</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-12">BSNK-12</a>, <a href="../../requirements/consent/#req-14">REQ-14</a>, <a href="../../requirements/consent/#req-19">REQ-19</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/logging-audit/#req-72">REQ-72</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/admission/#req-123">REQ-123</a></td>
 <td><strong><a href="../findings/#f-68">F-68</a></strong>, <strong><a href="../findings/#f-78">F-78</a></strong></td>
 <td><strong><a href="../open-questions/#q-13">Q-13</a></strong>, <strong><a href="../open-questions/#q-46">Q-46</a></strong>, <strong><a href="../open-questions/#q-47">Q-47</a></strong>, <strong><a href="../open-questions/#q-55">Q-55</a></strong>, <strong><a href="../open-questions/#q-69">Q-69</a></strong>, <strong><a href="../open-questions/#q-91">Q-91</a></strong>, <strong><a href="../open-questions/#q-95">Q-95</a></strong>, <strong><a href="../open-questions/#q-102">Q-102</a></strong>, <strong><a href="../open-questions/#q-103">Q-103</a></strong></td>
 </tr>
@@ -5041,7 +5041,7 @@
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-37">REQ-37</a></td>
-<td>A consent request names the consumer, the service, the requested data sets, and the return address</td>
+<td>A consent request names the consumer, the service, and the return address, and can name data sets</td>
 <td>draft</td>
 <td><a href="../../building-blocks/dvtp/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../../runtime/dvtp-consent/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the citizen gives consent</a></td>
 </tr>
@@ -5205,7 +5205,7 @@
 <td><a href="../../requirements/consent/#req-76">REQ-76</a></td>
 <td>The register gives consent status only to an authenticated, authorized <abbr title="Policy Decision Point">PDP</abbr>, over <abbr title="Federated Service Connectivity">FSC</abbr>, and records who asked</td>
 <td>draft</td>
-<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
+<td><a href="../../building-blocks/dvtp/consent-service/">Consent facility</a>, <a href="../../concepts/consent/">Consent</a>, <a href="../../concepts/logging/">Logging, audit and traceability</a>, <a href="../../context/">Context and scope</a>, <a href="../../decisions/0026-ldv-integration/">ADR-0026</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, <a href="../../deployment/">Deployment view</a>, <a href="../../risks/">Risks and technical debt</a>, <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>: the consumer queries a source under consent</a></td>
 </tr>
 <tr>
 <td><a href="../../requirements/eudi-issuance/#req-77">REQ-77</a></td>
@@ -7097,7 +7097,7 @@
 <td><a href="../../requirements/consent/#req-37">REQ-37</a></td>
 <td>draft</td>
 <td>test</td>
-<td>5</td>
+<td>6</td>
 </tr>
 <tr>
 <td><a href="../../requirements/consent/#req-38">REQ-38</a></td>

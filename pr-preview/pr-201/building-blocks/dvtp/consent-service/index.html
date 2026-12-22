@@ -4592,7 +4592,8 @@ the links to the code.</p>
   pdp("PDP of a source")
   log[("LDV logbook&lt;br/&gt;consent facility")]
 
-  dv -- "pushed request over FSC,&lt;br/&gt;then redirect with request_uri" --&gt; pf
+  dv -- "pushed request over FSC" --&gt; pb
+  dv -- "redirect with request_uri" --&gt; pf
   burger --&gt; pf
   pf -- "login" --&gt; digid
   pf --&gt; pb
@@ -4678,7 +4679,7 @@ service provider (dienstverlener) keeps it and sends it unchanged with every que
       id["consent_id · jti"]
       sc["scopes · scope_entries&lt;br/&gt;data sets per source"]
       who["dienstverlener_oin&lt;br/&gt;the party it is for"]
-      t["valid_until = exp&lt;br/&gt;iss · aud · iat · nbf"]
+      t["valid_until · exp&lt;br/&gt;iss · aud · iat · nbf"]
       subgraph es["encrypted_subject: one entry per source OIN"]
         direction LR
         vp["pseudonym (VP)&lt;br/&gt;for every source"]
@@ -4734,7 +4735,9 @@ date in the proof. A consent can be used again within its validity: the
 design does not require single use
 (<a href="../../../traceability/answered-questions/#q-04">Q-04</a>). A revocation
 takes effect on the next request, because the <abbr title="Policy Decision Point">PDP</abbr> asks the status every
-time (<a href="../../../requirements/consent/#req-14">REQ-14</a>).</p>
+time (<a href="../../../decisions/0032-consent-proof/">ADR-0032</a>).
+<a href="../../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> proposes a
+status list instead, and a separate proof for each source.</p>
 <h2 id="why-the-status-stays-online">Why the status stays online<a class="headerlink" href="#why-the-status-stays-online" title="Permanent link">&para;</a></h2>
 <p>The proof carries the content of the consent, and the register keeps the
 status. Each part has its own freshness:</p>

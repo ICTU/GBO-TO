@@ -4847,8 +4847,10 @@ check, but the request policy denies it on every call.</p>
 <p>At request time, the provider Manager puts the represented party in the
 <code>sub</code> claim of the access token, and the integrator in <code>act.sub</code>. The engine then requires a mandate for
 the represented party (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).
-Its scope is in <a href="../../traceability/open-questions/#q-94">Q-94</a>. The engine
-decides as follows:</p>
+The mandate also names services
+(<a href="../../traceability/open-questions/#q-94">Q-94</a>). The consent facility
+checks the service when it receives a pushed request, and the engine does
+not. The engine decides as follows:</p>
 <table>
 <thead>
 <tr>
@@ -4858,11 +4860,11 @@ decides as follows:</p>
 </thead>
 <tbody>
 <tr>
-<td>Registered integrator, mandate for the represented party and the rule</td>
+<td>Registered integrator, mandate for the represented party</td>
 <td>allow</td>
 </tr>
 <tr>
-<td>No mandate for the represented party or the rule</td>
+<td>No mandate for the represented party</td>
 <td><code>INTEGRATOR_NOT_REGISTERED</code></td>
 </tr>
 <tr>
@@ -5219,7 +5221,9 @@ Source activation handles each failure as follows:</p>
   see <a href="../policy-distribution/">Policy distribution</a>.</li>
 <li><strong><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> is not covered.</strong> For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules hold the offer of a
   source. A publication of the source does not hold it
-  (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>). The question of
+  (<a href="../../requirements/sources-identity/#req-64">REQ-64</a>).
+  <a href="../../decisions/0016-source-owned-metadata/">ADR-0016</a> proposes a <code>dvtp</code>
+  part for it. The question of
   how a source connects to the <abbr title="Authentic Source Interface Provider">ASIP</abbr> is partly answered
   (<a href="../../traceability/open-questions/#q-38">Q-38</a>).</li>
 </ul>

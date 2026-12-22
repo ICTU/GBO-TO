@@ -5670,8 +5670,8 @@ backend stay two systems is open.</p>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>The citizen logs in at MijnOverheid, and the backend of the
-consent portal runs inside it. The question is which evidence of
+<p>The citizen logs in at MijnOverheid. Whether the backend of the consent
+portal runs inside MijnOverheid is open (<a href="#q-61">Q-61</a>). The question is which evidence of
 that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
@@ -5907,7 +5907,9 @@ one data set. The purpose is in the register record, but the consent
 proof does not carry it, so the <abbr title="Policy Decision Point">PDP</abbr> does not check it. The question is
 whether the proof must bind the purpose or service, and whether the <abbr title="Policy Decision Point">PDP</abbr>
 must check the admission of the consumer for it. The working assumption
-is that the service follows from the data set only.</p>
+is that the service follows from the data set only.
+<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a> proposes to put the
+service in the proof.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/71">issue #71</a>.</p>
 <h3 id="q-70">Q-70: Which normalization applies in fuzzy matching per kind of value, and who sets it?<a class="headerlink" href="#q-70" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5995,7 +5997,7 @@ period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
 per source changes the screen, gives the proof a valid-until per source,
 and lets a consent expire for one source only. The working assumption is
-one validity per consent, equal to the expiry time of the proof.</p>
+one validity per consent. The proof expires at that moment at the latest.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/78">issue #78</a>.</p>
 <h3 id="q-77">Q-77: What is a change of a consent: a new consent or an amendment of the existing one?<a class="headerlink" href="#q-77" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6168,8 +6170,9 @@ assumption is that no deployment turns it on until the team decides.</p>
 all domestic traffic. The deployment view has three calls between
 organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend in MijnOverheid calls the portal API of the register.
-The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
+The portal backend calls the portal API of the register. That is a call
+between organizations only if the backend runs in MijnOverheid
+(<a href="#q-61">Q-61</a>). The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
 Digikoppeling makes <abbr title="Federated Service Connectivity">FSC</abbr> mandatory ("pas toe of leg uit").</p>
 <p>The open question is how private consumers join. They can use the <abbr title="Federated Service Connectivity">FSC</abbr>
 Group and Directory of the government, or a separate Group. A third option
@@ -6182,7 +6185,7 @@ Directory.</p>
 </ul>
 <p>A consumer authenticates to the consent facility with mutual TLS over <abbr title="Federated Service Connectivity">FSC</abbr>,
 so a refresh token adds no client authentication. The refresh token points
-to the consent and names the peer that can renew it
+to the consent and names the client that can renew it
 (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). The NL GOV
 OAuth profile asks for a signed <code>client_assertion</code> at a refresh, and
 recommends a lifetime of at most 24 hours. The question is which renewal
