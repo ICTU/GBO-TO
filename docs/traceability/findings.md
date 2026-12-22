@@ -568,6 +568,46 @@ on its own.
 
 Evidence, impact, proposal and links: [issue #122](https://github.com/ICTU/GBO-TO/issues/122).
 
+### F-100: FSC contract acceptance does not see the service, so admission to a peer opens all its services {#f-100}
+
+- **Status**: open
+
+Contract acceptance decides which organisation connects to which source
+peer, but not to which service, because the Manager sends the decision
+no service name. A party admitted to a peer can get a contract for every
+service that peer publishes. Service providers admitted to the consent
+register's peer to push consent requests can also connect to the consent
+status. The proposal checks the service on every call, at the Inway of
+each peer. For DvTP data, a consent covers only the data sets registered
+for the service.
+
+Evidence, impact, proposal and links: [issue #125](https://github.com/ICTU/GBO-TO/issues/125).
+
+### F-101: A consent can exist that no consumer holds {#f-101}
+
+- **Status**: open
+
+The consent facility records a consent when the citizen decides, but the
+consumer gets the proof only when it exchanges the code. If the consumer
+does not exchange the code in time, an active consent exists that nobody
+holds. When the citizen starts again, a second consent is recorded. The
+options are to accept this, to revoke the consent when its code expires,
+or to show whether a consent was retrieved.
+
+Evidence, impact, proposal and links: [issue #126](https://github.com/ICTU/GBO-TO/issues/126).
+
+### F-102: Automatic return after a delay conflicts with accessibility {#f-102}
+
+- **Status**: open
+
+REQ-119 asks for an automatic return to the consumer. A return after a
+fixed delay is a time limit that the citizen cannot stop or extend.
+WCAG 2.2 success criterion 2.2.1 requires that a user can turn off,
+adjust or extend such a limit. The options are a return through a button
+only, or an automatic return with a control that stops the delay.
+
+Evidence, impact, proposal and links: [issue #129](https://github.com/ICTU/GBO-TO/issues/129).
+
 ### F-104: Two requirement pages say the consent portal backend asks BSNk, while route D puts that step in the register {#f-104}
 
 - **Status**: open
@@ -650,7 +690,7 @@ Evidence, impact, proposal and links: [issue #188](https://github.com/ICTU/GBO-T
 
 - **Status**: open
 
-[Q-44](open-questions.md#q-44) says that there is no working assumption
+[Q-44](answered-questions.md#q-44) says that there is no working assumption
 for the return of the proof, but four pages return it in the URL
 fragment. [Q-50](open-questions.md#q-50) says the same for the login,
 but the REQ-24 note assumes that MijnOverheid passes the BSN after the
@@ -731,7 +771,7 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Consent and its lifecycle
 
-- **Open**: [F-19](#f-19) (no "retrieved" status), [F-74](#f-74) (scope is the intersection of legal ceiling and source offer), [F-78](#f-78) (the proof freezes at consent), and [F-97](#f-97) and [F-98](#f-98) (FR-DvTP contradictions).
+- **Open**: [F-19](#f-19) (no "retrieved" status), [F-74](#f-74) (scope is the intersection of legal ceiling and source offer), [F-78](#f-78) (the proof freezes at consent), [F-101](#f-101) (a consent that no consumer holds), [F-102](#f-102) (automatic return after a delay), and [F-97](#f-97) and [F-98](#f-98) (FR-DvTP contradictions).
 - **Decided**: the legal basis travels as a signed proof. The status is checked online and fails closed ([F-61](findings-closed.md#f-61), [ADR-0032](../decisions/0032-consent-proof.md)). An integrator connects under FSC delegation, and the consent binds the represented party ([F-73](findings-closed.md#f-73), [ADR-0034](../decisions/0034-integrator-delegation.md)).
 - **PSA to decide**:
     1. When a consent counts as retrieved, and how the register learns it ([Q-42](open-questions.md#q-42)).
@@ -755,7 +795,7 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Admission and service descriptions
 
-- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded).
+- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded), and [F-100](#f-100) (contract acceptance does not see the service).
 - **Decided**: admission is a register entry instead of a policy rule ([F-55](findings-closed.md#f-55)).
 - **PSA to decide**: accept or reject the role split "the source publishes, GBO validates and activates" (S10), and decide where central findability lives.
 

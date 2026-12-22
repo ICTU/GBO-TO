@@ -244,7 +244,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [F-61](../traceability/findings-closed.md#f-61),
       [F-72](../traceability/findings.md#f-72),
       [F-78](../traceability/findings.md#f-78),
-      [Q-44](../traceability/open-questions.md#q-44),
+      [Q-44](../traceability/answered-questions.md#q-44),
       [Q-55](../traceability/open-questions.md#q-55),
       [Q-68](../traceability/open-questions.md#q-68),
       [ADR 0032](../decisions/0032-consent-proof.md).
@@ -373,6 +373,10 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
         - The Manager of the register signs a contract only for peers admitted
           in the admission register (toelatingsregister): the PDP peer. Thus the FSC
           contract is the authorization.
+        - Contract acceptance does not see the service. A party admitted to
+          the register's peer for another service can therefore also connect
+          to the consent status
+          ([F-100](../traceability/findings.md#f-100)).
         - The register can check which source belongs to which service only
           with the catalog.
         - The status service trusts the `Fsc-Authorization` header that the
@@ -388,18 +392,17 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 > check the consent against the party that makes the connection.
 
 > The connecting party MUST have a registered mandate for that
-> service provider and that use. If there is no mandate, the request MUST be
-> denied. A mandate MUST have a validity. Outside that validity, a request
-> MUST be denied as if there is no mandate.
+> service provider. If there is no mandate, the request MUST be denied.
+> A mandate MUST have a validity. Outside that validity, a request MUST
+> be denied as if there is no mandate.
 
 > A contract in which a party connects on behalf of another party MAY come
 > into force only if that representation is registered.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Consent for service provider X, and integrator registered for X and this rule | allowed |
+| 1 | Consent for service provider X, and integrator with a valid mandate for X | allowed |
 | 2 | Consent given to another service provider | denied: `CONSENT_ACTOR_MISMATCH` |
-| 3 | Integrator registered only for another rule | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 4 | Integrator suspended | denied: `INTEGRATOR_NOT_REGISTERED` |
 | 5 | Mandate not in force at that time, or expired | denied: `INTEGRATOR_NOT_REGISTERED` *(proposal)* |
 | 6 | The admission register delivers no data | denied: `INTEGRATOR_REGISTER_UNAVAILABLE` |
@@ -407,6 +410,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
 | 8 | No registration of the representation | contract stays proposed: `DELEGATION_NOT_REGISTERED` |
 | 9 | Service provider suspended, for a delegated contract | contract stays proposed: `PARTY_NOT_ACTIVE` |
 | 10 | The service provider calls itself, with or without an integrator in the chain | allowed, unchanged |
+| 11 | Integrator registered only for another service provider | denied: `INTEGRATOR_NOT_REGISTERED` |
 
 - **Verification**: test
 - **Status**: ready for review
@@ -433,6 +437,10 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           reikwijdte en geldigheid").
         - Tightened: the requirement also applies when the contract comes into
           force.
+        - Interpretation of PSA S05: the scope of the authority ("reikwijdte")
+          is the represented service provider. The mandate does not narrow it
+          to a use or a rule. A narrower limit is part of the processing
+          agreement.
     - **Addressee**: GBO-delivered component: the reference policy for
       requests and contracts, and the admission register with the mandates.
       Interface agreement: the FSC delegation
@@ -453,6 +461,10 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
           delegator, it is the subject ID of the caller.
         - The mandates are in the admission register and reach the PDP as
           `acts_for`.
+        - [Q-94](../traceability/open-questions.md#q-94) leaves the scope
+          of the mandate open. The working assumption is that the mandate
+          names only the service provider. The processing agreement sets
+          any narrower limits on the assignment.
         - [Q-46](../traceability/open-questions.md#q-46) asks whether the
           integrator also belongs in the proof, or whether the mandate in the
           register is sufficient.
@@ -465,6 +477,8 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
         - An integrator is always a processor
           ([AV-06](admission.md#av-06)), so its role needs no
           separate check.
+        - A mandate names no rule IDs. Rules belong to the policy of a
+          source, while the admission register is shared by all sources.
 
 ### REQ-107: Consent can be given only after confirmation that the citizen saw the information {#req-107}
 
@@ -656,14 +670,14 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
     - **Related**: [REQ-24](consent.md#req-24),
       [REQ-40](consent.md#req-40),
       [REQ-119](consent.md#req-119), [REQ-121](#req-121),
-      [Q-44](../traceability/open-questions.md#q-44),
+      [Q-44](../traceability/answered-questions.md#q-44),
       [Q-61](../traceability/open-questions.md#q-61),
       [Q-73](../traceability/open-questions.md#q-73).
     - **Notes**: if MijnOverheid already blocks earlier
       ([Q-61](../traceability/open-questions.md#q-61) sub-question 7), the
       refusal in the backend is still necessary for a client that skips the
       step. [REQ-119](consent.md#req-119) and
-      [Q-44](../traceability/open-questions.md#q-44) cover whether the citizen
+      [Q-44](../traceability/answered-questions.md#q-44) cover whether the citizen
       returns after the message, and with which outcome.
 
 ### REQ-121: Screen, initiation check, and reference policy follow the same data-set description {#req-121}
@@ -750,7 +764,7 @@ The related topic pages are [consent lifecycle](consent.md#consent-lifecycle),
       [REQ-117](#req-117), [REQ-119](consent.md#req-119),
       [REQ-120](consent.md#req-120),
       [Q-43](../traceability/open-questions.md#q-43),
-      [Q-44](../traceability/open-questions.md#q-44),
+      [Q-44](../traceability/answered-questions.md#q-44),
       [Q-61](../traceability/open-questions.md#q-61).
     - **Notes**:
         - The requirement chooses no form. The possible forms are these:
@@ -843,6 +857,13 @@ choice, the portal sends the citizen back to the consumer with the
 outcome. The requirements cover that request, the data that the portal
 takes from the registration instead of the request, and the return.
 
+The consumer pushes its request over FSC, and the browser carries only a
+short reference to the portal
+([ADR-0045](../decisions/0045-pushed-consent-request.md)). The consent
+portal backend checks the request against the registration before any
+consent screen. On a given consent, the return carries a one-time code
+that the consumer exchanges over FSC for the proof. On a refusal or an
+error, the return carries `error=access_denied` or `error=server_error`.
 
 ### REQ-37: A consent request names the consumer, the service, the requested data sets, and the return address {#req-37}
 
@@ -867,7 +888,7 @@ takes from the registration instead of the request, and the return.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | Complete request, known data sets | after the login, the consent screen with this context at once |
+| 1 | Complete request, known data sets | after the login, the consent screen with the context from the registration |
 | 2 | One of the mandatory items is missing | refused: `INITIATION_INCOMPLETE`, no consent screen |
 | 3 | Unknown data set | refused: `UNKNOWN_SCOPE`, no consent screen |
 | 4 | Known data set that does not belong to the requested service, or is not recorded for this consumer | refused: `SCOPE_NOT_REGISTERED`, no consent screen |
@@ -885,22 +906,25 @@ takes from the registration instead of the request, and the return.
         - FR-10 description (within the legal ceiling of the service
           catalog: "binnen het wettelijke plafond van de dienstencatalogus").
         - FR-17 criterion 2, FR-32 criterion 2, and FR-38 criterion 5.
-    - **Addressee**: interface agreement: the initiation interface (koppelvlak) between
-      consumer and consent facility. GBO-delivered component: the portal UI
-      inside MijnOverheid, which shows no consent screen.
+    - **Addressee**: interface agreement: the pushed request between
+      consumer and consent facility
+      ([ADR-0045](../decisions/0045-pushed-consent-request.md)).
+      GBO-delivered component: the consent portal backend, which refuses
+      the request before any consent screen.
     - **Related**: [REQ-10](consent.md#req-10), [REQ-106](consent.md#req-106),
       [REQ-111](#req-111), [REQ-121](consent.md#req-121),
-      [Q-44](../traceability/open-questions.md#q-44),
+      [Q-44](../traceability/answered-questions.md#q-44),
       [Q-45](../traceability/open-questions.md#q-45),
-      [Q-60](../traceability/open-questions.md#q-60),
+      [Q-60](../traceability/answered-questions.md#q-60),
       [Q-61](../traceability/open-questions.md#q-61).
     - **Notes**:
-        - The form of the request is open: query parameters, a signed request,
-          or a reference to a request sent in advance. How the request
-          survives the login at MijnOverheid is also open:
-          [Q-60](../traceability/open-questions.md#q-60),
-          [Q-61](../traceability/open-questions.md#q-61) sub-questions 2 and 4.
+        - The consumer pushes the request over FSC. Only a short reference
+          has to survive the login
+          ([ADR-0045](../decisions/0045-pushed-consent-request.md),
+          [Q-60](../traceability/answered-questions.md#q-60),
+          [Q-61](../traceability/open-questions.md#q-61)).
         - Name and purpose come from the registration ([REQ-111](#req-111)).
+          The request does not need them.
         - `SCOPE_NOT_REGISTERED` is a reason of its own next to
           `UNKNOWN_SCOPE`. With it, the consumer can tell "this set does not
           exist" from "you are not allowed to ask this set for this service".
@@ -924,7 +948,7 @@ takes from the registration instead of the request, and the return.
 | 1 | Active consumer, registered return address | consent screen, with name and purpose from the registration |
 | 2 | Name or purpose in the request differs from the registration | refused: `INITIATION_MISMATCH` |
 | 3 | Consumer suspended or not admitted | refused: `PARTY_NOT_ACTIVE` |
-| 4 | Consumer active, but not admitted for this service | refused (no decision on the reason), no consent screen |
+| 4 | Consumer active, but not admitted for this service | refused: `INITIATION_MISMATCH`, no consent screen |
 | 5 | Return address not registered for that consumer | refused: `RETURN_URL_NOT_REGISTERED`, no return to that address |
 
 - **Verification**: test
@@ -947,19 +971,19 @@ takes from the registration instead of the request, and the return.
       register.
     - **Related**: [REQ-37](#req-37), [REQ-61](admission.md#req-61),
       [REQ-110](admission.md#req-110), [REQ-117](consent.md#req-117),
-      [REQ-119](#req-119), [Q-44](../traceability/open-questions.md#q-44),
+      [REQ-119](#req-119), [Q-44](../traceability/answered-questions.md#q-44),
       [Q-53](../traceability/open-questions.md#q-53),
       [Q-59](../traceability/open-questions.md#q-59),
-      [Q-60](../traceability/open-questions.md#q-60),
+      [Q-60](../traceability/answered-questions.md#q-60),
       [Q-69](../traceability/open-questions.md#q-69),
       [Q-95](../traceability/open-questions.md#q-95).
     - **Notes**:
         - With these checks, a forged request can lead only to a consent to
           the real consumer, with the right name. The return also goes only to
           the address of that consumer.
-        - It is open whether it must also be provable that the consumer made
-          the request (FR-34 criterion 1):
-          [Q-60](../traceability/open-questions.md#q-60).
+        - The pushed request over FSC also proves which consumer made the
+          request ([ADR-0045](../decisions/0045-pushed-consent-request.md),
+          [Q-60](../traceability/answered-questions.md#q-60)).
         - The return addresses are in the admission register and not in the
           service catalog. They belong to the consumer, and the admission is
           already there ([REQ-61](admission.md#req-61)).
@@ -982,12 +1006,12 @@ takes from the registration instead of the request, and the return.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | The citizen gives consent | back with the outcome success. The proof reaches the consumer as [Q-44](../traceability/open-questions.md#q-44) decides |
-| 2 | The citizen refuses | back with the outcome refusal |
-| 3 | The consent cannot be recorded (for example no value for a source, [REQ-82](pseudonymization.md#req-82), or the register does not answer) | back with the outcome error, no consent |
-| 4 | Refused by [REQ-118](consent.md#req-118) (delegation) | back with an outcome. Refusal or error: [Q-44](../traceability/open-questions.md#q-44) |
+| 1 | The citizen gives consent | back with `code` and `state`. The consumer exchanges the code for the proof ([REQ-127](#req-127)) |
+| 2 | The citizen refuses | back with `error=access_denied` and `state`, no consent |
+| 3 | The consent cannot be recorded (for example no value for a source, [REQ-82](pseudonymization.md#req-82), or the register does not answer) | back with `error=server_error` and `state`, no consent |
+| 4 | Refused by [REQ-118](consent.md#req-118) (delegation) | back with `error=access_denied` or `error=server_error`. Which of the two is not decided |
 | 5 | Consumer or return address cannot be established ([REQ-111](#req-111)) | no return. What the citizen sees: no decision |
-| 6 | The citizen closes the window or the session expires | no return ([Q-43](../traceability/open-questions.md#q-43), [Q-44](../traceability/open-questions.md#q-44)) |
+| 6 | The citizen closes the window or the session expires | no return ([Q-43](../traceability/open-questions.md#q-43), [Q-44](../traceability/answered-questions.md#q-44)) |
 
 - **Verification**: test
 - **Status**: draft
@@ -1003,16 +1027,106 @@ takes from the registration instead of the request, and the return.
       [REQ-111](#req-111), [REQ-117](consent.md#req-117),
       [REQ-118](consent.md#req-118), [REQ-122](consent.md#req-122),
       [Q-43](../traceability/open-questions.md#q-43),
-      [Q-44](../traceability/open-questions.md#q-44).
+      [Q-44](../traceability/answered-questions.md#q-44).
     - **Notes**:
-        - These points are open in
-          [Q-44](../traceability/open-questions.md#q-44) (partly answered):
-            - which outcomes the consumer tells apart, and what they are
-              called
-            - how the proof arrives on success: through the browser, or
-              through a code that the consumer exchanges
-            - whether the consumer gets the allowed sets back separately
+        - [Q-44](../traceability/answered-questions.md#q-44) fixes the
+          outcomes and the transfer of the proof
+          ([ADR-0045](../decisions/0045-pushed-consent-request.md)). The
+          allowed sets come back with the proof.
         - "Aborted" is not an outcome.
+
+### REQ-126: A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it {#req-126}
+
+> The consent portal backend MUST keep a pushed request under a reference
+> (`request_uri`) that cannot be guessed and that holds for a limited time.
+> The lifetime MUST cover the login of the citizen. The first citizen who
+> resolves the reference MUST be bound to it. The same citizen MAY resolve
+> it again, for example after a reload.
+
+> The backend MUST refuse the reference before the consent screen if it is
+> unknown, expired, or spent. The same applies to another `client_id` than
+> the consumer that pushed it, and to another citizen than the bound one.
+> The backend MUST accept a decision only from the citizen who resolved the
+> reference. Exactly one decision MUST spend it.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Citizen resolves a fresh reference | consent screen, with name and purpose from the registration |
+| 2 | Same citizen resolves it again before the decision | consent screen again |
+| 3 | Unknown reference | refused: `REQUEST_URI_UNKNOWN` |
+| 4 | Expired reference | refused: `REQUEST_URI_EXPIRED` |
+| 5 | Reference after a decision | refused: `REQUEST_URI_SPENT` |
+| 6 | Another `client_id` than the consumer that pushed it | refused: `CLIENT_ID_MISMATCH` |
+| 7 | Another citizen than the one bound to it | refused: `REQUEST_URI_OTHER_CITIZEN`, for resolve and decision |
+| 8 | Decision without a resolve by this citizen | refused: `REQUEST_URI_NOT_RESOLVED`, the reference stays usable |
+| 9 | Two decisions at the same time | exactly one spends the reference |
+| 10 | Decision with a data set outside the request, a data set named twice, or none | refused, the reference stays usable |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: design:
+        - [ADR-0045](../decisions/0045-pushed-consent-request.md).
+        - RFC 9126 section 2.2 (the reference "MUST contain some part
+          generated using a cryptographically strong pseudorandom
+          algorithm") and section 4 (one-time use, with room for a reload).
+        - FR-13 (the context of the consumer survives the login).
+        - Tightened: the reference is bound to the citizen, so that a link
+          passed on does not work for someone else.
+    - **Addressee**: GBO-delivered component: the consent portal backend.
+    - **Related**: [REQ-37](#req-37), [REQ-111](#req-111),
+      [REQ-127](#req-127), [Q-61](../traceability/open-questions.md#q-61).
+    - **Notes**:
+        - The lifetime is configuration.
+        - The citizen sees one text for every refused reference. The reason
+          codes are for the logs and the tests.
+
+### REQ-127: Only the consumer that pushed the request gets the consent proof, for a one-time code {#req-127}
+
+> After a given consent, the consent facility MUST return the citizen with
+> a one-time code. It MUST NOT put the consent proof in a URL or in the
+> browser. The code MUST hold briefly.
+
+> The consent facility MUST give the proof for the code only to the
+> consumer that pushed the request, over FSC. The exchange MUST name the
+> redirect URI of the request and a PKCE verifier that matches the
+> challenge, with method S256. A code MUST work once. A failed exchange
+> MUST NOT give the proof.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Consumer exchanges the code in time, with the right verifier | the consent proof as `access_token` |
+| 2 | Second exchange of the same code | refused: `invalid_grant` |
+| 3 | Code expired | refused: `invalid_grant` |
+| 4 | Code presented by another consumer | refused: `invalid_grant` |
+| 5 | Another `redirect_uri` | refused: `invalid_grant` |
+| 6 | Wrong or missing verifier | refused: `invalid_grant`, the code stays usable for its consumer |
+| 7 | Another `grant_type` | refused: `unsupported_grant_type` |
+| 8 | Exchange without an FSC peer identity | refused: `invalid_client` |
+| 9 | Pushed request without a PKCE challenge, or with method `plain` | refused: `INITIATION_INCOMPLETE` |
+| 10 | Answer to the decision of the citizen | holds no consent proof |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: design:
+        - [ADR-0045](../decisions/0045-pushed-consent-request.md).
+        - RFC 6749 section 4.1.2 (a code is used once and is bound to the
+          client identifier and redirection URI) and section 4.1.3.
+        - RFC 7636 (PKCE).
+    - **Addressee**: GBO-delivered component: the consent portal backend.
+      Interface agreement: the token exchange over FSC.
+    - **Related**: [REQ-119](#req-119), [REQ-126](#req-126),
+      [AV-16](admission.md#av-16), [F-101](../traceability/findings.md#f-101).
+    - **Notes**:
+        - A reused code does not revoke the consent it gave. RFC 6749 says
+          that the server SHOULD do so. [ADR-0045](../decisions/0045-pushed-consent-request.md)
+          gives the reason.
+        - The code lifetime is configuration.
 
 ## Role split between consent register and consent portal (S01/S02) {#consent-roles}
 

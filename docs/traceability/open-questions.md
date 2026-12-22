@@ -401,21 +401,6 @@ refusal is recorded has no working assumption.
 
 Forum, options, working assumption and links: [issue #45](https://github.com/ICTU/GBO-TO/issues/45).
 
-### Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it? {#q-44}
-
-- **Status**: partly answered
-
-After every outcome, the consent portal (toestemmingsportaal) sends the
-citizen back to a registered address of the consumer. On success, the
-signed consent proof tells the consumer what is allowed, and on refusal
-or error a separate outcome is necessary. It is open which outcomes the
-consumer must tell apart, and whether the proof travels through the
-browser or as an exchange code. One point is answered: an abort is no
-outcome, because a citizen who closes the window does not return. There
-is no working assumption.
-
-Forum, options, working assumption and links: [issue #46](https://github.com/ICTU/GBO-TO/issues/46).
-
 ### Q-45: Does the consent facility enforce the minimal mandatory set, and who decides which sets are mandatory? {#q-45}
 
 - **Status**: open
@@ -633,23 +618,9 @@ return address.
 
 Forum, options, working assumption and links: [issue #61](https://github.com/ICTU/GBO-TO/issues/61).
 
-### Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable? {#q-60}
-
-- **Status**: open
-
-The functional requirements say that the initiation request of a
-consumer must provably come from that service provider. The portal backend
-takes name, purpose and return address from the registration, so a
-forged request only gives a consent for the real consumer. A third party
-can still start a request for a consumer that asked for nothing. The
-question is whether that risk is acceptable, or whether the consumer
-must sign the request or send it in advance over FSC.
-
-Forum, options, working assumption and links: [issue #62](https://github.com/ICTU/GBO-TO/issues/62).
-
 ### Q-61: What must MijnOverheid deliver or allow for the portal UI and the link to the consent facility? {#q-61}
 
-- **Status**: open
+- **Status**: partly answered
 
 GBO builds the UI of the consent portal as a contribution to the
 MijnOverheid code base. Several requirements therefore depend on what
@@ -658,7 +629,10 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption.
+delegation. There is no working assumption. The redirect protocol
+(sub-question 2) is answered by
+[ADR-0045](../decisions/0045-pushed-consent-request.md), and the request
+context across the login is a short reference.
 
 Forum, options, working assumption and links: [issue #63](https://github.com/ICTU/GBO-TO/issues/63).
 
@@ -972,10 +946,10 @@ Forum, options, working assumption and links: [issue #175](https://github.com/IC
 - **Status**: open
 
 An integrator acts for a service provider with a mandate in the admission
-register ([REQ-106](../requirements/consent.md#req-106)). PSA S05 asks for
-the scope of that authority, and REQ-106 and
-[AV-06](../requirements/admission.md#av-06) read it as a use. A policy rule
-ID belongs to one source and cannot be that shared unit. The options are a
+register ([REQ-106](../requirements/consent.md#req-106),
+[AV-06](../requirements/admission.md#av-06)). PSA S05 asks for the scope
+of that authority. A policy rule ID belongs to one source, so different
+sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
 for a use case. The working assumption is a mandate for the service provider
 only, with any narrower assignment in the processing agreement.

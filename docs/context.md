@@ -188,7 +188,7 @@ The DvTP consent chain uses these interfaces:
 
 | Interface | Between | Protocol and standard |
 |---|---|---|
-| Consent initiation | Consumer → consent portal (toestemmingsportaal), and back | HTTPS redirect with consumer, scopes, purpose, and return URL. The return carries the consent proof in the URL fragment, or `status=denied` ([REQ-37](requirements/consent.md#req-37), [REQ-119](requirements/consent.md#req-119)). |
+| Consent initiation | Consumer → consent portal (toestemmingsportaal), and back | A pushed request over FSC, then an HTTPS redirect with only `client_id` and `request_uri`. The return carries a one-time code, or `error=access_denied` or `error=server_error`. The consumer exchanges the code over FSC for the proof ([ADR-0045](decisions/0045-pushed-consent-request.md), [REQ-37](requirements/consent.md#req-37), [REQ-119](requirements/consent.md#req-119)). |
 | Citizen login | Citizen ↔ consent portal | DigiD through MijnOverheid. The portal backend gets the identity from the login ([REQ-24](requirements/consent.md#req-24)). How the login delivers it is open ([Q-50](traceability/open-questions.md#q-50)). |
 | Consent registration | Portal backend ↔ consent register (toestemmingsregister) | REST: `POST /consents`, `GET /consents?subject_ref=…`, `GET` and `DELETE /consents/{id}`, `GET` and `PUT /subjects/{ref}/polymorphic`. No BSN crosses this interface ([REQ-23](requirements/consent.md#req-23), [REQ-39](requirements/consent.md#req-39)). |
 | BSNk PP | Portal backend → BSNk | Activate, Transform, and BSN authorization list. SOAP over mutual TLS with PKIoverheid ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). |

@@ -383,7 +383,7 @@ on one of these groups:
 > An integrator SHOULD be admitted separately, with its own organization
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
-> SHOULD have a registration for each service provider and use case.
+> SHOULD have a registration for each service provider it represents.
 
 - **Status**: candidate
 
@@ -401,6 +401,10 @@ on one of these groups:
       and mandate), [REQ-61](admission.md#req-61),
       [Q-94](../traceability/open-questions.md#q-94),
       [ADR 0034](../decisions/0034-integrator-delegation.md)
+    - **Notes**: [Q-94](../traceability/open-questions.md#q-94) asks whether
+      the registration also names services or a use case. The working
+      assumption is that it names only the service provider. The processing
+      agreement sets any narrower limits.
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}
 
@@ -588,3 +592,23 @@ on one of these groups:
         - [Q-62](../traceability/open-questions.md#q-62) sub-question 3.
     - **Related**: [REQ-117](consent.md#req-117)
 
+### AV-16: Consumer requests consent with a pushed request and keeps the proof on its server {#av-16}
+
+> A private consumer MUST push its consent request over FSC, with `state`
+> and a PKCE challenge with method S256. It MUST send the browser of the
+> citizen only with `client_id` and `request_uri`. On the return, it MUST
+> check `state` and exchange the code over FSC from its server. It MUST
+> keep the consent proof on its server, and MUST NOT put it in a URL or in
+> browser storage. It SHOULD remove the code from the address bar and send
+> no referrer from its return page.
+
+- **Status**: candidate
+
+??? note "Source and notes"
+
+    - **Obliged party**: private consumer
+    - **Channel**: DvTP
+    - **Source**: [ADR-0045](../decisions/0045-pushed-consent-request.md),
+      [REQ-127](consent.md#req-127).
+    - **Related**: [AV-04](#av-04), [AV-05](#av-05),
+      [REQ-126](consent.md#req-126).

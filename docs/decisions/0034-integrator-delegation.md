@@ -2,8 +2,9 @@
 
 - Status: accepted
 - Date: 2026-11-02
+- Amended: 2026-11-23. The mandate covers the service provider, not a rule of a source ([REQ-106](../requirements/consent.md#req-106)).
 - Satisfies: [S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
-- Deliberation: [REQ-106](../requirements/consent.md#req-106), [F-20](../traceability/findings-closed.md#f-20), [F-73](../traceability/findings-closed.md#f-73), [Q-12](../traceability/answered-questions.md#q-12)
+- Deliberation: [REQ-106](../requirements/consent.md#req-106), [F-20](../traceability/findings-closed.md#f-20), [F-73](../traceability/findings-closed.md#f-73), [Q-12](../traceability/answered-questions.md#q-12), and [Q-94](../traceability/open-questions.md#q-94)
 
 ## Context and problem statement
 
@@ -31,10 +32,10 @@ The decision has four parts:
   delegated grant only if the admission register has that integration.
   If not, the decision refuses with `DELEGATION_NOT_REGISTERED`
   ([ADR-0015](0015-contract-acceptance-by-policy.md)).
-- Mandate. The admission register records per integrator the consumers
-  and the rules that it acts for (`integrations`, pulled into OpenFTV as
-  `acts_for`). At request time, every delegated call needs a mandate for
-  the represented party and the granting rule:
+- Mandate. The admission register records which consumers an integrator
+  represents in `integrations`. OpenFTV reads these mandates as
+  `acts_for`. At request time, every delegated call needs a mandate for
+  the represented party.
     - If the mandate is missing, the engine denies with
       `INTEGRATOR_NOT_REGISTERED`.
     - If the register data is missing, the engine denies with
@@ -44,6 +45,19 @@ The decision has four parts:
 - Consent binding. The consent binds the represented party. That is the
   FSC delegator, or the calling peer if there is no delegator. The
   consent gives the integrator no mandate.
+
+## Scope of the mandate
+
+[Q-94](../traceability/open-questions.md#q-94) remains open. The working
+assumption is that the mandate names only the service provider. The
+processing agreement sets any narrower limits on the assignment. Under
+this assumption, the mandate check cannot distinguish between two
+services of the same provider. The source still checks the consent and
+its own policy for each request.
+
+Each source defines its own rule IDs, so a rule cannot be the shared
+unit. The open question is whether the register also needs to name
+services or a use case.
 
 ## Considered options
 
@@ -75,8 +89,8 @@ The decision has four parts:
 - The autosign input has no grant data. For this reason, the contract
   decision admits the pair, but not the direction of the delegation. The
   mandate check at request time closes that gap.
-- One point is open: can policy read the FSC Peer ID as the OIN of the
-  consumer ([Q-68](../traceability/open-questions.md#q-68))?
+- [Q-68](../traceability/open-questions.md#q-68) asks whether the policy
+  can read the FSC Peer ID as the OIN of the consumer.
 
 ## Traceability
 
