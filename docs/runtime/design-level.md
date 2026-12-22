@@ -77,8 +77,8 @@ follows:
 
 | Request | Result |
 |---|---|
-| Government peer without an admission for the source | Contract refused: `PARTY_NOT_IN_REGISTRY` or `SOURCE_NOT_ALLOWED` ([Admission](admission.md#contract-admission)) |
-| Admitted peer, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) |
+| Government peer that asks for a contract | Contract refused: `PARTY_NOT_IN_REGISTRY`. The peer is on no client list and on no actor list ([Admission](admission.md#contract-admission)) |
+| Peer with a contract, no consent token, a real BSN as subject | PID regime, denied: `ACTOR_NOT_ALLOWED` (not a designated issuer) |
 | Service without a rule for the field | denied: `NO_APPLICABLE_RULE` |
 
 The chain fails closed. Until a rule set with its own evidence exists, a
@@ -93,6 +93,9 @@ The Gov-to-Gov design has these open points:
 - It is open where the legal-basis data lives (which consumer, which
   service, which legal basis, which fields), and who maintains it. ADR-0004
   puts it in policy data.
+- It is open which list admits the contract of a government consumer. The
+  client list covers DvTP only, and the actor lists cover EUDI and ASI
+  ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 - The PID actor lists must stay disjoint from the consumers of other
   regimes. If a Gov-to-Gov consumer omits its evidence, it must not enter
   the PID regime ([F-70](../traceability/findings.md#f-70)).

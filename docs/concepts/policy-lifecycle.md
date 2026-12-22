@@ -179,8 +179,8 @@ Rules use data from four sources, each with its own lifecycle:
 |---|---|---|
 | In the rule | `allowed_years` of EUD0001, `designated_issuers` shared by the EUDI rules, the `asip` peer of ASI0001 | Changes with the policy set |
 | In the bundle | Schema digests per FSC service (`graphql_schemas.rego`) | Generated from the bundled schemas. CI checks drift |
-| PIP pull | Admission register: `active`, `allowed_source_peer_ids`, integrator mandates `acts_for` | Refreshed every 5 seconds |
-| Per request | The consent proof and its status, resolved by the policy itself (`consent.rego`) | Status live, keys cached 300 seconds ([Consent](consent.md#verification-and-status)) |
+| Signed lists | For DvTP: the status list and the client list of the consent facility ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)) | Fetched over FSC at a set interval, with a maximum age |
+| Per request | The consent proof, verified by the policy itself (`consent.rego`) | The proof comes with the request. The status and the keys come from the last fetch ([Consent](consent.md#verification-and-status)) |
 
 A place on a PID actor list (`designated_issuers`, `asip`) is an admission
 decision with authorization weight. In every environment, those lists must

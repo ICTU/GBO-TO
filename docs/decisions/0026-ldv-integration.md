@@ -13,7 +13,7 @@ decisions. It does not record processings, because a PDP decision is not
 a processing ([F-63](../traceability/findings-closed.md#f-63)). The gap is at
 the processing itself ([F-64](../traceability/findings-closed.md#f-64)):
 
-- The consent status lookup at the register.
+- The signing of a consent proof at the register.
 - The decryption at the source gateway.
 - The query at the source.
 

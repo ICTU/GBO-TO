@@ -47,8 +47,10 @@ bronhouder. The source configuration therefore keeps the Peer ID
 (`provider_peer_id`) apart from the OIN.
 
 It is open whether policy can read the Peer ID of a consumer as its OIN.
-The alternative is that policy takes that link from the admission register
-(toelatingsregister) ([Q-68](../traceability/open-questions.md#q-68)).
+The alternative is a link from the admission register
+(toelatingsregister) ([Q-68](../traceability/open-questions.md#q-68)). Only
+the consent facility reads that register
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ## The legal identity comes from the certificate
 
@@ -117,7 +119,9 @@ parties as a whole is PSA decision B-09 in the
 An integrator connects under FSC delegation. The consent binds the party
 that the integrator represents
 ([ADR-0034](../decisions/0034-integrator-delegation.md)). The consent does
-not bind the integrator.
+not bind the integrator. The consent proof names the integrator, and the
+PDP compares it with the FSC call
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ## The PKIoverheid question
 
@@ -277,4 +281,5 @@ These points about identity and trust are open:
   [Q-68](../traceability/open-questions.md#q-68) (open)
 - Decisions: [ADR-0003](../decisions/0003-fsc-connectivity.md),
   [ADR-0023](../decisions/0023-identity-convergence.md),
-  [ADR-0028](../decisions/0028-pubeaa-productization.md) (proposed)
+  [ADR-0028](../decisions/0028-pubeaa-productization.md) (proposed),
+  [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)

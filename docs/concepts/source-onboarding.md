@@ -431,8 +431,9 @@ Seven points are open:
   [AV-07](../requirements/admission.md#av-07)). Without the
   read API, a caller cannot fill `dpl.read.nextLogbookId` from the
   description.
-- DvTP does not use the description. The DvTP offer of a source is in the
-  GBO rules. DvTP scope comes from the demand side. EUDI scope comes from
+- DvTP does not use the description until the `dvtp` part that
+  [ADR-0016](../decisions/0016-source-owned-metadata.md) proposes is
+  accepted. The DvTP offer of a source is in the GBO rules. DvTP scope comes from the demand side. EUDI scope comes from
   the supply side ([F-74](../traceability/findings.md#f-74)).
 - Traceability of versions: no record shows which versions of the
   mapping, the source schema, and the attestation schema an attestation

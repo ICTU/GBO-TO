@@ -15,6 +15,15 @@ decides that. The requirements are generic. They apply to every party that
 connects through FSC: in DvTP, EUDI issuance, and the ASI route.
 [Authorization](authorization.md) covers the authorization of one request.
 
+The admission data of a source depend on the channel
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)):
+
+- For DvTP, only the consent facility reads the admission register. A source
+  gets a signed client list for its contracts, and a signed status list for
+  its data requests.
+- For the issuance facility and the ASIP, a source uses its own actor lists
+  (`designated_issuers` and `asip`).
+
 Admission is a registration and is not a policy rule. An automatic "no"
 stays reversible ([F-55](../traceability/findings-closed.md#f-55)). The contract
 proposal that the PDP judges is thin. It tells who connects, but it does
@@ -25,11 +34,14 @@ The design decision is
 [ADR 0015](../decisions/0015-contract-acceptance-by-policy.md).
 ### REQ-61: Admission comes from a register and not from decision policy {#req-61}
 
-> The admission of a participant MUST come from a participant register
-> that the PDP consults as an information source. Admission covers whether
+> The admission of a DvTP participant MUST come from a participant register.
+> The PDP MUST consult that register, or a signed list that follows from it,
+> as an information source. Admission covers whether
 > a party is allowed to connect, to which bronhouder, and whether that
 > admission is active. If a party is not actively admitted there to the
-> bronhouder, it MUST NOT get a new contract. It MUST be possible to add,
+> bronhouder, it MUST NOT get a new contract.
+
+> It MUST be possible to add,
 > suspend, extend, or withdraw an admission without a change of decision
 > policy and without a restart of the PDP. The reference policy MAY
 > co-sign only for grants that the admission decision covers. These grants
@@ -41,8 +53,8 @@ The design decision is
 | 1 | Party actively admitted to this bronhouder | contract co-signed |
 | 2 | Party not in the register | refused: `PARTY_NOT_IN_REGISTRY` |
 | 3 | Party suspended | refused: `PARTY_NOT_ACTIVE` |
-| 4 | Party admitted, but not to this bronhouder | refused: `SOURCE_NOT_ALLOWED` |
-| 5 | Register gives no data | refused: `ADMISSION_REGISTER_UNAVAILABLE` |
+| 4 | Party admitted, but not to this bronhouder | refused: `PARTY_NOT_IN_REGISTRY`, or `SOURCE_NOT_ALLOWED` if its admission to this bronhouder ended |
+| 5 | Neither the register nor the client list that follows from it gives data | refused: `ADMISSION_REGISTER_UNAVAILABLE` |
 | 6 | Proposal with another kind of grant, with both kinds at the same time, or without a grant | refused: `GRANT_TYPE_NOT_ALLOWED`. The proposal stays pending |
 
 - **Verification**: test
@@ -58,14 +70,22 @@ The design decision is
           (the PDP consults the participant status, among other sources).
         - FR-30 criteria 1 and 2, and FR-16 criterion 2.
         - [P-16](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/).
-    - **Addressee**: GBO-delivered component: the admission register, its
-      link to the PDP, and the reference policy for co-signing.
+    - **Addressee**: GBO-delivered component: the admission register, the
+      client list of the consent facility, and the reference policy for
+      co-signing.
     - **Related**: [REQ-62](#req-62), [REQ-106](consent.md#req-106),
       [REQ-110](#req-110), [F-55](../traceability/findings-closed.md#f-55),
       [Q-22](../traceability/answered-questions.md#q-22),
       [Q-68](../traceability/open-questions.md#q-68),
-      [ADR 0015](../decisions/0015-contract-acceptance-by-policy.md).
+      [ADR 0015](../decisions/0015-contract-acceptance-by-policy.md),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
     - **Notes**:
+        - Design choice: a source does not read the register. The consent
+          facility publishes a signed client list for each source. It holds
+          the clients with a scope at that source.
+        - The issuance facility and the ASIP have an agreement with the source
+          outside FSC. The contract policy checks them against the actor lists
+          of the EUDI rules, on a separate route.
         - The register uses the FSC Peer ID as key. It is thin: name, active,
           admitted sources, and mandates.
         - The register has no accounts. Whoever can reach the management
@@ -81,8 +101,8 @@ The design decision is
 
 > A separate rule set MUST decide whether a contract proposal gets a
 > co-signature. This rule set MUST stay apart from the policy that decides
-> on single requests. The two MUST NOT share rules or deny reasons. They
-> MAY read the same admission data from the register.
+> on single requests. The two MUST NOT share rules. They MAY read the same
+> admission data, and they MAY use the same reason code for the same fact.
 
 - **Status**: ready for review
 
@@ -109,6 +129,10 @@ The design decision is
         - The proposal names no service and no direction of delegation. So the
           decision is about who connects. It does not cover what the party
           connects to ([F-56](../traceability/findings-closed.md#f-56)).
+        - For a DvTP data request, the policy reads no admission data. It reads
+          the consent proof and the status list
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+          Both rule sets use `PARTY_NOT_ACTIVE` for a suspended party.
 
 ### REQ-63: An automated refusal of a contract proposal is recoverable {#req-63}
 
@@ -141,7 +165,9 @@ The design decision is
     - **Notes**: in the FSC Manager in use, this is product behavior. A
       refusal by the PDP leaves the proposal at *proposed*. A new submission
       is a new proposal with a new contract hash. So the requirement binds the
-      configuration: do not configure an automatic refusal.
+      configuration: do not configure an automatic refusal. For DvTP, a
+      correction reaches the source with the next fetch of the client list
+      ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
       [Q-22](../traceability/answered-questions.md#q-22) covers the procedural
       side (reasons, objection).
 
@@ -155,7 +181,7 @@ The design decision is
 | # | Case | Outcome |
 |---|---|---|
 | 1 | Active consumer, valid consent | allowed |
-| 2 | Consumer suspended | denied within the period, consent unchanged |
+| 2 | Consumer suspended | denied within the period: `PARTY_NOT_ACTIVE`, consent unchanged |
 | 3 | Suspension ended | allowed again, without a new consent |
 | 4 | Consumer terminated | denied |
 | 5 | Consent expires during the suspension | expires as always |
@@ -171,25 +197,36 @@ The design decision is
       "schorsing of beëindiging leidt tijdig tot intrekking van de toegang"),
       made stricter: the consent does not change. Also FR-31 criterion 2 and
       FR-36 criterion 4.
-    - **Addressee**: interface agreement between source and management
-      organization: who closes the access, and how fast. The consent function
-      does not need to do anything.
+    - **Addressee**: GBO-delivered component: the consent facility, which
+      changes the status of the proofs, and the reference policy, which checks
+      that status. Interface agreement between source and management
+      organization: how fast the access closes, and who withdraws the FSC
+      contract.
     - **Related**: [REQ-61](#req-61), [REQ-106](consent.md#req-106),
-      [REQ-123](#req-123), [Q-53](../traceability/open-questions.md#q-53),
-      [Q-95](../traceability/open-questions.md#q-95).
+      [REQ-123](#req-123), [REQ-75](consent.md#req-75),
+      [Q-53](../traceability/open-questions.md#q-53),
+      [Q-95](../traceability/open-questions.md#q-95),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
     - **Notes**:
-        - The requirement fixes the effect and leaves the mechanism open. A
-          status check at every request meets it, and so does the withdrawal
-          of the FSC contract. With the withdrawal, an issued access token
-          stays valid until it expires. A new contract is then necessary after
-          the suspension ends. The deny reason depends on the mechanism
-          ([Q-53](../traceability/open-questions.md#q-53)).
+        - Design choice: a suspension reaches the source through the status
+          list. The consent facility sets the proofs of the consumer to
+          suspended, and the PDP denies. The consents do not change
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+        - The set period is the propagation time of
+          [REQ-75](consent.md#req-75). Its value is open
+          ([Q-47](../traceability/open-questions.md#q-47)).
+        - The withdrawal of the FSC contract also closes the access. An issued
+          access token then stays valid until it expires. A new contract is
+          necessary after the suspension ends. Who withdraws the contract is
+          open ([Q-53](../traceability/open-questions.md#q-53)).
         - A suspension or departure does not revoke the consents. The citizen
           sees them as active (shown as "Actief") while the party cannot use them.
         - A consumer with a new OIN is a new party. Old consents become
           unusable and do not move to the new party.
-        - New consent requests of a suspended consumer belong to the check of
-          the initiator.
+        - The consent facility refuses a new consent request of a suspended
+          consumer ([REQ-111](consent.md#req-111)), and a refresh of a proof.
+          The refresh token works again after the suspension
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 ### REQ-123: Every change to an admission, mandate, or activation is traceable {#req-123}
 
@@ -245,6 +282,9 @@ The design decision is
           attributed to an authorized person or to a check.
         - The component does not delete a record ([REQ-61](#req-61):
           deactivate, do not delete).
+        - If a consumer moves its consents to another integrator, the consent
+          facility records the migration
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
         - Without this record, nobody can test [REQ-110](#req-110) ("within a
           set period"), because nobody knows when a suspension took effect.
 
@@ -278,8 +318,8 @@ on one of these groups:
 | Channel | Obliged party | Candidates |
 |---|---|---|
 | All channels | bronhouder | [AV-07](#av-07) |
-| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15) |
-| DvTP | integrator | [AV-06](#av-06) |
+| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15), [AV-16](#av-16), [AV-18](#av-18) |
+| DvTP | integrator | [AV-06](#av-06), [AV-18](#av-18) |
 | DvTP | bronhouder | [AV-09](#av-09) |
 | EUDI | bronhouder | [AV-08](#av-08), [AV-10](#av-10), [AV-11](#av-11), [AV-12](#av-12), [AV-13](#av-13) |
 
@@ -374,16 +414,19 @@ on one of these groups:
       exact value binds.
     - **Related**: [REQ-68](consent.md#req-68),
       [REQ-80](pseudonymization.md#req-80)
-    - **Notes**: the proof carries an encrypted value for each source
-      ([REQ-80](pseudonymization.md#req-80)). The query names the subject only
-      with a placeholder.
+    - **Notes**: each source has its own proof, with the encrypted values for
+      that source only ([REQ-80](pseudonymization.md#req-80),
+      [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+      The consumer sends the proof that is meant for the source. The query
+      names the subject only with a placeholder.
 
 ### AV-06: Integrator is admitted separately and acts as processor {#av-06}
 
 > An integrator SHOULD be admitted separately, with its own organization
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
-> SHOULD have a registration for each service provider and use case.
+> SHOULD have a registration for each service provider it represents, and
+> for each service.
 
 - **Status**: candidate
 
@@ -401,6 +444,12 @@ on one of these groups:
       and mandate), [REQ-61](admission.md#req-61),
       [Q-94](../traceability/open-questions.md#q-94),
       [ADR 0034](../decisions/0034-integrator-delegation.md)
+    - **Notes**: [Q-94](../traceability/open-questions.md#q-94) asks whether
+      the registration also names services or a use case. The working
+      assumption is a service: a use case, with its purpose and its
+      data sets. The consent facility checks the registration at a pushed
+      request and at every refresh of a proof
+      ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}
 
@@ -472,6 +521,9 @@ on one of these groups:
       one key version).
     - **Related**: [REQ-82](pseudonymization.md#req-82),
       [F-78](../traceability/findings.md#f-78)
+    - **Notes**: a proof is valid for one proof lifetime at most, with a
+      starting value of 30 days
+      ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 ### AV-10: Bronhouder logs every living data subject of a relation attestation {#av-10}
 
@@ -588,3 +640,47 @@ on one of these groups:
         - [Q-62](../traceability/open-questions.md#q-62) sub-question 3.
     - **Related**: [REQ-117](consent.md#req-117)
 
+### AV-16: Consumer requests consent with a pushed request and keeps the proof on its server {#av-16}
+
+> A private consumer SHOULD push its consent request over FSC, with `state`
+> and a PKCE challenge with method S256. It SHOULD send the browser of the
+> citizen only with `client_id` and `request_uri`. On the return, it SHOULD
+> check `state` and `iss`, and exchange the code over FSC from its server.
+> It SHOULD keep the consent proof on its server, and SHOULD NOT put it in a
+> URL or in browser storage. It SHOULD remove the code from the address bar and send
+> no referrer from its return page.
+
+- **Status**: candidate
+
+??? note "Source and notes"
+
+    - **Obliged party**: private consumer
+    - **Channel**: DvTP
+    - **Source**: [ADR-0045](../decisions/0045-pushed-consent-request.md),
+      [REQ-127](consent.md#req-127).
+    - **Related**: [AV-04](#av-04), [AV-05](#av-05),
+      [REQ-126](consent.md#req-126).
+
+### AV-18: Consumer keeps the refresh token secret and refreshes with its own FSC identity {#av-18}
+
+> A private consumer, or the integrator that acts for it, SHOULD keep the
+> refresh token of a consent secret. It SHOULD send a refresh only over FSC,
+> with its own FSC identity.
+
+- **Status**: candidate
+
+??? note "Source, evidence and notes"
+
+    - **Obliged party**: private consumer, integrator
+    - **Channel**: DvTP
+    - **Source**: design.
+      [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
+      lets the proof end before the consent. The refresh token is valid
+      until the consent ends, so it becomes the long-lived secret
+      ([R4](../risks.md#r4)).
+    - **Notes**: the register binds the token to the client that
+      exchanged the code. The binding stops use by another party. It does
+      not stop use by a party that also controls the FSC identity of the
+      consumer or its integrator.
+    - **Related**: [AV-05](admission.md#av-05),
+      [REQ-68](consent.md#req-68)

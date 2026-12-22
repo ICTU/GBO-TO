@@ -52,7 +52,7 @@ flowchart LR
   pubeaa -- "OpenID4VCI" --- wallet
   ootsa -- "GraphQL" --- ootsb
   ootsb -- "eDelivery/AS4" --- eu
-  gbo -. "consent status (PIP)" .- tv
+  gbo -. "status list" .- tv
   tv -. "consent proof" .- dv
   tv -- "at consent only" --- pp
   wallet --- burger

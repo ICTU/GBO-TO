@@ -5,7 +5,7 @@ policy engine decides, and the FSC Inway of the source enforces the
 decision. The model realizes capability
 [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie).
 
-The model follows from seven architecture decisions:
+The model follows from eight architecture decisions:
 
 - [ADR-0002](../decisions/0002-opa-rego-authzen.md): OPA/Rego in OpenFTV,
   the FSC Inway as PEP, and AuthZEN with the FTV GraphQL profile.
@@ -21,6 +21,9 @@ The model follows from seven architecture decisions:
   follows from the evidence.
 - [ADR-0032](../decisions/0032-consent-proof.md): the policy verifies
   the consent proof.
+- [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md): a
+  consent proof for each source, one status list, and a client list for
+  contracts.
 
 For the consent proof, see [Consent](consent.md). For how the source fills
 in the citizen after the decision, see
@@ -36,16 +39,17 @@ point:
 | # | Concern | Question | Enforced by |
 |---|---|---|---|
 | ① | Organization identity | Is this a legitimate organization? | mTLS with PKIoverheid certificates at every FSC connection ([Identity and trust](identity-trust.md)) |
-| ② | Organization permission | Can this organization use this service? | FSC contract and access token, issued by the FSC Manager of the provider. Contract acceptance is a policy decision on the admission register ([Admission and contract acceptance](#admission-and-contract-acceptance)) |
-| ③ | Access basis | Is there a consent, or a verified PID of the citizen? | PDP policy: the regime follows from the evidence ([Regime selection](#regime-selection)). The policy verifies the consent proof and gets the status online ([Consent verification in policy](#consent-verification-in-policy)). A Gov-to-Gov regime on a legal basis is needed and open ([R2](../risks.md#r2)) |
+| ② | Organization permission | Can this organization use this service? | FSC contract and access token, issued by the FSC Manager of the provider. Contract acceptance is a policy decision on a signed client list or an actor list ([Admission and contract acceptance](#admission-and-contract-acceptance)) |
+| ③ | Access basis | Is there a consent, or a verified PID of the citizen? | PDP policy: the regime follows from the evidence ([Regime selection](#regime-selection)). The policy verifies the consent proof and checks its status in the own copy of the status list ([Consent verification in policy](#consent-verification-in-policy)). A Gov-to-Gov regime on a legal basis is needed and open ([R2](../risks.md#r2)) |
 | ④ | Data scope | Which fields, records, and years can the source return? | PDP policy: per-field rules, the subject placeholder, and the year filter ([Rule model](#rule-model)) |
 | ⑤ | Request validity | Is the request well-formed and complete? | Request mapper: FTV GraphQL profile, limits, and schema pins ([Query mapping](#query-mapping-ftv-graphql-profile)). The source gateway accepts only the judged request shape. Rate limiting is open ([Risks](../risks.md)) |
 
 No central authorization server exists. Concerns ① and ② are in the FSC
 layer, federated per organization. The PDP of the source evaluates
 concerns ③ to ⑤ for each request. With the integrator path, concern ②
-also has a part at request time: the mandate check
-([ADR-0034](../decisions/0034-integrator-delegation.md)).
+also has a part at request time. The PDP compares the integrator in the
+proof with the integrator that calls
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 ## PEP, PDP, PIP
 
@@ -63,13 +67,13 @@ flowchart LR
         API[Source API]
     end
     REG[(Admission register)]
-    CR[(Consent register)]
+    CR[(Consent facility)]
     IN -->|AuthZEN evaluation, raw body| MAP
     MAP -->|field list| POL
-    POL -->|status over FSC| OUT
-    OUT --> CR
+    POL -.->|status list and client list,<br/>at a set interval over FSC| OUT
+    OUT -.-> CR
     POL -.->|JWKS, cached| CR
-    REG -.->|PIP pull every 5 s| POL
+    REG -.-> CR
     IN -->|only after allow| GW
     GW --> API
 
@@ -95,16 +99,15 @@ The components in the diagram have these roles:
   It does not verify consent, does not call BSNk, and reads no flow. The
   policy establishes every fact that it decides on
   ([REQ-18](../requirements/authorization.md#req-18)).
-- PIP 1 is the consent register (toestemmingsregister). During evaluation, the policy calls
-  the register for the status of the consent. The call goes over FSC,
-  through the own Outway of the PDP.
-  The policy gets the verification keys (JWKS) directly from the register.
-- PIP 2 is the admission register. Every 5 seconds, OpenFTV pulls the
-  participants as `data.entities.dvtp_participant`. Each participant has
-  the attributes `name`, `active`, `allowed_source_peer_ids`, and
-  `acts_for`.
-  The contract policy reads this data. The request policy reads it for
-  integrator mandates (`acts_for`).
+- The PIP is the consent facility (toestemmingsvoorziening). It publishes
+  one signed status list for all sources, and one signed client list for
+  each source. The PDP fetches both lists at a set interval over FSC,
+  through its own Outway. During an evaluation, it uses its own copies.
+  The policy gets the verification keys (JWKS) directly from the consent
+  register (toestemmingsregister).
+- The admission register (toelatingsregister) is behind the consent
+  facility. The PDP of a source does not read it. The consent facility
+  derives the status of a proof and the client lists from this register.
 
 The same PDP serves two enforcement points. Each point has its own policy
 tree. FSC Inways send data requests (package `authz`). FSC Managers send
@@ -152,7 +155,9 @@ regime because no token is present. This asymmetry has two consequences:
 - The actor lists of the PID rules (`designated_issuers`, `asip`) must
   stay disjoint from the consent consumers in every environment. If the
   lists overlap, a consumer can skip consent: it leaves out the token. A
-  test checks this condition for the seeded peers only.
+  test checks this condition for the seeded peers only. The source holds
+  the actor lists and the client list, so its policy can check this
+  condition too.
 
 A Gov-to-Gov regime on a legal basis needs its own positive evidence. It
 cannot be a third regime that the absence of evidence defines.
@@ -201,7 +206,7 @@ The examples in this TO use five rules:
 | ASI0001 | pid | `brp` | BRP fields for the ASIP | `PID_NOT_PRESENT`, `ACTOR_NOT_ALLOWED` |
 
 The consent codes are the outcomes of the proof verification and the
-status lookup. For more information, see
+status check. For more information, see
 [Consent verification in policy](#consent-verification-in-policy).
 
 ### How the engine binds rules to fields
@@ -217,9 +222,11 @@ decides each data field of the field list separately, in these steps:
 3. A field binds to the rules that name its key `ParentType.field`. An
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.
-4. Every delegated call needs an integrator mandate for the represented
-   party and the granting rule.
-   The engine adds this check to every rule. No rule can leave it out.
+4. The consumer and the integrator in the proof must be the parties of the
+   FSC call. The engine adds this check to every rule of the consent
+   regime. No rule can leave it out. The consent facility checks the
+   mandate of the integrator, with its services
+   ([Q-94](../traceability/open-questions.md#q-94)).
 5. For each field, the first bound rule without reasons grants the field.
 6. The engine allows the request only if it allows every data field.
 
@@ -276,35 +283,40 @@ itself ([REQ-68](../requirements/consent.md#req-68)).
 For each evaluation, the policy does three steps in this order:
 
 1. It verifies the ES256 signature against the JWKS of the register. It
-   caches the JWKS for 300 seconds and fetches the JWKS again on an
-   unknown `kid`.
+   keeps the JWKS as long as its copy of the status list, and fetches the
+   JWKS again on an unknown `kid`.
 2. It verifies the claims, with 30 seconds of clock skew.
-3. Only then does it call the register for the status of the
-   `consent_id`. This call goes over FSC, with no cache and a 2-second
-   timeout.
+3. It reads the status of the proof in its own copy of the status list. If
+   the copy is missing or too old, it denies.
 
 Each failure maps to its own reason code:
 
 | Code | Cause |
 |---|---|
-| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type, issuer, or audience. A missing claim or no `encrypted_subject`. A `valid_until` that is not equal to `exp` |
+| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type or issuer. A proof for another source. A missing claim or no `encrypted_subject`. A `valid_until` before `exp` |
 | `CONSENT_SIGNATURE_INVALID` | The token is no JWT, the algorithm is other than ES256, the key is unknown, or the signature does not verify |
 | `CONSENT_KEYS_UNAVAILABLE` | The policy cannot fetch the JWKS |
 | `CONSENT_TOKEN_EXPIRED` | The time is more than 30 seconds after `exp` |
-| `CONSENT_STATUS_UNAVAILABLE` | The status lookup failed or timed out |
-| `CONSENT_NOT_FOUND` | The register does not know the consent |
-| `CONSENT_WITHDRAWN` | The status is `REVOKED` |
+| `CONSENT_STATUS_UNAVAILABLE` | There is no status list, or the copy is too old |
+| `CONSENT_WITHDRAWN` | The position is invalid: the citizen revoked the consent, the mandate or the service ended, or BSNk revoked the key version of the source |
+| `PARTY_NOT_ACTIVE` | The position is suspended: the consumer or the integrator is suspended |
 | `CONSENT_EXPIRED` | The time is after `valid_until`, within the clock skew |
-| `CONSENT_ACTOR_MISMATCH` | The consent names a party other than the represented party of the call |
+| `CONSENT_ACTOR_MISMATCH` | The proof names another consumer or another integrator than the parties of the call |
 
 The consent binds the represented party. On a delegated call, this party
-is the FSC delegator. On other calls, it is the calling peer.
+is the FSC delegator. On other calls, it is the calling peer. The proof
+also names the integrator, if there is one.
 The integrator gets no mandate from the consent
 ([REQ-106](../requirements/consent.md#req-106),
 [ADR-0034](../decisions/0034-integrator-delegation.md)).
 
-The policy fetches the status during evaluation. As a result, the input,
-the policy, and the data do not reproduce the decision. The engine copies
+The proof names the service of the consent. As a result, the PDP can check
+the service, and with it the purpose
+([Q-69](../traceability/answered-questions.md#q-69), answered).
+
+The status comes from the copy of the status list and is not in the PDP
+input. As a result, the input and the policy do not reproduce the
+decision. The engine copies
 the resolved consent into its response for the console decision log.
 The ADL does not contain this copy
 ([F-72](../traceability/findings.md#f-72)). For the proof, the status
@@ -382,7 +394,7 @@ Each administrator request code maps to one consumer code:
 | `COVERAGE_UNVERIFIABLE INVALID_QUERY` | `FIELD_NOT_PERMITTED` |
 | `COVERAGE_UNVERIFIABLE` with another subcode | `COVERAGE_UNVERIFIABLE <subcode>` |
 | `OPERATION_NOT_SUPPORTED`, `NO_DATA_FIELDS` | the same code |
-| `PIP_UNAVAILABLE` (the consent register, its keys, or the admission register did not answer) | `ACCESS_DENIED` |
+| `PIP_UNAVAILABLE` (there is no usable status list, or the policy cannot fetch the keys) | `ACCESS_DENIED` |
 | `CONFIG_ERROR` (`MAPPER_OUTPUT_MISSING`, `SCHEMA_MISMATCH`, `SCHEMA_UNAVAILABLE`, `RULE_NOT_EVALUABLE`) | `ACCESS_DENIED` |
 
 To the consumer, a fault at the source looks like a normal denial. For
@@ -407,10 +419,15 @@ paths per scenario, see the runtime view, for example
 ## Admission and contract acceptance
 
 Admission to the system is data in a register. The decision policy holds
-no admissions ([REQ-61](../requirements/admission.md#req-61)). The FSC
-Manager of the provider sends every contract proposal to the PDP. The
-contract policy
-reads the admission register and runs eight checks. The first check that
+no admissions ([REQ-61](../requirements/admission.md#req-61)). Only the
+consent facility reads the admission register. It signs a client list for
+each source, with the consumers, the integrators, and the scopes at that
+source ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+
+The FSC
+Manager of the provider sends every contract proposal to the PDP. For a
+DvTP contract, the contract policy of a source
+reads the client list and runs eight checks. The first check that
 fails names the refusal
 ([ADR-0015](../decisions/0015-contract-acceptance-by-policy.md)).
 The policy runs the checks in this order:
@@ -420,14 +437,17 @@ The policy runs the checks in this order:
 | 1 | `NOT_AN_AUTOSIGN_REQUEST` | The input is not a well-formed autosign request |
 | 2 | `GRANT_TYPE_NOT_ALLOWED` | The grants are not all type 2 (service connection) or all type 3 (delegated service connection) |
 | 3 | `NO_COUNTERPARTY` | The contract has no party other than the provider itself |
-| 4 | `ADMISSION_REGISTER_UNAVAILABLE` | The PIP pull supplied no register |
-| 5 | `PARTY_NOT_IN_REGISTRY` | A party is not in the register |
-| 6 | `PARTY_NOT_ACTIVE` | A party is suspended |
-| 7 | `SOURCE_NOT_ALLOWED` | The party is not admitted for this source peer |
-| 8 | `DELEGATION_NOT_REGISTERED` | A delegated grant has no registered integration |
+| 4 | `ADMISSION_REGISTER_UNAVAILABLE` | There is no client list, or the copy is too old |
+| 5 | `PARTY_NOT_IN_REGISTRY` | No client names this party |
+| 6 | `PARTY_NOT_ACTIVE` | The client is suspended |
+| 7 | `SOURCE_NOT_ALLOWED` | The client has no scope at this source any more |
+| 8 | `DELEGATION_NOT_REGISTERED` | No client combines this consumer and this integrator |
 
-A missing register and an empty register are different.
-An empty register is available data that admits nobody. After a refusal,
+For an EUDI or ASI contract, the policy checks the party against the actor
+lists of the PID rules (`designated_issuers` and `asip`).
+
+A missing list and an empty list are different.
+An empty list is available data that admits nobody. After a refusal,
 the contract stays proposed, so the party can submit it again
 ([REQ-63](../requirements/admission.md#req-63)).
 
@@ -440,10 +460,10 @@ do share one availability object: one broken module stops both
 
 Four points are open:
 
-- A suspended consumer keeps its existing contract. It can still send
-  queries, also with a valid consent
-  ([REQ-110](../requirements/admission.md#req-110),
-  [Q-53](../traceability/open-questions.md#q-53)).
+- A suspended consumer keeps its existing contract. Its proofs are
+  suspended in the status list, so the PDP denies its queries
+  ([REQ-110](../requirements/admission.md#req-110)). The time within which
+  this works is open ([Q-53](../traceability/open-questions.md#q-53)).
 - No component logs changes to admissions, mandates, and activations
   ([REQ-123](../requirements/admission.md#req-123)).
 - The autosign input of the Manager carries only peer IDs and grant
@@ -481,4 +501,4 @@ check at activation
 
 - Requirements: [REQ-04](../requirements/authorization.md#req-04), [REQ-06](../requirements/authorization.md#req-06), [REQ-08](../requirements/authorization.md#req-08), [REQ-17](../requirements/authorization.md#req-17), [REQ-18](../requirements/authorization.md#req-18), [REQ-42](../requirements/authorization.md#req-42), [REQ-44](../requirements/authorization.md#req-44), [REQ-45](../requirements/eudi-issuance.md#req-45), [REQ-48](../requirements/authorization.md#req-48), [REQ-61](../requirements/admission.md#req-61), [REQ-62](../requirements/admission.md#req-62), [REQ-63](../requirements/admission.md#req-63), [REQ-64](../requirements/sources-identity.md#req-64), [REQ-68](../requirements/consent.md#req-68), [REQ-74](../requirements/authorization.md#req-74), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-90](../requirements/asi.md#req-90), [REQ-97](../requirements/authorization.md#req-97), [REQ-106](../requirements/consent.md#req-106), [REQ-110](../requirements/admission.md#req-110), [REQ-121](../requirements/consent.md#req-121), [REQ-123](../requirements/admission.md#req-123)
 - Findings: [F-35](../traceability/findings-closed.md#f-35) (closed), [F-52](../traceability/findings.md#f-52) (open), [F-56](../traceability/findings-closed.md#f-56) (closed), [F-70](../traceability/findings.md#f-70) (open), [F-72](../traceability/findings.md#f-72) (open), [F-74](../traceability/findings.md#f-74) (open), [F-77](../traceability/findings.md#f-77) (open), [F-83](../traceability/findings.md#f-83) (open), [F-90](../traceability/findings-closed.md#f-90) (closed)
-- Open questions: [Q-14](../traceability/open-questions.md#q-14) (open), [Q-15](../traceability/answered-questions.md#q-15) (answered), [Q-16](../traceability/answered-questions.md#q-16) (answered), [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open)
+- Open questions: [Q-14](../traceability/open-questions.md#q-14) (open), [Q-15](../traceability/answered-questions.md#q-15) (answered), [Q-16](../traceability/answered-questions.md#q-16) (answered), [Q-22](../traceability/answered-questions.md#q-22) (answered), [Q-53](../traceability/open-questions.md#q-53) (open), [Q-69](../traceability/answered-questions.md#q-69) (answered), [Q-94](../traceability/open-questions.md#q-94) (open)

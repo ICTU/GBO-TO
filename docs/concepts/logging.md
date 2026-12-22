@@ -29,13 +29,20 @@ different thing. GBO uses all three, together with traces and logs
 | Traces | OpenTelemetry (OTLP) | technical operations | all services | a trace store | observability |
 | Logs | none | operational log lines, including the console decision log of the policy engine | all services | a log store | observability |
 
-A PDP decision is not a processing, so it gets no LDV record. The LDV
-records are at three processings
+A PDP decision is not a processing, so it gets no LDV record. For a DvTP
+query, the LDV records of GBO are at two processings
 ([F-64](../traceability/findings-closed.md#f-64)):
 
-- the consent status lookup at the register
 - the decryption at the source gateway
 - the query at the source
+
+The status check adds no LDV record. The PDP checks the consent status in
+its own copy of the status list. The consent register (toestemmingsregister)
+does not see the use of a consent
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). At
+the consent and at a refresh, the consent facility records the
+transformation at BSNk and the signing of a proof
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 Traces and logs are for debugging. They are sampled or best-effort, and
 nobody cites them as evidence. The audit records are in separate stores
@@ -48,13 +55,13 @@ flowchart LR
     C[Consumer backend] -->|traceparent T<br/>Fsc-Transaction-Id X1| OW[Consumer Outway]
     OW --> IW[Source Inway]
     IW -->|AuthZEN| PDP
-    PDP -->|status lookup<br/>T, X1| CR[Consent register]
+    PDP -.->|status list at a set interval,<br/>outside the request| CR[Consent register]
     IW --> GW[Source gateway] --> SRC[Source GraphQL]
 
     C -.-> LA[(Consumer logbook<br/>LDV)]
     GW -.-> LS[(Source logbook<br/>LDV)]
     SRC -.-> LS
-    CR -.-> LT[(Consent logbook<br/>LDV)]
+    CR -.->|grant, refresh,<br/>revocation| LT[(Consent logbook<br/>LDV)]
     PDP -.-> ADL[(ADL<br/>decision)]
     OW -.-> TX[(FSC transaction logs)]
     IW -.-> TX
@@ -110,21 +117,18 @@ the Inway calls the PDP over AuthZEN on a fresh context, with only
 [F-41](../traceability/findings-closed.md#f-41)).
 
 The Inway copies the headers of the original request into the AuthZEN
-context. When the policy calls the consent register (toestemmingsregister) for a status, it
-reads the trace from this context. The status request carries the trace
-ID of the request with a new span. It also carries the transaction ID.
-As a result, the LDV record of the register lands in the trace of the
-request.
+context. The ADL record stores them, so a reader can find the record
+through the trace ID and the transaction ID in these headers.
 
-The status lookup goes through the own Outway of the PDP. It is a second
-FSC transaction, but it sends the transaction ID of the consumer.
-FSC-Logging says that a transaction ID is unique per transaction. Nobody
-checked on a running stack whether the Outway accepts a duplicate ID from
-the client.
+The fetch of the status list goes through the own Outway of the PDP. It
+belongs to no request, so it has its own trace and its own transaction ID.
+The register logs each fetch with the FSC peer that asked
+([REQ-76](../requirements/consent.md#req-76)). That record names no consent
+and no citizen.
 
 Separate units of work keep separate traces. The `consent_id` joins
-consent issuance and the later query. The two do not share a trace
-([F-16](../traceability/findings-closed.md#f-16)).
+consent issuance, a refresh of the proof, and the later query. They do not
+share a trace ([F-16](../traceability/findings-closed.md#f-16)).
 
 Operational logs carry the trace ID through structured logging
 ([REQ-55](../requirements/logging-audit.md#req-55)).
@@ -165,11 +169,11 @@ The decision record has five known gaps:
   ([REQ-59](../requirements/logging-audit.md#req-59)). A reader cannot
   see in the record which policy decided. For more information, see
   [Policy lifecycle](policy-lifecycle.md).
-- Only `{allow, reason}`: the record lacks the consent status answer
+- Only `{allow, reason}`: the record lacks the consent status
   (`adl.core.information`) and the configuration
-  ([F-72](../traceability/findings.md#f-72)). Because the policy fetches
-  the consent status during evaluation, nobody can replay a decision from
-  the record.
+  ([F-72](../traceability/findings.md#f-72)). It also does not name the
+  status list that the PDP used. As a result, nobody can replay a decision
+  from the record.
 - No pointer to the consent logbook
   ([Q-25](../traceability/open-questions.md#q-25)). For more information,
   see [Reading a chain](#reading-a-chain).
@@ -224,11 +228,9 @@ Each record carries five elements:
   sets `dpl.read.nextLogbookId` to the read API of that party. The
   consumer does this for each source call. The EUDI adapter does it on the
   attestation record.
-- The calling party: on a lookup over FSC,
+- The calling party: on a call over FSC,
   `dpl.core.foreign_operation.processor` names the FSC peer of the caller.
-  At the consent register, this is the peer verified from
-  `Fsc-Authorization`
-  ([REQ-76](../requirements/consent.md#req-76)).
+  This is the peer verified from `Fsc-Authorization`.
 
 The LDV integration rests on six design choices:
 
@@ -284,7 +286,9 @@ For one DvTP query, a reader does these steps:
    gateway and of the source.
 4. Use the transaction ID for the FSC transaction logs. Find the ADL
    record through the transaction ID in the stored request headers.
-5. Call the consent logbook with `T`. No record points there.
+
+The consent logbook has no record of this query. It holds the grant, each
+refresh, and the revocation of a consent, each with its own trace.
 
 ```mermaid
 sequenceDiagram
@@ -303,9 +307,7 @@ sequenceDiagram
     LS-->>R: gateway and source records
     R->>ADL: SELECT on transaction ID (request headers)
     ADL-->>R: decision record
-    Note over R,LT: no pointer leads here (Q-25)
-    R->>LT: read traceId T
-    LT-->>R: status lookup record
+    Note over R,LT: no record of this query and no pointer (Q-25).<br/>Grant, refresh and revocation have their own traces.
 ```
 
 Two gaps limit this route ([F-68](../traceability/findings.md#f-68)):
@@ -323,15 +325,17 @@ Two gaps limit this route ([F-68](../traceability/findings.md#f-68)):
     consumer logs under the consent ID, because it has no citizen
     identifier ([Q-27](../traceability/open-questions.md#q-27)).
 
-    The register records form a second index over the whole chain. Every
-    source call leads to a status lookup, and the register logs this
-    lookup with trace and consent ID.
+    The register records are no second index over the chain. The register
+    logs that a source fetched the status list, and does not see the use of
+    a consent. This helps privacy, and it removes information from the audit
+    ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 - The step from the decision to the consent logbook. The PDP writes only
   an ADL record and no LDV record. The ADL has no field like
-  `nextLogbookId`. The working assumption of
-  [Q-25](../traceability/open-questions.md#q-25) is that a reader calls
-  the consent logbook by trace ID.
+  `nextLogbookId`. The trace ID of the query does not occur in the consent
+  logbook. The proof in the stored request headers holds the `consent_id`,
+  but the read extension has no selector for it. This step is open
+  ([Q-25](../traceability/open-questions.md#q-25)).
 
 A caller can fill `nextLogbookId` only if the source publishes the read
 API of its logbook. The source description names that API
@@ -421,4 +425,6 @@ points to must stay available as long as the record exists.
 - Decisions: [ADR-0026](../decisions/0026-ldv-integration.md),
   [ADR-0035](../decisions/0035-w3c-trace-context.md),
   [ADR-0036](../decisions/0036-adl-decision-record.md),
-  [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md) (proposed)
+  [ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md) (proposed),
+  [ADR-0047](../decisions/0047-consent-proof-lifetime.md),
+  [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)

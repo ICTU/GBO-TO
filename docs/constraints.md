@@ -65,7 +65,7 @@ recommendation for bronhouders. It puts no demand on GBO.
 
 Some demands fall on the parties that connect to GBO, and GBO itself does
 not carry them. The TO collects these demands as candidate connection
-conditions ([AV-01 to AV-15](requirements/admission.md#connection-conditions)).
+conditions ([AV-01 to AV-18](requirements/admission.md#connection-conditions)).
 They are input for the management organization, which sets the real
 connection conditions
 ([PSA S04](https://ictu.github.io/GBO-PSA/main/capabilities/#s04-organisatie-authenticatie-vertrouwensstelsel)).
@@ -81,14 +81,17 @@ The candidates apply to three types of party:
 ## BSNk preconditions
 
 BSNk PP sets preconditions that the DvTP design must respect
-([BSNK-01 to BSNK-11](requirements/pseudonymization.md#bsnk-preconditions)). These
+([BSNK-01 to BSNK-12](requirements/pseudonymization.md#bsnk-preconditions)). These
 preconditions are facts about an external facility. They are not
 requirements on GBO. Three of them shape the design most:
 
-- Transformation is possible only while the citizen is logged in
+- The requester authenticates the citizen before a transformation
   ([BSNK-04](requirements/pseudonymization.md#bsnk-04)). As a result,
-  the consent facility makes all values at consent time, and the proof
-  freezes at consent ([F-78](traceability/findings.md#f-78)).
+  the consent facility makes the first values at consent time, and the
+  parties are fixed at consent ([F-78](traceability/findings.md#f-78)).
+  [ADR-0047](decisions/0047-consent-proof-lifetime.md) assumes that BSNk
+  also allows a transformation at a refresh, without the citizen
+  ([Q-91](traceability/open-questions.md#q-91)).
 - Only a recognized party can activate and transform
   ([BSNK-01](requirements/pseudonymization.md#bsnk-01)). It is open
   whether the consent facility can be such a party
@@ -145,6 +148,10 @@ The design builds directly on the following standards:
 - Connectivity and authorization: OpenFSC, OpenFTV with OpenID AuthZEN
   1.0 and the FTV GraphQL profile, OPA/Rego, GraphQL, and PKIoverheid.
 - Pseudonymization: BSNk PP.
+- DvTP consent: OAuth 2.0 with pushed authorization requests (RFC 9126),
+  PKCE, rich authorization requests (RFC 9396), resource indicators
+  (RFC 8707), and mutual TLS (RFC 8705). The status list follows Token
+  Status List (`draft-ietf-oauth-status-list`).
 - EUDI issuance: OpenID4VCI, OpenID4VP, and SD-JWT VC.
 - ASI verification: ETSI TS 119 478, OAuth 2.0 with PKCE, DPoP
   (RFC 9449), and JWT access tokens (RFC 9068). ASI verification also
@@ -184,4 +191,5 @@ policy language ([R16](risks.md#r16)).
   [F-112](traceability/findings.md#f-112) (open)
 - Open questions: [Q-26](traceability/open-questions.md#q-26) (open),
   [Q-28](traceability/open-questions.md#q-28) (open),
-  [Q-49](traceability/open-questions.md#q-49) (open)
+  [Q-49](traceability/open-questions.md#q-49) (open),
+  [Q-91](traceability/open-questions.md#q-91) (open)

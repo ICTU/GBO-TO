@@ -9,8 +9,8 @@
 ## Context and problem statement
 
 An auditor must follow one request through the consumer, the PDP, the
-source gateway, the source, and the consent register (toestemmingsregister). Three standards
-record parts of the request:
+source gateway, and the source. Three standards record parts of the
+request:
 
 - LDV (processing records) and the ADL (decision records) require that a
   component takes the incoming trace ID over unchanged (LDV §3.3.1, W3C
@@ -24,8 +24,7 @@ That choice breaks in three cases
 
 - A caller sends its own `traceparent`.
 - One processing calls several sources.
-- The request takes an extra FSC hop, for example the status lookup of
-  the PDP.
+- The request takes an extra FSC hop.
 
 FSC forwards `traceparent` on the data path. Only the AuthZEN call of
 the Inway to the PDP drops it ([F-39](../traceability/findings-closed.md#f-39),
@@ -65,9 +64,10 @@ The decision has four parts:
 
 - One processing has one trace ID and several transaction IDs. Logs and
   traces join on equal identifiers. They do not join on time stamps.
-- The consent status lookup carries the trace and the transaction ID of
-  the request. The LDV record of the register lands in the trace of the
-  request.
+- The PDP fetches the status list at a set interval, outside a request
+  ([ADR-0051](0051-client-proof-per-source-status-list.md)). That call has
+  its own trace. The consent register (toestemmingsregister) writes no LDV
+  record in the trace of a data request.
 - Separate units of work keep separate traces. The `consent_id` joins the
   consent issuance and the later query. A trace does not join them
   ([F-16](../traceability/findings-closed.md#f-16)).

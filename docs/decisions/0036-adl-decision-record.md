@@ -58,7 +58,7 @@ The decision has four parts:
 - The record has these known gaps:
     - The record does not name the policy version (`policies: 0`,
       [REQ-59](../requirements/logging-audit.md#req-59)).
-    - The record does not hold the consent-status answer
+    - The record does not hold the consent status that the PDP used
       (`adl.core.information`) or the configuration
       ([F-72](../traceability/findings.md#f-72)).
     - Behind the FSC Inway, the record does not hold the trace ID or
@@ -69,9 +69,11 @@ The decision has four parts:
     - In the EUDI and ASI routes, the record holds the plain BSN
       ([REQ-60](../requirements/logging-audit.md#req-60),
       [ADR-0043](0043-identifiers-out-of-pdp-input.md)).
-- A replay of a decision from (input, policy, data) is not possible,
-  because the policy fetches the consent status during the evaluation
-  ([ADR-0032](0032-consent-proof.md)). A replay needs the
+- A replay of a decision from (input, policy, data) is not possible. The
+  record does not hold the copy of the status list that the PDP used
+  ([ADR-0051](0051-client-proof-per-source-status-list.md)). It also does
+  not hold the keys that the policy fetched
+  ([ADR-0032](0032-consent-proof.md)). A replay of a fetch needs the
   non-deterministic built-in cache of OPA, and OpenFTV does not enable
   this cache.
 - Retention, read access, and tamper evidence are not set

@@ -4,8 +4,8 @@ A logged-in citizen opens the page My consents (shown as "Mijn
 toestemmingen") in the consent portal (toestemmingsportaal).
 The portal shows the consents of the citizen with their status, and the
 citizen revokes one consent. The portal finds the consents through its own
-reference to the citizen, without a BSNk call. A revocation takes effect at
-the next request of the consumer.
+reference to the citizen, without a BSNk call. A revocation changes the
+status list, and the deny starts within the propagation time.
 
 For the concepts, see [Revocation](../concepts/consent.md#revocation) and
 [Citizen recognition: route D](../concepts/pseudonymization.md#citizen-recognition-route-d).
@@ -53,10 +53,11 @@ sequenceDiagram
     CR-->>PB: Consent with status REVOKED
     PB-->>PF: status REVOKED
     PF-->>B: Revoked badge
-    Note over PDP: Next query of the consumer on this proof
-    PDP->>CR: Status lookup over FSC
-    CR-->>PDP: REVOKED
-    PDP->>PDP: Deny with CONSENT_WITHDRAWN
+    Note over CR: The positions of the proofs of this consent<br/>become invalid in the status list.
+    Note over PDP: Next fetch at the set interval
+    PDP->>CR: Get the status list over FSC
+    CR-->>PDP: Signed status list for all sources
+    PDP->>PDP: Next query on a proof of this consent:<br/>deny with CONSENT_WITHDRAWN
 ```
 
 ## Data per hop
@@ -67,7 +68,7 @@ carries the following data:
 
 | # | From → to | Endpoint | In | Out | Data and notes |
 |---|---|---|---|---|---|
-| 1 | Citizen → portal frontend | (UI) | Login with DigiD through MijnOverheid | Portal session | The same as hops 3 to 5 of [DvTP consent](dvtp-consent.md) ([REQ-24](../requirements/consent.md#req-24), [Q-50](../traceability/open-questions.md#q-50)) |
+| 1 | Citizen → portal frontend | (UI) | Login with DigiD through MijnOverheid | Portal session | The same as hops 7 to 9 of [DvTP consent](dvtp-consent.md) ([REQ-24](../requirements/consent.md#req-24), [Q-50](../traceability/open-questions.md#q-50)) |
 | 2 | Portal frontend → portal backend | `GET /portal/consents` | Portal session | — | The backend takes the citizen from the session. The citizen sends no reference and no BSN as a parameter ([REQ-40](../requirements/consent.md#req-40)) |
 | 3 | Portal backend (internal) | — | BSN | `subject_ref` | The portal computes an HMAC with its own secret, versioned key ([route D](../requirements/pseudonymization.md#route-d)). The portal does not call BSNk |
 | 4 | Portal backend → logbook | LDV write | `dataverwerking.bsn-pseudonimisering` under `subject_ref`, with attribute `dpl.gbo.pseudonimiseringAanleiding` = `toestemmingen-inzien` | — | The derivation is a separate processing ([REQ-72](../requirements/logging-audit.md#req-72)). The record holds no BSN |
@@ -85,9 +86,9 @@ carries the following data:
 | 16 | Portal backend → register | `DELETE /consents/{id}` | `consent_id` | — | The register sets `REVOKED`, keeps the record, and stores `dataverwerking.toestemming-intrekken` in the same transaction. It stores no revocation time ([Q-48](../traceability/open-questions.md#q-48)) |
 | 17 | Register → portal backend | — | — | Record with status `REVOKED` | — |
 | 18 to 19 | Portal backend → portal frontend → citizen | — | — | `{"status": "REVOKED"}`, badge | After the revocation, the portal points the citizen to their rights at the consumer ([REQ-120](../requirements/consent.md#req-120)) |
-| 20 | PDP → register | Status lookup over FSC | `consent_id` from the proof | — | Only at the next request of the consumer, as hops 10 to 12 of [DvTP query](dvtp-query.md). The consumer gets no message at revocation |
-| 21 | Register → PDP | — | — | `REVOKED` | The PDP does not cache the status, so the revocation takes effect at the next request ([REQ-14](../requirements/consent.md#req-14)) |
-| 22 | PDP (internal) | Rules | Resolved consent | Deny | Administrator code `CONSENT_WITHDRAWN`, consumer code `FIELD_NOT_PERMITTED`. Another active consent of the same citizen cannot replace the revoked one: the PDP checks only the `consent_id` from the proof |
+| 20 | PDP → register | Status list over FSC | — | — | At a set interval, apart from any request ([Status list](dvtp-query.md#status-list)). The consumer gets no message at revocation. It learns of the revocation at its next refresh |
+| 21 | Register → PDP | — | — | Signed status list for all sources | Low. The list names nobody. The revocation takes effect within the propagation time ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md), [REQ-14](../requirements/consent.md#req-14)) |
+| 22 | PDP (internal) | Status check | Own copy of the list, position of the proof | Deny | Administrator code `CONSENT_WITHDRAWN`, consumer code `FIELD_NOT_PERMITTED`. Another active consent of the same citizen cannot replace the revoked one: the PDP checks only the position that the proof names |
 
 ## Error paths
 
@@ -120,13 +121,14 @@ The citizen-access flow has these properties and open points:
   whether the register and the portal backend are one system
   ([Q-49](../traceability/open-questions.md#q-49)).
 - **Revocation keeps the record.** The status becomes `REVOKED` and the
-  record stays. The effect reaches the consumer at its next request,
-  through the online status lookup
+  record stays. The positions of its proofs in the status list become
+  invalid. The PDP of a source denies from its next fetch of the list
   ([REQ-14](../requirements/consent.md#req-14),
-  [DvTP query](dvtp-query.md)). The PDP looks up the status live, so the
-  propagation time is one request. The norm for the propagation time is
-  open ([REQ-75](../requirements/consent.md#req-75),
-  [Q-47](../traceability/open-questions.md#q-47)).
+  [DvTP query](dvtp-query.md#status-list)). The value of the propagation
+  time is open ([REQ-75](../requirements/consent.md#req-75),
+  [Q-47](../traceability/open-questions.md#q-47)). The Globaal Ontwerp
+  says that a revocation has direct effect. The wording for this delay is
+  open ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 - **Every step is a logged processing.** The portal logs each derivation
   of the reference with its reason. The register logs each read and the
   revocation under `subject_ref`. No record holds a BSN

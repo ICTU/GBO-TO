@@ -61,9 +61,9 @@ flowchart TB
   pub -- "FSC" --> pep
   asi -- "FSC" --> pep
   oots -. "FSC" .-> pep
-  tv <-. "consent status, FSC" .- pep
+  tv -- "status list, FSC" --> pep
   pep == "after allow" ==> src
-  tv -- "at consent only" --> bsnk
+  tv -- "at consent and refresh" --> bsnk
   asi -- "entitlement" --> rrp
   qtsp -. "discover" .-> dip
 
@@ -92,8 +92,9 @@ flowchart TB
 Dashed: no accepted decision.*
 {: .caption }
 
-Inside the boundary, the PDP is the hub. It reads two registers, writes
-the decision record, and decides on contracts as well as on requests:
+Inside the boundary, the PDP is the hub. It reads the lists and the keys
+of the consent facility (toestemmingsvoorziening), and writes the decision
+record. It decides on contracts as well as on requests:
 
 ```mermaid
 flowchart LR
@@ -106,7 +107,7 @@ flowchart LR
   subgraph reg["Registers and records"]
     direction TB
     adm[("Admission register")]
-    tr[("Consent register")]
+    tr("Consent facility")
     adl[("ADL<br/>decision records")]
   end
   subgraph src["At the bronhouder"]
@@ -124,8 +125,8 @@ flowchart LR
 
   inw -- "AuthZEN: request" --> pdp
   mgr -- "AuthZEN: contract" --> pdp
-  adm -. "PIP pull, every 5 s" .-> pdp
-  pdp -- "keys (JWKS) + status over FSC" --> tr
+  tr -- "admissions, mandates" --> adm
+  pdp -- "keys (JWKS), status list<br/>and client list over FSC" --> tr
   pdp --> adl
   inw -- "after allow" --> gw
   gw --> dec
@@ -156,16 +157,22 @@ The [interface inventory](#koppelvlak-inventory) lists every interface
 with its protocol and code. The
 [building block view](building-blocks/index.md) zooms in per channel.
 
-Four points in these diagrams are easy to misread:
+Five points in these diagrams are easy to misread:
 
-- Only the portal backend calls BSNk, at consent time. Neither the PDP nor
-  the source gateway calls BSNk. The source reads its own value with
+- Only the consent facility calls BSNk, at consent time and at a refresh of
+  a proof ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). Neither
+  the PDP nor the source gateway calls BSNk. The source reads its own value with
   its own decryption component
   ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md)).
-- The PDP gets the consent status over FSC: from its own Outway to the
-  register's Inway. Only the public keys
-  come directly from the register
+- The PDP does not ask the register for a status at a request. It fetches
+  one status list at a set interval, from its own Outway to the register's
+  Inway, and checks each request against its copy
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). Only
+  the public keys come directly from the register
   ([ADR-0032](decisions/0032-consent-proof.md)).
+- A source does not read the admission register. Only the consent facility
+  reads it. The source gets a client list for its DvTP contracts
+  ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)).
 - The QTSP is not an FSC participant. It is an OAuth client of the ASI
   authorization server and calls the ASIP over HTTPS. The ASIP is the FSC
   participant toward the source
@@ -188,13 +195,15 @@ The DvTP consent chain uses these interfaces:
 
 | Interface | Between | Protocol and standard |
 |---|---|---|
-| Consent initiation | Consumer → consent portal (toestemmingsportaal), and back | HTTPS redirect with consumer, scopes, purpose, and return URL. The return carries the consent proof in the URL fragment, or `status=denied` ([REQ-37](requirements/consent.md#req-37), [REQ-119](requirements/consent.md#req-119)). |
+| Consent initiation | Consumer → consent portal (toestemmingsportaal), and back | A pushed request over FSC, then an HTTPS redirect with only `client_id` and `request_uri`. The return carries a one-time code, or `error=access_denied` or `error=server_error`. The consumer exchanges the code over FSC for the proof of one source and a refresh token ([ADR-0045](decisions/0045-pushed-consent-request.md), [REQ-37](requirements/consent.md#req-37), [REQ-119](requirements/consent.md#req-119)). |
+| Proof refresh | Consumer → consent facility | Token endpoint over FSC: grant type `refresh_token` (RFC 6749), the source in `resource` (RFC 8707), and mutual TLS (RFC 8705). The answer is a proof for that source ([ADR-0047](decisions/0047-consent-proof-lifetime.md)). |
 | Citizen login | Citizen ↔ consent portal | DigiD through MijnOverheid. The portal backend gets the identity from the login ([REQ-24](requirements/consent.md#req-24)). How the login delivers it is open ([Q-50](traceability/open-questions.md#q-50)). |
 | Consent registration | Portal backend ↔ consent register (toestemmingsregister) | REST: `POST /consents`, `GET /consents?subject_ref=…`, `GET` and `DELETE /consents/{id}`, `GET` and `PUT /subjects/{ref}/polymorphic`. No BSN crosses this interface ([REQ-23](requirements/consent.md#req-23), [REQ-39](requirements/consent.md#req-39)). |
-| BSNk PP | Portal backend → BSNk | Activate, Transform, and BSN authorization list. SOAP over mutual TLS with PKIoverheid ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). |
-| Consent proof | Consumer → Inway → PDP and source gateway | Signed JWT `gbo-consent+jwt` (ES256) in the `X-GBO-Consent-Token` header, with `encrypted_subject` per source. The query names the subject with the placeholder `consent:identity` or `consent:pseudonym` ([REQ-79](requirements/pseudonymization.md#req-79), [AV-05](requirements/admission.md#av-05)). |
-| Consent keys | PDP → consent register | `GET /.well-known/jwks.json`, cached for 300 s |
-| Consent status | PDP Outway → register Inway | FSC service `consent-status`: `GET /consents/{id}/status` on a status-only listener, with no cache and a short timeout. The register refuses a call without an FSC peer ([REQ-76](requirements/consent.md#req-76)). |
+| BSNk PP | Consent facility → BSNk | Activate, Transform, and BSN authorization list. Transform runs at consent and at a refresh of a proof. SOAP over mutual TLS with PKIoverheid ([BSNK-11](requirements/pseudonymization.md#bsnk-11)). |
+| Consent proof | Consumer → Inway → PDP and source gateway | Signed JWT `gbo-consent+jwt` (ES256) in the `X-GBO-Consent-Token` header, for one source, with `encrypted_subject` for that source. The query names the subject with the placeholder `consent:identity` or `consent:pseudonym` ([REQ-79](requirements/pseudonymization.md#req-79), [AV-05](requirements/admission.md#av-05)). |
+| Consent keys | PDP → consent register | `GET /.well-known/jwks.json`, kept as long as the copy of the status list |
+| Status list | PDP Outway → register Inway | FSC service `consent-status`: one signed list for all sources (Token Status List, `draft-ietf-oauth-status-list`) on a status-only listener. The PDP fetches it at a set interval. The register refuses a call without an FSC peer ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md), [REQ-76](requirements/consent.md#req-76)). |
+| Client list | PDP Outway → consent facility Inway | One signed list for each source, fetched in the same way as the status list. It holds the clients with their consumer, integrator, and scopes. Contract acceptance uses it ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). |
 
 ### Authorization and FSC
 
@@ -206,7 +215,7 @@ The authorization chain and the FSC group use these interfaces:
 | Delegated data request | Integrator Outway ↔ bronhouder Inway | FSC `DelegatedServiceConnectionGrant`, signed by the integrator, the represented consumer, and the provider ([REQ-106](requirements/consent.md#req-106)) |
 | Authorization | Inway (PEP) ↔ PDP | OpenID AuthZEN 1.0, `POST /authzen/v1/evaluation` over HTTPS. The Inway passes the raw body, and the PDP maps it per the FTV GraphQL profile ([REQ-42](requirements/authorization.md#req-42)). |
 | Contract decision | Provider Manager → PDP | AuthZEN autosign request for each submitted contract ([REQ-62](requirements/admission.md#req-62)) |
-| Participant admission | PDP ← admission register | OpenFTV PIP pull, `GET /internal/openftv/participants`, every 5 s, on a network that only the PDP shares ([REQ-61](requirements/admission.md#req-61)) |
+| Participant admission | Consent facility ← admission register | `GET /internal/openftv/participants`, on a network that only the consent facility shares. A source does not read this register ([REQ-61](requirements/admission.md#req-61), [ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). |
 
 ### Bronhouder {#bronhouder}
 
@@ -285,8 +294,9 @@ Two routes are outlines: SDG-OOTS and Gov-to-Gov. The
 This design covers the following parts of the system:
 
 - the authorization chain: PEP, PDP, PIPs, policies, and contract decisions
-- the consent chain: portal, register, consent proof, and status service
-- pseudonymization at consent time and decryption at the source
+- the consent chain: portal, register, consent proof, and status list
+- pseudonymization at consent time and at a refresh, and decryption at the
+  source
 - the FSC group configuration and the admission register
 - EUDI issuance, source onboarding, and the source registry
 - the Authentic Source Interface: ASIP, authorization server, and discovery

@@ -4,7 +4,9 @@ Private consumers must not process the BSN
 ([P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)). In
 DvTP, they still request data about one citizen from government sources.
 For this, GBO uses the BSNk PP polymorphic pseudonym scheme. GBO calls BSNk
-only at consent time ([ADR-0005](../decisions/0005-bsnk-pp.md)). In the
+at the consent and at a refresh of a proof, and never for a query
+([ADR-0005](../decisions/0005-bsnk-pp.md),
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md)). In the
 consent route, the consumer holds no identifier of the citizen: no BSN and
 no pseudonym ([REQ-20](../requirements/pseudonymization.md#req-20)). After
 the PDP allows the request, only the source turns its own value back into
@@ -24,8 +26,8 @@ Each identifier of the citizen or the consent has its own maker and holder:
 |---|---|---|---|
 | BSN | The citizen service number | DigiD login, or PID disclosure (EUDI, ASI) | The portal backend during the login. The source, inside its own boundary |
 | PI, PP | Polymorphic identity and polymorphic pseudonym. Only the requester can get them transformed ([BSNK-03](../requirements/pseudonymization.md#bsnk-03)) | BSNk Activate, once per citizen | The portal backend. The register stores them under `subject_ref` ([REQ-69](../requirements/pseudonymization.md#req-69)) |
-| VI (encrypted identity) | A value for one recipient OIN and key version. It decrypts to the BSN. It exists only for a recipient on the BSN authorization list ([BSNK-06](../requirements/pseudonymization.md#bsnk-06)) | BSNk Transform, at consent | Inside the consent proof, `encrypted_subject[<OIN>].identity` |
-| VP (encrypted pseudonym) | A value for one recipient OIN and key version. It decrypts to the own pseudonym of that recipient for the citizen. Every recipient gets one | BSNk Transform, at consent | Inside the consent proof, `encrypted_subject[<OIN>].pseudonym` |
+| VI (encrypted identity) | A value for one recipient OIN and key version. It decrypts to the BSN. It exists only for a recipient on the BSN authorization list ([BSNK-06](../requirements/pseudonymization.md#bsnk-06)) | BSNk Transform, at the consent and at a refresh | Inside the consent proof for that recipient, `encrypted_subject[<OIN>].identity` |
+| VP (encrypted pseudonym) | A value for one recipient OIN and key version. It decrypts to the own pseudonym of that recipient for the citizen. Every recipient gets one | BSNk Transform, at the consent and at a refresh | Inside the consent proof for that recipient, `encrypted_subject[<OIN>].pseudonym` |
 | Placeholder | `consent:identity` or `consent:pseudonym`: the name of the subject in a consent-based query | Fixed values | The consumer query and the PDP input. The source gateway replaces it |
 | `subject_ref` | HMAC of the BSN with the secret, versioned key of the portal | Portal backend | Portal backend and register: the key to the consents of the citizen |
 | `consent_id` | The consent record | Consent register (toestemmingsregister) | Consumer: its only handle on "this person" |
@@ -45,7 +47,7 @@ flowchart LR
     BSNK[BSNk]
     subgraph CR[Consent register]
         PP[PI + PP under subject_ref]
-        PROOF[Signed proof:<br/>VI/VP per source]
+        PROOF[One signed proof per source:<br/>VI/VP of that source]
     end
     subgraph CONS[Consumer]
         CID[consent_id + proof<br/>placeholder in query]
@@ -61,7 +63,7 @@ flowchart LR
     B1 --> REF
     B1 -->|first consent only| BSNK
     BSNK -->|PI + PP| PP
-    PP -->|transform at consent| BSNK
+    PP -->|transform at consent<br/>and at a refresh| BSNK
     BSNK -->|VI, VP| PROOF
     PROOF --> CID
     CID -->|FSC| P1
@@ -84,10 +86,10 @@ flowchart LR
 
 ## Values made at consent time
 
-BSNk transforms values only while the citizen is logged in
-([BSNK-04](../requirements/pseudonymization.md#bsnk-04)). A query comes
-later. As a result, the portal makes every value that a source needs while
-the citizen gives consent.
+The BSNk specification asks for an authentication of the citizen before a
+transformation ([BSNK-04](../requirements/pseudonymization.md#bsnk-04)). A query comes
+later. As a result, the portal makes the values for the first proof of
+every source while the citizen gives consent.
 The portal does these steps:
 
 1. It derives `subject_ref` from the BSN.
@@ -100,22 +102,31 @@ The portal does these steps:
    every source on the list.
    Each BSNk request names at most four parties
    ([BSNK-05](../requirements/pseudonymization.md#bsnk-05)).
-5. It sends the values to the register. The register signs them into the
-   proof and does not store them.
+5. It sends the values to the register. The register signs them into one
+   proof for each source and does not store them.
+
+The consent facility (toestemmingsvoorziening) holds these first proofs
+until the consumer fetches them, for a set maximum of some minutes. This is
+a limited exception to [REQ-69](../requirements/pseudonymization.md#req-69)
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 For each source, the portal must know the OIN, the key version, and the BSN
 authorization ([REQ-82](../requirements/pseudonymization.md#req-82)).
 If no source is known, the portal gives no consent. Which catalogue
 carries these facts is open.
 
-The portal makes all
-values at consent, so the proof freezes. For more information, see
+A proof ends before a long consent ends. At a refresh, the portal has BSNk
+transform the stored PI and PP again, for one source and without the
+citizen ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). BSNk did
+not confirm that it allows this
+([Q-91](../traceability/open-questions.md#q-91)). For what a refresh
+renews and what stays fixed, see
 [Consent](consent.md#the-proof-freezes-at-consent)
 ([F-78](../traceability/findings.md#f-78)).
 
 ## Citizen recognition: route D
 
-To show and revoke the consents of a citizen without a BSN, the consent facility (toestemmingsvoorziening) needs a stable key. A stored PI or PP is not a stable key, because
+To show and revoke the consents of a citizen without a BSN, the consent facility needs a stable key. A stored PI or PP is not a stable key, because
 BSNk gives other values at every activation. The proposed solution is route
 D ([ADR-0040](../decisions/0040-route-d-citizen-recognition.md), proposed,
 [route D](../requirements/pseudonymization.md#route-d)). Route D works as
@@ -152,7 +163,7 @@ government:
 1. Portal backend, at login: the backend derives `subject_ref`. At the
    first consent, it sends the BSN to BSNk. After that step, no component
    holds a BSN, because the draft consent has no field for one.
-   It is open how the backend inside MijnOverheid gets the verified
+   It is open how the backend gets the verified
    identity ([Q-50](../traceability/open-questions.md#q-50)).
 2. BSNk, at activation: BSNk records every activation in its
    inspection register, the Inzageregister ([BSNK-10](../requirements/pseudonymization.md#bsnk-10)).
@@ -212,7 +223,7 @@ Subject binding has these consequences:
 
 ## The consumer has no identifier
 
-The consumer reads only `consent_id` and `scopes` from the proof
+The consumer reads only `consent_id` and the scopes from the proof
 ([F-76](../traceability/findings.md#f-76)). This goes further than the
 "BSN-free" rule of P-04, because the consumer is free of all identifiers.
 This has three effects:
@@ -259,7 +270,7 @@ BSNk has these properties:
 | Who can activate | Only a recognized participant ([BSNK-01](../requirements/pseudonymization.md#bsnk-01), [F-75](../traceability/findings.md#f-75), [Q-26](../traceability/open-questions.md#q-26)) |
 | Activation input | The BSN and check data ([BSNK-02](../requirements/pseudonymization.md#bsnk-02)) |
 | Recipient keys | Per recipient through an Access Service or Key Requester ([BSNK-09](../requirements/pseudonymization.md#bsnk-09)) |
-| Key versions | A value belongs to one key version. The source keeps older keys while proofs for them are valid ([BSNK-08](../requirements/pseudonymization.md#bsnk-08), [AV-09](../requirements/admission.md#av-09)) |
+| Key versions | A value belongs to one key version. The source keeps older keys while proofs for them are valid, at most one proof lifetime ([BSNK-08](../requirements/pseudonymization.md#bsnk-08), [AV-09](../requirements/admission.md#av-09)) |
 | Decryption component | One per source, each with its own OIN ([BSNK-07](../requirements/pseudonymization.md#bsnk-07)) |
 
 For the certificates and keys per party at onboarding, see
@@ -269,4 +280,4 @@ For the certificates and keys per party at onboarding, see
 
 - Requirements: [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-21](../requirements/pseudonymization.md#req-21), [REQ-23](../requirements/consent.md#req-23), [REQ-60](../requirements/logging-audit.md#req-60), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-81](../requirements/pseudonymization.md#req-81), [REQ-82](../requirements/pseudonymization.md#req-82), [AV-09](../requirements/admission.md#av-09), [BSNK-01](../requirements/pseudonymization.md#bsnk-01), [BSNK-02](../requirements/pseudonymization.md#bsnk-02), [BSNK-03](../requirements/pseudonymization.md#bsnk-03), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-05](../requirements/pseudonymization.md#bsnk-05), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-07](../requirements/pseudonymization.md#bsnk-07), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-09](../requirements/pseudonymization.md#bsnk-09), [BSNK-10](../requirements/pseudonymization.md#bsnk-10), [BSNK-11](../requirements/pseudonymization.md#bsnk-11)
 - Findings: [F-30](../traceability/findings-closed.md#f-30) (closed), [F-54](../traceability/findings.md#f-54) (open), [F-75](../traceability/findings.md#f-75) (open), [F-76](../traceability/findings.md#f-76) (open), [F-77](../traceability/findings.md#f-77) (open), [F-78](../traceability/findings.md#f-78) (open), [F-79](../traceability/findings.md#f-79) (open), [F-98](../traceability/findings.md#f-98) (open), [F-104](../traceability/findings.md#f-104) (open)
-- Open questions: [Q-01](../traceability/open-questions.md#q-01) (partly answered), [Q-26](../traceability/open-questions.md#q-26) (open), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-57](../traceability/open-questions.md#q-57) (open), [Q-63](../traceability/open-questions.md#q-63) (open)
+- Open questions: [Q-01](../traceability/open-questions.md#q-01) (partly answered), [Q-26](../traceability/open-questions.md#q-26) (open), [Q-27](../traceability/open-questions.md#q-27) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-50](../traceability/open-questions.md#q-50) (open), [Q-56](../traceability/open-questions.md#q-56) (open), [Q-57](../traceability/open-questions.md#q-57) (open), [Q-63](../traceability/open-questions.md#q-63) (open), [Q-91](../traceability/open-questions.md#q-91) (open)

@@ -154,7 +154,7 @@ trace ID.
 |---|---|---|
 | 1 | Allowed or denied | one record, with outcome and reason code |
 | 2 | Evaluation fails | also one record |
-| 3 | Decision depends on the consent status | the status answer is in or with the record |
+| 3 | Decision depends on the consent status | the status that the PDP used is in or with the record |
 | 4 | Request through FSC | `adl.fsc.transaction_id` next to `trace_id` |
 
 - **Verification**: test
@@ -191,9 +191,12 @@ trace ID.
           ([Q-08](../traceability/open-questions.md#q-08)).
         - The ADL is working version 1.0.0. Pin the version in a conformance
           claim.
-        - The policy fetches the consent status during evaluation. For that
-          reason, a replay from (input, policy, data) needs the status answer
-          in the record.
+        - The policy takes the consent status from the copy of the status list
+          that the PDP holds at that moment
+          ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+          The PDP replaces that copy at a set interval. For that reason, a
+          replay from (input, policy, data) needs the used status in the
+          record.
 
 ### Removed numbers
 
@@ -270,6 +273,10 @@ such as the decryption by the source gateway, is a processing
         - Design choice: a processing delivers data only after its log record
           is durable locally (outbox). An outage of the logbook does not stop
           the chain.
+        - At a refresh of a proof, the consent facility records the
+          transformation at BSNk and the signing. Without a record, the
+          register signs no proof
+          ([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
         - It is open whether GBO components write attributes outside the LDV
           core: [Q-72](../traceability/open-questions.md#q-72).
 

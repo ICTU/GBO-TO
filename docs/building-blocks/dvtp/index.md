@@ -34,13 +34,14 @@ flowchart LR
   end
 
   burger -- "uses a service" --> dv
-  dv -- "① redirect" --> pf
+  dv -- "① request<br/>over FSC" --> pb
+  dv -- "② redirect with<br/>a reference" --> pf
   pf -. "login" .-> digid
-  pb -. "at consent only" .-> bsnk
-  dv <-- "② consent proof" --- tr
-  dv -- "③ query + proof<br/>over FSC" --> pdp
+  pb -. "at consent<br/>and refresh" .-> bsnk
+  pb -- "③ proof for a code<br/>over FSC" --> dv
+  dv -- "④ query + proof<br/>over FSC" --> pdp
   int -. "on behalf of" .-> pdp
-  pdp -- "④ status<br/>over FSC" --> tr
+  pdp -. "⑤ status list, at a set<br/>interval over FSC" .-> tr
 
 --8<-- "mermaid/classes.mmd"
   class burger,api source
@@ -69,11 +70,11 @@ The channel has these parts:
 
 | Part | Role | Zoom in |
 |---|---|---|
-| Consent facility | The citizen sees the request, logs in, and gives or refuses consent. Later the citizen views and revokes consents. The register signs a consent proof and answers the status of a consent. | [Consent facility](consent-service.md) |
-| Pseudonymization facility | BSNk PP turns the BSN into values that only one party can read. The channel calls it only when a citizen gives consent. | [Pseudonymization](../../concepts/pseudonymization.md) |
-| Service provider | Starts the request, keeps the proof, and sends it with every query. It never gets a BSN or another number for the citizen. | [DvTP query](../../runtime/dvtp-query.md) |
-| Integrator | A software party that calls the source for a service provider, under an FSC delegation and a registered mandate. | [ADR-0034](../../decisions/0034-integrator-delegation.md) |
-| GBO Basis | Checks the proof and the consent status for every request, and fills in the citizen only after an allow. | [GBO Basis](../gbo-basis/index.md) |
+| Consent facility | The citizen sees the request, logs in, and gives or refuses consent. Later the citizen views and revokes consents. The register signs a consent proof for each source and publishes the status list. | [Consent facility](consent-service.md) |
+| Pseudonymization facility | BSNk PP turns the BSN into values that only one party can read. The channel calls it when a citizen gives consent, and at a refresh of a proof. | [Pseudonymization](../../concepts/pseudonymization.md) |
+| Service provider | Starts the request, keeps the proofs and one refresh token, and sends the proof for a source with every query. It never gets a BSN or another number for the citizen. | [DvTP query](../../runtime/dvtp-query.md) |
+| Integrator | A software party that calls the source for a service provider, under an FSC delegation and a registered mandate. The proof names it. | [ADR-0034](../../decisions/0034-integrator-delegation.md) |
+| GBO Basis | Checks the proof for every request, and the consent status in its own copy of the status list. It fills in the citizen only after an allow. | [GBO Basis](../gbo-basis/index.md) |
 
 ## Two phases
 
@@ -106,21 +107,29 @@ sequenceDiagram
   rect rgb(255,248,246)
   Note over B,BK: Phase 1: consent
   B->>DV: start a service
-  DV->>P: redirect with consumer, service, data sets
+  DV->>P: push the request (over FSC)
+  P-->>DV: reference to the request
+  DV->>P: redirect with the reference
   B->>P: log in (DigiD) and give consent
   P->>BK: make a value per source
   BK-->>P: encrypted values (VI, VP)
   P->>TR: store the consent
-  TR-->>P: signed consent proof
-  P-->>DV: redirect back with the proof
+  TR-->>P: one signed proof per source
+  P-->>DV: redirect back with a one-time code
+  DV->>P: exchange the code (over FSC)
+  P-->>DV: proof for one source + refresh token
+  Note over DV,P: The refresh token gives the proofs for the<br/>other sources, and later a new proof.
+  end
+
+  loop At a set interval
+  PDP->>TR: fetch the status list (over FSC)
+  TR-->>PDP: one signed list for all sources
   end
 
   rect rgb(246,252,248)
   Note over DV,S: Phase 2: query, again for every use
   DV->>PDP: query with a placeholder + the proof
-  PDP->>TR: status of this consent (over FSC)
-  TR-->>PDP: active
-  Note over PDP: check proof, fields,<br/>years, caller
+  Note over PDP: check proof, status in the<br/>own copy, fields, years, caller
   PDP->>GW: allow
   Note over GW: decrypt own value,<br/>replace the placeholder
   GW->>S: query with the BSN
@@ -174,8 +183,8 @@ flowchart LR
 *Figure 3: Where the BSN can appear in the DvTP channel.*
 {: .caption }
 
-The consent proof carries one encrypted value per source. Only that source
-can decrypt its value. The value becomes the own pseudonym of the source,
+Each consent proof carries the encrypted values for one source. Only that
+source can decrypt them. A value becomes the own pseudonym of the source,
 or the BSN if the source has the right to process the BSN
 ([ADR-0032](../../decisions/0032-consent-proof.md),
 [ADR-0033](../../decisions/0033-gateway-decrypts-after-allow.md)). In its
@@ -192,12 +201,13 @@ of three steps:
 
 | Step | Globaal Ontwerp | TO design |
 |---|---|---|
-| What the service provider gets | A consent ID and an encrypted identity | A signed consent proof that holds the consent ID and an encrypted value per source |
+| What the service provider gets | A consent ID and an encrypted identity | A signed consent proof for each source, with the consent ID and the encrypted values for that source. One refresh token for the consent |
 | What the register stores | The encrypted identity, scope, purpose, validity | The consent, plus the polymorphic values of the citizen under its own reference. No encrypted values per source |
-| Who checks the consent | The bronhouder asks the register | The PDP of the source checks the proof itself, then asks the register for the status over FSC |
+| Who checks the consent | The bronhouder asks the register | The PDP of the source checks the proof itself, and the status in its own copy of the status list. It fetches that list over FSC at a set interval |
 
-The design choice behind these differences is in
-[ADR-0032](../../decisions/0032-consent-proof.md). Whether the register and
+The design choices behind these differences are in
+[ADR-0032](../../decisions/0032-consent-proof.md) and
+[ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md). Whether the register and
 the portal backend are one system, and which of them talks to BSNk, is
 open ([Q-49](../../traceability/open-questions.md#q-49),
 [ADR-0040](../../decisions/0040-route-d-citizen-recognition.md)).
@@ -210,9 +220,12 @@ The main open points in the DvTP channel are these:
   BSNk PP at all ([Q-01](../../traceability/open-questions.md#q-01)).
 - Who sets the validity period of a consent
   ([Q-13](../../traceability/open-questions.md#q-13)).
-- Whether the proof must also name the integrator
-  ([Q-46](../../traceability/open-questions.md#q-46)).
-- The values in the proof are fixed at consent: a source that joins later
+- The grant and the playbook for a move of running consents to another
+  integrator ([Q-46](../../traceability/open-questions.md#q-46)).
+- Whether BSNk allows a transformation at a refresh, without the citizen
+  ([ADR-0047](../../decisions/0047-consent-proof-lifetime.md),
+  [Q-91](../../traceability/open-questions.md#q-91)).
+- The sources are fixed at consent: a source that joins later
   needs a new consent ([F-78](../../traceability/findings.md#f-78)).
 
 ## Traceability
@@ -228,5 +241,6 @@ The main open points in the DvTP channel are these:
   [F-78](../../traceability/findings.md#f-78) (open)
 - Open questions: [Q-01](../../traceability/open-questions.md#q-01) (partly answered),
   [Q-13](../../traceability/open-questions.md#q-13) (open),
-  [Q-46](../../traceability/open-questions.md#q-46) (open),
-  [Q-49](../../traceability/open-questions.md#q-49) (open)
+  [Q-46](../../traceability/open-questions.md#q-46) (partly answered),
+  [Q-49](../../traceability/open-questions.md#q-49) (open),
+  [Q-91](../../traceability/open-questions.md#q-91) (open)

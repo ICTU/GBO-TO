@@ -49,9 +49,10 @@ consent register (toestemmingsregister) keeps only the start and end
 dates, so the portal cannot show the first use. FR-11 and FR-22 require
 that the register itself records whether and when data was first
 retrieved. The open point is how the register learns of a successful
-delivery at the source. Three options exist: the first status lookup by
-a PDP, a report from the source after delivery, or derivation from the
-LDV chain.
+delivery at the source. Two options exist: a report from the source after
+delivery, or derivation from the LDV chain. The status list rules out a
+third option, the first status lookup by a PDP
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 
 Evidence, impact, proposal and links: [issue #89](https://github.com/ICTU/GBO-TO/issues/89).
 
@@ -141,10 +142,13 @@ follows pointers forward to each next logbook. In DvTP, a private
 consumer starts the processing, and LDV does not bind that party, so
 nobody knows which sources one processing touched. The PDP at the source
 also writes only decision records, so no record at the source points to
-the consent logbook. The proposal uses the consent register as an
-index: every retrieval leads to a status lookup there, and the register
-logs each lookup. The step from the source to the register is open with
-Logius.
+the consent logbook. The first proposal used the consent register as an
+index of status lookups. With the status list, the register sees no
+retrieval, so it cannot be that index
+([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
+
+The finding needs another proposal. The step from the source to the register
+is open with Logius.
 
 Evidence, impact, proposal and links: [issue #94](https://github.com/ICTU/GBO-TO/issues/94).
 
@@ -252,11 +256,17 @@ Evidence, impact, proposal and links: [issue #101](https://github.com/ICTU/GBO-T
 At consent, the portal makes an encrypted value for each source, with
 the OIN and the key version of that source. The consent proof therefore
 fixes the parties, the key versions, the BSN authorization, and the
-proof form for its whole validity period. An added party needs another
+proof form for its whole validity period. That period is one proof lifetime
+at most, with a starting value of 30 days. A refresh uses the current key
+versions and BSN authorization
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). This assumes that
+BSNk transforms without the citizen ([Q-91](open-questions.md#q-91)).
+
+The parties stay fixed for the whole consent, so an added party needs another
 consent from the citizen. A changed OIN or proof form can break
-outstanding proofs, and a consent can be valid for months. The proposal
-adds the OIN, the key version, and the BSN authorization per party to
-the service catalogue, and gives the proof a version.
+outstanding proofs. The proposal adds the OIN, the key version, and the BSN
+authorization per party to the service catalogue, and gives the proof a
+version.
 
 Evidence, impact, proposal and links: [issue #102](https://github.com/ICTU/GBO-TO/issues/102).
 
@@ -568,6 +578,46 @@ on its own.
 
 Evidence, impact, proposal and links: [issue #122](https://github.com/ICTU/GBO-TO/issues/122).
 
+### F-100: FSC contract acceptance does not see the service, so admission to a peer opens all its services {#f-100}
+
+- **Status**: open
+
+Contract acceptance decides which organisation connects to which source
+peer, but not to which service, because the Manager sends the decision
+no service name. A party admitted to a peer can get a contract for every
+service that peer publishes. Service providers admitted to the consent
+register's peer to push consent requests can also connect to the consent
+status. The proposal checks the service on every call, at the Inway of
+each peer. For DvTP data, a consent covers only the data sets registered
+for the service.
+
+Evidence, impact, proposal and links: [issue #125](https://github.com/ICTU/GBO-TO/issues/125).
+
+### F-101: A consent can exist that no consumer holds {#f-101}
+
+- **Status**: open
+
+The consent facility records a consent when the citizen decides, but the
+consumer gets the proof only when it exchanges the code. If the consumer
+does not exchange the code in time, an active consent exists that nobody
+holds. When the citizen starts again, a second consent is recorded. The
+options are to accept this, to revoke the consent when its code expires,
+or to show whether a consent was retrieved.
+
+Evidence, impact, proposal and links: [issue #126](https://github.com/ICTU/GBO-TO/issues/126).
+
+### F-102: Automatic return after a delay conflicts with accessibility {#f-102}
+
+- **Status**: open
+
+REQ-119 asks for an automatic return to the consumer. A return after a
+fixed delay is a time limit that the citizen cannot stop or extend.
+WCAG 2.2 success criterion 2.2.1 requires that a user can turn off,
+adjust or extend such a limit. The options are a return through a button
+only, or an automatic return with a control that stops the delay.
+
+Evidence, impact, proposal and links: [issue #129](https://github.com/ICTU/GBO-TO/issues/129).
+
 ### F-104: Two requirement pages say the consent portal backend asks BSNk, while route D puts that step in the register {#f-104}
 
 - **Status**: open
@@ -650,10 +700,11 @@ Evidence, impact, proposal and links: [issue #188](https://github.com/ICTU/GBO-T
 
 - **Status**: open
 
-[Q-44](open-questions.md#q-44) says that there is no working assumption
-for the return of the proof, but four pages return it in the URL
-fragment. [Q-50](open-questions.md#q-50) says the same for the login,
-but the REQ-24 note assumes that MijnOverheid passes the BSN after the
+The part on [Q-44](answered-questions.md#q-44) is solved:
+[ADR-0045](../decisions/0045-pushed-consent-request.md) returns a code, and
+no page uses the URL fragment for the proof.
+[Q-50](open-questions.md#q-50) says that there is no working assumption for
+the login, but the REQ-24 note assumes that MijnOverheid passes the BSN after the
 login. [Q-17](open-questions.md#q-17) says that key custody has no
 working assumption, but several pages put the private keys on the
 issuance server. A reader cannot tell which text is the design. The
@@ -731,8 +782,8 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Consent and its lifecycle
 
-- **Open**: [F-19](#f-19) (no "retrieved" status), [F-74](#f-74) (scope is the intersection of legal ceiling and source offer), [F-78](#f-78) (the proof freezes at consent), and [F-97](#f-97) and [F-98](#f-98) (FR-DvTP contradictions).
-- **Decided**: the legal basis travels as a signed proof. The status is checked online and fails closed ([F-61](findings-closed.md#f-61), [ADR-0032](../decisions/0032-consent-proof.md)). An integrator connects under FSC delegation, and the consent binds the represented party ([F-73](findings-closed.md#f-73), [ADR-0034](../decisions/0034-integrator-delegation.md)).
+- **Open**: [F-19](#f-19) (no "retrieved" status), [F-74](#f-74) (scope is the intersection of legal ceiling and source offer), [F-78](#f-78) (the proof freezes at consent), [F-101](#f-101) (a consent that no consumer holds), [F-102](#f-102) (automatic return after a delay), and [F-97](#f-97) and [F-98](#f-98) (FR-DvTP contradictions).
+- **Decided**: the legal basis travels as a signed proof for each source ([ADR-0032](../decisions/0032-consent-proof.md)). The PDP checks the status in its own copy of a signed status list and fails closed ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)). An integrator connects under FSC delegation, the consent binds the represented party, and the proof also names the integrator ([F-73](findings-closed.md#f-73), [ADR-0034](../decisions/0034-integrator-delegation.md)).
 - **PSA to decide**:
     1. When a consent counts as retrieved, and how the register learns it ([Q-42](open-questions.md#q-42)).
     2. A DvTP catalogue per FR-32 as the single source for scopes, with an intersection check at activation (B-03, [REQ-121](../requirements/consent.md#req-121)).
@@ -755,14 +806,14 @@ added, and one of them is closed. [F-54](#f-54) is open again, and
 
 ### Admission and service descriptions
 
-- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), and [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded).
+- **Open**: [F-57](#f-57) (the source owns its description, but the DCAT-AP-NL reference and central findability are missing), [F-71](#f-71) (an operator takes over a description, and the agreement of the bronhouder is not recorded), and [F-100](#f-100) (contract acceptance does not see the service).
 - **Decided**: admission is a register entry instead of a policy rule ([F-55](findings-closed.md#f-55)).
 - **PSA to decide**: accept or reject the role split "the source publishes, GBO validates and activates" (S10), and decide where central findability lives.
 
 ### Audit and logging
 
 - **Open**: [F-54](#f-54) (BSN in both decision logs on the EUDI and ASI routes), [F-68](#f-68) (no route from the ADL at the source to the consent logbook), [F-72](#f-72) (the ADL lacks policy version, consent status answer, and configuration), and [F-76](#f-76) (what the consumer logs under).
-- **Decided**: three standards give three records. ADL is for decisions ([ADR-0036](../decisions/0036-adl-decision-record.md)), LDV is per controller ([ADR-0026](../decisions/0026-ldv-integration.md)), and FSC-Logging is for transport. W3C Trace Context is the correlation key ([ADR-0035](../decisions/0035-w3c-trace-context.md)). The register index covers the chain start ([F-68](#f-68) point 1).
+- **Decided**: three standards give three records. ADL is for decisions ([ADR-0036](../decisions/0036-adl-decision-record.md)), LDV is per controller ([ADR-0026](../decisions/0026-ldv-integration.md)), and FSC-Logging is for transport. W3C Trace Context is the correlation key ([ADR-0035](../decisions/0035-w3c-trace-context.md)). The register gives no index for the chain start, because it does not see which source uses which consent ([F-68](#f-68), [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
 - **PSA to decide**: keep identifiers out of the PDP input instead of masking logs ([ADR-0043](../decisions/0043-identifiers-out-of-pdp-input.md), proposed). The questions to Logius ([Q-25](open-questions.md#q-25), [Q-27](open-questions.md#q-27)) and to OpenFTV (fill the ADL fields) need an owner.
 
 ### EUDI issuance

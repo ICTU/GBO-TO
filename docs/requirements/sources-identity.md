@@ -112,7 +112,9 @@ mechanism.
             value schemas with `pointer`, `join`, `const`, and `each`.
             `gbo-simple-v1` applies to the `eudi` capability only
             ([ADR 0039](../decisions/0039-asi-source-described-attributes.md)).
-        - For DvTP, the source does not publish its offer.
+        - For DvTP, the source does not publish its offer yet.
+            [ADR-0016](../decisions/0016-source-owned-metadata.md) proposes a
+            `dvtp` part for it.
             For DvTP, the requirement covers the
             supply side. The legal ceiling per service, and whether a data set is
             mandatory or optional, come from the catalogue (FR-32,
@@ -293,7 +295,7 @@ the certificate roles.
         [REQ-74](authorization.md#req-74),
         [REQ-111](consent.md#req-111),
         [Q-53](../traceability/open-questions.md#q-53),
-        [Q-60](../traceability/open-questions.md#q-60),
+        [Q-60](../traceability/answered-questions.md#q-60),
         [ADR 0003](../decisions/0003-fsc-connectivity.md).
     - **Notes**:
         - FSC establishes the organization. That says nothing about what the
@@ -306,9 +308,9 @@ the certificate roles.
         - The time within which a revocation must take effect is
             [Q-53](../traceability/open-questions.md#q-53).
         - The consent process blocks through the status in the register
-            ([REQ-111](consent.md#req-111)), as long as the initiation
-            is not bound to the certificate
-            ([Q-60](../traceability/open-questions.md#q-60)).
+            ([REQ-111](consent.md#req-111)). The pushed request comes over
+            FSC, so the certificate check of FSC applies to it too
+            ([Q-60](../traceability/answered-questions.md#q-60)).
 
 ### REQ-67: The legal identity of a bronhouder comes from its certificate and not from configuration {#req-67}
 

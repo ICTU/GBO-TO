@@ -78,7 +78,7 @@ authorization server exists.
 
 ## The parts
 
-The PEP, the PDP and two PIPs work together as follows:
+The PEP, the PDP and the PIP work together as follows:
 
 ```mermaid
 flowchart LR
@@ -94,33 +94,30 @@ flowchart LR
     pout("Outway<br/>of the PDP")
     gw("Source gateway")
   end
-  adm[("PIP: admission register<br/>parties, mandates")]
-  tr[("PIP: consent register<br/>keys, consent status")]
+  tr[("PIP: consent facility<br/>keys, status list,<br/>client list")]
   adl[("ADL")]
 
   out -- "request + raw body" --> pep
   pep -- "AuthZEN" --> map
   map --> eng
-  eng -- "status, over FSC" --> pout --> tr
+  eng -. "both lists, at a set<br/>interval over FSC" .-> pout -.-> tr
   tr -. "keys (JWKS), cached 5 min" .-> eng
-  adm -. "pulled every 5 s" .-> eng
   eng --> adl
   pep -- "only after allow" --> gw
 --8<-- "mermaid/classes.mmd"
   class out ext
   class pep,map,eng,pout,gw basis
-  class adm,adl store
+  class adl store
   class tr dvtp
-  class eng,map,tr,adm zoom
+  class eng,map,tr zoom
   style src fill:#FFFFFF,stroke:#6F94B8,stroke-dasharray:4 3
   style pdp fill:#F4F5F7,stroke:#16A34A
   click map "#from-query-to-decision" "Decision pipeline"
   click eng "#the-rules" "The rules"
   click tr "../../dvtp/consent-service/" "Consent facility"
-  click adm "#admission-of-parties" "Admission"
 ```
 
-*Figure 2: PEP, PDP and PIPs at one source.*
+*Figure 2: PEP, PDP and PIP at one source.*
 {: .caption }
 
 The parts have these roles:
@@ -130,8 +127,12 @@ The parts have these roles:
 | PEP | The FSC Inway. Its AuthZEN plugin sends every request with the raw body to the PDP and forwards the request only on an allow. There is no separate PEP service ([ADR-0002](../../decisions/0002-opa-rego-authzen.md)). |
 | Request mapper | Turns the GraphQL body into a list of fields with their arguments, following the FTV GraphQL profile. It does nothing else ([ADR-0013](../../decisions/0013-pdp-request-mapper.md)). |
 | Policy | Rego code that selects the regime, checks the consent proof and decides each field. The policy is data for the PDP, so a bronhouder changes it without a new build. |
-| PIP: consent register (toestemmingsregister) | Gives the status of a consent for every request, over FSC. Gives the keys to check the proof. DvTP only. |
-| PIP: admission register | Lists the admitted parties and the mandates of integrators. OpenFTV pulls it every five seconds. |
+| PIP: consent facility (toestemmingsvoorziening) | Publishes one signed status list for all sources, and one signed client list for each source. The PDP fetches both at a set interval and uses its own copies. The facility also gives the keys to check the proof. DvTP only. |
+
+The admission register (toelatingsregister) lists the admitted parties and
+the mandates of integrators. Only the consent facility reads it. A change
+in that register reaches a source through the two lists
+([ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md)).
 
 ## From query to decision
 
@@ -143,7 +144,7 @@ flowchart TB
   in(["AuthZEN question<br/>with raw GraphQL body"])
   m{"Mapper: complete<br/>field list?"}
   r{"Regime: how many<br/>consent tokens?"}
-  cv{"Consent proof:<br/>signature, claims, status OK?"}
+  cv{"Consent proof: signature,<br/>claims, parties, and status<br/>in the own copy OK?"}
   b["Bind rules to each field:<br/>same regime · same FSC service ·<br/>rule names the field"]
   f{"Every field granted<br/>by a rule?"}
   allow(["ALLOW<br/>query goes to the source"])
@@ -221,7 +222,8 @@ Only consent is positive evidence. A request enters the PID regime
 because it carries no token
 ([F-70](../../traceability/findings.md#f-70)). For that reason, the PID
 rules admit only named callers: the EUDI adapter and the ASIP. These
-lists must never contain a DvTP consumer. The fix in the design is a
+lists must never contain a DvTP consumer. The source holds these lists and
+the client list, so its policy can check this. The fix in the design is a
 verified PID as positive evidence
 ([REQ-45](../../requirements/eudi-issuance.md#req-45)).
 
@@ -253,8 +255,9 @@ the citizen is ([F-77](../../traceability/findings.md#f-77)).
 ## Admission of parties
 
 Before a party can send requests, it needs an FSC contract. The FSC
-Manager of the source asks the same PDP whether to sign it. The contract
-policy reads the admission register and stops at the first failed check:
+Manager of the source asks the same PDP whether to sign it. For DvTP, the
+contract policy reads the client list that the consent facility signs for
+this source. It stops at the first failed check:
 
 ```mermaid
 flowchart LR
@@ -262,11 +265,11 @@ flowchart LR
   c1{"Well-formed<br/>request?"}
   c2{"Grant type 2 or 3?"}
   c3{"Has a<br/>counterparty?"}
-  c4{"Register<br/>available?"}
-  c5{"Party in<br/>the register?"}
-  c6{"Party<br/>active?"}
-  c7{"Admitted for<br/>this source?"}
-  c8{"Delegation<br/>registered?"}
+  c4{"Client list<br/>available?"}
+  c5{"Party on<br/>the list?"}
+  c6{"Client<br/>active?"}
+  c7{"Scope at<br/>this source?"}
+  c8{"Client combines<br/>both parties?"}
   ok(["Manager signs"])
   no(["Stays proposed<br/>with a reason code"])
   p --> c1 --> c2 --> c3 --> c4 --> c5 --> c6 --> c7 --> c8 --> ok
@@ -281,6 +284,11 @@ flowchart LR
 *Figure 5: The eight checks for a contract, in order
 ([ADR-0015](../../decisions/0015-contract-acceptance-by-policy.md)).*
 {: .caption }
+
+The client list holds the consumer, the integrator if there is one, and the
+scopes at this source. For an EUDI or ASI contract, the policy checks the
+party against the actor lists of the PID rules
+([ADR-0051](../../decisions/0051-client-proof-per-source-status-list.md)).
 
 Admission is data in a register, not a rule in the policy
 ([REQ-61](../../requirements/admission.md#req-61)). An operator admits,

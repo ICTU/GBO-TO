@@ -16,7 +16,7 @@ facilities. The bronhouder runs its own authorization
 | Party | Units |
 |---|---|
 | Bronhouder | FSC peer with Manager, Inway (PEP) and Outway. PDP (OpenFTV) with its policy set and its ADL store. Source gateway, decryption component, GraphQL source API, and source metadata endpoint. LDV logbook. |
-| GBO consent facility (toestemmingsvoorziening) | Consent register with its own FSC peer. Consent portal backend, which runs inside MijnOverheid ([Q-50](traceability/open-questions.md#q-50)). Whether register and backend are one system is open ([Q-49](traceability/open-questions.md#q-49)). LDV logbook. |
+| GBO consent facility (toestemmingsvoorziening) | Consent register with its own FSC peer. Consent portal backend. Whether it runs inside MijnOverheid or at the consent facility is open ([Q-61](traceability/open-questions.md#q-61)). Whether register and backend are one system is open ([Q-49](traceability/open-questions.md#q-49)). LDV logbook. |
 | GBO issuance facility | EUDI adapter, issuance server, source reconciler, and source registry, with its own FSC peer. Certificate set per source. LDV logbook. |
 | GBO, for the ASI provider | ASIP, ASI authorization server, and wallet verifier, with its own FSC peer. LDV logbook. |
 | Management organization | Admission register. GBO builds it. Who builds the registration process on top of it is open ([Q-74](traceability/open-questions.md#q-74)). |
@@ -34,9 +34,9 @@ enforces each zone with a network policy or an equivalent control
 |---|---|---|
 | Source gateway | The Inway of the source ([REQ-81](requirements/pseudonymization.md#req-81)) | The gateway acts on the consent token after the PDP allows the request. It does not verify the token again ([ADR-0033](decisions/0033-gateway-decrypts-after-allow.md), [R25](risks.md#r25)). |
 | Source API and decryption component | The source gateway, and the metadata path of the source | A path around the gateway skips the PDP. |
-| Admission register | The PDP | Admission data stays away from other components. |
+| Admission register | The consent facility | Admission data stays away from other components. A source gets only its client list ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). |
 | Portal API of the consent register | The portal backend ([REQ-39](requirements/consent.md#req-39)) | Whether the register must also authenticate the caller is open ([Q-58](traceability/open-questions.md#q-58)). |
-| Status listener of the consent register | The Inway of the register | The listener answers only with the FSC peer that the Inway forwards ([REQ-76](requirements/consent.md#req-76), [R32](risks.md#r32)). |
+| Status listener of the consent register | The Inway of the register | The listener gives only the status list, and only to the FSC peer that the Inway forwards ([REQ-76](requirements/consent.md#req-76), [R32](risks.md#r32)). |
 
 The data path runs through these peers and zones:
 
@@ -74,8 +74,8 @@ graph LR
     ASIPOUT -->|mTLS| IN
     IN -->|AuthZEN| PDP
     PDP --> ADLS
-    PDP -.->|PIP pull| ADM
-    PDP --> BHOUT -->|mTLS| CRIN --> CR
+    CR -.->|admissions, mandates| ADM
+    PDP --> BHOUT -->|mTLS: fetch the lists| CRIN --> CR
     IN --> SIDE --> GQL
     SIDE --> DEC
     SIDE -.-> LOGS
@@ -105,10 +105,10 @@ never hosts a service of another organization. The group has these roles:
 | Organization | Peer components | Role |
 |---|---|---|
 | FSC directory | Directory | Group registry. It signs service publications automatically. It signs nothing else. |
-| Bronhouder | Manager, Inway, Outway | Provider of its data service and its metadata service. Its Manager decides contracts through its PDP. Its Inway is the PEP. Its PDP asks for the consent status through its Outway. |
+| Bronhouder | Manager, Inway, Outway | Provider of its data service and its metadata service. Its Manager decides contracts through its PDP. Its Inway is the PEP. Its PDP fetches the status list and the client list through its Outway. |
 | GBO consent facility | Manager, Inway | Provider of `consent-status`. The Inway has no AuthZEN hook. The Manager decides contracts with the contract acceptance policy. |
 | GBO issuance facility | Manager, Outway | Consumer of the data services for issuance and of the metadata services. The EUDI rules list it as a designated issuer. |
-| GBO, for the ASI provider | Manager, Outway | Consumer of the BRP data service. The admission register lists it as a system participant. |
+| GBO, for the ASI provider | Manager, Outway | Consumer of the BRP data service. The actor list `asip` of the EUDI rules names it. |
 | Consumer | Manager, Outway | DvTP consumer of a data service |
 | Integrator | Manager, Outway | Delegated consumer for a represented consumer ([ADR-0034](decisions/0034-integrator-delegation.md)) |
 
@@ -155,7 +155,8 @@ technology of a store:
 
 | Store | Component | Content |
 |---|---|---|
-| Consent records | Consent register | Consent records and the portal's PI and PP per `subject_ref` ([REQ-69](requirements/pseudonymization.md#req-69)). No BSN, no VI, and no VP. |
+| Consent records | Consent register | Consent records, a hash of each refresh token ([ADR-0047](decisions/0047-consent-proof-lifetime.md)), and the portal's PI and PP per `subject_ref` ([REQ-69](requirements/pseudonymization.md#req-69)). No BSN, no VI, and no VP. As an exception, the consent facility holds the first proofs for some minutes at most ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). |
+| Status list and client list | PDP | Signed copies from the consent facility, fetched at a set interval ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)) |
 | Admission data | Admission register | Participants and integrator mandates. Every change is recorded ([REQ-123](requirements/admission.md#req-123)). |
 | Authorization Decision Log | PDP | One record per PDP evaluation ([REQ-71](requirements/logging-audit.md#req-71)). Readers get a read-only role. |
 | Policy set | PDP | The policy set that the bronhouder distributes ([ADR-0021](decisions/0021-central-pap-signed-bundles.md)) |
@@ -193,12 +194,17 @@ Authorization and consent have these requirements:
   ([ADR-0004](decisions/0004-federated-authorization.md)). An outage of one
   PDP stops only that source. The PDP does not decide without its ADL
   store.
-- Every DvTP decision needs the consent status, live, over FSC. The
+- The consent register is not in the query path. If it does not answer, each
+  PDP continues with its copy of the status list. When that copy is too old,
+  the PDP denies every DvTP request with `CONSENT_STATUS_UNAVAILABLE`. The
   register needs a replicated store and an availability target
   ([REQ-75](requirements/consent.md#req-75), [R10](risks.md#r10)).
-- If the admission register is missing, the PDP denies contracts with
-  `ADMISSION_REGISTER_UNAVAILABLE`. It denies delegated calls with
-  `INTEGRATOR_REGISTER_UNAVAILABLE`.
+- If the client list is missing, the PDP refuses DvTP contracts with
+  `ADMISSION_REGISTER_UNAVAILABLE`.
+- If the admission register is unavailable, the consent facility answers a
+  pushed request with `503` and `ADMISSION_REGISTER_UNAVAILABLE`. Data
+  requests do not depend on that register
+  ([ADR-0034](decisions/0034-integrator-delegation.md)).
 - The LDV logbooks are off the critical path. If a logbook is down, the
   outbox delays the record. The request still completes.
 
@@ -225,7 +231,9 @@ The ASI chain has these requirements:
 
 External services have their own availability: BSNk, DigiD through
 MijnOverheid, and the register of relying parties. BSNk is on the
-consent path only. It is not on the query path.
+consent path and on the refresh path of a proof
+([ADR-0047](decisions/0047-consent-proof-lifetime.md)). It is not on the
+query path.
 
 ## Traceability
 

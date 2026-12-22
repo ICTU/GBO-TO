@@ -34,10 +34,10 @@ The following scenarios test the integrity of consent:
 
 | # | Scenario | Expected outcome |
 |---|---|---|
-| QS-10 | The citizen revokes a consent between grant and use | The PDP denies the next request. Rule code `CONSENT_WITHDRAWN` ([REQ-14](requirements/consent.md#req-14)). |
+| QS-10 | The citizen revokes a consent between grant and use | The PDP denies every request after the propagation time, because the position of the proof in the status list is invalid ([ADR-0051](decisions/0051-client-proof-per-source-status-list.md)). Rule code `CONSENT_WITHDRAWN` ([REQ-14](requirements/consent.md#req-14)). |
 | QS-11 | A forged or tampered consent token reaches the PDP | Deny. Rule code `CONSENT_SIGNATURE_INVALID`. |
-| QS-12 | A consumer other than the one in the consent presents a valid consent proof | Deny. Rule code `CONSENT_ACTOR_MISMATCH`. |
-| QS-13 | The status service of the register does not answer | Deny (fail closed). Rule code `CONSENT_STATUS_UNAVAILABLE`, and the consumer sees `ACCESS_DENIED`. |
+| QS-12 | A consumer or an integrator other than the one in the proof presents a valid consent proof | Deny. Rule code `CONSENT_ACTOR_MISMATCH`. |
+| QS-13 | The register does not answer when the PDP fetches the status list | The PDP continues with its copy until that copy is too old. After that, or without a copy: deny (fail closed). Rule code `CONSENT_STATUS_UNAVAILABLE`, and the consumer sees `ACCESS_DENIED`. |
 | QS-14 | A consumer puts a literal BSN in the query under a valid consent | Deny. Rule code `CONSTRAINT_MISMATCH` ([REQ-79](requirements/pseudonymization.md#req-79)). |
 | QS-15 | A request carries two consent proofs | Deny. The PDP picks neither proof. Rule code `CONSENT_CONTEXT_INVALID`. |
 | QS-16 | A citizen revokes an expired or already revoked consent | The backend refuses the revocation with `CONSENT_NOT_REVOCABLE` ([REQ-109](requirements/consent.md#req-109)). |
@@ -49,11 +49,11 @@ The following scenarios test admission and integrators:
 | # | Scenario | Expected outcome |
 |---|---|---|
 | QS-17 | A suspended participant submits an FSC contract | The contract stays proposed. Reason `PARTY_NOT_ACTIVE`. |
-| QS-18 | A participant asks for a source outside its `allowed_source_peer_ids` | The contract stays proposed. Reason `SOURCE_NOT_ALLOWED`. |
-| QS-19 | The admission register is missing from the PDP data | The contract stays proposed. Reason `ADMISSION_REGISTER_UNAVAILABLE`. The reason is not "party unknown". |
+| QS-18 | A participant submits an FSC contract to a source where its client has no scope any more | The contract stays proposed. Reason `SOURCE_NOT_ALLOWED`. |
+| QS-19 | The client list is missing from the PDP data | The contract stays proposed. Reason `ADMISSION_REGISTER_UNAVAILABLE`. The reason is not "party unknown". |
 | QS-20 | An integrator proposes a delegated contract for a provider for which it has no registered integration | The contract stays proposed. Reason `DELEGATION_NOT_REGISTERED`. |
-| QS-21 | An integrator calls for a provider without a mandate, or the register is unavailable | Deny. Rule code `INTEGRATOR_NOT_REGISTERED`, or `INTEGRATOR_REGISTER_UNAVAILABLE` ([REQ-106](requirements/consent.md#req-106)). |
-| QS-22 | A suspended consumer with an existing contract sends a query under a valid consent | Deny ([REQ-110](requirements/admission.md#req-110)). See [R33](risks.md#r33). |
+| QS-21 | An integrator has no mandate for the service provider and the service, or its mandate ends | The consent facility (toestemmingsvoorziening) refuses a pushed request with `INITIATION_MISMATCH`, and a refresh with `invalid_grant`. After the propagation time, the PDP denies a request with an earlier proof. Rule code `CONSENT_WITHDRAWN` ([REQ-106](requirements/consent.md#req-106)). If the admission register is unavailable, the answer to a pushed request is `503` with `ADMISSION_REGISTER_UNAVAILABLE`. |
+| QS-22 | A suspended consumer with an existing contract sends a query under a valid consent | Deny after the propagation time. Rule code `PARTY_NOT_ACTIVE`. The consent does not change ([REQ-110](requirements/admission.md#req-110)). See [R33](risks.md#r33). |
 
 ## Privacy
 
@@ -123,8 +123,8 @@ open:
 - The volumes that the chain must handle
   ([Q-47](traceability/open-questions.md#q-47)).
 - The propagation time, availability, and latency of the consent status
-  ([REQ-75](requirements/consent.md#req-75)). The register is a
-  dependency of every DvTP decision ([R10](risks.md#r10)).
+  ([REQ-75](requirements/consent.md#req-75)). A long outage of the register
+  stops all DvTP traffic ([R10](risks.md#r10)).
 
 ## Traceability
 

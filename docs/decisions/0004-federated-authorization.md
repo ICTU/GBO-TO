@@ -43,14 +43,17 @@ For more information, see [Risks and technical debt](../risks.md).
 
 ## Consequences
 
-- A revocation takes effect on the next request. No token needs to be
-  invalidated.
-- In the consent regime, each request depends on two network calls:
-    - the consent status, asked over FSC and never cached
+- A revocation takes effect within the propagation time of the status list
+  ([ADR-0051](0051-client-proof-per-source-status-list.md)). No FSC access
+  token needs to be invalidated.
+- In the consent regime, the PDP checks each request against two local
+  copies:
+    - the status list, fetched over FSC at a set interval
     - the JWKS of the register, cached for five minutes
-- Concern ② also has a part at request time for integrators. A delegated
-  call needs a mandate in the admission register
-  ([ADR-0034](0034-integrator-delegation.md)).
+- Concern ② also has a part at request time for integrators. The PDP
+  compares the integrator in the proof with the parties of the FSC call.
+  The consent facility (toestemmingsvoorziening) checks the mandate at the
+  pushed request and at each refresh ([ADR-0034](0034-integrator-delegation.md)).
 - For the mapping of the concerns to the components, see
   [Authorization](../concepts/authorization.md).
 - Rate limiting (part of concern ⑤) has no design.

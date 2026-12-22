@@ -27,8 +27,11 @@ These questions have an answer, or they are closed. Each entry gives the answer 
 
 - **Status**: answered
 - **Question**: Which party is authoritative for revocation and expiry? How much time can a revocation take to reach the decision?
-- **Answer**: The central consent register (toestemmingsregister) is authoritative (GO, [B-06](https://ictu.github.io/GBO-PSA/main/vraagstukken/)). Revocation has direct effect. The authorization chain calls the register as PIP when the data request arrives ([PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), S02 "without undue delay", FR-11 v0.9 "real-time"). The PDP calls for the status per request, without a cache. The proof travels signed, but its status stays online ([F-61](findings-closed.md#f-61)).
-- **Landed in**: [REQ-68](../requirements/consent.md#req-68), [ADR 0032](../decisions/0032-consent-proof.md). The figures (propagation time, availability, latency) are a design requirement in [REQ-75](../requirements/consent.md#req-75).
+- **Answer**: The central consent register (toestemmingsregister) is authoritative (GO, [B-06](https://ictu.github.io/GBO-PSA/main/vraagstukken/)).
+    - The PDP checks every request against its own copy of the signed status list of the register. A revocation works within the propagation time.
+    - The GO says that a revocation has direct effect, and FR-11 v0.9 says "real-time". [PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie) asks for the status at the time of the request, and S02 says "without undue delay".
+    - [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md) records the deviation from these texts. It replaces the earlier answer, a status call per request without a cache ([F-61](findings-closed.md#f-61)).
+- **Landed in**: [REQ-68](../requirements/consent.md#req-68), [ADR 0032](../decisions/0032-consent-proof.md), [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md). The figures (propagation time, availability, latency) are a design requirement in [REQ-75](../requirements/consent.md#req-75).
 
 ### Q-06: Authentication means for private parties: eHerkenning, PKI certificate, or both? {#q-06}
 
@@ -100,8 +103,8 @@ These questions have an answer, or they are closed. Each entry gives the answer 
     - FR-18: the integrator is a processor for the service provider (dienstverlener). It can view and edit data as far as the assignment needs. It does so under a processing agreement and without persistent storage.
     - FR-37: the integrator has its own onboarding and its own organization identification means. It also has a registration in the service catalog (dienstencatalogus) per service provider and use case.
     - For more information, see PSA S04, S05, and [B-19](https://ictu.github.io/GBO-PSA/main/vraagstukken/).
-    - The consequence for the actor binding of consent was [F-73](findings-closed.md#f-73). The integrator connects under FSC delegation.
-- **Landed in**: [REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06), [ADR 0034](../decisions/0034-integrator-delegation.md). Follow-up: [Q-46](open-questions.md#q-46).
+    - The consequence for the actor binding of consent was [F-73](findings-closed.md#f-73). The integrator connects under FSC delegation, and the consent proof names it.
+- **Landed in**: [REQ-106](../requirements/consent.md#req-106), [AV-06](../requirements/admission.md#av-06), [ADR 0034](../decisions/0034-integrator-delegation.md), [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md). Follow-up: [Q-46](open-questions.md#q-46).
 
 ### Q-15: How does the Manager decide which access-basis path applies to a (consumer x scope) combination? {#q-15}
 
@@ -178,13 +181,33 @@ These questions have an answer, or they are closed. Each entry gives the answer 
 
 - **Status**: closed
 - **Question**: The PDP of a source calls the register for the consent status across an organization boundary. Over which interface does it do this, and how does the register authenticate the caller?
-- **Answer**: [PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie) sets the norm: only the citizen and authorized components have access to consent. The interface and the caller identity are a design decision for the GBO team, as builders of the register. The GO gives FSC as the direction. The status query goes over FSC. Thus the register records the verified FSC peer as the processor in LDV. The trade-off between a query per request and a status list is at [REQ-75](../requirements/consent.md#req-75).
-- **Landed in**: [REQ-76](../requirements/consent.md#req-76), [REQ-75](../requirements/consent.md#req-75), [ADR 0032](../decisions/0032-consent-proof.md).
+- **Answer**: [PSA S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie) sets the norm: only the citizen and authorized components have access to consent. The interface and the caller identity are a design decision for the GBO team, as builders of the register. The GO gives FSC as the direction. The PDP fetches one signed status list over FSC. Thus the register knows the verified FSC peer that fetches the list, but not which consent that peer checks. The trade-off between a query per request and a status list is in [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
+- **Landed in**: [REQ-76](../requirements/consent.md#req-76), [REQ-75](../requirements/consent.md#req-75), [ADR 0032](../decisions/0032-consent-proof.md), [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md).
 
 ### Q-24: Must a private consumer record its processing according to LDV? {#q-24}
 
 - **Status**: closed
 - **Question**: Must a private consumer, which LDV does not bind, record its processing so that a reader can follow a chain from its start?
-- **Answer**: The minimum is normative: the consumer sends W3C Trace Context and records the transaction ID. In [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid), every data request gets a request identifier that is usable across the whole chain. Full LDV at the private consumer is a candidate connection condition. FR-31 (FR-DvTP v0.9) puts the chain audit at the service. The LDV records of the status queries at the register form that chain-wide index. This is true only while the PDP calls for the status per request ([REQ-75](../requirements/consent.md#req-75), [F-68](findings.md#f-68)).
+- **Answer**: The minimum is normative: the consumer sends W3C Trace Context and records the transaction ID. In [PSA S09](https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid), every data request gets a request identifier that is usable across the whole chain. Full LDV at the private consumer is a candidate connection condition. FR-31 (FR-DvTP v0.9) puts the chain audit at the service. The register has no index of the whole chain, because with the status list it does not see which source uses which consent ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md), [F-68](findings.md#f-68)).
 - **Landed in**: [AV-01](../requirements/admission.md#av-01) (minimum), [AV-02](../requirements/admission.md#av-02) (full LDV, candidate), [F-68](findings.md#f-68).
 
+### Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it? {#q-44}
+
+- **Status**: answered
+- **Question**: After every outcome, the citizen returns to a registered address of the consumer. Which outcomes must the consumer tell apart, and does the proof travel through the browser or as a code that the consumer exchanges?
+- **Answer**: The consumer tells apart a given consent, a refusal and an error. The return carries `code` and `state`, `error=access_denied` and `state`, or `error=server_error` and `state`, always with `iss` (RFC 9207). An abort remains no outcome. The return carries a one-time code, and the consumer exchanges it over FSC, with the PKCE verifier of its request, for the consent proof. The proof never passes through the browser. The data sets the citizen consented to come with the proof for each source ([issue #46](https://github.com/ICTU/GBO-TO/issues/46)).
+- **Landed in**: [ADR-0045](../decisions/0045-pushed-consent-request.md), [REQ-119](../requirements/consent.md#req-119), [REQ-127](../requirements/consent.md#req-127).
+
+### Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable? {#q-60}
+
+- **Status**: answered
+- **Question**: Besides the checks against the registration, must the origin of the initiation request be provable? The options were a signed request in the URL, or a request that the consumer sends in advance over FSC.
+- **Answer**: Yes, through a request that the consumer sends in advance. The consumer pushes its request over FSC to the consent facility, as a pushed authorization request (RFC 9126). The FSC peer identity proves which consumer sent it, so the consumer does not sign the request separately. Only a short-lived reference goes through the browser and the login. The checks of REQ-111 run on the pushed request, before the citizen sees a consent screen ([issue #62](https://github.com/ICTU/GBO-TO/issues/62)).
+- **Landed in**: [ADR-0045](../decisions/0045-pushed-consent-request.md), [REQ-111](../requirements/consent.md#req-111), [REQ-126](../requirements/consent.md#req-126).
+
+### Q-69: Must the consent proof bind the purpose, so that the PDP checks it? {#q-69}
+
+- **Status**: answered
+- **Question**: A consent binds one consumer, one service with its purpose, and at least one data set. Must the proof also bind the purpose or the service? Must the PDP check that the consumer is admitted for that service?
+- **Answer**: Yes, the proof binds the service. The proof names the service and its scopes in `authorization_details`, with only the part for that source. A service is a use case with its purpose, so the PDP can tell the purpose from the proof. The PDP does not check the admission of the consumer itself. The consent facility checks the parties and the service at the pushed request and at every refresh. If a service ends or a party is suspended, the PDP learns it from the status list ([issue #71](https://github.com/ICTU/GBO-TO/issues/71)).
+- **Landed in**: [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md), [REQ-12](../requirements/consent.md#req-12), [REQ-68](../requirements/consent.md#req-68), [REQ-111](../requirements/consent.md#req-111).

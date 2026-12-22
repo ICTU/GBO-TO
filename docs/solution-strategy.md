@@ -23,8 +23,8 @@ PSA within the solution shape of the
 
 | Pillar | Approach | Decisions | Detail |
 |---|---|---|---|
-| Consent proof | A signed consent proof carries an encrypted value per source. The consumer names the subject with a placeholder. For every request, the policy verifies the proof and asks for the status online over FSC. | [ADR-0032](decisions/0032-consent-proof.md) | [Consent](concepts/consent.md), [DvTP query](runtime/dvtp-query.md) |
-| Pseudonymization | The design uses BSNk PP only at consent time. After the allow decision, the source gateway decrypts the value for its own OIN. Only the FSC Inway reaches the gateway. The consent facility (toestemmingsvoorziening) recognizes the citizen by its own keyed reference (route D, proposed). | [ADR-0005](decisions/0005-bsnk-pp.md), [ADR-0033](decisions/0033-gateway-decrypts-after-allow.md), [ADR-0040](decisions/0040-route-d-citizen-recognition.md) | [Pseudonymization](concepts/pseudonymization.md) |
+| Consent proof | A signed consent proof is for one source and carries the encrypted value for that source. It ends before the consent, and a refresh token gives a new one. The consumer names the subject with a placeholder. For every request, the policy verifies the proof and checks its status in a local copy of the status list. | [ADR-0032](decisions/0032-consent-proof.md), [ADR-0047](decisions/0047-consent-proof-lifetime.md), [ADR-0051](decisions/0051-client-proof-per-source-status-list.md) | [Consent](concepts/consent.md), [DvTP query](runtime/dvtp-query.md) |
+| Pseudonymization | The design uses BSNk PP at consent time and at each refresh of a proof, and never at query time. After the allow decision, the source gateway decrypts the value for its own OIN. Only the FSC Inway reaches the gateway. The consent facility (toestemmingsvoorziening) recognizes the citizen by its own keyed reference (route D, proposed). | [ADR-0005](decisions/0005-bsnk-pp.md), [ADR-0047](decisions/0047-consent-proof-lifetime.md), [ADR-0033](decisions/0033-gateway-decrypts-after-allow.md), [ADR-0040](decisions/0040-route-d-citizen-recognition.md) | [Pseudonymization](concepts/pseudonymization.md) |
 
 ## EUDI routes
 
