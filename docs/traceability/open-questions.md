@@ -634,10 +634,16 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption. The redirect protocol
+delegation. The redirect protocol
 (sub-question 2) is answered by
 [ADR-0045](../decisions/0045-pushed-consent-request.md), and the request
 context across the login is a short reference.
+
+The proposal for the interface is a route in MijnOverheid. It passes the
+calls of the portal UI to the consent facility, through an FSC Outway of
+MijnOverheid. MijnOverheid adds the verified identity of the citizen
+([Q-50](#q-50)). The portal backend is then a part of the consent facility,
+outside MijnOverheid ([Q-49](#q-49)). MijnOverheid must confirm this.
 
 Forum, options, working assumption and links: [issue #63](https://github.com/ICTU/GBO-TO/issues/63).
 

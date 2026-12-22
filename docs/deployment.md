@@ -16,7 +16,7 @@ facilities. The bronhouder runs its own authorization
 | Party | Units |
 |---|---|
 | Bronhouder | FSC peer with Manager, Inway (PEP) and Outway. PDP (OpenFTV) with its policy set and its ADL store. Source gateway, decryption component, GraphQL source API, and source metadata endpoint. LDV logbook. |
-| GBO consent facility (toestemmingsvoorziening) | Consent register with its own FSC peer. Consent portal backend, which runs inside MijnOverheid ([Q-50](traceability/open-questions.md#q-50)). Whether register and backend are one system is open ([Q-49](traceability/open-questions.md#q-49)). LDV logbook. |
+| GBO consent facility (toestemmingsvoorziening) | Consent register with its own FSC peer. Consent portal backend. Whether it runs inside MijnOverheid or at the consent facility is open ([Q-61](traceability/open-questions.md#q-61)). Whether register and backend are one system is open ([Q-49](traceability/open-questions.md#q-49)). LDV logbook. |
 | GBO issuance facility | EUDI adapter, issuance server, source reconciler, and source registry, with its own FSC peer. Certificate set per source. LDV logbook. |
 | GBO, for the ASI provider | ASIP, ASI authorization server, and wallet verifier, with its own FSC peer. LDV logbook. |
 | Management organization | Admission register. GBO builds it. Who builds the registration process on top of it is open ([Q-74](traceability/open-questions.md#q-74)). |

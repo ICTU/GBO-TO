@@ -35,7 +35,9 @@ needs a new transformation.
 ### Client and parties
 
 - An OAuth client is one combination of a consumer and an integrator, if
-  there is one. The `client_id` stays the same if services change.
+  there is one. The `client_id` stays the same if services change. It is a
+  UUID version 7 (RFC 9562) without a meaning, because the browser of the
+  citizen shows it.
 - The registration links the client to one or more services. A service is a
   use case with its purpose, for example the purchase of a house. Each
   service resolves into data sets, and these are the OAuth scopes.
@@ -44,17 +46,22 @@ needs a new transformation.
   `bd:ib:2025` and `duo:studieschuld`, which has no part. One service can
   hold scopes of more than one source, as FR-38 asks. The citizen gives one
   consent for them.
-- The service holds the pattern `bd:ib:<year>` and the allowed years, so a
-  new year does not need a new registration.
-- A request names one service. The consent facility refuses a service or a
-  data set that is not registered for the client. How the request names the
-  service is open.
+- The source publishes its scopes, and the management organization registers
+  the services ([ADR-0016](0016-source-owned-metadata.md)). A scope for a
+  year is published as the pattern `bd:ib:<year>` with the allowed years.
+- The registration of a service holds its maximum validity period
+  ([Q-13](../traceability/open-questions.md#q-13)).
+- A request names one service, in `authorization_details`
+  ([ADR-0045](0045-pushed-consent-request.md)). The consent facility
+  refuses a service or a data set that is not registered for the client.
 - The consent facility takes the parties from the FSC grant. The delegator
   is the consumer, and the delegatee is the integrator. Without a
   delegation, the calling peer is the consumer.
 - The proof names the client (`client_id`, and `azp` for the NL GOV
   profile), the consumer (`dienstverlener_oin`), the integrator
-  (`act.sub`), and the service. The claim `sub` of an access token stands for the citizen
+  (`act.sub`), and the service. The service and the scopes are in
+  `authorization_details`, with only the part for that source (RFC 9396,
+  section 9.1). The claim `sub` of an access token stands for the citizen
   (RFC 9068), so it does not hold the consumer.
 - The PDP compares the consumer and the integrator with the parties of the
   FSC call. If they differ, the PDP denies.
@@ -336,4 +343,4 @@ does not allow it, option 4 remains.
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [REQ-74](../requirements/authorization.md#req-74), [REQ-75](../requirements/consent.md#req-75), [REQ-110](../requirements/admission.md#req-110), [REQ-123](../requirements/admission.md#req-123), [AV-09](../requirements/admission.md#av-09), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-68](../traceability/findings.md#f-68) (open), [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)
+- Open questions: [Q-13](../traceability/open-questions.md#q-13) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open), [Q-103](../traceability/open-questions.md#q-103) (open)

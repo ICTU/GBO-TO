@@ -40,6 +40,25 @@ The document holds capabilities for each channel:
   `mapping`, `attribute_schema`, and `type_metadata` blocks any more.
 - `asi` (schema 1.1 only): the attributes that a source offers to the
   ASIP ([ADR-0039](0039-asi-source-described-attributes.md)).
+- `dvtp` (proposed, a new schema version): the scopes that a source offers
+  under consent. For each scope, the document holds these items:
+    - the code, its version, and the allowed years
+    - the fields and arguments of the GraphQL query
+    - the title and the elements for the consent screen, at level B1
+    - the form in which the source needs the citizen (BSN or pseudonym)
+    - the services for which the source allows the scope
+
+A service, such as the purchase of a house, can use scopes of more than
+one source. So a source does not own a service. The management
+organization registers the service, with its purpose, its scopes, and its
+maximum period. A service is usable only if every source in it allows its
+scope for that service.
+
+The consent facility reads the active release in the same way as the EUDI
+adapter and the ASIP. The source makes the data for its own policy from
+the same document, so the consent screen and the policy cannot differ. If
+a source adds a field to a scope, it publishes a new version. A running
+consent stays on the version that the citizen saw.
 
 For more information about the structure, see
 [Source onboarding](../concepts/source-onboarding.md).

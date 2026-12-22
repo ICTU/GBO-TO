@@ -40,7 +40,7 @@ sequenceDiagram
 
     B->>DVF: Start a request, for example a mortgage
     DVF->>DVB: POST /api/consent/start {service, scopes, valid_until}
-    DVB->>PB: POST /par over FSC<br/>service, scope, redirect_uri, state, code_challenge
+    DVB->>PB: POST /par over FSC<br/>authorization_details, redirect_uri, state, code_challenge
     Note over PB: Checks the request against the registration.<br/>Keeps it under a request_uri.
     PB-->>DVB: 201 request_uri, expires_in
     DVB-->>DVF: redirect_to
@@ -89,7 +89,7 @@ carries the following data:
 |---|---|---|---|---|---|
 | 1 | Citizen → consumer frontend | (UI) | — | — | The consumer starts the request. No identity data travels at this hop |
 | 2 | Consumer frontend → consumer backend | `POST /api/consent/start` | `service`, `scopes`, `valid_until` | — | Low. The consumer backend makes `state` and a PKCE verifier and keeps them in a server-side session |
-| 3 | Consumer backend → portal backend | `POST /par`, over FSC | `response_type=code`, `client_id`, `service`, `scope`, `redirect_uri`, `state`, `code_challenge` (S256), optionally `valid_until` | — | Low: OIN and scope. The FSC peer identity proves the consumer. The backend checks the request against the registration before anything else ([REQ-111](../requirements/consent.md#req-111)) |
+| 3 | Consumer backend → portal backend | `POST /par`, over FSC | `response_type=code`, `client_id`, `authorization_details` (service, optionally `datatypes` and `valid_until`), `redirect_uri`, `state`, `code_challenge` (S256) | — | Low: OIN and scope. The FSC peer identity proves the consumer. The backend checks the request against the registration before anything else ([REQ-111](../requirements/consent.md#req-111)) |
 | 4 | Portal backend → consumer backend | — | — | `request_uri`, `expires_in` | The reference is valid for less than 600 seconds and must outlive the login ([REQ-126](../requirements/consent.md#req-126)) |
 | 5 | Consumer backend → consumer frontend | — | — | `redirect_to` | The address of the start page with `client_id` and `request_uri` |
 | 6 | Consumer frontend → portal frontend | Redirect to `/toestemming/start` | `client_id`, `request_uri` | — | Low. Nothing else in the URL is read |

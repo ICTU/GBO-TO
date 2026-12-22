@@ -397,7 +397,9 @@ REQ-109 requires a refusal with `CONSENT_NOT_REVOCABLE`
   The citizen cannot change it.
 - **Impact**: A proof can live longer than the purpose needs. This makes
   [R4](#r4) and [R24](#r24) worse.
-- **Follow-up**: Decide who sets the validity period
+- **Follow-up**: Register a maximum period for each service
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed). Decide
+  who sets the validity period
   ([Q-13](traceability/open-questions.md#q-13),
   [Q-76](traceability/open-questions.md#q-76)).
 - **Related**: [F-11](traceability/findings-closed.md#f-11),

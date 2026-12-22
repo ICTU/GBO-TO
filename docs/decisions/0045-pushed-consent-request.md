@@ -26,8 +26,8 @@ The flow follows the pattern of OAuth 2.0 with pushed authorization
 requests (RFC 9126). The consent facility is the authorization server.
 
 1. The consumer pushes its request over FSC to the consent facility:
-   service, data sets, return address, `state`, and a PKCE challenge
-   with method S256. The FSC peer identity proves which consumer sent
+   `authorization_details` with the service, return address, `state`, and a
+   PKCE challenge with method S256. The FSC peer identity proves which consumer sent
    it.
 2. The consent facility checks the request against the registration
    before any citizen sees it, and answers with a short-lived
@@ -54,6 +54,24 @@ limits both lifetimes. The `request_uri` is valid for less than
 600 seconds (section 5.3.2.2). The code is valid for at most 60 seconds
 (section 5.3.2.1). Within these limits, the values are configuration. The
 reference must outlive the login.
+
+### The service in the request
+
+The request names the service in `authorization_details` (RFC 9396). OAuth
+has no parameter `service`, and a `scope` cannot hold a purpose or a
+period. FAPI 2.0 recommends RFC 9396 if `scope` is not expressive enough.
+The consent facility publishes one `type` for DvTP, with these fields:
+
+| Field | Content | Mandatory |
+|---|---|---|
+| `type` | The identifier of the DvTP type, a URI | yes |
+| `service` | One registered service | yes |
+| `datatypes` | Scopes of that service. Without it, the request is for all of them | no |
+| `valid_until` | An end date within the maximum period of the service | no |
+
+The facility refuses an unknown type or field with
+`invalid_authorization_details`. The request has no `scope` parameter,
+because RFC 9396 recommends one form.
 
 ## Considered options
 

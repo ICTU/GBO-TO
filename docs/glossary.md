@@ -60,7 +60,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | Controller | Verantwoordelijke | The party that decides on a processing (AVG). Under LDV, each controller keeps its own logbook. | — |
 | Data subject | Betrokkene | The person whom a processing is about (AVG and LDV term). | — |
 | Data set | gegevensset | A named group of fields that a consent covers as a whole ([REQ-10](requirements/consent.md#req-10)). | gegevensset |
-| Scope | — | The code of a data set at a source, in the form `<source>:<data set>` or `<source>:<data set>:<part>`. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: `bd:ib:2025`, `lvg:vbo:eigendom`, `duo:studieschuld`. | — |
+| Scope | — | The code of a data set at a source. The source publishes it, and it is the maximum that a consumer can ask under consent. It has the form `<source>:<data set>` or `<source>:<data set>:<part>`. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: `bd:ib:2025`, `lvg:vbo:eigendom`, `duo:studieschuld`. | — |
 | Service catalog | dienstencatalogus | The legally anchored register of the maximum scope that a consumer can ask for per use case. See [ADR-0008](decisions/0008-dienstencatalogus-ceiling.md). | dienstencatalogus |
 | Purpose limitation | doelbinding | Processing of data is allowed only for the stated purpose. | — |
 | Legal basis | grondslag | The legal ground for a processing or a provision of data. A legal basis set directly by law is a statutory basis (wettelijke grondslag). | grondslag |
