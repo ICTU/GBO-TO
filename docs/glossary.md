@@ -60,6 +60,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | Controller | Verantwoordelijke | The party that decides on a processing (AVG). Under LDV, each controller keeps its own logbook. | — |
 | Data subject | Betrokkene | The person whom a processing is about (AVG and LDV term). | — |
 | Data set | gegevensset | A named group of fields that a consent covers as a whole ([REQ-10](requirements/consent.md#req-10)). | gegevensset |
+| Scope | — | The code of a data set at a source. The source publishes it (proposed in [ADR-0016](decisions/0016-source-owned-metadata.md)), and it is the maximum that a consumer can ask under consent. It has the form `<source>:<data set>` or `<source>:<data set>:<part>`. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: `bd:ib:2025`, `lvg:vbo:eigendom`, `duo:studieschuld`. | — |
 | Service catalog | dienstencatalogus | The legally anchored register of the maximum scope that a consumer can ask for per use case. See [ADR-0008](decisions/0008-dienstencatalogus-ceiling.md). | dienstencatalogus |
 | Purpose limitation | doelbinding | Processing of data is allowed only for the stated purpose. | — |
 | Legal basis | grondslag | The legal ground for a processing or a provision of data. A legal basis set directly by law is a statutory basis (wettelijke grondslag). | grondslag |
@@ -76,7 +77,7 @@ These terms follow the [building block view](building-blocks/index.md):
 | Placeholder | The value that a dienstverlener puts in the query in place of the citizen: `consent:identity` or `consent:pseudonym`. The source gateway replaces it after the allow decision ([REQ-79](requirements/pseudonymization.md#req-79)). | — |
 | Regime | The basis on which the PDP judges a request. The evidence in the request selects it ([ADR-0031](decisions/0031-regime-from-evidence.md)). With a consent token, the consent regime applies. Without one, the PID regime applies. | — |
 | Designated issuer | An FSC peer on the actor list of the EUDI rules. Only a designated issuer can ask for source data under the PID regime. | — |
-| Mandate (`acts_for`) | The admission register records which consumer an integrator represents. The PDP checks the mandate at request time. Its scope is open in [Q-94](traceability/open-questions.md#q-94). | — |
+| Mandate (`acts_for`) | The authority of an integrator to act for a consumer in one or more services. The admission register records it ([Q-94](traceability/open-questions.md#q-94)). | — |
 | BSN authorization list | The BSNk list (Autorisatielijst BSN) of the parties that are allowed to receive the BSN. A source on the list gets a VI in the consent proof. Other sources get only a VP. | — |
 | PI | Polymorphic identity. A BSNk value made for the requester (the toestemmingsportaal) from the BSN. The toestemmingsregister stores it under the `subject_ref`. Recipients get a VI made from it. | — |
 | PP | Polymorphic pseudonym. Like the PI, but for pseudonyms. Recipients get a VP made from it. | — |

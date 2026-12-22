@@ -333,7 +333,7 @@ in three places:
 |---|---|---|
 | Form of the configuration | A decentral configuration component at the bronhouder | One closed JSON document per source at `/.well-known/gbo`, a proposal for PSA S10 ([ADR-0016](../../decisions/0016-source-owned-metadata.md)) |
 | Findability | A service catalog (dienstencatalogus) with a shared profile and central findability, based on DCAT-AP-NL | No central findability and no DCAT-AP-NL reference ([F-57](../../traceability/findings.md#f-57)) |
-| Channels | Every channel reads the configuration | EUDI and ASI read it. DvTP does not: the GBO rules hold the DvTP offer ([F-74](../../traceability/findings.md#f-74)) |
+| Channels | Every channel reads the configuration | EUDI and ASI read it. DvTP does not yet: the GBO rules hold the DvTP offer, and [ADR-0016](../../decisions/0016-source-owned-metadata.md) proposes a `dvtp` part ([F-74](../../traceability/findings.md#f-74)) |
 
 ## Open points
 

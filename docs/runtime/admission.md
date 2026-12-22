@@ -150,15 +150,17 @@ counterparty. A contract that is signed the wrong way round passes this
 check, but the request policy denies it on every call.
 
 At request time, the provider Manager puts the represented party in the
-`act` claim of the access token. The engine then requires a mandate for
+`sub` claim of the access token, and the integrator in `act.sub`. The engine then requires a mandate for
 the represented party ([ADR-0034](../decisions/0034-integrator-delegation.md)).
-Its scope is open ([Q-94](../traceability/open-questions.md#q-94)). The engine
-decides as follows:
+The mandate also names services
+([Q-94](../traceability/open-questions.md#q-94)). The consent facility
+checks the service when it receives a pushed request, and the engine does
+not. The engine decides as follows:
 
 | Situation at request time | Code |
 |---|---|
-| Registered integrator, mandate for the represented party and the rule | allow |
-| No mandate for the represented party or the rule | `INTEGRATOR_NOT_REGISTERED` |
+| Registered integrator, mandate for the represented party | allow |
+| No mandate for the represented party | `INTEGRATOR_NOT_REGISTERED` |
 | The integrator is suspended | `INTEGRATOR_NOT_REGISTERED` |
 | The register is missing from the PDP data | `INTEGRATOR_REGISTER_UNAVAILABLE` in the trace, request code `PIP_UNAVAILABLE`. The consumer sees `ACCESS_DENIED` |
 
@@ -211,6 +213,10 @@ Contract admission has these properties and open points:
   also with a valid consent
   ([REQ-110](../requirements/admission.md#req-110),
   [Q-53](../traceability/open-questions.md#q-53)).
+- **A revoked contract stays usable until the token expires.** The
+  Manager issues no new token for a revoked contract. The Inway does not
+  check the contract of a token. A token that the Manager issued before
+  the revocation stays valid until its expiry time (`exp`).
 - **Traceable register changes are open.** REQ-123 asks for a record of
   who changed which admission
   ([REQ-123](../requirements/admission.md#req-123)). The task
@@ -370,7 +376,9 @@ Source activation has these properties and open points:
   see [Policy distribution](policy-distribution.md).
 - **DvTP is not covered.** For DvTP, the GBO rules hold the offer of a
   source. A publication of the source does not hold it
-  ([REQ-64](../requirements/sources-identity.md#req-64)). The question of
+  ([REQ-64](../requirements/sources-identity.md#req-64)).
+  [ADR-0016](../decisions/0016-source-owned-metadata.md) proposes a `dvtp`
+  part for it. The question of
   how a source connects to the ASIP is partly answered
   ([Q-38](../traceability/open-questions.md#q-38)).
 

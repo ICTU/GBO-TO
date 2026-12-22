@@ -34,13 +34,14 @@ flowchart LR
   end
 
   burger -- "uses a service" --> dv
-  dv -- "① redirect" --> pf
+  dv -- "① request<br/>over FSC" --> pb
+  dv -- "② redirect with<br/>a reference" --> pf
   pf -. "login" .-> digid
   pb -. "at consent only" .-> bsnk
-  dv <-- "② consent proof" --- tr
-  dv -- "③ query + proof<br/>over FSC" --> pdp
+  pb -- "③ proof for a code<br/>over FSC" --> dv
+  dv -- "④ query + proof<br/>over FSC" --> pdp
   int -. "on behalf of" .-> pdp
-  pdp -- "④ status<br/>over FSC" --> tr
+  pdp -- "⑤ status<br/>over FSC" --> tr
 
 --8<-- "mermaid/classes.mmd"
   class burger,api source
@@ -106,13 +107,17 @@ sequenceDiagram
   rect rgb(255,248,246)
   Note over B,BK: Phase 1: consent
   B->>DV: start a service
-  DV->>P: redirect with consumer, service, data sets
+  DV->>P: push the request (over FSC)
+  P-->>DV: reference to the request
+  DV->>P: redirect with the reference
   B->>P: log in (DigiD) and give consent
   P->>BK: make a value per source
   BK-->>P: encrypted values (VI, VP)
   P->>TR: store the consent
   TR-->>P: signed consent proof
-  P-->>DV: redirect back with the proof
+  P-->>DV: redirect back with a one-time code
+  DV->>P: exchange the code (over FSC)
+  P-->>DV: signed consent proof
   end
 
   rect rgb(246,252,248)
@@ -210,7 +215,7 @@ The main open points in the DvTP channel are these:
   BSNk PP at all ([Q-01](../../traceability/open-questions.md#q-01)).
 - Who sets the validity period of a consent
   ([Q-13](../../traceability/open-questions.md#q-13)).
-- Whether the proof must also name the integrator
+- The playbook for a move of running consents to another integrator
   ([Q-46](../../traceability/open-questions.md#q-46)).
 - The values in the proof are fixed at consent: a source that joins later
   needs a new consent ([F-78](../../traceability/findings.md#f-78)).

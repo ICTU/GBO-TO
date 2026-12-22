@@ -116,7 +116,10 @@ Each risk belongs to one group:
   It does not stop replay by the same consumer within the validity
   period.
 - **Impact**: A stolen proof gives data access for its remaining life.
-- **Follow-up**: Make the validity period shorter. Bind the proof to the
+- **Follow-up**: Let the proof end before the consent
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
+  Then the refresh token is the long-lived secret
+  ([AV-18](requirements/admission.md#av-18)). Bind the proof to the
   FSC identity with proof of possession
   ([ADR-0032](decisions/0032-consent-proof.md)).
 - **Related**: [REQ-68](requirements/consent.md#req-68),
@@ -394,7 +397,9 @@ REQ-109 requires a refusal with `CONSENT_NOT_REVOCABLE`
   The citizen cannot change it.
 - **Impact**: A proof can live longer than the purpose needs. This makes
   [R4](#r4) and [R24](#r24) worse.
-- **Follow-up**: Decide who sets the validity period
+- **Follow-up**: Register a maximum period for each service
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed). Decide
+  who sets the validity period
   ([Q-13](traceability/open-questions.md#q-13),
   [Q-76](traceability/open-questions.md#q-76)).
 - **Related**: [F-11](traceability/findings-closed.md#f-11),
@@ -454,6 +459,8 @@ properties of BSNk, see
 - **Follow-up**: Set the availability, latency, and propagation targets
   ([REQ-75](requirements/consent.md#req-75),
   [Q-47](traceability/open-questions.md#q-47)). Replicate the register.
+  A status list takes the register out of the query path
+  ([ADR-0047](decisions/0047-consent-proof-lifetime.md), proposed).
 - **Related**: [F-61](traceability/findings-closed.md#f-61),
   [ADR-0032](decisions/0032-consent-proof.md).
 
@@ -535,20 +542,18 @@ PDP at each bronhouder
 - **Risk**: The integrator route has three parts
   ([ADR-0034](decisions/0034-integrator-delegation.md)):
     - an FSC delegated grant
-    - a mandate per integrator and provider in the admission
+    - a mandate per integrator, provider, and service in the admission
       register, with a validity
       ([REQ-106](requirements/consent.md#req-106))
     - a consent that binds the represented party.
 
-    Two points are open: whether the integrator is in the proof
-    ([Q-46](traceability/open-questions.md#q-46)), and the upstream
-    `act.sub`, which deviates from RFC 8693.
+    One point is open: the playbook for a move of running consents to
+    another integrator ([Q-46](traceability/open-questions.md#q-46)).
 - **Impact**: It is not set who admits integrators and on which terms
   ([AV-06](requirements/admission.md#av-06)).
   Under the working assumption in [Q-94](traceability/open-questions.md#q-94),
-  the mandate covers the service provider. An integrator hired for one
-  service can use consents for other services of that provider.
-  The processing agreement sets any narrower limits.
+  the mandate covers the service provider and its services. An integrator hired
+  for one service cannot request the data sets of another service.
 - **Follow-up**: Mandate scope ([Q-94](traceability/open-questions.md#q-94)),
   admission governance ([Q-74](traceability/open-questions.md#q-74)),
   and a change log for admissions

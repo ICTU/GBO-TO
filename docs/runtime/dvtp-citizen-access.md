@@ -86,7 +86,7 @@ carries the following data:
 | 17 | Register → portal backend | — | — | Record with status `REVOKED` | — |
 | 18 to 19 | Portal backend → portal frontend → citizen | — | — | `{"status": "REVOKED"}`, badge | After the revocation, the portal points the citizen to their rights at the consumer ([REQ-120](../requirements/consent.md#req-120)) |
 | 20 | PDP → register | Status lookup over FSC | `consent_id` from the proof | — | Only at the next request of the consumer, as hops 10 to 12 of [DvTP query](dvtp-query.md). The consumer gets no message at revocation |
-| 21 | Register → PDP | — | — | `REVOKED` | The PDP does not cache the status, so the revocation takes effect at the next request ([REQ-14](../requirements/consent.md#req-14)) |
+| 21 | Register → PDP | — | — | `REVOKED` | The PDP does not cache the status, so the revocation takes effect at the next request ([ADR-0032](../decisions/0032-consent-proof.md), [REQ-14](../requirements/consent.md#req-14)) |
 | 22 | PDP (internal) | Rules | Resolved consent | Deny | Administrator code `CONSENT_WITHDRAWN`, consumer code `FIELD_NOT_PERMITTED`. Another active consent of the same citizen cannot replace the revoked one: the PDP checks only the `consent_id` from the proof |
 
 ## Error paths

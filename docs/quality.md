@@ -34,7 +34,7 @@ The following scenarios test the integrity of consent:
 
 | # | Scenario | Expected outcome |
 |---|---|---|
-| QS-10 | The citizen revokes a consent between grant and use | The PDP denies the next request. Rule code `CONSENT_WITHDRAWN` ([REQ-14](requirements/consent.md#req-14)). |
+| QS-10 | The citizen revokes a consent between grant and use | The PDP denies the next request, because it asks the status every time ([ADR-0032](decisions/0032-consent-proof.md)). Rule code `CONSENT_WITHDRAWN` ([REQ-14](requirements/consent.md#req-14)). |
 | QS-11 | A forged or tampered consent token reaches the PDP | Deny. Rule code `CONSENT_SIGNATURE_INVALID`. |
 | QS-12 | A consumer other than the one in the consent presents a valid consent proof | Deny. Rule code `CONSENT_ACTOR_MISMATCH`. |
 | QS-13 | The status service of the register does not answer | Deny (fail closed). Rule code `CONSENT_STATUS_UNAVAILABLE`, and the consumer sees `ACCESS_DENIED`. |

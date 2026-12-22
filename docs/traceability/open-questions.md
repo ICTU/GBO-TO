@@ -401,21 +401,6 @@ refusal is recorded has no working assumption.
 
 Forum, options, working assumption and links: [issue #45](https://github.com/ICTU/GBO-TO/issues/45).
 
-### Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it? {#q-44}
-
-- **Status**: partly answered
-
-After every outcome, the consent portal (toestemmingsportaal) sends the
-citizen back to a registered address of the consumer. On success, the
-signed consent proof tells the consumer what is allowed, and on refusal
-or error a separate outcome is necessary. It is open which outcomes the
-consumer must tell apart, and whether the proof travels through the
-browser or as an exchange code. One point is answered: an abort is no
-outcome, because a citizen who closes the window does not return. There
-is no working assumption.
-
-Forum, options, working assumption and links: [issue #46](https://github.com/ICTU/GBO-TO/issues/46).
-
 ### Q-45: Does the consent facility enforce the minimal mandatory set, and who decides which sets are mandatory? {#q-45}
 
 - **Status**: open
@@ -436,12 +421,17 @@ Forum, options, working assumption and links: [issue #47](https://github.com/ICT
 
 An integrator acts on behalf of a consumer, with a mandate in the
 admission register. The question is whether the consent proof must also
-name the integrator, or whether that mandate is enough. With the
-integrator in the proof, only that integrator can use it, but a change
-of integrator makes running consents unusable. With only the mandate,
-every registered integrator of that consumer can use the proof. In the
-working assumption, the proof binds the consumer, and the PDP denies an
-integrator without a mandate.
+name the integrator, or whether that mandate is enough. With only the
+mandate, every registered integrator of that consumer can use the proof.
+With the integrator in the proof, only that integrator can use it. A
+change of integrator then needs new proofs.
+
+The working assumption is that the proof names the integrator
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The consent
+facility takes the consumer and the integrator from the FSC grant, as
+delegator and delegatee. A consent belongs to the consumer, so it can move
+to another integrator without the citizen. The steps of that migration
+need a playbook.
 
 Forum, options, working assumption and links: [issue #48](https://github.com/ICTU/GBO-TO/issues/48).
 
@@ -496,8 +486,8 @@ Forum, options, working assumption and links: [issue #51](https://github.com/ICT
 
 - **Status**: open
 
-The citizen logs in at MijnOverheid, and the backend of the
-consent portal runs inside it. The question is which evidence of
+The citizen logs in at MijnOverheid. Whether the backend of the consent
+portal runs inside MijnOverheid is open ([Q-61](#q-61)). The question is which evidence of
 that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
@@ -633,23 +623,9 @@ return address.
 
 Forum, options, working assumption and links: [issue #61](https://github.com/ICTU/GBO-TO/issues/61).
 
-### Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable? {#q-60}
-
-- **Status**: open
-
-The functional requirements say that the initiation request of a
-consumer must provably come from that service provider. The portal backend
-takes name, purpose and return address from the registration, so a
-forged request only gives a consent for the real consumer. A third party
-can still start a request for a consumer that asked for nothing. The
-question is whether that risk is acceptable, or whether the consumer
-must sign the request or send it in advance over FSC.
-
-Forum, options, working assumption and links: [issue #62](https://github.com/ICTU/GBO-TO/issues/62).
-
 ### Q-61: What must MijnOverheid deliver or allow for the portal UI and the link to the consent facility? {#q-61}
 
-- **Status**: open
+- **Status**: partly answered
 
 GBO builds the UI of the consent portal as a contribution to the
 MijnOverheid code base. Several requirements therefore depend on what
@@ -658,7 +634,16 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption.
+delegation. The redirect protocol
+(sub-question 2) is answered by
+[ADR-0045](../decisions/0045-pushed-consent-request.md), and the request
+context across the login is a short reference.
+
+The proposal for the interface is a route in MijnOverheid. It passes the
+calls of the portal UI to the consent facility, through an FSC Outway of
+MijnOverheid. MijnOverheid adds the verified identity of the citizen
+([Q-50](#q-50)). The portal backend is then a part of the consent facility,
+outside MijnOverheid ([Q-49](#q-49)). MijnOverheid must confirm this.
 
 Forum, options, working assumption and links: [issue #63](https://github.com/ICTU/GBO-TO/issues/63).
 
@@ -776,6 +761,8 @@ proof does not carry it, so the PDP does not check it. The question is
 whether the proof must bind the purpose or service, and whether the PDP
 must check the admission of the consumer for it. The working assumption
 is that the service follows from the data set only.
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) proposes to put the
+service in the proof.
 
 Forum, options, working assumption and links: [issue #71](https://github.com/ICTU/GBO-TO/issues/71).
 
@@ -877,7 +864,7 @@ period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
 per source changes the screen, gives the proof a valid-until per source,
 and lets a consent expire for one source only. The working assumption is
-one validity per consent, equal to the expiry time of the proof.
+one validity per consent. The proof expires at that moment at the latest.
 
 Forum, options, working assumption and links: [issue #78](https://github.com/ICTU/GBO-TO/issues/78).
 
@@ -942,6 +929,33 @@ server.
 
 Forum, options, working assumption and links: [issue #84](https://github.com/ICTU/GBO-TO/issues/84).
 
+### Q-91: May the consent facility transform again for a running consent while the citizen is not logged in? {#q-91}
+
+- **Status**: open
+
+The consent proof is valid for as long as its consent, so a shorter
+proof needs a refresh while the consent runs, without the citizen. The
+register keeps the polymorphic identity and pseudonym, but no encrypted
+value for each party ([REQ-69](../requirements/pseudonymization.md#req-69)).
+So a refresh needs a new transformation at BSNk, or it signs again the
+values of the previous proof.
+
+The specification says that the requester must authenticate the user
+before it requests a transformation. It does not say how long before, but
+in its use cases a transformation is always a step of a login. The GBO
+team reads [BSNK-04](../requirements/pseudonymization.md#bsnk-04) as "only
+while the citizen is logged in". BSNk logs every transformation, so
+refreshes at short intervals give a volume of transformations without a
+login.
+
+The question is whether BSNk allows a transformation that refreshes a
+consent that the citizen gave while logged in, and at which volume. If
+BSNk allows it only sparingly, a longer proof lifetime lowers the volume.
+The working assumption is yes, until BSNk answers. The refresh is
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed).
+
+Forum, options, working assumption and links: [issue #158](https://github.com/ICTU/GBO-TO/issues/158).
+
 ### Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen? {#q-93}
 
 - **Status**: partly answered
@@ -977,8 +991,13 @@ register ([REQ-106](../requirements/consent.md#req-106),
 of that authority. A policy rule ID belongs to one source, so different
 sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
-for a use case. The working assumption is a mandate for the service provider
-only, with any narrower assignment in the processing agreement.
+for a use case.
+
+The working assumption is a mandate for one or more services of the
+service provider. A service is a use case, with its purpose and its data
+sets, at one or more sources. The combination of service provider and
+integrator is one OAuth client, with the services in its registration
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)).
 
 Forum, options, working assumption and links: [issue #178](https://github.com/ICTU/GBO-TO/issues/178).
 
@@ -1047,8 +1066,53 @@ Forum, options, working assumption and links: [issue #195](https://github.com/IC
 all domestic traffic. The deployment view has three calls between
 organizations outside FSC. The PDP pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend in MijnOverheid calls the portal API of the register.
-The question is whether these calls go over FSC or get an exception. The working assumption is FSC,
-unless an ADR records an exception.
+The portal backend calls the portal API of the register. That is a call
+between organizations only if the backend runs in MijnOverheid
+([Q-61](#q-61)). The working assumption is that all three calls go over FSC, because
+Digikoppeling makes FSC mandatory ("pas toe of leg uit").
+
+The open question is how private consumers join. They can use the FSC
+Group and Directory of the government, or a separate Group. A third option
+is a Regulated Area, a part of the Group with its own members and
+Directory.
 
 Forum, options, working assumption and links: [issue #196](https://github.com/ICTU/GBO-TO/issues/196).
+
+### Q-102: How does a consumer renew its consent proof without the citizen, and how does it register as an OAuth client? {#q-102}
+
+- **Status**: open
+
+A consumer authenticates to the consent facility with mutual TLS over FSC,
+so a refresh token adds no client authentication. The refresh token points
+to the consent and names the client that can renew it
+([ADR-0047](../decisions/0047-consent-proof-lifetime.md)). The NL GOV
+OAuth profile asks for a signed `client_assertion` at a refresh, and
+recommends a lifetime of at most 24 hours. The question is which renewal
+and which client registration the consumer uses. The working assumption
+follows FAPI 2.0: mutual TLS without a `client_assertion`, and a refresh
+token that is valid until `valid_until`. Each
+combination of consumer and integrator registers as one client, with its
+services.
+
+Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).
+
+### Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change? {#q-103}
+
+- **Status**: open
+
+The consent proof holds an encrypted identity or pseudonym for each
+source, and a consent can run for months. The BSNk specification gives
+these values no end date, but the keys behind them can change. A source
+gets a new key version with a new certificate, and BSNk can change the
+keys of the whole scheme. BSNk has a limited capacity, and guarantees its
+availability only on working days from 8:00 to 17:00.
+
+The question is which limits BSNk sets on the age of the values, the
+overlap of keys, and the volume after a key change. The register
+keeps no encrypted values ([REQ-69](../requirements/pseudonymization.md#req-69)).
+So the working assumption is a new transformation at every refresh. With a
+proof lifetime of 30 days, the source keeps an old key for 30 days
+([AV-09](../requirements/admission.md#av-09)). Whether BSNk allows a
+transformation without the citizen is [Q-91](#q-91).
+
+Forum, options, working assumption and links: [issue #203](https://github.com/ICTU/GBO-TO/issues/203).

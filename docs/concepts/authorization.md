@@ -218,8 +218,8 @@ decides each data field of the field list separately, in these steps:
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.
 4. Every delegated call needs an integrator mandate for the represented
-   party. The scope of the mandate is open in
-   [Q-94](../traceability/open-questions.md#q-94).
+   party. The consent facility checks the service of the mandate
+   ([Q-94](../traceability/open-questions.md#q-94)).
    The engine adds this check to every rule. No rule can leave it out.
 5. For each field, the first bound rule without reasons grants the field.
 6. The engine allows the request only if it allows every data field.
@@ -288,7 +288,7 @@ Each failure maps to its own reason code:
 
 | Code | Cause |
 |---|---|
-| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type, issuer, or audience. A missing claim or no `encrypted_subject`. A `valid_until` that is not equal to `exp` |
+| `CONSENT_CONTEXT_INVALID` | Two tokens. A wrong type, issuer, or audience. A missing claim or no `encrypted_subject`. A `valid_until` before `exp` |
 | `CONSENT_SIGNATURE_INVALID` | The token is no JWT, the algorithm is other than ES256, the key is unknown, or the signature does not verify |
 | `CONSENT_KEYS_UNAVAILABLE` | The policy cannot fetch the JWKS |
 | `CONSENT_TOKEN_EXPIRED` | The time is more than 30 seconds after `exp` |

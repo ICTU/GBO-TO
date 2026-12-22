@@ -278,8 +278,8 @@ on one of these groups:
 | Channel | Obliged party | Candidates |
 |---|---|---|
 | All channels | bronhouder | [AV-07](#av-07) |
-| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15) |
-| DvTP | integrator | [AV-06](#av-06) |
+| DvTP | private consumer | [AV-01](#av-01), [AV-02](#av-02), [AV-03](#av-03), [AV-04](#av-04), [AV-05](#av-05), [AV-14](#av-14), [AV-15](#av-15), [AV-16](#av-16), [AV-18](#av-18) |
+| DvTP | integrator | [AV-06](#av-06), [AV-18](#av-18) |
 | DvTP | bronhouder | [AV-09](#av-09) |
 | EUDI | bronhouder | [AV-08](#av-08), [AV-10](#av-10), [AV-11](#av-11), [AV-12](#av-12), [AV-13](#av-13) |
 
@@ -383,7 +383,8 @@ on one of these groups:
 > An integrator SHOULD be admitted separately, with its own organization
 > identity means. It SHOULD have a processing agreement with the
 > service provider, and SHOULD NOT store personal data persistently. It
-> SHOULD have a registration for each service provider it represents.
+> SHOULD have a registration for each service provider it represents, and
+> for each service.
 
 - **Status**: candidate
 
@@ -403,8 +404,8 @@ on one of these groups:
       [ADR 0034](../decisions/0034-integrator-delegation.md)
     - **Notes**: [Q-94](../traceability/open-questions.md#q-94) asks whether
       the registration also names services or a use case. The working
-      assumption is that it names only the service provider. The processing
-      agreement sets any narrower limits.
+      assumption is a service: a use case, with its purpose and its
+      data sets.
 
 ### AV-07: Bronhouder publishes a machine-readable description for each data service {#av-07}
 
@@ -592,3 +593,47 @@ on one of these groups:
         - [Q-62](../traceability/open-questions.md#q-62) sub-question 3.
     - **Related**: [REQ-117](consent.md#req-117)
 
+### AV-16: Consumer requests consent with a pushed request and keeps the proof on its server {#av-16}
+
+> A private consumer SHOULD push its consent request over FSC, with `state`
+> and a PKCE challenge with method S256. It SHOULD send the browser of the
+> citizen only with `client_id` and `request_uri`. On the return, it SHOULD
+> check `state` and `iss`, and exchange the code over FSC from its server.
+> It SHOULD keep the consent proof on its server, and SHOULD NOT put it in a
+> URL or in browser storage. It SHOULD remove the code from the address bar and send
+> no referrer from its return page.
+
+- **Status**: candidate
+
+??? note "Source and notes"
+
+    - **Obliged party**: private consumer
+    - **Channel**: DvTP
+    - **Source**: [ADR-0045](../decisions/0045-pushed-consent-request.md),
+      [REQ-127](consent.md#req-127).
+    - **Related**: [AV-04](#av-04), [AV-05](#av-05),
+      [REQ-126](consent.md#req-126).
+
+### AV-18: Consumer keeps the refresh token secret and refreshes with its own FSC identity {#av-18}
+
+> A private consumer, or the integrator that acts for it, SHOULD keep the
+> refresh token of a consent secret. It SHOULD send a refresh only over FSC,
+> with its own FSC identity.
+
+- **Status**: candidate, depends on [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
+
+??? note "Source, evidence and notes"
+
+    - **Obliged party**: private consumer, integrator
+    - **Channel**: DvTP
+    - **Source**: design.
+      [ADR-0047](../decisions/0047-consent-proof-lifetime.md)
+      (proposed) lets the proof end before the consent. The refresh token is valid
+      until the consent ends, so it becomes the long-lived secret
+      ([R4](../risks.md#r4)).
+    - **Notes**: the register binds the token to the client that
+      exchanged the code. The binding stops use by another party. It does
+      not stop use by a party that also controls the FSC identity of the
+      consumer or its integrator.
+    - **Related**: [AV-05](admission.md#av-05),
+      [REQ-68](consent.md#req-68)

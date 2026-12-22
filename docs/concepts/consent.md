@@ -85,7 +85,7 @@ these parts:
 | `consent_id`, `jti` | The consent and a unique token ID |
 | `scopes`, `scope_entries` | The data sets, per source |
 | `dienstverlener_oin` | The represented party. Whether this field can hold the FSC Peer ID is open ([Q-68](../traceability/open-questions.md#q-68)) |
-| `valid_until`, `exp` | The end of the validity. The two values are equal |
+| `valid_until`, `exp` | The end of the consent, and the end of the proof. `exp` is at most `valid_until` |
 | `iss`, `aud`, `iat`, `nbf` | Issuer, audience (default `gbo:dvtp:pdp`), and times |
 | `encrypted_subject` | For each source OIN: a `pseudonym` (VP) and, only for a source on the BSN authorization list, an `identity` (VI). Each value has its `key_set_version` |
 
@@ -97,11 +97,10 @@ refuses a proof without a pseudonym for every party.
 The PDP denies such a proof too, with `CONSENT_CONTEXT_INVALID`. For how
 the values are made, see [Pseudonymization](pseudonymization.md).
 
-The portal returns the proof to the consumer in the URL fragment of the
-return redirect. The consumer frontend removes the proof from the visible
-URL at once.
-The question of what the return redirect gives back is partly answered
-([Q-44](../traceability/open-questions.md#q-44)).
+The proof does not pass through the browser. The return carries a
+one-time code, and the consumer exchanges it over FSC for the proof
+([ADR-0045](../decisions/0045-pushed-consent-request.md),
+[Q-44](../traceability/answered-questions.md#q-44)).
 
 The consumer sends the proof unchanged in `X-GBO-Consent-Token`
 ([AV-05](../requirements/admission.md#av-05)). In its query,
@@ -111,23 +110,21 @@ for a BSN API, `consent:pseudonym` for a source-pseudonym API
 read `consent_id` and `scopes` from the proof. It cannot read who the
 citizen is ([F-76](../traceability/findings.md#f-76)).
 
-### The integrator is not in the proof
+### The integrator in the proof
 
 An integrator calls the source for a consumer under FSC delegation
-([ADR-0034](../decisions/0034-integrator-delegation.md)). The proof binds
-only the represented party, which is the consumer. The integrator needs
-its own mandate for each consumer in the admission register
+([ADR-0034](../decisions/0034-integrator-delegation.md)). The consent binds
+the represented party, which is the consumer. The integrator needs its own
+mandate for each consumer and service in the admission register
 ([REQ-106](../requirements/consent.md#req-106)). If this mandate is
-absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`.
-[Q-94](../traceability/open-questions.md#q-94) asks whether the mandate
-also names services or a use case.
+absent, the PDP denies with `INTEGRATOR_NOT_REGISTERED`. The scope of the
+mandate is in [Q-94](../traceability/open-questions.md#q-94).
 
-It is an open question whether the proof must also bind the integrator
-([Q-46](../traceability/open-questions.md#q-46)). The working assumption
-is that it does not. If the integrator is in the proof, a change of
-integrator makes all running consents unusable. If the integrator is not
-in the proof, every registered integrator of that consumer can use the
-proof.
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) (proposed) also
+names the integrator in the proof, so another integrator of the same
+consumer cannot use it. The consent belongs to the consumer, so it
+survives a change of integrator. The new integrator needs its own proofs,
+through a migration ([Q-46](../traceability/open-questions.md#q-46)).
 
 ### Bearer token
 
@@ -180,7 +177,7 @@ The policy handles keys, claims, and status as follows:
   new key works at once. No stale-key fallback exists, because the
   register that serves the keys also answers the status.
 - Claims: the policy verifies type, issuer, audience, required claims,
-  `nbf`, `iat`, and `valid_until == exp`, with 30 seconds of clock skew.
+  `nbf`, `iat`, and `exp` at most `valid_until`, with 30 seconds of clock skew.
   The policy reads the claims only after the signature verifies, so a
   forged token never reaches the register.
 - Status: the policy gets the status for each evaluation, with no cache,
@@ -213,7 +210,7 @@ freshness:
 |---|---|---|
 | Proof content (scopes, party, validity) | Fixed at consent, verified locally | The register signed it. The PDP needs no lookup for it |
 | Verification keys | Up to 300 seconds old | Keys change rarely. An unknown `kid` causes a fetch at once |
-| Status | Live at every request | A revocation must deny the next request ([REQ-14](../requirements/consent.md#req-14)) |
+| Status | Live at every request | A revocation then denies the next request ([ADR-0032](../decisions/0032-consent-proof.md), [REQ-14](../requirements/consent.md#req-14)) |
 
 If the status is unknown, the PDP denies. So the register is a dependency
 of every DvTP request ([REQ-75](../requirements/consent.md#req-75)). The
@@ -233,11 +230,17 @@ A consent has a finite validity. After the validity ends, the PDP denies
 ([REQ-19](../requirements/consent.md#req-19)). Three rules set
 the validity:
 
-- The register sets `valid_until` at creation, and the proof has
-  `exp = valid_until`.
+- The register sets `valid_until` at creation. The `exp` of the proof is at
+  most `valid_until`.
 - The PDP checks both values. Within 30 seconds after `valid_until`, it
   denies with `CONSENT_EXPIRED`. After that, the token check denies first,
   with `CONSENT_TOKEN_EXPIRED`.
+
+[ADR-0047](../decisions/0047-consent-proof-lifetime.md) proposes a
+proof that ends before the consent, with a starting value of 30 days. The
+consumer refreshes it without the citizen. The renewal and the client
+registration are open
+([Q-102](../traceability/open-questions.md#q-102)).
 
 Since November 2, 2026, the question of who sets the validity period is
 open again ([Q-13](../traceability/open-questions.md#q-13)). Under FR-11,
@@ -327,7 +330,7 @@ the same tags. The tags are in order of sensitivity:
 |---|---|---|---|
 | query and variables | GraphQL query and variables. They select data sets and carry no identity data under consent | low | Every transport hop |
 | OIN / Peer ID | Organization identifier of the consumer | low | FSC token, PDP input, decision logs |
-| scope | Data-set code, for example `bd:ib:2025` | low | Every DvTP and EUDI hop |
+| scope | Data-set code in the form `<source>:<data set>:<part>`, for example `bd:ib:2025` | low | Every DvTP and EUDI hop |
 | FSC token | Certificate-bound JWT of the FSC Manager of the provider. It carries no grant properties | medium (transport authentication) | Outway, Inway, PDP. The source gateway reads only the caller, for its logbook |
 | `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the status lookup and the citizen UI |
 | consent proof | Signed (ES256), audience-bound JWT with `consent_id`, `encrypted_subject`, `scopes`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values per source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
@@ -340,7 +343,7 @@ the same tags. The tags are in order of sensitivity:
 
 ## Open points
 
-Nine points on consent are open:
+Ten points on consent are open:
 
 - Purpose binding in the proof ([Q-69](../traceability/open-questions.md#q-69)).
 - Proof of what the citizen saw at consent ([Q-51](../traceability/open-questions.md#q-51),
@@ -351,8 +354,12 @@ Nine points on consent are open:
   ([Q-73](../traceability/open-questions.md#q-73),
   [REQ-118](../requirements/consent.md#req-118)).
 - Recording of a refusal ([Q-43](../traceability/open-questions.md#q-43)).
+- An automatic return after a delay, which the citizen cannot stop
+  ([F-102](../traceability/findings.md#f-102)).
 - Recording of the first use of a consent, which the FR-22 usage status
   needs ([F-19](../traceability/findings.md#f-19)).
+- A consent that no consumer holds, because the consumer never exchanged
+  its code ([F-101](../traceability/findings.md#f-101)).
 - Durability and recovery of the register storage
   ([Q-54](../traceability/open-questions.md#q-54)).
 - What the management organization records or delivers for the consent
@@ -364,5 +371,5 @@ Nine points on consent are open:
 ## Traceability
 
 - Requirements: [REQ-10](../requirements/consent.md#req-10), [REQ-12](../requirements/consent.md#req-12), [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-20](../requirements/pseudonymization.md#req-20), [REQ-38](../requirements/consent.md#req-38), [REQ-40](../requirements/consent.md#req-40), [REQ-68](../requirements/consent.md#req-68), [REQ-75](../requirements/consent.md#req-75), [REQ-76](../requirements/consent.md#req-76), [REQ-79](../requirements/pseudonymization.md#req-79), [REQ-80](../requirements/pseudonymization.md#req-80), [REQ-82](../requirements/pseudonymization.md#req-82), [REQ-106](../requirements/consent.md#req-106), [REQ-107](../requirements/consent.md#req-107), [REQ-109](../requirements/consent.md#req-109), [REQ-117](../requirements/consent.md#req-117), [REQ-118](../requirements/consent.md#req-118), [REQ-120](../requirements/consent.md#req-120), [AV-05](../requirements/admission.md#av-05), [AV-09](../requirements/admission.md#av-09), [BSNK-04](../requirements/pseudonymization.md#bsnk-04)
-- Findings: [F-11](../traceability/findings-closed.md#f-11) (closed), [F-19](../traceability/findings.md#f-19) (open), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-78](../traceability/findings.md#f-78) (open), [F-83](../traceability/findings.md#f-83) (open), [F-97](../traceability/findings.md#f-97) (open), [F-109](../traceability/findings.md#f-109) (open)
-- Open questions: [Q-04](../traceability/answered-questions.md#q-04) (answered), [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-42](../traceability/open-questions.md#q-42) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/open-questions.md#q-44) (partly answered), [Q-45](../traceability/open-questions.md#q-45) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-54](../traceability/open-questions.md#q-54) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-59](../traceability/open-questions.md#q-59) (open), [Q-61](../traceability/open-questions.md#q-61) (open), [Q-62](../traceability/open-questions.md#q-62) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-73](../traceability/open-questions.md#q-73) (open), [Q-76](../traceability/open-questions.md#q-76) (open), [Q-77](../traceability/open-questions.md#q-77) (open), [Q-95](../traceability/open-questions.md#q-95) (open)
+- Findings: [F-11](../traceability/findings-closed.md#f-11) (closed), [F-19](../traceability/findings.md#f-19) (open), [F-61](../traceability/findings-closed.md#f-61) (closed), [F-72](../traceability/findings.md#f-72) (open), [F-76](../traceability/findings.md#f-76) (open), [F-78](../traceability/findings.md#f-78) (open), [F-83](../traceability/findings.md#f-83) (open), [F-97](../traceability/findings.md#f-97) (open), [F-101](../traceability/findings.md#f-101) (open), [F-102](../traceability/findings.md#f-102) (open), [F-109](../traceability/findings.md#f-109) (open)
+- Open questions: [Q-04](../traceability/answered-questions.md#q-04) (answered), [Q-05](../traceability/answered-questions.md#q-05) (answered), [Q-13](../traceability/open-questions.md#q-13) (open), [Q-42](../traceability/open-questions.md#q-42) (open), [Q-43](../traceability/open-questions.md#q-43) (partly answered), [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-45](../traceability/open-questions.md#q-45) (open), [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-48](../traceability/open-questions.md#q-48) (open), [Q-49](../traceability/open-questions.md#q-49) (open), [Q-51](../traceability/open-questions.md#q-51) (open), [Q-54](../traceability/open-questions.md#q-54) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-59](../traceability/open-questions.md#q-59) (open), [Q-61](../traceability/open-questions.md#q-61) (open), [Q-62](../traceability/open-questions.md#q-62) (open), [Q-68](../traceability/open-questions.md#q-68) (open), [Q-69](../traceability/open-questions.md#q-69) (open), [Q-73](../traceability/open-questions.md#q-73) (open), [Q-76](../traceability/open-questions.md#q-76) (open), [Q-77](../traceability/open-questions.md#q-77) (open), [Q-95](../traceability/open-questions.md#q-95) (open), [Q-102](../traceability/open-questions.md#q-102) (open)
