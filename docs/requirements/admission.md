@@ -597,9 +597,9 @@ on one of these groups:
 > A private consumer MUST push its consent request over FSC, with `state`
 > and a PKCE challenge with method S256. It MUST send the browser of the
 > citizen only with `client_id` and `request_uri`. On the return, it MUST
-> check `state` and exchange the code over FSC from its server. It MUST
-> keep the consent proof on its server, and MUST NOT put it in a URL or in
-> browser storage. It SHOULD remove the code from the address bar and send
+> check `state` and `iss`, and exchange the code over FSC from its server.
+> It MUST keep the consent proof on its server, and MUST NOT put it in a
+> URL or in browser storage. It SHOULD remove the code from the address bar and send
 > no referrer from its return page.
 
 - **Status**: candidate

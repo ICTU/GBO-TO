@@ -1006,16 +1006,17 @@ error, the return carries `error=access_denied` or `error=server_error`.
 > When the consent process ends, the consent facility MUST return the
 > citizen automatically to the registered return address of the consumer
 > ([REQ-111](#req-111)). This applies to every outcome, also after a
-> refusal or an error. The return MUST name the outcome. For any outcome
+> refusal or an error. The return MUST name the outcome, and MUST carry the
+> issuer identifier of the consent facility (`iss`). For any outcome
 > other than a given consent, the consent facility MUST NOT record a
 > consent. If the consent facility cannot establish the return address, it
 > MUST NOT return the citizen.
 
 | # | Case | Outcome |
 |---|---|---|
-| 1 | The citizen gives consent | back with `code` and `state`. The consumer exchanges the code for the proof ([REQ-127](#req-127)) |
-| 2 | The citizen refuses | back with `error=access_denied` and `state`, no consent |
-| 3 | The consent cannot be recorded (for example no value for a source, [REQ-82](pseudonymization.md#req-82), or the register does not answer) | back with `error=server_error` and `state`, no consent |
+| 1 | The citizen gives consent | back with `code`, `state`, and `iss`. The consumer exchanges the code for the proof ([REQ-127](#req-127)) |
+| 2 | The citizen refuses | back with `error=access_denied`, `state`, and `iss`, no consent |
+| 3 | The consent cannot be recorded (for example no value for a source, [REQ-82](pseudonymization.md#req-82), or the register does not answer) | back with `error=server_error`, `state`, and `iss`, no consent |
 | 4 | Refused by [REQ-118](consent.md#req-118) (delegation) | back with `error=access_denied` or `error=server_error`. Which of the two is not decided |
 | 5 | Consumer or return address cannot be established ([REQ-111](#req-111)) | no return. What the citizen sees: no decision |
 | 6 | The citizen closes the window or the session expires | no return ([Q-43](../traceability/open-questions.md#q-43), [Q-44](../traceability/answered-questions.md#q-44)) |
@@ -1041,14 +1042,16 @@ error, the return carries `error=access_denied` or `error=server_error`.
           ([ADR-0045](../decisions/0045-pushed-consent-request.md)). The
           allowed sets come back with the proof.
         - "Aborted" is not an outcome.
+        - The `iss` parameter follows RFC 9207. It protects a consumer that
+          uses more than one authorization server against a mix-up attack.
 
 ### REQ-126: A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it {#req-126}
 
 > The consent portal backend MUST keep a pushed request under a reference
 > (`request_uri`) that cannot be guessed and that holds for a limited time.
-> The lifetime MUST cover the login of the citizen. The first citizen who
-> resolves the reference MUST be bound to it. The same citizen MAY resolve
-> it again, for example after a reload.
+> The lifetime MUST be less than 600 seconds, and MUST cover the login of
+> the citizen. The first citizen who resolves the reference MUST be bound
+> to it. The same citizen MAY resolve it again, for example after a reload.
 
 > The backend MUST refuse the reference before the consent screen if it is
 > unknown, expired, or spent. The same applies to another `client_id` than
@@ -1086,7 +1089,9 @@ error, the return carries `error=access_denied` or `error=server_error`.
     - **Related**: [REQ-37](#req-37), [REQ-111](#req-111),
       [REQ-127](#req-127), [Q-61](../traceability/open-questions.md#q-61).
     - **Notes**:
-        - The lifetime is configuration.
+        - The limit of 600 seconds comes from the
+          [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html),
+          section 5.3.2.2. Within the limit, the lifetime is configuration.
         - The citizen sees one text for every refused reference. The reason
           codes are for the logs and the tests.
 
@@ -1094,7 +1099,7 @@ error, the return carries `error=access_denied` or `error=server_error`.
 
 > After a given consent, the consent facility MUST return the citizen with
 > a one-time code. It MUST NOT put the consent proof in a URL or in the
-> browser. The code MUST hold briefly.
+> browser. The code MUST be valid for at most 60 seconds.
 
 > The consent facility MUST give the proof for the code only to the
 > consumer that pushed the request, over FSC. The exchange MUST name the
@@ -1133,7 +1138,9 @@ error, the return carries `error=access_denied` or `error=server_error`.
         - A reused code does not revoke the consent it gave. RFC 6749 says
           that the server SHOULD do so. [ADR-0045](../decisions/0045-pushed-consent-request.md)
           gives the reason.
-        - The code lifetime is configuration.
+        - The limit of 60 seconds comes from the
+          [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html),
+          section 5.3.2.1. Within the limit, the lifetime is configuration.
 
 ## Role split between consent register and consent portal (S01/S02) {#consent-roles}
 

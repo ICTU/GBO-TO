@@ -40,6 +40,10 @@ External protocols end at the edge of GBO:
 
 ## Consequences
 
+- FSC is mandatory in the Digikoppeling REST API profile, and
+  Digikoppeling is on the "pas toe of leg uit" list. A call in its scope
+  that does not use FSC needs a recorded reason
+  ([Q-100](../traceability/open-questions.md#q-100)).
 - A bronhouder connects once (Inway plus contracts) and serves every
   route.
 - The Inway is also the PEP

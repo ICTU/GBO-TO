@@ -1052,8 +1052,13 @@ all domestic traffic. The deployment view has three calls between
 organizations outside FSC. The PDP pulls from the admission register over
 a network zone, and it fetches the JWKS of the consent register directly.
 The portal backend in MijnOverheid calls the portal API of the register.
-The question is whether these calls go over FSC or get an exception. The working assumption is FSC,
-unless an ADR records an exception.
+The working assumption is that all three calls go over FSC, because
+Digikoppeling makes FSC mandatory ("pas toe of leg uit").
+
+The open question is how private consumers join. They can use the FSC
+Group and Directory of the government, or a separate Group. A third option
+is a Regulated Area, a part of the Group with its own members and
+Directory.
 
 Forum, options, working assumption and links: [issue #196](https://github.com/ICTU/GBO-TO/issues/196).
 
@@ -1061,14 +1066,15 @@ Forum, options, working assumption and links: [issue #196](https://github.com/IC
 
 - **Status**: open
 
-A consumer authenticates to the consent facility with its FSC identity,
-so a refresh token adds no client authentication. The refresh token
-points to the consent and names the peer that can renew it. Under the NL
-GOV OAuth profile, only a refresh token gives a new proof without the
-citizen, and the profile limits it to 24 hours. The question is which
-renewal and which client registration the consumer uses. The working
-assumption is a refresh token that is bound to the FSC peer and valid
-until `valid_until`. The consumer registers dynamically, with a statement
-that the admission register signs.
+A consumer authenticates to the consent facility with mutual TLS over FSC,
+so a refresh token adds no client authentication. The refresh token points
+to the consent and names the peer that can renew it
+([ADR-0047](../decisions/0047-short-lived-consent-proof.md)). The NL GOV
+OAuth profile asks for a signed `client_assertion` at a refresh, and
+recommends a lifetime of at most 24 hours. The question is which renewal
+and which client registration the consumer uses. The working assumption
+follows FAPI 2.0: mutual TLS without a `client_assertion`, and a refresh
+token that is valid until `valid_until`. The consumer registers
+dynamically, with a statement that the admission register signs.
 
 Forum, options, working assumption and links: [issue #200](https://github.com/ICTU/GBO-TO/issues/200).

@@ -47,12 +47,24 @@ needs new values.
   uses the peer that the Inway authenticated.
 - The register keeps only a hash of the token and the peer. The token
   does not rotate. It is valid until the consent ends or is revoked.
+- The [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)
+  excludes routine rotation (section 5.3.2.1). The NL GOV OAuth profile
+  v1.1.0 recommends a lifetime of at most 24 hours, and lets a specific
+  application differ (section 3.4). This design differs, because a consent
+  can run for months.
 
 ### Refresh
 
 The consumer sends the refresh token over FSC to the token endpoint, with
-the grant type `refresh_token` (RFC 6749, section 6). The consent
-facility then does three steps:
+the grant type `refresh_token` (RFC 6749, section 6). It authenticates
+with mutual TLS (`tls_client_auth`, RFC 8705) and sends no
+`client_assertion`. Mutual TLS already authenticates the client, and binds
+the refresh token to it (RFC 8705, section 7.1). The NL GOV OAuth profile
+v1.1.0 asks for a signed `client_assertion` (section 3.1.9). This
+deviation is a point for Logius
+([Q-102](../traceability/open-questions.md#q-102)).
+
+The consent facility then does three steps:
 
 1. The register checks the token, the peer, the status of the consent,
    and `valid_until`. It answers with the consent, without an encrypted
@@ -140,4 +152,4 @@ option 3, or option 2 replaces it.
 
 - Requirements: [REQ-14](../requirements/consent.md#req-14), [REQ-19](../requirements/consent.md#req-19), [REQ-23](../requirements/consent.md#req-23), [REQ-69](../requirements/pseudonymization.md#req-69), [REQ-72](../requirements/logging-audit.md#req-72), [AV-18](../requirements/admission.md#av-18), [BSNK-04](../requirements/pseudonymization.md#bsnk-04), [BSNK-06](../requirements/pseudonymization.md#bsnk-06), [BSNK-08](../requirements/pseudonymization.md#bsnk-08), [BSNK-12](../requirements/pseudonymization.md#bsnk-12)
 - Findings: [F-78](../traceability/findings.md#f-78) (open)
-- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open)
+- Open questions: [Q-46](../traceability/open-questions.md#q-46) (open), [Q-47](../traceability/open-questions.md#q-47) (open), [Q-55](../traceability/open-questions.md#q-55) (open), [Q-91](../traceability/open-questions.md#q-91) (open), [Q-102](../traceability/open-questions.md#q-102) (open)

@@ -71,9 +71,9 @@ sequenceDiagram
     PB->>CR: POST /consents<br/>encrypted_subject, subject_ref, dienstverlener_oin,<br/>scopes, use_case, validity_seconds
     Note over CR: Stores the record and its LDV record in one transaction.<br/>Signs the ES256 proof. Does not store VI or VP.
     CR-->>PB: 201 consent_id, consent_token
-    PB-->>PF: outcome, redirect_to (return URL with code and state)
-    PF->>DVF: Redirect to the return URL with code and state
-    DVF->>DVB: POST /api/consent/complete {code, state}
+    PB-->>PF: outcome, redirect_to (return URL with code, state and iss)
+    PF->>DVF: Redirect to the return URL with code, state and iss
+    DVF->>DVB: POST /api/consent/complete {code, state, iss}
     DVB->>PB: POST /token over FSC<br/>code, redirect_uri, code_verifier
     PB-->>DVB: access_token (the proof), scope, consent_id
     Note over DVB: Keeps the proof in its server-side session.
@@ -90,7 +90,7 @@ carries the following data:
 | 1 | Citizen → consumer frontend | (UI) | — | — | The consumer starts the request. No identity data travels at this hop |
 | 2 | Consumer frontend → consumer backend | `POST /api/consent/start` | `service`, `scopes`, `valid_until` | — | Low. The consumer backend makes `state` and a PKCE verifier and keeps them in a server-side session |
 | 3 | Consumer backend → portal backend | `POST /par`, over FSC | `response_type=code`, `client_id`, `service`, `scope`, `redirect_uri`, `state`, `code_challenge` (S256), optionally `valid_until` | — | Low: OIN and scope. The FSC peer identity proves the consumer. The backend checks the request against the registration before anything else ([REQ-111](../requirements/consent.md#req-111)) |
-| 4 | Portal backend → consumer backend | — | — | `request_uri`, `expires_in` | The reference holds for a limited time and must outlive the login ([REQ-126](../requirements/consent.md#req-126)) |
+| 4 | Portal backend → consumer backend | — | — | `request_uri`, `expires_in` | The reference is valid for less than 600 seconds and must outlive the login ([REQ-126](../requirements/consent.md#req-126)) |
 | 5 | Consumer backend → consumer frontend | — | — | `redirect_to` | The address of the start page with `client_id` and `request_uri` |
 | 6 | Consumer frontend → portal frontend | Redirect to `/toestemming/start` | `client_id`, `request_uri` | — | Low. Nothing else in the URL is read |
 | 7 | Citizen → portal frontend | (UI) | Login with DigiD through MijnOverheid | — | The identity comes from the MijnOverheid login ([REQ-24](../requirements/consent.md#req-24)) |
@@ -115,9 +115,9 @@ carries the following data:
 | 26 | BSNk → portal backend | — | — | VI per listed source | High at the recipient, and unreadable for others. This call and calls 23 and 24 work only while the citizen is logged in ([BSNK-04](../requirements/pseudonymization.md#bsnk-04)) |
 | 27 | Portal backend → register | `POST /consents` | `encrypted_subject` (per OIN a `pseudonym` and, if listed, an `identity`, each with `key_set_version`), `subject_ref`, `dienstverlener_oin`, `scopes`, `use_case`, `validity_seconds` | — | The register never gets a BSN ([REQ-23](../requirements/consent.md#req-23)). Before this call, the portal writes its LDV record `dataverwerking.bsn-pseudonimisering` under `subject_ref` ([REQ-72](../requirements/logging-audit.md#req-72)) |
 | 28 | Register → portal backend | — | — | `consent_id`, `consent_token` | The register signs the proof and stores the record with `dataverwerking.toestemming-verlenen` in one transaction. It does not store the per-party values ([REQ-80](../requirements/pseudonymization.md#req-80)). For the proof claims, see [The consent proof](../concepts/consent.md#the-consent-proof) |
-| 29 | Portal backend → portal frontend | — | — | `outcome`, `redirect_to` | The return URL with a one-time `code` and `state`. The answer holds no proof ([REQ-127](../requirements/consent.md#req-127)) |
-| 30 | Portal frontend → consumer frontend | Redirect to the return URL | `code`, `state` | — | Low. The consumer frontend removes the code from the address bar and sends no referrer ([AV-16](../requirements/admission.md#av-16)) |
-| 31 | Consumer frontend → consumer backend | `POST /api/consent/complete` | `code`, `state` | — | The consumer backend checks `state` against its session |
+| 29 | Portal backend → portal frontend | — | — | `outcome`, `redirect_to` | The return URL with a one-time `code`, `state`, and `iss`. The code is valid for at most 60 seconds. The answer holds no proof ([REQ-127](../requirements/consent.md#req-127)) |
+| 30 | Portal frontend → consumer frontend | Redirect to the return URL | `code`, `state`, `iss` | — | Low. The consumer frontend removes the code from the address bar and sends no referrer ([AV-16](../requirements/admission.md#av-16)) |
+| 31 | Consumer frontend → consumer backend | `POST /api/consent/complete` | `code`, `state`, `iss` | — | The consumer backend checks `state` against its session, and `iss` against the issuer of the consent facility |
 | 32 | Consumer backend → portal backend | `POST /token`, over FSC | `grant_type=authorization_code`, `code`, `redirect_uri`, `code_verifier` | — | The code works once, for a short time, only for the consumer that pushed the request ([REQ-127](../requirements/consent.md#req-127)) |
 | 33 | Portal backend → consumer backend | — | — | `access_token` (the consent proof), `scope`, `consent_id` | Medium-high: the proof. It stays in the server-side session of the consumer. The consumer cannot read the citizen from the proof ([F-76](../traceability/findings.md#f-76)) |
 
@@ -134,7 +134,7 @@ without a return. A failure after the decision returns the citizen with
 | The pushed request is incomplete or does not match the registration. Or it comes from an inactive consumer, names an unknown data set, or has an unregistered return address | The consumer backend gets an OAuth error with the reason: `INITIATION_INCOMPLETE`, `PARTY_NOT_ACTIVE`, `INITIATION_MISMATCH`, `UNKNOWN_SCOPE`, or `RETURN_URL_NOT_REGISTERED`. The citizen is not sent to the portal |
 | The admission register cannot be read | The consumer backend gets `503 temporarily_unavailable` (`ADMISSION_REGISTER_UNAVAILABLE`) |
 | The reference is unknown, expired, spent, used with another `client_id`, or bound to another citizen | The citizen sees an error page, without a return: `REQUEST_URI_UNKNOWN`, `REQUEST_URI_EXPIRED`, `REQUEST_URI_SPENT`, `CLIENT_ID_MISMATCH`, or `REQUEST_URI_OTHER_CITIZEN` |
-| The citizen refuses consent | A return with `error=access_denied` and `state`. The portal does not record the refusal ([Q-43](../traceability/open-questions.md#q-43)) |
+| The citizen refuses consent | A return with `error=access_denied`, `state`, and `iss`. The portal does not record the refusal ([Q-43](../traceability/open-questions.md#q-43)) |
 | The code is used twice, has expired, comes from another consumer, or the verifier does not match | The consumer backend gets `invalid_grant` and no proof |
 | The portal session is missing or expired | No consent |
 | No source configured | No consent. The citizen returns with `error=server_error` |

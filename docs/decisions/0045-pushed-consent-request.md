@@ -40,13 +40,18 @@ requests (RFC 9126). The consent facility is the authorization server.
 5. The consent facility decides the return. On a given consent, the
    return address carries a one-time `code` and `state`. On a refusal,
    it carries `error=access_denied` and `state`. On an error, it carries
-   `error=server_error` and `state`.
+   `error=server_error` and `state`. Every return also carries `iss`, the
+   issuer identifier of the consent facility (RFC 9207). The consumer
+   refuses a return without `iss`, or with another issuer.
 6. The consumer exchanges the code over FSC, with its PKCE verifier, for
    the consent proof. The proof comes back as `access_token` in a token
    response. It never passes through the browser.
 
-The lifetimes of the reference and the code are configuration. The
-reference must outlive the login. The code lives briefly.
+The [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html)
+limits both lifetimes. The `request_uri` is valid for less than
+600 seconds (section 5.3.2.2). The code is valid for at most 60 seconds
+(section 5.3.2.1). Within these limits, the values are configuration. The
+reference must outlive the login.
 
 ## Considered options
 
@@ -72,9 +77,17 @@ holds a value per source.
 
 - The design deviates from a plain OAuth setup in three points. The
   start page belongs to the consent portal, and not to a separate
-  authorization endpoint. The consumer authenticates with its FSC peer
-  identity, and not with an OAuth client authentication method. The
-  token response carries the consent proof as `access_token`.
+  authorization endpoint. The consumer authenticates with mutual TLS
+  (`tls_client_auth`, RFC 8705), but the Inway ends the TLS connection.
+  The consent facility reads the peer from the `Fsc-Authorization` token.
+  The token response carries the consent proof as `access_token`.
+- If the login takes longer than the lifetime of the reference, the
+  citizen sees an error page without a return
+  ([REQ-126](../requirements/consent.md#req-126)). The consumer must then
+  push a new request.
+- A consumer that uses one authorization server is not open to a mix-up
+  attack. The `iss` parameter protects the consumer that adds a second
+  authorization server (RFC 9207).
 - The consent facility publishes two FSC services for consumers: the
   pushed request and the token exchange. A consumer needs a server-side
   session to keep `state`, the verifier and the proof
@@ -96,8 +109,9 @@ holds a value per source.
 - An integrator cannot start the flow yet. [REQ-37](../requirements/consent.md#req-37)
   asks the request to name the integrator. How the pushed request
   carries it is open.
-- The proof is valid for the whole consent. A short-lived proof with
-  refresh is open.
+- The proof is valid for the whole consent.
+  [ADR-0047](0047-short-lived-consent-proof.md) proposes a short-lived
+  proof with a refresh.
 - The GO (figure 4) shows the earlier redirect with the request in the
   URL. This decision replaces that step.
 
@@ -105,5 +119,5 @@ holds a value per source.
 
 - Requirements: [REQ-37](../requirements/consent.md#req-37), [REQ-111](../requirements/consent.md#req-111), [REQ-119](../requirements/consent.md#req-119), [REQ-126](../requirements/consent.md#req-126), [REQ-127](../requirements/consent.md#req-127), [AV-16](../requirements/admission.md#av-16)
 - Findings: [F-100](../traceability/findings.md#f-100) (open), [F-101](../traceability/findings.md#f-101) (open), [F-102](../traceability/findings.md#f-102) (open)
-- Open questions: [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-60](../traceability/answered-questions.md#q-60) (answered), [Q-61](../traceability/open-questions.md#q-61) (partly answered)
+- Open questions: [Q-44](../traceability/answered-questions.md#q-44) (answered), [Q-60](../traceability/answered-questions.md#q-60) (answered), [Q-61](../traceability/open-questions.md#q-61) (partly answered), [Q-102](../traceability/open-questions.md#q-102) (open)
 

@@ -192,7 +192,7 @@ These questions have an answer, or they are closed. Each entry gives the answer 
 
 - **Status**: answered
 - **Question**: After every outcome, the citizen returns to a registered address of the consumer. Which outcomes must the consumer tell apart, and does the proof travel through the browser or as a code that the consumer exchanges?
-- **Answer**: The consumer tells apart a given consent, a refusal and an error. The return carries `code` and `state`, `error=access_denied` and `state`, or `error=server_error` and `state`. An abort remains no outcome. The return carries a one-time code, and the consumer exchanges it over FSC, with the PKCE verifier of its request, for the consent proof. The proof never passes through the browser. The data sets the citizen consented to come with the proof ([issue #46](https://github.com/ICTU/GBO-TO/issues/46)).
+- **Answer**: The consumer tells apart a given consent, a refusal and an error. The return carries `code` and `state`, `error=access_denied` and `state`, or `error=server_error` and `state`, always with `iss` (RFC 9207). An abort remains no outcome. The return carries a one-time code, and the consumer exchanges it over FSC, with the PKCE verifier of its request, for the consent proof. The proof never passes through the browser. The data sets the citizen consented to come with the proof ([issue #46](https://github.com/ICTU/GBO-TO/issues/46)).
 - **Landed in**: [ADR-0045](../decisions/0045-pushed-consent-request.md), [REQ-119](../requirements/consent.md#req-119), [REQ-127](../requirements/consent.md#req-127).
 
 ### Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable? {#q-60}

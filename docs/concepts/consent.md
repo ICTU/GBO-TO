@@ -238,8 +238,9 @@ the validity:
   denies with `CONSENT_EXPIRED`. After that, the token check denies first,
   with `CONSENT_TOKEN_EXPIRED`.
 
-How a consumer gets a new proof without the citizen, if the proof is
-shorter than the consent, is open
+[ADR-0047](../decisions/0047-short-lived-consent-proof.md) proposes a
+shorter proof, which the consumer refreshes without the citizen. The
+renewal and the client registration are open
 ([Q-102](../traceability/open-questions.md#q-102)).
 
 Since November 2, 2026, the question of who sets the validity period is
