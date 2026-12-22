@@ -3216,6 +3216,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#one-proof-for-each-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One proof for each source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lifetime-of-the-proof" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4686,6 +4697,26 @@ needs a new transformation.</p>
 </ul>
 <p>Thus the <abbr title="Policy Decision Point">PDP</abbr> can tell the service and the purpose from the client
 (<a href="../../traceability/open-questions/#q-69">Q-69</a>).</p>
+<h3 id="one-proof-for-each-source">One proof for each source<a class="headerlink" href="#one-proof-for-each-source" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A consent can cover more than one source. The citizen gives one consent,
+  and the consumer gets one refresh token for it.</li>
+<li>The consumer gets a separate proof for each source. It names the source
+  in the <code>resource</code> parameter of a token request (RFC 8707). The code gives
+  the proof for one source, and the refresh token gives the others.</li>
+<li>The proof has that source as <code>aud</code>. It holds the scopes and the encrypted
+  values of that source only. So a source does not see which other sources
+  the consent covers.</li>
+<li>The consent facility makes the first proof for every source at the
+  decision, while the citizen is logged in. It holds these proofs for some
+  minutes, until the consumer fetches them.</li>
+<li>The value of <code>resource</code> is a URI with the <abbr title="Organisatie-identificatienummer">OIN</abbr> of the source. Its form is
+  open.</li>
+</ul>
+<p>RFC 9700 recommends an access token for one resource server (section 2.3).
+<a href="../0038-asi-data-service-per-source/">ADR-0038</a> makes the same choice for
+the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>. FR-38 speaks of one proof for all sources. This design has one
+consent and one refresh token, and differs on the proof.</p>
 <h3 id="lifetime-of-the-proof">Lifetime of the proof<a class="headerlink" href="#lifetime-of-the-proof" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The expiry <code>exp</code> is the earlier of two moments: the issue time plus
@@ -4778,7 +4809,7 @@ status from everything that the proof depends on:</p>
 </tr>
 <tr>
 <td>BSNk revokes a key version of a source</td>
-<td>invalid</td>
+<td>invalid, only for that source</td>
 <td>gives a new proof with new values</td>
 </tr>
 </tbody>
@@ -4930,6 +4961,9 @@ again.</p>
    list. The lifetime then limits the delay of a revocation. Every consent
    in use needs a refresh and a transformation every few minutes.</p>
 </li>
+<li>One proof for all sources of the consent. Each source then sees the
+   scopes of the others, and a revoked key at one source stops the proof
+   at every source.</li>
 </ol>
 <p>Options 2 and 3 need the previous proof from the consumer, because the
 register keeps no encrypted values. This design does not choose them. If
