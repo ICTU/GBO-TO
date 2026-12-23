@@ -2968,6 +2968,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4518,7 +4602,7 @@ facilities. The bronhouder runs its own authorization
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility (toestemmingsvoorziening)</td>
-<td>Consent register with its own <abbr title="Federated Service Connectivity">FSC</abbr> peer. Consent portal backend, which runs inside MijnOverheid (<a href="../traceability/open-questions/#q-50">Q-50</a>). Whether register and backend are one system is open (<a href="../traceability/open-questions/#q-49">Q-49</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook.</td>
+<td>Consent register with its own <abbr title="Federated Service Connectivity">FSC</abbr> peer. Consent portal backend. Whether it runs inside MijnOverheid or at the consent facility is open (<a href="../traceability/open-questions/#q-61">Q-61</a>). Whether register and backend are one system is open (<a href="../traceability/open-questions/#q-49">Q-49</a>). <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook.</td>
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility</td>
@@ -4571,8 +4655,8 @@ enforces each zone with a network policy or an equivalent control
 </tr>
 <tr>
 <td>Admission register</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr></td>
-<td>Admission data stays away from other components.</td>
+<td>The consent facility</td>
+<td>Admission data stays away from other components. A source gets only its client list (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
 </tr>
 <tr>
 <td>Portal API of the consent register</td>
@@ -4582,7 +4666,7 @@ enforces each zone with a network policy or an equivalent control
 <tr>
 <td>Status listener of the consent register</td>
 <td>The Inway of the register</td>
-<td>The listener answers only with the <abbr title="Federated Service Connectivity">FSC</abbr> peer that the Inway forwards (<a href="../requirements/consent/#req-76">REQ-76</a>, <a href="../risks/#r32">R32</a>).</td>
+<td>The listener gives only the status list, and only to the <abbr title="Federated Service Connectivity">FSC</abbr> peer that the Inway forwards (<a href="../requirements/consent/#req-76">REQ-76</a>, <a href="../risks/#r32">R32</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4620,8 +4704,8 @@ enforces each zone with a network policy or an equivalent control
     ASIPOUT --&gt;|mTLS| IN
     IN --&gt;|AuthZEN| PDP
     PDP --&gt; ADLS
-    PDP -.-&gt;|PIP pull| ADM
-    PDP --&gt; BHOUT --&gt;|mTLS| CRIN --&gt; CR
+    CR -.-&gt;|admissions, mandates| ADM
+    PDP --&gt; BHOUT --&gt;|mTLS: fetch the lists| CRIN --&gt; CR
     IN --&gt; SIDE --&gt; GQL
     SIDE --&gt; DEC
     SIDE -.-&gt; LOGS
@@ -4671,7 +4755,7 @@ never hosts a service of another organization. The group has these roles:</p>
 <tr>
 <td>Bronhouder</td>
 <td>Manager, Inway, Outway</td>
-<td>Provider of its data service and its metadata service. Its Manager decides contracts through its <abbr title="Policy Decision Point">PDP</abbr>. Its Inway is the <abbr title="Policy Enforcement Point">PEP</abbr>. Its <abbr title="Policy Decision Point">PDP</abbr> asks for the consent status through its Outway.</td>
+<td>Provider of its data service and its metadata service. Its Manager decides contracts through its <abbr title="Policy Decision Point">PDP</abbr>. Its Inway is the <abbr title="Policy Enforcement Point">PEP</abbr>. Its <abbr title="Policy Decision Point">PDP</abbr> fetches the status list and the client list through its Outway.</td>
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> consent facility</td>
@@ -4686,7 +4770,7 @@ never hosts a service of another organization. The group has these roles:</p>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>, for the <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> provider</td>
 <td>Manager, Outway</td>
-<td>Consumer of the BRP data service. The admission register lists it as a system participant.</td>
+<td>Consumer of the BRP data service. The actor list <code>asip</code> of the EUDI rules names it.</td>
 </tr>
 <tr>
 <td>Consumer</td>
@@ -4791,7 +4875,12 @@ technology of a store:</p>
 <tr>
 <td>Consent records</td>
 <td>Consent register</td>
-<td>Consent records and the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (<a href="../requirements/pseudonymization/#req-69">REQ-69</a>). No <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>.</td>
+<td>Consent records, a hash of each refresh token (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>), and the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (<a href="../requirements/pseudonymization/#req-69">REQ-69</a>). No <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>. As an exception, the consent facility holds the first proofs for some minutes at most (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
+</tr>
+<tr>
+<td>Status list and client list</td>
+<td><abbr title="Policy Decision Point">PDP</abbr></td>
+<td>Signed copies from the consent facility, fetched at a set interval (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>)</td>
 </tr>
 <tr>
 <td>Admission data</td>
@@ -4879,12 +4968,17 @@ are open (<a href="../traceability/open-questions/#q-08">Q-08</a>).</p>
   (<a href="../decisions/0004-federated-authorization/">ADR-0004</a>). An outage of one
   <abbr title="Policy Decision Point">PDP</abbr> stops only that source. The <abbr title="Policy Decision Point">PDP</abbr> does not decide without its <abbr title="Authorization Decision Log">ADL</abbr>
   store.</li>
-<li>Every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision needs the consent status, live, over <abbr title="Federated Service Connectivity">FSC</abbr>. The
+<li>The consent register is not in the query path. If it does not answer, each
+  <abbr title="Policy Decision Point">PDP</abbr> continues with its copy of the status list. When that copy is too old,
+  the <abbr title="Policy Decision Point">PDP</abbr> denies every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> request with <code>CONSENT_STATUS_UNAVAILABLE</code>. The
   register needs a replicated store and an availability target
   (<a href="../requirements/consent/#req-75">REQ-75</a>, <a href="../risks/#r10">R10</a>).</li>
-<li>If the admission register is missing, the <abbr title="Policy Decision Point">PDP</abbr> denies contracts with
-  <code>ADMISSION_REGISTER_UNAVAILABLE</code>. It denies delegated calls with
-  <code>INTEGRATOR_REGISTER_UNAVAILABLE</code>.</li>
+<li>If the client list is missing, the <abbr title="Policy Decision Point">PDP</abbr> refuses <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contracts with
+  <code>ADMISSION_REGISTER_UNAVAILABLE</code>.</li>
+<li>If the admission register is unavailable, the consent facility answers a
+  pushed request with <code>503</code> and <code>ADMISSION_REGISTER_UNAVAILABLE</code>. Data
+  requests do not depend on that register
+  (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>).</li>
 <li>The <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbooks are off the critical path. If a logbook is down, the
   outbox delays the record. The request still completes.</li>
 </ul>
@@ -4911,7 +5005,9 @@ are open (<a href="../traceability/open-questions/#q-08">Q-08</a>).</p>
 </ul>
 <p>External services have their own availability: BSNk, DigiD through
 MijnOverheid, and the register of relying parties. BSNk is on the
-consent path only. It is not on the query path.</p>
+consent path and on the refresh path of a proof
+(<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). It is not on the
+query path.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requirements: <a href="../requirements/logging-audit/#req-32">REQ-32</a>,
@@ -5012,8 +5108,6 @@ consent path only. It is not on the query path.</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

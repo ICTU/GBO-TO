@@ -2827,6 +2827,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3814,7 +3898,7 @@
   <a href="#r34" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R34: Any connected peer can read any consent status
+        R34: Any connected peer can fetch the status list
       
     </span>
   </a>
@@ -3953,7 +4037,7 @@
   <a href="#r24" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R24: The consent proof freezes at consent
+        R24: The parties are fixed at consent, and the proof has no version
       
     </span>
   </a>
@@ -3975,7 +4059,7 @@
   <a href="#r33" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R33: A suspended consumer keeps access
+        R33: A suspended consumer keeps access until the status list changes
       
     </span>
   </a>
@@ -4064,7 +4148,7 @@
   <a href="#r10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R10: The consent register is a dependency of every DvTP decision
+        R10: A long outage of the consent register stops all DvTP traffic
       
     </span>
   </a>
@@ -5041,7 +5125,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r10">R10</a></td>
-<td>The consent register (toestemmingsregister) is a dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision</td>
+<td>A long outage of the consent register (toestemmingsregister) stops all <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> traffic</td>
 <td>Production readiness</td>
 </tr>
 <tr>
@@ -5111,7 +5195,7 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r24">R24</a></td>
-<td>The consent proof freezes at consent</td>
+<td>The parties are fixed at consent, and the proof has no version</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 </tr>
 <tr>
@@ -5156,12 +5240,12 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 </tr>
 <tr>
 <td><a href="#r33">R33</a></td>
-<td>A suspended consumer keeps access</td>
+<td>A suspended consumer keeps access until the status list changes</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 </tr>
 <tr>
 <td><a href="#r34">R34</a></td>
-<td>Any connected peer can read any consent status</td>
+<td>Any connected peer can fetch the status list</td>
 <td>Security</td>
 </tr>
 <tr>
@@ -5244,11 +5328,17 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <h2 id="security-hardening">Security hardening<a class="headerlink" href="#security-hardening" title="Permanent link">&para;</a></h2>
 <h3 id="r4">R4: The consent proof is a bearer token<a class="headerlink" href="#r4" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The actor binding stops another consumer from using a proof.
-  It does not stop replay by the same consumer within the validity
-  period.</li>
-<li><strong>Impact</strong>: A stolen proof gives data access for its remaining life.</li>
-<li><strong>Follow-up</strong>: Make the validity period shorter. Bind the proof to the
+<li><strong>Risk</strong>: The proof names the consumer and the integrator, so another
+  party cannot use it. This does not stop replay by the same parties within
+  the lifetime of the proof. The refresh token is the long-lived secret,
+  because it is valid until the consent ends.</li>
+<li><strong>Impact</strong>: A stolen proof gives access to the data of one source, for one
+  proof lifetime at most
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). The starting value
+  is 30 days. Use of a stolen proof or refresh token also needs the <abbr title="Federated Service Connectivity">FSC</abbr>
+  identity of the consumer or its integrator.</li>
+<li><strong>Follow-up</strong>: The consumer or its integrator keeps the refresh token
+  secret (<a href="../requirements/admission/#av-18">AV-18</a>). Bind the proof to the
   <abbr title="Federated Service Connectivity">FSC</abbr> identity with proof of possession
   (<a href="../decisions/0032-consent-proof/">ADR-0032</a>).</li>
 <li><strong>Related</strong>: <a href="../requirements/consent/#req-68">REQ-68</a>,
@@ -5321,7 +5411,9 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li><strong>Follow-up</strong>: Make positive <abbr title="Person Identification Data">PID</abbr> evidence at the point where the wallet
   presentation is verified. Bind this evidence to the subject of the
   query (<a href="../requirements/eudi-issuance/#req-45">REQ-45</a>). Until then, test
-  the disjointness per environment.</li>
+  the disjointness per environment. The source holds the actor lists and the
+  client list, so its contract policy can check this
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-70">F-70</a>,
   <a href="../requirements/authorization/#req-74">REQ-74</a>,
   <a href="../traceability/open-questions/#q-18">Q-18</a>,
@@ -5357,18 +5449,24 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   isolation (<a href="../traceability/open-questions/#q-58">Q-58</a>). Isolation alone
   works only under one condition: the register and the backend run at one
   participant (<a href="../traceability/open-questions/#q-49">Q-49</a>).</li>
-<li><strong>Related</strong>: <a href="../requirements/consent/#req-76">REQ-76</a> (the status
-  listener goes over <abbr title="Federated Service Connectivity">FSC</abbr>).</li>
+<li><strong>Related</strong>: <a href="../requirements/consent/#req-76">REQ-76</a> (the <abbr title="Policy Decision Point">PDP</abbr> fetches
+  the status list over <abbr title="Federated Service Connectivity">FSC</abbr>).</li>
 </ul>
-<h3 id="r34">R34: Any connected peer can read any consent status<a class="headerlink" href="#r34" title="Permanent link">&para;</a></h3>
+<h3 id="r34">R34: Any connected peer can fetch the status list<a class="headerlink" href="#r34" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The status service over <abbr title="Federated Service Connectivity">FSC</abbr> answers every peer that has a
-  contract for it. It does not check that the caller is the <abbr title="Policy Decision Point">PDP</abbr> of a
-  source in the consent.</li>
-<li><strong>Impact</strong>: A connected peer with a <code>consent_id</code> learns its status.</li>
-<li><strong>Follow-up</strong>: Restrict the status answer to the PDPs of the sources in
-  the consent (<a href="../requirements/consent/#req-76">REQ-76</a>).</li>
-<li><strong>Related</strong>: <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
+<li><strong>Risk</strong>: The status list is only for the PDPs of the sources
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). But
+  contract acceptance does not see the service, so a peer with another role
+  can also get a contract for <code>consent-status</code>
+  (<a href="../traceability/findings/#f-100">F-100</a>).</li>
+<li><strong>Impact</strong>: The list names nobody, and it holds the status of all
+  positions. A party that has seen a proof knows its position. With the
+  list, that party can follow the status of the proof.</li>
+<li><strong>Follow-up</strong>: Let the register check that the caller is the <abbr title="Policy Decision Point">PDP</abbr> of a
+  source. It is open whether
+  <a href="../requirements/consent/#req-76">REQ-76</a> must change, because it limits a
+  status to a source of the service.</li>
+<li><strong>Related</strong>: <a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
 </ul>
 <h2 id="privacy-and-audit">Privacy and audit<a class="headerlink" href="#privacy-and-audit" title="Permanent link">&para;</a></h2>
 <h3 id="r22">R22: <abbr title="Burgerservicenummer">BSN</abbr> in the decision logs of the EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> routes<a class="headerlink" href="#r22" title="Permanent link">&para;</a></h3>
@@ -5393,7 +5491,8 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
 <li>The record does not name the policy version
   (<a href="../requirements/logging-audit/#req-59">REQ-59</a>).</li>
 <li>The record holds only the allow and the reason. It does not hold the
-  consent status answer (<a href="../traceability/findings/#f-72">F-72</a>).</li>
+  consent status that the <abbr title="Policy Decision Point">PDP</abbr> used
+  (<a href="../traceability/findings/#f-72">F-72</a>).</li>
 </ul>
 </li>
 <li><strong>Impact</strong>: An auditor finds the record only through the stored request
@@ -5481,49 +5580,63 @@ questions (Q), requirements (REQ), and decisions (ADR) that it rests on.</p>
   <a href="../requirements/asi/#req-113">REQ-113</a>.</li>
 </ul>
 <h2 id="dvtp-consent"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consent<a class="headerlink" href="#dvtp-consent" title="Permanent link">&para;</a></h2>
-<h3 id="r24">R24: The consent proof freezes at consent<a class="headerlink" href="#r24" title="Permanent link">&para;</a></h3>
+<h3 id="r24">R24: The parties are fixed at consent, and the proof has no version<a class="headerlink" href="#r24" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: BSNk transforms only while the citizen is logged in
-  (<a href="../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). As a result,
-  the proof fixes the parties, the key versions, the <abbr title="Burgerservicenummer">BSN</abbr> authorization,
-  and the proof form for its whole validity period. The proof has no
+<li><strong>Risk</strong>: The parties of a consent are fixed at consent. A refresh gives a
+  proof with the current key version, <abbr title="Burgerservicenummer">BSN</abbr> authorization, and proof form
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). This rests on an
+  assumption: BSNk allows a transformation without the citizen. BSNk did not
+  answer this question (<a href="../traceability/open-questions/#q-91">Q-91</a>,
+  <a href="../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). The proof has no
   version.</li>
 <li><strong>Impact</strong>: A new source needs a new consent. A re-keyed source must
-  keep its old keys (<a href="../requirements/admission/#av-09">AV-09</a>).
-  A new proof form makes all outstanding proofs fail with
-  <code>CONSENT_CONTEXT_INVALID</code>.</li>
-<li><strong>Follow-up</strong>: Give the proof a version. Extend the service catalog
-  with <abbr title="Organisatie-identificatienummer">OIN</abbr>, key version, and <abbr title="Burgerservicenummer">BSN</abbr> authorization per party
+  keep its old keys for one proof lifetime
+  (<a href="../requirements/admission/#av-09">AV-09</a>). A new proof form makes a proof
+  fail with <code>CONSENT_CONTEXT_INVALID</code> until the consumer refreshes it. If
+  the assumption is wrong, the encrypted values stay fixed for the whole
+  consent.</li>
+<li><strong>Follow-up</strong>: Get the answer of BSNk. Give the proof a version. Extend
+  the service catalog with <abbr title="Organisatie-identificatienummer">OIN</abbr>, key version, and <abbr title="Burgerservicenummer">BSN</abbr> authorization per party
   (<a href="../requirements/pseudonymization/#req-82">REQ-82</a>,
   <a href="../traceability/open-questions/#q-77">Q-77</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings/#f-78">F-78</a>,
+  <a href="../traceability/open-questions/#q-103">Q-103</a>,
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>,
-  <a href="../concepts/consent/#the-proof-freezes-at-consent">the proof freezes at consent</a>.</li>
+  <a href="../concepts/consent/#the-proof-freezes-at-consent">what a refresh renews</a>.</li>
 </ul>
 <h3 id="r31">R31: Withdrawn<a class="headerlink" href="#r31" title="Permanent link">&para;</a></h3>
 <p>This entry described a prototype that accepted a second revocation.
 REQ-109 requires a refusal with <code>CONSENT_NOT_REVOCABLE</code>
 (<a href="../requirements/consent/#req-109">REQ-109</a>,
 <a href="../traceability/findings/#f-97">F-97</a>).</p>
-<h3 id="r33">R33: A suspended consumer keeps access<a class="headerlink" href="#r33" title="Permanent link">&para;</a></h3>
+<h3 id="r33">R33: A suspended consumer keeps access until the status list changes<a class="headerlink" href="#r33" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The request policy does not read the admission status of a
-  direct consumer. A suspended consumer with an existing contract can
-  still send queries under a valid consent.</li>
-<li><strong>Impact</strong>: Suspension takes effect only at the revocation of the
-  contract.</li>
-<li><strong>Follow-up</strong>: <a href="../requirements/admission/#req-110">REQ-110</a>.
-  <a href="../traceability/open-questions/#q-53">Q-53</a> covers the time until the
-  suspension takes effect.</li>
-<li><strong>Related</strong>: <a href="../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>.</li>
+<li><strong>Risk</strong>: A suspension of the consumer or the integrator reaches the source
+  through the status list
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). Until
+  the <abbr title="Policy Decision Point">PDP</abbr> has the new list, the suspended party can still send queries under
+  a valid consent. Its <abbr title="Federated Service Connectivity">FSC</abbr> contract also stays in force.</li>
+<li><strong>Impact</strong>: A suspension takes effect only within the propagation time.
+  The value of that time is open
+  (<a href="../traceability/open-questions/#q-47">Q-47</a>).</li>
+<li><strong>Follow-up</strong>: Set the period of
+  <a href="../requirements/admission/#req-110">REQ-110</a>.
+  <a href="../traceability/open-questions/#q-53">Q-53</a> covers that period, and who
+  revokes the contract.</li>
+<li><strong>Related</strong>: <a href="../requirements/consent/#req-75">REQ-75</a>,
+  <a href="../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>.</li>
 </ul>
 <h3 id="r35">R35: The consumer sets the consent validity<a class="headerlink" href="#r35" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: The consumer sends the validity period, with no upper limit.
-  The citizen cannot change it.</li>
-<li><strong>Impact</strong>: A proof can live longer than the purpose needs. This makes
-  <a href="#r4">R4</a> and <a href="#r24">R24</a> worse.</li>
-<li><strong>Follow-up</strong>: Decide who sets the validity period
+<li><strong>Risk</strong>: The consumer sends the validity period. The registration of the
+  service holds a maximum
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). It is
+  open who sets that maximum. The citizen cannot change the period.</li>
+<li><strong>Impact</strong>: If the maximum is too high, a consent runs longer than the
+  purpose needs. The refresh token is valid for the same period, and this
+  makes <a href="#r4">R4</a> and <a href="#r24">R24</a> worse.</li>
+<li><strong>Follow-up</strong>: Set the maximum period for each service. Decide
+  who sets the validity period
   (<a href="../traceability/open-questions/#q-13">Q-13</a>,
   <a href="../traceability/open-questions/#q-76">Q-76</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-11">F-11</a>,
@@ -5570,15 +5683,21 @@ dependencies are BSNk (<a href="../decisions/0005-bsnk-pp/">ADR-0005</a>), DigiD
 PKIoverheid (<a href="../decisions/0023-identity-convergence/">ADR-0023</a>). For the
 properties of BSNk, see
 <a href="../concepts/pseudonymization/#bsnk-properties">BSNk properties</a>.</p>
-<h3 id="r10">R10: The consent register is a dependency of every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> decision<a class="headerlink" href="#r10" title="Permanent link">&para;</a></h3>
+<h3 id="r10">R10: A long outage of the consent register stops all <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> traffic<a class="headerlink" href="#r10" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Risk</strong>: For every request, the policy asks for the consent status
-  online, without a cache.</li>
-<li><strong>Impact</strong>: A register outage stops all consent-based traffic (fail
-  closed).</li>
-<li><strong>Follow-up</strong>: Set the availability, latency, and propagation targets
-  (<a href="../requirements/consent/#req-75">REQ-75</a>,
-  <a href="../traceability/open-questions/#q-47">Q-47</a>). Replicate the register.</li>
+<li><strong>Risk</strong>: The register is not in the query path. Each <abbr title="Policy Decision Point">PDP</abbr> checks a request
+  against its own copy of the status list, and that copy has a maximum age
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). A
+  refresh of a proof needs the register and BSNk.</li>
+<li><strong>Impact</strong>: If an outage lasts longer than the maximum age, every <abbr title="Policy Decision Point">PDP</abbr>
+  denies all consent-based traffic (fail closed). A consumer whose proof
+  ends during an outage of the register or BSNk loses its access.</li>
+<li><strong>Follow-up</strong>: Set the availability target, the propagation time, and the
+  maximum age of the copy (<a href="../requirements/consent/#req-75">REQ-75</a>,
+  <a href="../traceability/open-questions/#q-47">Q-47</a>). A higher maximum age bridges
+  a longer outage, but a revocation can then take longer. Replicate the
+  register. The consumer refreshes some days before the proof ends
+  (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</li>
 <li><strong>Related</strong>: <a href="../traceability/findings-closed/#f-61">F-61</a>,
   <a href="../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
@@ -5659,19 +5778,26 @@ properties of BSNk, see
   (<a href="../decisions/0034-integrator-delegation/">ADR-0034</a>):</p>
 <ul>
 <li>an <abbr title="Federated Service Connectivity">FSC</abbr> delegated grant</li>
-<li>a mandate per integrator, provider, and rule in the admission
+<li>a mandate per integrator, provider, and service in the admission
   register, with a validity
   (<a href="../requirements/consent/#req-106">REQ-106</a>)</li>
 <li>a consent that binds the represented party.</li>
 </ul>
-<p>Two points are open: whether the integrator is in the proof
-(<a href="../traceability/open-questions/#q-46">Q-46</a>), and the upstream
-<code>act.sub</code>, which deviates from RFC 8693.
+<p>The proof names the integrator, so a running consent needs a migration
+before another integrator can use it
+(<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). Two
+points of that migration are open
+(<a href="../traceability/open-questions/#q-46">Q-46</a>): the grant that the new
+integrator uses, and who writes the playbook.
 - <strong>Impact</strong>: It is not set who admits integrators and on which terms
   (<a href="../requirements/admission/#av-06">AV-06</a>).
-- <strong>Follow-up</strong>: Two items are open: the governance of admission
-  (<a href="../traceability/open-questions/#q-74">Q-74</a>), and a change log for
-  admissions (<a href="../requirements/admission/#req-123">REQ-123</a>).
+  Under the working assumption in <a href="../traceability/open-questions/#q-94">Q-94</a>,
+  the mandate covers the service provider and its services. An integrator hired
+  for one service cannot request the data sets of another service.
+- <strong>Follow-up</strong>: Mandate scope (<a href="../traceability/open-questions/#q-94">Q-94</a>),
+  admission governance (<a href="../traceability/open-questions/#q-74">Q-74</a>),
+  and a change log for admissions
+  (<a href="../requirements/admission/#req-123">REQ-123</a>) remain open.
 - <strong>Related</strong>: <a href="../traceability/findings-closed/#f-73">F-73</a> (closed),
   <a href="../requirements/consent/#req-106">REQ-106</a>,
   <a href="../traceability/answered-questions/#q-12">Q-12</a>.</p>
@@ -5690,6 +5816,9 @@ properties of BSNk, see
 <li><abbr title="Logboek Dataverwerkingen">LDV</abbr> records by the <abbr title="Authentic Source Interface Provider">ASIP</abbr> are open</li>
 <li>no pointer leads from the <abbr title="Authorization Decision Log">ADL</abbr> to the consent logbook
   (<a href="../traceability/open-questions/#q-25">Q-25</a>)</li>
+<li>the consent register does not see which source uses which consent,
+  because the <abbr title="Policy Decision Point">PDP</abbr> checks a status list
+  (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>)</li>
 <li>no retention, access model, or tamper evidence exists for the <abbr title="Authorization Decision Log">ADL</abbr>
   the logbooks, and the <abbr title="Federated Service Connectivity">FSC</abbr> transaction logs
   (<a href="../requirements/logging-audit/#req-32">REQ-32</a>).</li>
@@ -5753,7 +5882,8 @@ properties of BSNk, see
   <a href="../traceability/findings/#f-86">F-86</a> (open),
   <a href="../traceability/findings/#f-92">F-92</a> (open),
   <a href="../traceability/findings/#f-93">F-93</a> (open),
-  <a href="../traceability/findings/#f-94">F-94</a> (open)</li>
+  <a href="../traceability/findings/#f-94">F-94</a> (open),
+  <a href="../traceability/findings/#f-100">F-100</a> (open)</li>
 <li>Open questions: <a href="../traceability/open-questions/#q-08">Q-08</a>,
   <a href="../traceability/open-questions/#q-13">Q-13</a>,
   <a href="../traceability/answered-questions/#q-21">Q-21</a> (answered),
@@ -5761,9 +5891,14 @@ properties of BSNk, see
   <a href="../traceability/open-questions/#q-34">Q-34</a>,
   <a href="../traceability/open-questions/#q-36">Q-36</a>,
   <a href="../traceability/open-questions/#q-40">Q-40</a>,
+  <a href="../traceability/open-questions/#q-46">Q-46</a>,
+  <a href="../traceability/open-questions/#q-47">Q-47</a>,
   <a href="../traceability/open-questions/#q-49">Q-49</a>,
+  <a href="../traceability/open-questions/#q-53">Q-53</a>,
   <a href="../traceability/open-questions/#q-58">Q-58</a>,
-  <a href="../traceability/open-questions/#q-75">Q-75</a> (all open unless marked)</li>
+  <a href="../traceability/open-questions/#q-75">Q-75</a>,
+  <a href="../traceability/open-questions/#q-91">Q-91</a>,
+  <a href="../traceability/open-questions/#q-103">Q-103</a> (all open unless marked)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -5825,8 +5960,6 @@ properties of BSNk, see
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

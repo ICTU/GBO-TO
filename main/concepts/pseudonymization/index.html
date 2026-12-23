@@ -3003,6 +3003,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4577,7 +4661,9 @@
 (<a href="https://ictu.github.io/GBO-PSA/main/architectuurprincipes/">P-04</a>). In
 <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, they still request data about one citizen from government sources.
 For this, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> uses the BSNk <abbr title="Polymorphic pseudonym">PP</abbr> polymorphic pseudonym scheme. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> calls BSNk
-only at consent time (<a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>). In the
+at the consent and at a refresh of a proof, and never for a query
+(<a href="../../decisions/0005-bsnk-pp/">ADR-0005</a>,
+<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). In the
 consent route, the consumer holds no identifier of the citizen: no <abbr title="Burgerservicenummer">BSN</abbr> and
 no pseudonym (<a href="../../requirements/pseudonymization/#req-20">REQ-20</a>). After
 the <abbr title="Policy Decision Point">PDP</abbr> allows the request, only the source turns its own value back into
@@ -4614,14 +4700,14 @@ proof that carries the values, see <a href="../consent/">Consent</a>.</p>
 <tr>
 <td><abbr title="Encrypted identity">VI</abbr> (encrypted identity)</td>
 <td>A value for one recipient <abbr title="Organisatie-identificatienummer">OIN</abbr> and key version. It decrypts to the <abbr title="Burgerservicenummer">BSN</abbr>. It exists only for a recipient on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list (<a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>)</td>
-<td>BSNk Transform, at consent</td>
-<td>Inside the consent proof, <code>encrypted_subject[&lt;OIN&gt;].identity</code></td>
+<td>BSNk Transform, at the consent and at a refresh</td>
+<td>Inside the consent proof for that recipient, <code>encrypted_subject[&lt;OIN&gt;].identity</code></td>
 </tr>
 <tr>
 <td><abbr title="Encrypted pseudonym">VP</abbr> (encrypted pseudonym)</td>
 <td>A value for one recipient <abbr title="Organisatie-identificatienummer">OIN</abbr> and key version. It decrypts to the own pseudonym of that recipient for the citizen. Every recipient gets one</td>
-<td>BSNk Transform, at consent</td>
-<td>Inside the consent proof, <code>encrypted_subject[&lt;OIN&gt;].pseudonym</code></td>
+<td>BSNk Transform, at the consent and at a refresh</td>
+<td>Inside the consent proof for that recipient, <code>encrypted_subject[&lt;OIN&gt;].pseudonym</code></td>
 </tr>
 <tr>
 <td>Placeholder</td>
@@ -4655,7 +4741,7 @@ other party can read them. For more information, see
     BSNK[BSNk]
     subgraph CR[Consent register]
         PP[PI + PP under subject_ref]
-        PROOF[Signed proof:&lt;br/&gt;VI/VP per source]
+        PROOF[One signed proof per source:&lt;br/&gt;VI/VP of that source]
     end
     subgraph CONS[Consumer]
         CID[consent_id + proof&lt;br/&gt;placeholder in query]
@@ -4671,7 +4757,7 @@ other party can read them. For more information, see
     B1 --&gt; REF
     B1 --&gt;|first consent only| BSNK
     BSNK --&gt;|PI + PP| PP
-    PP --&gt;|transform at consent| BSNK
+    PP --&gt;|transform at consent&lt;br/&gt;and at a refresh| BSNK
     BSNK --&gt;|VI, VP| PROOF
     PROOF --&gt; CID
     CID --&gt;|FSC| P1
@@ -4701,10 +4787,10 @@ other party can read them. For more information, see
     style PDP fill:#F4F5F7,stroke:#16A34A
     style SRC fill:#FFFFFF,stroke:#6F94B8,stroke-dasharray:4 3</div>
 <h2 id="values-made-at-consent-time">Values made at consent time<a class="headerlink" href="#values-made-at-consent-time" title="Permanent link">&para;</a></h2>
-<p>BSNk transforms values only while the citizen is logged in
-(<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). A query comes
-later. As a result, the portal makes every value that a source needs while
-the citizen gives consent.
+<p>The BSNk specification asks for an authentication of the citizen before a
+transformation (<a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>). A query comes
+later. As a result, the portal makes the values for the first proof of
+every source while the citizen gives consent.
 The portal does these steps:</p>
 <ol>
 <li>It derives <code>subject_ref</code> from the <abbr title="Burgerservicenummer">BSN</abbr>.</li>
@@ -4717,19 +4803,27 @@ The portal does these steps:</p>
    every source on the list.
    Each BSNk request names at most four parties
    (<a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>).</li>
-<li>It sends the values to the register. The register signs them into the
-   proof and does not store them.</li>
+<li>It sends the values to the register. The register signs them into one
+   proof for each source and does not store them.</li>
 </ol>
+<p>The consent facility (toestemmingsvoorziening) holds these first proofs
+until the consumer fetches them, for a set maximum of some minutes. This is
+a limited exception to <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <p>For each source, the portal must know the <abbr title="Organisatie-identificatienummer">OIN</abbr>, the key version, and the <abbr title="Burgerservicenummer">BSN</abbr>
 authorization (<a href="../../requirements/pseudonymization/#req-82">REQ-82</a>).
 If no source is known, the portal gives no consent. Which catalogue
 carries these facts is open.</p>
-<p>The portal makes all
-values at consent, so the proof freezes. For more information, see
+<p>A proof ends before a long consent ends. At a refresh, the portal has BSNk
+transform the stored <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> again, for one source and without the
+citizen (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). BSNk did
+not confirm that it allows this
+(<a href="../../traceability/open-questions/#q-91">Q-91</a>). For what a refresh
+renews and what stays fixed, see
 <a href="../consent/#the-proof-freezes-at-consent">Consent</a>
 (<a href="../../traceability/findings/#f-78">F-78</a>).</p>
 <h2 id="citizen-recognition-route-d">Citizen recognition: route D<a class="headerlink" href="#citizen-recognition-route-d" title="Permanent link">&para;</a></h2>
-<p>To show and revoke the consents of a citizen without a <abbr title="Burgerservicenummer">BSN</abbr>, the consent facility (toestemmingsvoorziening) needs a stable key. A stored <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> is not a stable key, because
+<p>To show and revoke the consents of a citizen without a <abbr title="Burgerservicenummer">BSN</abbr>, the consent facility needs a stable key. A stored <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> is not a stable key, because
 BSNk gives other values at every activation. The proposed solution is route
 D (<a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>, proposed,
 <a href="../../requirements/pseudonymization/#route-d">route D</a>). Route D works as
@@ -4764,7 +4858,7 @@ government:</p>
 <li>Portal backend, at login: the backend derives <code>subject_ref</code>. At the
    first consent, it sends the <abbr title="Burgerservicenummer">BSN</abbr> to BSNk. After that step, no component
    holds a <abbr title="Burgerservicenummer">BSN</abbr>, because the draft consent has no field for one.
-   It is open how the backend inside MijnOverheid gets the verified
+   It is open how the backend gets the verified
    identity (<a href="../../traceability/open-questions/#q-50">Q-50</a>).</li>
 <li>BSNk, at activation: BSNk records every activation in its
    inspection register, the Inzageregister (<a href="../../requirements/pseudonymization/#bsnk-10">BSNK-10</a>).</li>
@@ -4816,7 +4910,7 @@ Subject binding has these consequences:</p>
   proof with the encrypted values.</li>
 </ul>
 <h2 id="the-consumer-has-no-identifier">The consumer has no identifier<a class="headerlink" href="#the-consumer-has-no-identifier" title="Permanent link">&para;</a></h2>
-<p>The consumer reads only <code>consent_id</code> and <code>scopes</code> from the proof
+<p>The consumer reads only <code>consent_id</code> and the scopes from the proof
 (<a href="../../traceability/findings/#f-76">F-76</a>). This goes further than the
 "<abbr title="Burgerservicenummer">BSN</abbr>-free" rule of P-04, because the consumer is free of all identifiers.
 This has three effects:</p>
@@ -4883,7 +4977,7 @@ because the logbook refuses one (<a href="../logging/">Logging</a>).</p>
 </tr>
 <tr>
 <td>Key versions</td>
-<td>A value belongs to one key version. The source keeps older keys while proofs for them are valid (<a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/admission/#av-09">AV-09</a>)</td>
+<td>A value belongs to one key version. The source keeps older keys while proofs for them are valid, at most one proof lifetime (<a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/admission/#av-09">AV-09</a>)</td>
 </tr>
 <tr>
 <td>Decryption component</td>
@@ -4897,7 +4991,7 @@ because the logbook refuses one (<a href="../logging/">Logging</a>).</p>
 <ul>
 <li>Requirements: <a href="../../requirements/pseudonymization/#req-20">REQ-20</a>, <a href="../../requirements/pseudonymization/#req-21">REQ-21</a>, <a href="../../requirements/consent/#req-23">REQ-23</a>, <a href="../../requirements/logging-audit/#req-60">REQ-60</a>, <a href="../../requirements/pseudonymization/#req-69">REQ-69</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/pseudonymization/#req-80">REQ-80</a>, <a href="../../requirements/pseudonymization/#req-81">REQ-81</a>, <a href="../../requirements/pseudonymization/#req-82">REQ-82</a>, <a href="../../requirements/admission/#av-09">AV-09</a>, <a href="../../requirements/pseudonymization/#bsnk-01">BSNK-01</a>, <a href="../../requirements/pseudonymization/#bsnk-02">BSNK-02</a>, <a href="../../requirements/pseudonymization/#bsnk-03">BSNK-03</a>, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a>, <a href="../../requirements/pseudonymization/#bsnk-05">BSNK-05</a>, <a href="../../requirements/pseudonymization/#bsnk-06">BSNK-06</a>, <a href="../../requirements/pseudonymization/#bsnk-07">BSNK-07</a>, <a href="../../requirements/pseudonymization/#bsnk-08">BSNK-08</a>, <a href="../../requirements/pseudonymization/#bsnk-09">BSNK-09</a>, <a href="../../requirements/pseudonymization/#bsnk-10">BSNK-10</a>, <a href="../../requirements/pseudonymization/#bsnk-11">BSNK-11</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-30">F-30</a> (closed), <a href="../../traceability/findings/#f-54">F-54</a> (open), <a href="../../traceability/findings/#f-75">F-75</a> (open), <a href="../../traceability/findings/#f-76">F-76</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-78">F-78</a> (open), <a href="../../traceability/findings/#f-79">F-79</a> (open), <a href="../../traceability/findings/#f-98">F-98</a> (open), <a href="../../traceability/findings/#f-104">F-104</a> (open)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-27">Q-27</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-57">Q-57</a> (open), <a href="../../traceability/open-questions/#q-63">Q-63</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered), <a href="../../traceability/open-questions/#q-26">Q-26</a> (open), <a href="../../traceability/open-questions/#q-27">Q-27</a> (open), <a href="../../traceability/open-questions/#q-49">Q-49</a> (open), <a href="../../traceability/open-questions/#q-50">Q-50</a> (open), <a href="../../traceability/open-questions/#q-56">Q-56</a> (open), <a href="../../traceability/open-questions/#q-57">Q-57</a> (open), <a href="../../traceability/open-questions/#q-63">Q-63</a> (open), <a href="../../traceability/open-questions/#q-91">Q-91</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -4959,8 +5053,6 @@ because the logbook refuses one (<a href="../logging/">Logging</a>).</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

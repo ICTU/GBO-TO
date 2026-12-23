@@ -1278,10 +1278,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-the-status-stays-online" class="md-nav__link">
+  <a href="#how-a-source-learns-the-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why the status stays online
+        How a source learns the status
       
     </span>
   </a>
@@ -2944,6 +2944,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4533,8 +4617,8 @@
 
 <h1 id="consent-facility">Consent facility<a class="headerlink" href="#consent-facility" title="Permanent link">&para;</a></h1>
 <p>The consent facility (toestemmingsvoorziening) is where the citizen gives, views and revokes
-consent. It also tells every source, at every request, whether a consent
-still holds. It has three components: the consent portal (toestemmingsportaal) frontend
+consent. It also publishes a signed status list, so that every source can
+check whether a consent still holds. It has three components: the consent portal (toestemmingsportaal) frontend
 and backend (PSA capability
 <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s02-toestemmingsportaal">S02</a>)
 and the consent register (toestemmingsregister)
@@ -4553,7 +4637,7 @@ the links to the code.</p>
     subgraph tr["Consent register"]
       direction TB
       api("Portal API&lt;br/&gt;create, list, revoke")
-      st("Status listener&lt;br/&gt;status only")
+      st("Status listener&lt;br/&gt;signed status list")
       jw("JWKS&lt;br/&gt;public keys")
       db[("Consents,&lt;br/&gt;PI + PP per citizen")]
     end
@@ -4562,19 +4646,23 @@ the links to the code.</p>
   bsnk["BSNk PP"]
   inw("Register Inway&lt;br/&gt;FSC service consent-status")
   pdp("PDP of a source")
+  adm[("Admission register")]
   log[("LDV logbook&lt;br/&gt;consent facility")]
 
-  dv -- "redirect: consumer, service,&lt;br/&gt;data sets, return address" --&gt; pf
+  dv -- "pushed request over FSC" --&gt; pb
+  dv -- "redirect with request_uri" --&gt; pf
   burger --&gt; pf
   pf -- "login" --&gt; digid
   pf --&gt; pb
-  pb -- "activate once,&lt;br/&gt;transform per consent" --&gt; bsnk
+  pb -- "activate once, transform&lt;br/&gt;at consent and refresh" --&gt; bsnk
+  adm -. "parties, mandates,&lt;br/&gt;services" .-&gt; pb
   pb -- "only the backend" --&gt; api
   api --- db
   st --- db
-  pf -- "proof in the URL fragment" --&gt; dv
-  pdp -- "over FSC" --&gt; inw --&gt; st
-  pdp -. "keys, cached 5 min" .-&gt; jw
+  pf -- "return with a one-time code" --&gt; dv
+  dv -- "code or refresh token&lt;br/&gt;for a proof, over FSC" --&gt; pb
+  pdp -. "status list, at a set&lt;br/&gt;interval over FSC" .-&gt; inw -.-&gt; st
+  pdp -. "keys, kept with the list" .-&gt; jw
   api -.-&gt; log
   st -.-&gt; log
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
@@ -4591,7 +4679,7 @@ the links to the code.</p>
   class burger source
   class dv,digid,bsnk ext
   class pf,pb,api,st,jw dvtp
-  class db,log store
+  class db,log,adm store
   class inw,pdp basis
   class pdp,bsnk zoom
   style tv fill:#F4F5F7,stroke:#E28F80
@@ -4617,18 +4705,18 @@ interfaces.</em></p>
 </tr>
 <tr>
 <td>Portal backend</td>
-<td>Recognizes the citizen with a keyed hash of the <abbr title="Burgerservicenummer">BSN</abbr>. Asks BSNk for the values per source. Talks to the register.</td>
+<td>Recognizes the citizen with a keyed hash of the <abbr title="Burgerservicenummer">BSN</abbr>. Asks BSNk for the values per source, at the consent and at a refresh. Checks the consumer, the integrator, and the service against the admission register (toelatingsregister). Talks to the register.</td>
 <td>Sends a <abbr title="Burgerservicenummer">BSN</abbr> to the register (<a href="../../../requirements/consent/#req-23">REQ-23</a>)</td>
 </tr>
 <tr>
 <td>Register: portal API</td>
-<td>Creates, lists and revokes consents. Signs the consent proof. Only the portal backend can call it.</td>
+<td>Creates, lists and revokes consents. Signs a consent proof for each source. Only the portal backend can call it.</td>
 <td>Serves the status to a source</td>
 </tr>
 <tr>
 <td>Register: status listener</td>
-<td>Answers one question per request: is this consent active? It is reachable only over <abbr title="Federated Service Connectivity">FSC</abbr>.</td>
-<td>Serves anything else</td>
+<td>Serves one signed status list for all sources. It is reachable only over <abbr title="Federated Service Connectivity">FSC</abbr>, and it logs which source fetched the list.</td>
+<td>Sees which source uses which consent</td>
 </tr>
 <tr>
 <td>Register: JWKS</td>
@@ -4637,9 +4725,13 @@ interfaces.</em></p>
 </tr>
 </tbody>
 </table>
+<p>The consent facility also signs a client list for each source. The source
+uses it to accept <abbr title="Federated Service Connectivity">FSC</abbr> contracts
+(<a href="../../gbo-basis/authorization/#admission-of-parties">Admission</a>).</p>
 <h2 id="the-consent-proof">The consent proof<a class="headerlink" href="#the-consent-proof" title="Permanent link">&para;</a></h2>
-<p>The register signs a consent proof when the citizen gives consent. The
-service provider (dienstverlener) keeps it and sends it unchanged with every query:</p>
+<p>The register signs a consent proof for each source when the citizen gives
+consent. The service provider (dienstverlener) sends the proof for a source
+unchanged with every query to that source:</p>
 <div class="mermaid">flowchart LR
   subgraph jwt["Consent proof: ES256 JWT, type gbo-consent+jwt"]
     direction TB
@@ -4647,13 +4739,14 @@ service provider (dienstverlener) keeps it and sends it unchanged with every que
     subgraph claims["Claims"]
       direction TB
       id["consent_id · jti"]
-      sc["scopes · scope_entries&lt;br/&gt;data sets per source"]
-      who["dienstverlener_oin&lt;br/&gt;the party it is for"]
-      t["valid_until = exp&lt;br/&gt;iss · aud · iat · nbf"]
-      subgraph es["encrypted_subject: one entry per source OIN"]
+      sc["authorization_details&lt;br/&gt;service, and its scopes&lt;br/&gt;at this source"]
+      who["client_id · azp&lt;br/&gt;dienstverlener_oin: consumer&lt;br/&gt;act.sub: integrator"]
+      t["aud: this source&lt;br/&gt;iss · iat · nbf&lt;br/&gt;exp · valid_until"]
+      sl["status&lt;br/&gt;position in the status list"]
+      subgraph es["encrypted_subject: values for this source"]
         direction LR
-        vp["pseudonym (VP)&lt;br/&gt;for every source"]
-        vi["identity (VI)&lt;br/&gt;only for a source that&lt;br/&gt;may process the BSN"]
+        vp["pseudonym (VP)&lt;br/&gt;always"]
+        vi["identity (VI)&lt;br/&gt;only if the source&lt;br/&gt;can process the BSN"]
       end
     end
   end
@@ -4670,27 +4763,34 @@ service provider (dienstverlener) keeps it and sends it unchanged with every que
   classDef planned fill:#FFFFFF,stroke:#9CA3AF,color:#6B7280,stroke-dasharray:6 4
   classDef zoom stroke-width:3px
 
-  class h,id,sc,who,t dvtp
+  class h,id,sc,who,t,sl dvtp
   class vp,vi store
   class sig ext
   style jwt fill:#FFFFFF,stroke:#E28F80
   style claims fill:#F4F5F7,stroke:#D1D5DB
   style es fill:#F5F3FF,stroke:#7C3AED</div>
-<p class="caption"><em>Figure 2: The parts of the consent proof.</em></p>
+<p class="caption"><em>Figure 2: The parts of the consent proof for one source.</em></p>
 <p>The proof holds no <abbr title="Burgerservicenummer">BSN</abbr>. The service provider can read which data sets it
 can ask for. It cannot read who the citizen is: each value in
 <code>encrypted_subject</code> can be decrypted only by the source it was made for
-(<a href="../../../requirements/pseudonymization/#req-80">REQ-80</a>). The
-decision for this form is
-<a href="../../../decisions/0032-consent-proof/">ADR-0032</a>.</p>
-<p>The proof works as a bearer token. The binding to the service provider stops
-use by another party, but not replay by the same party within the
-validity (<a href="../../../risks/#r4">R4</a>).</p>
+(<a href="../../../requirements/pseudonymization/#req-80">REQ-80</a>). A source sees
+only its own part of the consent. The
+decisions for this form are
+<a href="../../../decisions/0032-consent-proof/">ADR-0032</a> and
+<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</p>
+<p>A proof ends before a long consent ends. Its lifetime is a setting with a
+starting value of 30 days. The service provider gets one refresh token for
+the consent. With it, it gets the proofs for the other sources, and a new
+proof before the old one ends
+(<a href="../../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</p>
+<p>The proof works as a bearer token. The binding to the service provider and
+its integrator stops use by another party. It does not stop replay by the
+same party within the lifetime of the proof (<a href="../../../risks/#r4">R4</a>).</p>
 <h2 id="life-of-a-consent">Life of a consent<a class="headerlink" href="#life-of-a-consent" title="Permanent link">&para;</a></h2>
 <div class="mermaid">stateDiagram-v2
   direction LR
-  [*] --&gt; Active: citizen gives consent,&lt;br/&gt;register signs the proof
-  Active --&gt; Active: service provider queries&lt;br/&gt;(as often as needed)
+  [*] --&gt; Active: citizen gives consent,&lt;br/&gt;register signs a proof per source
+  Active --&gt; Active: service provider queries,&lt;br/&gt;or refreshes a proof
   Active --&gt; Revoked: citizen revokes
   Active --&gt; Expired: valid_until passes
   Revoked --&gt; [*]
@@ -4704,11 +4804,19 @@ validity (<a href="../../../risks/#r4">R4</a>).</p>
 date in the proof. A consent can be used again within its validity: the
 design does not require single use
 (<a href="../../../traceability/answered-questions/#q-04">Q-04</a>). A revocation
-takes effect on the next request, because the <abbr title="Policy Decision Point">PDP</abbr> asks the status every
-time (<a href="../../../requirements/consent/#req-14">REQ-14</a>).</p>
-<h2 id="why-the-status-stays-online">Why the status stays online<a class="headerlink" href="#why-the-status-stays-online" title="Permanent link">&para;</a></h2>
+takes effect within the propagation time of the status list
+(<a href="../../../requirements/consent/#req-14">REQ-14</a>). If the service provider or
+its integrator is suspended, its proofs are suspended in the status list.
+The consent itself does not change.</p>
+<h2 id="how-a-source-learns-the-status">How a source learns the status<a class="headerlink" href="#how-a-source-learns-the-status" title="Permanent link">&para;</a></h2>
 <p>The proof carries the content of the consent, and the register keeps the
-status. Each part has its own freshness:</p>
+status. The register publishes one signed status list for all sources. The
+<abbr title="Policy Decision Point">PDP</abbr> of a source fetches the list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, and checks
+every request against its own copy
+(<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+The list holds one status for each position, and it names nobody. Only the
+proof tells which position belongs to it.</p>
+<p>Each part has its own freshness:</p>
 <table>
 <thead>
 <tr>
@@ -4719,26 +4827,39 @@ status. Each part has its own freshness:</p>
 </thead>
 <tbody>
 <tr>
-<td>Content: data sets, party, validity</td>
+<td>Content: data sets, parties, end of the consent</td>
 <td>Fixed at consent, checked locally</td>
 <td>The register signed it. The <abbr title="Policy Decision Point">PDP</abbr> needs no call for it.</td>
 </tr>
 <tr>
+<td>Encrypted values</td>
+<td>At most one proof lifetime old</td>
+<td>A refresh gives new values.</td>
+</tr>
+<tr>
 <td>Public keys</td>
-<td>At most five minutes old</td>
+<td>As old as the copy of the list</td>
 <td>Keys change rarely. An unknown key ID triggers a fetch at once.</td>
 </tr>
 <tr>
 <td>Status</td>
-<td>Live at every request</td>
-<td>A revocation must stop the next request.</td>
+<td>As old as the last fetch of the list, with a set maximum age</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> needs no call to the register for each request.</td>
 </tr>
 </tbody>
 </table>
-<p>The price is a hard dependency: if the register does not answer, the <abbr title="Policy Decision Point">PDP</abbr>
-denies every <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> request (<a href="../../../requirements/consent/#req-75">REQ-75</a>).
-The target values for availability and delay are open
-(<a href="../../../traceability/open-questions/#q-47">Q-47</a>).</p>
+<p>The status list has two effects:</p>
+<ul>
+<li>The register is not in the query path. If it does not answer, the <abbr title="Policy Decision Point">PDP</abbr>
+  continues with its copy until that copy is too old. Then it denies every
+  <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> request (<a href="../../../requirements/consent/#req-75">REQ-75</a>).</li>
+<li>A revocation has a delay. The <abbr title="Policy Decision Point">PDP</abbr> denies within the propagation time, and
+  the value of that time is open
+  (<a href="../../../traceability/open-questions/#q-47">Q-47</a>).</li>
+</ul>
+<p>The register does not see which source uses which consent. This helps
+privacy, and it removes information from the audit
+(<a href="../../../traceability/findings/#f-68">F-68</a>).</p>
 <h2 id="open-points">Open points<a class="headerlink" href="#open-points" title="Permanent link">&para;</a></h2>
 <p>The main open points in the consent facility are these:</p>
 <ul>
@@ -4751,6 +4872,10 @@ The target values for availability and delay are open
   (<a href="../../../traceability/open-questions/#q-42">Q-42</a>).</li>
 <li>Where the signing key lives and how it rotates
   (<a href="../../../traceability/open-questions/#q-55">Q-55</a>).</li>
+<li>Whether BSNk allows the transformation at a refresh, without the citizen
+  (<a href="../../../traceability/open-questions/#q-91">Q-91</a>).</li>
+<li>Whether <a href="../../../requirements/consent/#req-76">REQ-76</a> must change for one
+  status list for all sources.</li>
 <li>Whether the register must authenticate the portal backend, or whether
   network isolation is enough
   (<a href="../../../traceability/open-questions/#q-58">Q-58</a>).</li>
@@ -4764,7 +4889,7 @@ The target values for availability and delay are open
   <a href="../../../requirements/consent/#req-75">REQ-75</a>,
   <a href="../../../requirements/consent/#req-76">REQ-76</a>,
   <a href="../../../requirements/pseudonymization/#req-80">REQ-80</a></li>
-<li>Findings: <a href="../../../traceability/findings-closed/#f-61">F-61</a> (closed),
+<li>Findings: <a href="../../../traceability/findings/#f-68">F-68</a> (open),
   <a href="../../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../../traceability/answered-questions/#q-04">Q-04</a> (answered),
   <a href="../../../traceability/open-questions/#q-13">Q-13</a> (open),
@@ -4772,7 +4897,8 @@ The target values for availability and delay are open
   <a href="../../../traceability/open-questions/#q-47">Q-47</a> (open),
   <a href="../../../traceability/open-questions/#q-49">Q-49</a> (open),
   <a href="../../../traceability/open-questions/#q-55">Q-55</a> (open),
-  <a href="../../../traceability/open-questions/#q-58">Q-58</a> (open)</li>
+  <a href="../../../traceability/open-questions/#q-58">Q-58</a> (open),
+  <a href="../../../traceability/open-questions/#q-91">Q-91</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -4834,8 +4960,6 @@ The target values for availability and delay are open
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

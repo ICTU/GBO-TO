@@ -2966,6 +2966,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4631,7 +4715,7 @@ for every request.</em></p>
 (<a href="../../../decisions/0004-federated-authorization/">ADR-0004</a>). No central
 authorization server exists.</p>
 <h2 id="the-parts">The parts<a class="headerlink" href="#the-parts" title="Permanent link">&para;</a></h2>
-<p>The <abbr title="Policy Enforcement Point">PEP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> and two PIPs work together as follows:</p>
+<p>The <abbr title="Policy Enforcement Point">PEP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> and the <abbr title="Policy Information Point">PIP</abbr> work together as follows:</p>
 <div class="mermaid">flowchart LR
   out["Outway of&lt;br/&gt;the caller"]
   subgraph src["At the bronhouder"]
@@ -4645,16 +4729,14 @@ authorization server exists.</p>
     pout("Outway&lt;br/&gt;of the PDP")
     gw("Source gateway")
   end
-  adm[("PIP: admission register&lt;br/&gt;parties, mandates")]
-  tr[("PIP: consent register&lt;br/&gt;keys, consent status")]
+  tr[("PIP: consent facility&lt;br/&gt;keys, status list,&lt;br/&gt;client list")]
   adl[("ADL")]
 
   out -- "request + raw body" --&gt; pep
   pep -- "AuthZEN" --&gt; map
   map --&gt; eng
-  eng -- "status, over FSC" --&gt; pout --&gt; tr
+  eng -. "both lists, at a set&lt;br/&gt;interval over FSC" .-&gt; pout -.-&gt; tr
   tr -. "keys (JWKS), cached 5 min" .-&gt; eng
-  adm -. "pulled every 5 s" .-&gt; eng
   eng --&gt; adl
   pep -- "only after allow" --&gt; gw
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
@@ -4670,16 +4752,15 @@ authorization server exists.</p>
 
   class out ext
   class pep,map,eng,pout,gw basis
-  class adm,adl store
+  class adl store
   class tr dvtp
-  class eng,map,tr,adm zoom
+  class eng,map,tr zoom
   style src fill:#FFFFFF,stroke:#6F94B8,stroke-dasharray:4 3
   style pdp fill:#F4F5F7,stroke:#16A34A
   click map "#from-query-to-decision" "Decision pipeline"
   click eng "#the-rules" "The rules"
-  click tr "../../dvtp/consent-service/" "Consent facility"
-  click adm "#admission-of-parties" "Admission"</div>
-<p class="caption"><em>Figure 2: <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr> and PIPs at one source.</em></p>
+  click tr "../../dvtp/consent-service/" "Consent facility"</div>
+<p class="caption"><em>Figure 2: <abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr> and <abbr title="Policy Information Point">PIP</abbr> at one source.</em></p>
 <p>The parts have these roles:</p>
 <table>
 <thead>
@@ -4702,15 +4783,15 @@ authorization server exists.</p>
 <td>Rego code that selects the regime, checks the consent proof and decides each field. The policy is data for the <abbr title="Policy Decision Point">PDP</abbr>, so a bronhouder changes it without a new build.</td>
 </tr>
 <tr>
-<td><abbr title="Policy Information Point">PIP</abbr>: consent register (toestemmingsregister)</td>
-<td>Gives the status of a consent for every request, over <abbr title="Federated Service Connectivity">FSC</abbr>. Gives the keys to check the proof. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> only.</td>
-</tr>
-<tr>
-<td><abbr title="Policy Information Point">PIP</abbr>: admission register</td>
-<td>Lists the admitted parties and the mandates of integrators. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pulls it every five seconds.</td>
+<td><abbr title="Policy Information Point">PIP</abbr>: consent facility (toestemmingsvoorziening)</td>
+<td>Publishes one signed status list for all sources, and one signed client list for each source. The <abbr title="Policy Decision Point">PDP</abbr> fetches both at a set interval and uses its own copies. The facility also gives the keys to check the proof. <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> only.</td>
 </tr>
 </tbody>
 </table>
+<p>The admission register (toelatingsregister) lists the admitted parties and
+the mandates of integrators. Only the consent facility reads it. A change
+in that register reaches a source through the two lists
+(<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <h2 id="from-query-to-decision">From query to decision<a class="headerlink" href="#from-query-to-decision" title="Permanent link">&para;</a></h2>
 <p>The <abbr title="Policy Decision Point">PDP</abbr> takes a fixed series of steps for each request. The first step
 that fails decides the outcome:</p>
@@ -4718,7 +4799,7 @@ that fails decides the outcome:</p>
   in(["AuthZEN question&lt;br/&gt;with raw GraphQL body"])
   m{"Mapper: complete&lt;br/&gt;field list?"}
   r{"Regime: how many&lt;br/&gt;consent tokens?"}
-  cv{"Consent proof:&lt;br/&gt;signature, claims, status OK?"}
+  cv{"Consent proof: signature,&lt;br/&gt;claims, parties, and status&lt;br/&gt;in the own copy OK?"}
   b["Bind rules to each field:&lt;br/&gt;same regime · same FSC service ·&lt;br/&gt;rule names the field"]
   f{"Every field granted&lt;br/&gt;by a rule?"}
   allow(["ALLOW&lt;br/&gt;query goes to the source"])
@@ -4804,7 +4885,8 @@ if a consent token is present.</p>
 because it carries no token
 (<a href="../../../traceability/findings/#f-70">F-70</a>). For that reason, the <abbr title="Person Identification Data">PID</abbr>
 rules admit only named callers: the EUDI adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. These
-lists must never contain a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consumer. The fix in the design is a
+lists must never contain a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> consumer. The source holds these lists and
+the client list, so its policy can check this. The fix in the design is a
 verified <abbr title="Person Identification Data">PID</abbr> as positive evidence
 (<a href="../../../requirements/eudi-issuance/#req-45">REQ-45</a>).</p>
 <h2 id="the-rules">The rules<a class="headerlink" href="#the-rules" title="Permanent link">&para;</a></h2>
@@ -4864,18 +4946,19 @@ The <abbr title="Policy Decision Point">PDP</abbr> checks that the citizen comes
 the citizen is (<a href="../../../traceability/findings/#f-77">F-77</a>).</p>
 <h2 id="admission-of-parties">Admission of parties<a class="headerlink" href="#admission-of-parties" title="Permanent link">&para;</a></h2>
 <p>Before a party can send requests, it needs an <abbr title="Federated Service Connectivity">FSC</abbr> contract. The <abbr title="Federated Service Connectivity">FSC</abbr>
-Manager of the source asks the same <abbr title="Policy Decision Point">PDP</abbr> whether to sign it. The contract
-policy reads the admission register and stops at the first failed check:</p>
+Manager of the source asks the same <abbr title="Policy Decision Point">PDP</abbr> whether to sign it. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the
+contract policy reads the client list that the consent facility signs for
+this source. It stops at the first failed check:</p>
 <div class="mermaid">flowchart LR
   p(["Contract proposal"])
   c1{"Well-formed&lt;br/&gt;request?"}
   c2{"Grant type 2 or 3?"}
   c3{"Has a&lt;br/&gt;counterparty?"}
-  c4{"Register&lt;br/&gt;available?"}
-  c5{"Party in&lt;br/&gt;the register?"}
-  c6{"Party&lt;br/&gt;active?"}
-  c7{"Admitted for&lt;br/&gt;this source?"}
-  c8{"Delegation&lt;br/&gt;registered?"}
+  c4{"Client list&lt;br/&gt;available?"}
+  c5{"Party on&lt;br/&gt;the list?"}
+  c6{"Client&lt;br/&gt;active?"}
+  c7{"Scope at&lt;br/&gt;this source?"}
+  c8{"Client combines&lt;br/&gt;both parties?"}
   ok(["Manager signs"])
   no(["Stays proposed&lt;br/&gt;with a reason code"])
   p --&gt; c1 --&gt; c2 --&gt; c3 --&gt; c4 --&gt; c5 --&gt; c6 --&gt; c7 --&gt; c8 --&gt; ok
@@ -4897,6 +4980,10 @@ policy reads the admission register and stops at the first failed check:</p>
   class no dvtp</div>
 <p class="caption"><em>Figure 5: The eight checks for a contract, in order
 (<a href="../../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>).</em></p>
+<p>The client list holds the consumer, the integrator if there is one, and the
+scopes at this source. For an EUDI or <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> contract, the policy checks the
+party against the actor lists of the <abbr title="Person Identification Data">PID</abbr> rules
+(<a href="../../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <p>Admission is data in a register, not a rule in the policy
 (<a href="../../../requirements/admission/#req-61">REQ-61</a>). An operator admits,
 pauses or widens a party without a policy change. A refused contract stays
@@ -4995,8 +5082,6 @@ who can connect. The request rules decide what each request can get
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

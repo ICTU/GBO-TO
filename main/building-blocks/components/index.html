@@ -3059,6 +3059,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4692,14 +4776,15 @@ feeds, and each block there zooms in to this catalog.</p>
     CONS --&gt; OUT
     INTG --&gt;|delegated grant| OUT
     PORTAL --&gt; CREG
-    PORTAL --&gt;|consent time only| BSNK
+    PORTAL --&gt;|at consent and refresh| BSNK
+    PORTAL -.-&gt;|parties, mandates| ADM
     OUT --&gt; IN
     IN --&gt;|AuthZEN| PDP
     MGR --&gt;|AuthZEN contract decision| PDP
     PDP --- POL
-    PDP -.-&gt;|PIP pull| ADM
     PDP --&gt;|JWKS| CREG
-    PDP --&gt;|status over FSC| CREG
+    PDP -.-&gt;|status list, at a set&lt;br/&gt;interval over FSC| CREG
+    PDP -.-&gt;|client list| CONSENT
     PDP --&gt; ADL
     IN --&gt; SIDE
     SIDE --&gt; DEC
@@ -4738,8 +4823,10 @@ and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 th
 not in this view (<a href="../../decisions/0020-as4-bridge-for-oots/">ADR-0020</a>).
 The <abbr title="Qualified Trust Service Provider">QTSP</abbr> and the Discover Interface are external roles. The
 <a href="../../context/">context view</a> shows them.</p>
-<p>The status lookup is one edge in the diagram. It runs from the <abbr title="Policy Decision Point">PDP</abbr>'s own
-Outway to the register's Inway, as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. The
+<p>The fetch of the status list is one edge in the diagram. It runs from the
+<abbr title="Policy Decision Point">PDP</abbr>'s own Outway to the register's Inway, as the <abbr title="Federated Service Connectivity">FSC</abbr> service
+<code>consent-status</code>, apart from any request
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). The
 dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every component that writes processing records
 (<a href="#level-2-logging-and-audit">Level 2: logging and audit</a>).</p>
 <h2 id="level-2-authorization-chain">Level 2: authorization chain<a class="headerlink" href="#level-2-authorization-chain" title="Permanent link">&para;</a></h2>
@@ -4770,7 +4857,7 @@ dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every c
 </tr>
 <tr>
 <td>Rule engine</td>
-<td>Selects the regime from the evidence. If the request carries a consent token, the regime is consent. Without a token, the regime is <abbr title="Person Identification Data">PID</abbr>. The engine binds a field to the rules of that regime that serve the <abbr title="Federated Service Connectivity">FSC</abbr> service and name the field key. It denies a field that no rule covers (<code>NO_APPLICABLE_RULE</code>). The first bound rule without a reason grants the field. The engine checks the integrator mandate on every delegated call. It returns a coarse reason code to the consumer and keeps the per-field codes for the operator.</td>
+<td>Selects the regime from the evidence. If the request carries a consent token, the regime is consent. Without a token, the regime is <abbr title="Person Identification Data">PID</abbr>. The engine binds a field to the rules of that regime that serve the <abbr title="Federated Service Connectivity">FSC</abbr> service and name the field key. It denies a field that no rule covers (<code>NO_APPLICABLE_RULE</code>). The first bound rule without a reason grants the field. In the consent regime, the engine compares the consumer and the integrator in the proof with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call. It returns a coarse reason code to the consumer and keeps the per-field codes for the operator.</td>
 </tr>
 <tr>
 <td>Request reader</td>
@@ -4778,7 +4865,7 @@ dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every c
 </tr>
 <tr>
 <td>Consent <abbr title="Policy Information Point">PIP</abbr></td>
-<td>Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with a bounded clock skew, and required claims. It fetches the JWKS directly from the register and caches it for a bounded time. It fetches the status for each evaluation over <abbr title="Federated Service Connectivity">FSC</abbr>, through the <abbr title="Policy Decision Point">PDP</abbr>'s Outway. The status fetch has no cache and a short timeout. Every failure has its own reason code. The engine copies the resolved consent into its response.</td>
+<td>Verifies the consent token in policy: ES256 signature, issuer, audience, type, validity with a bounded clock skew, and required claims. It fetches the JWKS directly from the register and caches it for a bounded time. It checks the status in the <abbr title="Policy Decision Point">PDP</abbr>'s own copy of the status list. The <abbr title="Policy Decision Point">PDP</abbr> fetches that list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval, through its own Outway. If the copy is too old, the <abbr title="Policy Decision Point">PDP</abbr> denies. Every failure has its own reason code. The engine copies the resolved consent into its response.</td>
 </tr>
 <tr>
 <td>Authorization rules</td>
@@ -4786,11 +4873,11 @@ dotted <abbr title="Logboek Dataverwerkingen">LDV</abbr> edges stand for every c
 </tr>
 <tr>
 <td>Contract acceptance policy</td>
-<td>Decides whether a provider's <abbr title="Federated Service Connectivity">FSC</abbr> Manager signs a submitted contract. It accepts grant types service connection and delegated service connection. It applies eight ordered refusal codes, from <code>NOT_AN_AUTOSIGN_REQUEST</code> to <code>DELEGATION_NOT_REGISTERED</code>. It keeps a missing register (<code>ADMISSION_REGISTER_UNAVAILABLE</code>) apart from a missing entry (<code>PARTY_NOT_IN_REGISTRY</code>).</td>
+<td>Decides whether a provider's <abbr title="Federated Service Connectivity">FSC</abbr> Manager signs a submitted contract. It accepts grant types service connection and delegated service connection. It applies eight ordered refusal codes, from <code>NOT_AN_AUTOSIGN_REQUEST</code> to <code>DELEGATION_NOT_REGISTERED</code>. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, it uses the client list that the consent facility signs for the source. For EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>, it uses the actor lists. It keeps a missing list (<code>ADMISSION_REGISTER_UNAVAILABLE</code>) apart from a missing entry (<code>PARTY_NOT_IN_REGISTRY</code>).</td>
 </tr>
 <tr>
 <td>Admission register (toelatingsregister)</td>
-<td>Holds the admitted participants: bronhouders, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> system participants (EDI issuer, <abbr title="Policy Decision Point">PDP</abbr>, <abbr title="Authentic Source Interface Provider">ASIP</abbr>), and consumers. Each entry has <code>active</code> and <code>allowed_source_peer_ids</code>. The register also holds integrator mandates (<code>integrations</code>) and serves them as <code>acts_for</code>. The <abbr title="Policy Decision Point">PDP</abbr> pulls it as a <abbr title="Policy Information Point">PIP</abbr>, and only the <abbr title="Policy Decision Point">PDP</abbr> reaches it. The register deactivates an entry and never deletes it. It records every change of an entry (<a href="../../requirements/admission/#req-123">REQ-123</a>).</td>
+<td>Holds the admitted participants: bronhouders, <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> system participants (EDI issuer, <abbr title="Policy Decision Point">PDP</abbr>, <abbr title="Authentic Source Interface Provider">ASIP</abbr>), and consumers. Each entry has <code>active</code> and the registered services. The register also holds the integrator mandates. Only the consent facility reads it. The facility derives the status of a proof and the client list of each source from it. The register deactivates an entry and never deletes it. It records every change of an entry (<a href="../../requirements/admission/#req-123">REQ-123</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4898,19 +4985,19 @@ binding, and the two layers of reason codes. The decisions are in
 <tbody>
 <tr>
 <td>Consent portal (toestemmingsportaal) frontend</td>
-<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It shows only the requested data sets and refuses a data set that it cannot describe. It checks the return origin against an allowlist. It returns the consent proof in the URL fragment, or <code>status=denied</code>.</td>
+<td>The citizen UI. The citizen logs in with DigiD through MijnOverheid (<a href="../../traceability/open-questions/#q-50">Q-50</a>). The UI has one toggle per data set, a consent overview, and revocation. It starts from a reference (<code>client_id</code>, <code>request_uri</code>), shows what the backend resolves, and follows the return that the backend decides (<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>).</td>
 </tr>
 <tr>
 <td>Consent portal backend</td>
-<td>Keeps the <abbr title="Burgerservicenummer">BSN</abbr> away from the register and the consumer. It never sends a <abbr title="Burgerservicenummer">BSN</abbr> to the register. It derives <code>subject_ref</code> as a keyed HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>, with a key version. It activates a citizen at BSNk once and stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> in the register. At each consent, it reads the <abbr title="Burgerservicenummer">BSN</abbr> authorization list and has BSNk transform the values. Every configured source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>.</td>
+<td>Answers the pushed request and the token requests of a consumer. It checks the consumer, the integrator, and the service against the admission register. It keeps the <abbr title="Burgerservicenummer">BSN</abbr> away from the register and the consumer. It never sends a <abbr title="Burgerservicenummer">BSN</abbr> to the register. It derives <code>subject_ref</code> as a keyed HMAC of the <abbr title="Burgerservicenummer">BSN</abbr>, with a key version. It activates a citizen at BSNk once and stores <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> in the register. At each consent and at each refresh, it reads the <abbr title="Burgerservicenummer">BSN</abbr> authorization list and has BSNk transform the values (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). Every configured source gets a <abbr title="Encrypted pseudonym">VP</abbr>. Only a source on the list also gets a <abbr title="Encrypted identity">VI</abbr>.</td>
 </tr>
 <tr>
 <td>Consent register (toestemmingsregister)</td>
-<td>Stores consent records: <code>subject_ref</code>, consumer, scopes, scope entries per source, purpose (<code>use_case</code>), validity, and status. It also stores the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (route D, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>). It stores no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>. It signs the consent proof and serves the JWKS. A separate listener serves only the status, published as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. The register keeps its records and its signing key in a persistent store.</td>
+<td>Stores consent records: <code>subject_ref</code>, client, consumer, service, scopes per source, purpose (<code>use_case</code>), validity, and status. It also stores the portal's <abbr title="Polymorphic identity">PI</abbr> and <abbr title="Polymorphic pseudonym">PP</abbr> per <code>subject_ref</code> (route D, <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>). It stores no <abbr title="Burgerservicenummer">BSN</abbr>, no <abbr title="Encrypted identity">VI</abbr>, and no <abbr title="Encrypted pseudonym">VP</abbr>. Of a refresh token, it keeps only a hash. It signs a consent proof for each source and serves the JWKS. A separate listener serves only the signed status list, published as the <abbr title="Federated Service Connectivity">FSC</abbr> service <code>consent-status</code>. The register keeps its records and its signing key in a persistent store.</td>
 </tr>
 <tr>
 <td>Consent proof</td>
-<td>ES256 JWT, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>scopes</code>, <code>scope_entries</code>, <code>dienstverlener_oin</code>, <code>valid_until</code> (equal to <code>exp</code>), <code>iss</code>, <code>aud</code>, <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> per source <abbr title="Organisatie-identificatienummer">OIN</abbr>. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</td>
+<td>ES256 JWT for one source, type <code>gbo-consent+jwt</code>. Claims: <code>consent_id</code>, <code>encrypted_subject</code>, <code>authorization_details</code> (the service and its scopes at this source), <code>client_id</code>, <code>azp</code>, <code>dienstverlener_oin</code>, <code>act.sub</code> (the integrator), <code>valid_until</code>, <code>exp</code>, <code>status</code> (the position in the status list), <code>iss</code>, <code>aud</code> (the source), <code>iat</code>, <code>nbf</code>, <code>jti</code>. <code>exp</code> is the earlier of the issue time plus the proof lifetime, and <code>valid_until</code>. <code>encrypted_subject</code> holds a <code>pseudonym</code> for the source. For a source on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list, it also holds an <code>identity</code>. Each value has a <code>key_set_version</code>. <code>dienstverlener_oin</code> holds the consumer's <abbr title="Federated Service Connectivity">FSC</abbr> Peer ID (<a href="../../traceability/open-questions/#q-68">Q-68</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4920,7 +5007,9 @@ gateway replaces the placeholder after the allow decision (see the next
 section).
 <a href="../../concepts/consent/">Consent</a> explains the record and its lifecycle.
 <a href="../../concepts/pseudonymization/">Pseudonymization</a> explains the values. The
-decision is <a href="../../decisions/0032-consent-proof/">ADR-0032</a>.</p>
+decisions are <a href="../../decisions/0032-consent-proof/">ADR-0032</a>,
+<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, and
+<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</p>
 <h2 id="level-2-bronhouder">Level 2: bronhouder<a class="headerlink" href="#level-2-bronhouder" title="Permanent link">&para;</a></h2>
 <p>The bronhouder runs the following components:</p>
 <table>
@@ -5177,11 +5266,11 @@ group has the following components:</p>
 </tr>
 <tr>
 <td>Delegated grants</td>
-<td>An integrator connects under a <code>DelegatedServiceConnectionGrant</code>. The integrator, the represented consumer and the provider sign it. The provider's Manager admits it only for a registered integration (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</td>
+<td>An integrator connects under a <code>DelegatedServiceConnectionGrant</code>. The integrator, the represented consumer and the provider sign it. The provider's Manager admits it only if a client combines the consumer and the integrator (<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</td>
 </tr>
 <tr>
 <td>Consent-status service</td>
-<td>The register's peer publishes <code>consent-status</code>. The <abbr title="Policy Decision Point">PDP</abbr>'s peer connects to it. The register's Manager signs the connection only for peers in the admission register.</td>
+<td>The register's peer publishes <code>consent-status</code>. It serves the signed status list. The <abbr title="Policy Decision Point">PDP</abbr>'s peer connects to it. The register's Manager signs the connection only for peers in the admission register.</td>
 </tr>
 <tr>
 <td><abbr title="Authentic Source Interface Provider">ASIP</abbr> peer</td>
@@ -5326,7 +5415,7 @@ chain has the following components:</p>
 <tbody>
 <tr>
 <td>Authorization Decision Log (<abbr title="Authorization Decision Log">ADL</abbr>)</td>
-<td>The authoritative record of each <abbr title="Policy Decision Point">PDP</abbr> decision, contract decisions included. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> writes it to its own store. Readers get a read-only role. It holds the request and <code>{allow, reason}</code>. It has no policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>) and no consent-status answer (<a href="../../traceability/findings/#f-72">F-72</a>). For decisions behind the Inway, it has no trace ID and no transaction ID (<a href="../../risks/#r23">R23</a>).</td>
+<td>The authoritative record of each <abbr title="Policy Decision Point">PDP</abbr> decision, contract decisions included. <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> writes it to its own store. Readers get a read-only role. It holds the request and <code>{allow, reason}</code>. It has no policy version (<a href="../../requirements/logging-audit/#req-59">REQ-59</a>) and no consent status (<a href="../../traceability/findings/#f-72">F-72</a>). For decisions behind the Inway, it has no trace ID and no transaction ID (<a href="../../risks/#r23">R23</a>).</td>
 </tr>
 <tr>
 <td><abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook</td>
@@ -5379,9 +5468,10 @@ chain has the following components:</p>
 </tbody>
 </table>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> does not build these logbooks. Each controller runs its own logbook,
-and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the client. The register logs each status lookup with the
-verified <abbr title="Federated Service Connectivity">FSC</abbr> peer of the <abbr title="Policy Decision Point">PDP</abbr> as processor
-(<a href="../../requirements/consent/#req-76">REQ-76</a>). The consumer logbooks
+and <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> ships the client. The register logs each fetch of the status list
+with the verified <abbr title="Federated Service Connectivity">FSC</abbr> peer of the <abbr title="Policy Decision Point">PDP</abbr>
+(<a href="../../requirements/consent/#req-76">REQ-76</a>). That record names no consent.
+The consumer logbooks
 follow candidate condition <a href="../../requirements/admission/#av-02">AV-02</a>.</p>
 <h2 id="level-2-external-services">Level 2: external services<a class="headerlink" href="#level-2-external-services" title="Permanent link">&para;</a></h2>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components depend on the following external services:</p>
@@ -5395,7 +5485,7 @@ follow candidate condition <a href="../../requirements/admission/#av-02">AV-02</
 <tbody>
 <tr>
 <td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr></td>
-<td>Activates a citizen, transforms values for the sources, and serves the <abbr title="Burgerservicenummer">BSN</abbr> authorization list. The interface is SOAP. A <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> belongs to its requester. A transformation has at most four parties. Only a party on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list gets an identity. Only the portal backend calls BSNk, at consent time.</td>
+<td>Activates a citizen, transforms values for the sources, and serves the <abbr title="Burgerservicenummer">BSN</abbr> authorization list. The interface is SOAP. A <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> belongs to its requester. A transformation has at most four parties. Only a party on the <abbr title="Burgerservicenummer">BSN</abbr> authorization list gets an identity. Only the portal backend calls BSNk, at the consent and at a refresh.</td>
 </tr>
 <tr>
 <td>DigiD through MijnOverheid</td>
@@ -5415,11 +5505,12 @@ follow candidate condition <a href="../../requirements/admission/#av-02">AV-02</
 </tr>
 <tr>
 <td>Consumers and integrators</td>
-<td>Start the consent flow, receive the proof and send the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with the placeholder. An integrator calls for a consumer under a delegated grant. Each consumer logs its own processings.</td>
+<td>Start the consent flow, receive the proofs and a refresh token, and send the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query with the placeholder. An integrator calls for a consumer under a delegated grant. Each consumer logs its own processings.</td>
 </tr>
 </tbody>
 </table>
-<p>Admission runs through the admission register and the contract decision.
+<p>Admission runs through the admission register, the lists that the consent
+facility derives from it, and the contract decision.
 The sector <abbr title="Policy Information Point">PIP</abbr> has no role in the design. The decision in
 <a href="../../decisions/0022-sector-grants/">ADR-0022</a> is deferred.</p>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
@@ -5531,8 +5622,6 @@ The sector <abbr title="Policy Information Point">PIP</abbr> has no role in the 
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

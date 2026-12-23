@@ -2827,6 +2827,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4545,13 +4629,13 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <tr>
 <td>Consent register</td>
 <td>toestemmingsregister</td>
-<td>The register of consents (PSA S01). It signs the consent proof and answers the consent status.</td>
+<td>The register of consents (PSA S01). It signs the consent proof and publishes the status list.</td>
 <td>toestemmingsregister</td>
 </tr>
 <tr>
 <td>Pseudonymization facility</td>
 <td>pseudonimiseervoorziening</td>
-<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr>: the Logius facility that the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel uses at consent time.</td>
+<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr>: the Logius facility that the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel uses at consent time and at a refresh of a proof.</td>
 <td>pseudonimiseervoorziening</td>
 </tr>
 <tr>
@@ -4599,7 +4683,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <tr>
 <td>Admission register</td>
 <td>toelatingsregister</td>
-<td>The register of admitted participants and integrator mandates. The <abbr title="Policy Decision Point">PDP</abbr> pulls it as a <abbr title="Policy Information Point">PIP</abbr> (code name <code>dvtp-onboarding-register</code>).</td>
+<td>The register of admitted participants and integrator mandates. The consent facility reads it, and a source does not (code name <code>dvtp-onboarding-register</code>).</td>
 <td>onboarding register</td>
 </tr>
 <tr>
@@ -4706,6 +4790,12 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <td>gegevensset</td>
 </tr>
 <tr>
+<td>Scope</td>
+<td>—</td>
+<td>The code of a data set at a source. The source publishes it (proposed in <a href="../decisions/0016-source-owned-metadata/">ADR-0016</a>), and it is the maximum that a consumer can ask under consent. It has the form <code>&lt;source&gt;:&lt;data set&gt;</code> or <code>&lt;source&gt;:&lt;data set&gt;:&lt;part&gt;</code>. The code is in lowercase and uses the name that the source gives to the data set. The part is a year or an attribute. Examples: <code>bd:ib:2025</code>, <code>lvg:vbo:eigendom</code>, <code>duo:studieschuld</code>.</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Service catalog</td>
 <td>dienstencatalogus</td>
 <td>The legally anchored register of the maximum scope that a consumer can ask for per use case. See <a href="../decisions/0008-dienstencatalogus-ceiling/">ADR-0008</a>.</td>
@@ -4755,7 +4845,22 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <tbody>
 <tr>
 <td>Consent proof</td>
-<td>The signed <code>gbo-consent+jwt</code> that the toestemmingsregister issues. It carries an encrypted value per source (<code>encrypted_subject</code>), the scopes, and the consumer (<a href="../decisions/0032-consent-proof/">ADR-0032</a>).</td>
+<td>The signed <code>gbo-consent+jwt</code> that the toestemmingsregister issues. It is for one source. It carries the encrypted value for that source (<code>encrypted_subject</code>), the service with its scopes, the consumer, and the integrator if there is one (<a href="../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Refresh token</td>
+<td>The secret with which a consumer gets a new consent proof while the consent runs. It belongs to one consent and one OAuth client (<a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Status list</td>
+<td>The signed list of the toestemmingsregister with the status of every consent proof: valid, invalid, or suspended. It names nobody. The <abbr title="Policy Decision Point">PDP</abbr> checks each request against its own copy (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Client list</td>
+<td>The signed list of the toestemmingsvoorziening for one source, with the OAuth clients that have a scope there. The source uses it for contract acceptance (<a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
 <td>—</td>
 </tr>
 <tr>
@@ -4779,8 +4884,8 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 <td>—</td>
 </tr>
 <tr>
-<td>Mandate (<code>acts_for</code>)</td>
-<td>The registration in the admission register that an integrator acts for a consumer and a rule. The <abbr title="Policy Decision Point">PDP</abbr> reads it at request time.</td>
+<td>Mandate</td>
+<td>The authority of an integrator to act for a consumer in one or more services. The admission register records it, and the consent facility checks it (<a href="../traceability/open-questions/#q-94">Q-94</a>).</td>
 <td>—</td>
 </tr>
 <tr>
@@ -4892,7 +4997,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 </tr>
 <tr>
 <td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr></td>
-<td><abbr title="Burgerservicenummer">BSN</abbr>-koppelregister polymorphic pseudonymization. The Logius facility that turns a <abbr title="Burgerservicenummer">BSN</abbr> into encrypted values per recipient. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> uses it only at consent time (<a href="../decisions/0005-bsnk-pp/">ADR-0005</a>).</td>
+<td><abbr title="Burgerservicenummer">BSN</abbr>-koppelregister polymorphic pseudonymization. The Logius facility that turns a <abbr title="Burgerservicenummer">BSN</abbr> into encrypted values per recipient. <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> uses it at consent time and at each refresh of a proof (<a href="../decisions/0005-bsnk-pp/">ADR-0005</a>).</td>
 </tr>
 <tr>
 <td><abbr title="Discover Interface Provider">DIP</abbr></td>
@@ -4972,7 +5077,7 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
 </tr>
 <tr>
 <td><abbr title="Policy Information Point">PIP</abbr></td>
-<td>Policy Information Point. It supplies data to the <abbr title="Policy Decision Point">PDP</abbr>: the consent status and the admission register.</td>
+<td>Policy Information Point. It supplies data to the <abbr title="Policy Decision Point">PDP</abbr>, for example the status list and the client list.</td>
 </tr>
 <tr>
 <td><abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr></td>
@@ -5107,8 +5212,6 @@ begrippenlijst of the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

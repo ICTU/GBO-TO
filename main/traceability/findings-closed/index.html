@@ -2812,6 +2812,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5122,7 +5206,7 @@
 <li>The legal identity comes from the certificate (<a href="#f-60">F-60</a>).</li>
 <li><a href="../answered-questions/#q-07">Q-07</a> answers the question of the PKIoverheid anchor.</li>
 <li>No source asks for a certificate-bound token (RFC 8705). FR-34 v0.9 asks for a binding only outside the secure connection.</li>
-<li>The review found a further gap: nothing proves that the browser initiation comes from the service provider (dienstverlener) (FR-34, criterion 1). <a href="../../requirements/consent/#req-111">REQ-111</a> and <a href="../open-questions/#q-60">Q-60</a> record this gap.</li>
+<li>The review found a further gap: nothing proves that the browser initiation comes from the service provider (dienstverlener) (FR-34, criterion 1). <a href="../../requirements/consent/#req-111">REQ-111</a>, and <a href="../answered-questions/#q-60">Q-60</a> record this gap.</li>
 </ul>
 </li>
 <li><strong>Landed in</strong>: <a href="../../requirements/sources-identity/#req-46">REQ-46</a>, <a href="../../requirements/sources-identity/#req-67">REQ-67</a>, <a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a>, <a href="../../decisions/0023-identity-convergence/">ADR-0023</a>.</li>
@@ -5423,7 +5507,7 @@
 <ul>
 <li><strong>Status</strong>: closed</li>
 <li><strong>Point</strong>: the consent proof is a signed, audience-bound artifact. The <abbr title="Policy Decision Point">PDP</abbr> verifies the proof locally. On every request, the <abbr title="Policy Decision Point">PDP</abbr> fetches the consent status online. The <abbr title="Policy Decision Point">PDP</abbr> can cache keys, but it cannot cache a status. If the status is unknown, the <abbr title="Policy Decision Point">PDP</abbr> denies.</li>
-<li><strong>Outcome</strong>: "status online, fail-closed" is the norm (GO, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>, FR-11 v0.9). The policy itself verifies the proof and fetches the status. Keys stay in the cache for five minutes, with no stale fallback. <a href="../../requirements/consent/#req-75">REQ-75</a> gives the numbers. To replay a decision, the record must hold the status answer (see <a href="../findings/#f-72">F-72</a>).</li>
+<li><strong>Outcome</strong>: "status online, fail-closed" is the norm (GO, <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>, FR-11 v0.9). The policy itself verifies the proof and fetches the status. Keys stay in the cache for five minutes, with no stale fallback. <a href="../../requirements/consent/#req-75">REQ-75</a> gives the numbers. To replay a decision, the record must hold the status answer (see <a href="../findings/#f-72">F-72</a>). Since December 22, 2026, <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a> replaces the online status with a signed status list.</li>
 <li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../answered-questions/#q-05">Q-05</a>, <a href="../../decisions/0032-consent-proof/">ADR-0032</a>.</li>
 </ul>
 <h3 id="f-62">F-62: The additional-claims service is a version-compatibility workaround, and the contract-properties route is open again<a class="headerlink" href="#f-62" title="Permanent link">&para;</a></h3>
@@ -5554,8 +5638,6 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

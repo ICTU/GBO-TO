@@ -2812,6 +2812,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4464,6 +4548,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#q-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-69: Must the consent proof bind the purpose, so that the PDP checks it?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4674,8 +4791,13 @@
 <ul>
 <li><strong>Status</strong>: answered</li>
 <li><strong>Question</strong>: Which party is authoritative for revocation and expiry? How much time can a revocation take to reach the decision?</li>
-<li><strong>Answer</strong>: The central consent register (toestemmingsregister) is authoritative (GO, <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/">B-06</a>). Revocation has direct effect. The authorization chain calls the register as <abbr title="Policy Information Point">PIP</abbr> when the data request arrives (<a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a>, S02 "without undue delay", FR-11 v0.9 "real-time"). The <abbr title="Policy Decision Point">PDP</abbr> calls for the status per request, without a cache. The proof travels signed, but its status stays online (<a href="../findings-closed/#f-61">F-61</a>).</li>
-<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../decisions/0032-consent-proof/">ADR 0032</a>. The figures (propagation time, availability, latency) are a design requirement in <a href="../../requirements/consent/#req-75">REQ-75</a>.</li>
+<li><strong>Answer</strong>: The central consent register (toestemmingsregister) is authoritative (GO, <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/">B-06</a>).<ul>
+<li>The <abbr title="Policy Decision Point">PDP</abbr> checks every request against its own copy of the signed status list of the register. A revocation works within the propagation time.</li>
+<li>The GO says that a revocation has direct effect, and FR-11 v0.9 says "real-time". <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a> asks for the status at the time of the request, and S02 says "without undue delay".</li>
+<li><a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a> records the deviation from these texts. It replaces the earlier answer, a status call per request without a cache (<a href="../findings-closed/#f-61">F-61</a>).</li>
+</ul>
+</li>
+<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../decisions/0032-consent-proof/">ADR 0032</a>, <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>. The figures (propagation time, availability, latency) are a design requirement in <a href="../../requirements/consent/#req-75">REQ-75</a>.</li>
 </ul>
 <h3 id="q-06">Q-06: Authentication means for private parties: eHerkenning, PKI certificate, or both?<a class="headerlink" href="#q-06" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4760,10 +4882,10 @@
 <li>FR-18: the integrator is a processor for the service provider (dienstverlener). It can view and edit data as far as the assignment needs. It does so under a processing agreement and without persistent storage.</li>
 <li>FR-37: the integrator has its own onboarding and its own organization identification means. It also has a registration in the service catalog (dienstencatalogus) per service provider and use case.</li>
 <li>For more information, see PSA S04, S05, and <a href="https://ictu.github.io/GBO-PSA/main/vraagstukken/">B-19</a>.</li>
-<li>The consequence for the actor binding of consent was <a href="../findings-closed/#f-73">F-73</a>. The integrator connects under <abbr title="Federated Service Connectivity">FSC</abbr> delegation.</li>
+<li>The consequence for the actor binding of consent was <a href="../findings-closed/#f-73">F-73</a>. The integrator connects under <abbr title="Federated Service Connectivity">FSC</abbr> delegation, and the consent proof names it.</li>
 </ul>
 </li>
-<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a>. Follow-up: <a href="../open-questions/#q-46">Q-46</a>.</li>
+<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#av-06">AV-06</a>, <a href="../../decisions/0034-integrator-delegation/">ADR 0034</a>, <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>. Follow-up: <a href="../open-questions/#q-46">Q-46</a>.</li>
 </ul>
 <h3 id="q-15">Q-15: How does the Manager decide which access-basis path applies to a (consumer x scope) combination?<a class="headerlink" href="#q-15" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4854,15 +4976,36 @@
 <ul>
 <li><strong>Status</strong>: closed</li>
 <li><strong>Question</strong>: The <abbr title="Policy Decision Point">PDP</abbr> of a source calls the register for the consent status across an organization boundary. Over which interface does it do this, and how does the register authenticate the caller?</li>
-<li><strong>Answer</strong>: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a> sets the norm: only the citizen and authorized components have access to consent. The interface and the caller identity are a design decision for the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team, as builders of the register. The GO gives <abbr title="Federated Service Connectivity">FSC</abbr> as the direction. The status query goes over <abbr title="Federated Service Connectivity">FSC</abbr>. Thus the register records the verified <abbr title="Federated Service Connectivity">FSC</abbr> peer as the processor in <abbr title="Logboek Dataverwerkingen">LDV</abbr>. The trade-off between a query per request and a status list is at <a href="../../requirements/consent/#req-75">REQ-75</a>.</li>
-<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../decisions/0032-consent-proof/">ADR 0032</a>.</li>
+<li><strong>Answer</strong>: <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie">PSA S01</a> sets the norm: only the citizen and authorized components have access to consent. The interface and the caller identity are a design decision for the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> team, as builders of the register. The GO gives <abbr title="Federated Service Connectivity">FSC</abbr> as the direction. The <abbr title="Policy Decision Point">PDP</abbr> fetches one signed status list over <abbr title="Federated Service Connectivity">FSC</abbr>. Thus the register knows the verified <abbr title="Federated Service Connectivity">FSC</abbr> peer that fetches the list, but not which consent that peer checks. The trade-off between a query per request and a status list is in <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
+<li><strong>Landed in</strong>: <a href="../../requirements/consent/#req-76">REQ-76</a>, <a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../../decisions/0032-consent-proof/">ADR 0032</a>, <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>.</li>
 </ul>
 <h3 id="q-24">Q-24: Must a private consumer record its processing according to <abbr title="Logboek Dataverwerkingen">LDV</abbr>?<a class="headerlink" href="#q-24" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: closed</li>
 <li><strong>Question</strong>: Must a private consumer, which <abbr title="Logboek Dataverwerkingen">LDV</abbr> does not bind, record its processing so that a reader can follow a chain from its start?</li>
-<li><strong>Answer</strong>: The minimum is normative: the consumer sends W3C Trace Context and records the transaction ID. In <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>, every data request gets a request identifier that is usable across the whole chain. Full <abbr title="Logboek Dataverwerkingen">LDV</abbr> at the private consumer is a candidate connection condition. FR-31 (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9) puts the chain audit at the service. The <abbr title="Logboek Dataverwerkingen">LDV</abbr> records of the status queries at the register form that chain-wide index. This is true only while the <abbr title="Policy Decision Point">PDP</abbr> calls for the status per request (<a href="../../requirements/consent/#req-75">REQ-75</a>, <a href="../findings/#f-68">F-68</a>).</li>
+<li><strong>Answer</strong>: The minimum is normative: the consumer sends W3C Trace Context and records the transaction ID. In <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s09-logging-audit-traceerbaarheid">PSA S09</a>, every data request gets a request identifier that is usable across the whole chain. Full <abbr title="Logboek Dataverwerkingen">LDV</abbr> at the private consumer is a candidate connection condition. FR-31 (FR-<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> v0.9) puts the chain audit at the service. The register has no index of the whole chain, because with the status list it does not see which source uses which consent (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>, <a href="../findings/#f-68">F-68</a>).</li>
 <li><strong>Landed in</strong>: <a href="../../requirements/admission/#av-01">AV-01</a> (minimum), <a href="../../requirements/admission/#av-02">AV-02</a> (full <abbr title="Logboek Dataverwerkingen">LDV</abbr>, candidate), <a href="../findings/#f-68">F-68</a>.</li>
+</ul>
+<h3 id="q-44">Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?<a class="headerlink" href="#q-44" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: answered</li>
+<li><strong>Question</strong>: After every outcome, the citizen returns to a registered address of the consumer. Which outcomes must the consumer tell apart, and does the proof travel through the browser or as a code that the consumer exchanges?</li>
+<li><strong>Answer</strong>: The consumer tells apart a given consent, a refusal and an error. The return carries <code>code</code> and <code>state</code>, <code>error=access_denied</code> and <code>state</code>, or <code>error=server_error</code> and <code>state</code>, always with <code>iss</code> (RFC 9207). An abort remains no outcome. The return carries a one-time code, and the consumer exchanges it over <abbr title="Federated Service Connectivity">FSC</abbr>, with the PKCE verifier of its request, for the consent proof. The proof never passes through the browser. The data sets the citizen consented to come with the proof for each source (<a href="https://github.com/ICTU/GBO-TO/issues/46">issue #46</a>).</li>
+<li><strong>Landed in</strong>: <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../../requirements/consent/#req-119">REQ-119</a>, <a href="../../requirements/consent/#req-127">REQ-127</a>.</li>
+</ul>
+<h3 id="q-60">Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?<a class="headerlink" href="#q-60" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: answered</li>
+<li><strong>Question</strong>: Besides the checks against the registration, must the origin of the initiation request be provable? The options were a signed request in the URL, or a request that the consumer sends in advance over <abbr title="Federated Service Connectivity">FSC</abbr>.</li>
+<li><strong>Answer</strong>: Yes, through a request that the consumer sends in advance. The consumer pushes its request over <abbr title="Federated Service Connectivity">FSC</abbr> to the consent facility, as a pushed authorization request (RFC 9126). The <abbr title="Federated Service Connectivity">FSC</abbr> peer identity proves which consumer sent it, so the consumer does not sign the request separately. Only a short-lived reference goes through the browser and the login. The checks of REQ-111 run on the pushed request, before the citizen sees a consent screen (<a href="https://github.com/ICTU/GBO-TO/issues/62">issue #62</a>).</li>
+<li><strong>Landed in</strong>: <a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>, <a href="../../requirements/consent/#req-126">REQ-126</a>.</li>
+</ul>
+<h3 id="q-69">Q-69: Must the consent proof bind the purpose, so that the <abbr title="Policy Decision Point">PDP</abbr> checks it?<a class="headerlink" href="#q-69" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: answered</li>
+<li><strong>Question</strong>: A consent binds one consumer, one service with its purpose, and at least one data set. Must the proof also bind the purpose or the service? Must the <abbr title="Policy Decision Point">PDP</abbr> check that the consumer is admitted for that service?</li>
+<li><strong>Answer</strong>: Yes, the proof binds the service. The proof names the service and its scopes in <code>authorization_details</code>, with only the part for that source. A service is a use case with its purpose, so the <abbr title="Policy Decision Point">PDP</abbr> can tell the purpose from the proof. The <abbr title="Policy Decision Point">PDP</abbr> does not check the admission of the consumer itself. The consent facility checks the parties and the service at the pushed request and at every refresh. If a service ends or a party is suspended, the <abbr title="Policy Decision Point">PDP</abbr> learns it from the status list (<a href="https://github.com/ICTU/GBO-TO/issues/71">issue #71</a>).</li>
+<li><strong>Landed in</strong>: <a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>, <a href="../../requirements/consent/#req-12">REQ-12</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/consent/#req-111">REQ-111</a>.</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -4924,8 +5067,6 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

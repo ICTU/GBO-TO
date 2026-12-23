@@ -2931,6 +2931,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4556,7 +4640,7 @@ points.</p>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Citizen at a service provider (dienstverlener)</td>
 <td>detailed</td>
-<td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0005-bsnk-pp/">0005</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a></td>
+<td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0005-bsnk-pp/">0005</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a>, <a href="../decisions/0045-pushed-consent-request/">0045</a>, <a href="../decisions/0047-consent-proof-lifetime/">0047</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">0051</a></td>
 </tr>
 <tr>
 <td>Consumer requests data under consent, directly or through an integrator</td>
@@ -4564,7 +4648,7 @@ points.</p>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Consumer or integrator</td>
 <td>detailed</td>
-<td><a href="../decisions/0031-regime-from-evidence/">0031</a>, <a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0033-gateway-decrypts-after-allow/">0033</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0013-pdp-request-mapper/">0013</a></td>
+<td><a href="../decisions/0031-regime-from-evidence/">0031</a>, <a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0033-gateway-decrypts-after-allow/">0033</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">0051</a>, <a href="../decisions/0013-pdp-request-mapper/">0013</a></td>
 </tr>
 <tr>
 <td>Citizen views and revokes consents</td>
@@ -4572,7 +4656,7 @@ points.</p>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td>Citizen</td>
 <td>detailed</td>
-<td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a></td>
+<td><a href="../decisions/0032-consent-proof/">0032</a>, <a href="../decisions/0040-route-d-citizen-recognition/">0040</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">0051</a></td>
 </tr>
 <tr>
 <td>Citizen receives an attestation (<abbr title="Public Body Electronic Attestation of Attributes">PuB-EAA</abbr> route)</td>
@@ -4596,7 +4680,7 @@ points.</p>
 <td>all (management plane)</td>
 <td>Consumer, <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the provider, operator</td>
 <td>detailed</td>
-<td><a href="../decisions/0015-contract-acceptance-by-policy/">0015</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0016-source-owned-metadata/">0016</a>, <a href="../decisions/0023-identity-convergence/">0023</a></td>
+<td><a href="../decisions/0015-contract-acceptance-by-policy/">0015</a>, <a href="../decisions/0034-integrator-delegation/">0034</a>, <a href="../decisions/0016-source-owned-metadata/">0016</a>, <a href="../decisions/0023-identity-convergence/">0023</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">0051</a></td>
 </tr>
 <tr>
 <td>Policy distribution</td>
@@ -4641,8 +4725,8 @@ the request selects the regime
 <p>Three routes are detailed:</p>
 <ul>
 <li><strong><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>.</strong> A private consumer reads source data with the consent of the
-  citizen. The request carries a signed consent proof, so the <abbr title="Policy Decision Point">PDP</abbr> uses
-  the consent regime. The consumer never gets a <abbr title="Burgerservicenummer">BSN</abbr>
+  citizen. The request carries a signed consent proof for that source, so
+  the <abbr title="Policy Decision Point">PDP</abbr> uses the consent regime. The consumer never gets a <abbr title="Burgerservicenummer">BSN</abbr>
   (<a href="../concepts/consent/">Consent</a>).</li>
 <li><strong>EUDI issuance.</strong> The <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> issuance facility reads source data for a
   citizen who discloses a <abbr title="Person Identification Data">PID</abbr> from the wallet. The request carries no
@@ -4743,8 +4827,6 @@ coarse code (<a href="../requirements/authorization/#req-06">REQ-06</a>,
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

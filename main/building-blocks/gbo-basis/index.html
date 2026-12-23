@@ -2933,6 +2933,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4561,15 +4645,15 @@ shows the components that make up these parts:</p>
     reg[("Source registry")]
     tools("GBO tools&lt;br/&gt;&lt;i&gt;undecided&lt;/i&gt;")
   end
-  tr[("Consent register")]
+  tr[("Consent facility")]
 
   caller -- "FSC request" --&gt; inway
   caller -. "contract proposal" .-&gt; mgr
   inway -- "AuthZEN" --&gt; pdp
   mgr -- "AuthZEN autosign" --&gt; pdp
   pdp --- pol
-  adm -. "PIP pull" .-&gt; pdp
-  pdp -. "status (DvTP only)" .-&gt; tr
+  adm -.-&gt; tr
+  tr -. "status list, client list&lt;br/&gt;(DvTP only)" .-&gt; pdp
   inway -- "after allow" --&gt; gw
   gw --&gt; dec
   gw --&gt; api
@@ -4628,8 +4712,8 @@ shows the components that make up these parts:</p>
 </tr>
 <tr>
 <td>Configurable authorization</td>
-<td><abbr title="Policy Decision Point">PDP</abbr>, policy set, admission register</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> decides on every request and on every contract proposal. Policy is configuration, not code.</td>
+<td><abbr title="Policy Decision Point">PDP</abbr>, policy set</td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> decides on every request and on every contract proposal. Policy is configuration, not code. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the <abbr title="Policy Decision Point">PDP</abbr> uses a status list and a client list of the consent facility (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</td>
 <td><a href="authorization/">Authorization</a></td>
 </tr>
 <tr>
@@ -4866,8 +4950,6 @@ has not decided who operates the central facilities (open decisions
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

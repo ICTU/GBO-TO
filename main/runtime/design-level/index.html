@@ -3026,6 +3026,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4699,11 +4783,11 @@ follows:</p>
 </thead>
 <tbody>
 <tr>
-<td>Government peer without an admission for the source</td>
-<td>Contract refused: <code>PARTY_NOT_IN_REGISTRY</code> or <code>SOURCE_NOT_ALLOWED</code> (<a href="../admission/#contract-admission">Admission</a>)</td>
+<td>Government peer that asks for a contract</td>
+<td>Contract refused: <code>PARTY_NOT_IN_REGISTRY</code>. The peer is on no client list and on no actor list (<a href="../admission/#contract-admission">Admission</a>)</td>
 </tr>
 <tr>
-<td>Admitted peer, no consent token, a real <abbr title="Burgerservicenummer">BSN</abbr> as subject</td>
+<td>Peer with a contract, no consent token, a real <abbr title="Burgerservicenummer">BSN</abbr> as subject</td>
 <td><abbr title="Person Identification Data">PID</abbr> regime, denied: <code>ACTOR_NOT_ALLOWED</code> (not a designated issuer)</td>
 </tr>
 <tr>
@@ -4722,6 +4806,9 @@ government consumer gets no data.</p>
 <li>It is open where the legal-basis data lives (which consumer, which
   service, which legal basis, which fields), and who maintains it. ADR-0004
   puts it in policy data.</li>
+<li>It is open which list admits the contract of a government consumer. The
+  client list covers <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> only, and the actor lists cover EUDI and <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr>
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</li>
 <li>The <abbr title="Person Identification Data">PID</abbr> actor lists must stay disjoint from the consumers of other
   regimes. If a <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> consumer omits its evidence, it must not enter
   the <abbr title="Person Identification Data">PID</abbr> regime (<a href="../../traceability/findings/#f-70">F-70</a>).</li>
@@ -4980,8 +5067,6 @@ carries no presentation load. For the issuance itself, see
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

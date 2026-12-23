@@ -3016,6 +3016,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4639,7 +4723,27 @@ Identity comes from certificates. Access comes from <abbr title="Federated Servi
   <code>mapping</code>, <code>attribute_schema</code>, and <code>type_metadata</code> blocks any more.</li>
 <li><code>asi</code> (schema 1.1 only): the attributes that a source offers to the
   <abbr title="Authentic Source Interface Provider">ASIP</abbr> (<a href="../0039-asi-source-described-attributes/">ADR-0039</a>).</li>
+<li><code>dvtp</code> (proposed, a new schema version): the scopes that a source offers
+  under consent. For each scope, the document holds these items:<ul>
+<li>the code, its version, and the allowed years</li>
+<li>the fields and arguments of the GraphQL query</li>
+<li>the title and the elements for the consent screen, at level B1</li>
+<li>the form in which the source needs the citizen (<abbr title="Burgerservicenummer">BSN</abbr> or pseudonym)</li>
+<li>the services for which the source allows the scope</li>
 </ul>
+</li>
+</ul>
+<p>A source can also publish this part in its <abbr title="Federated Service Connectivity">FSC</abbr> service publication. This
+choice is not made yet. The content is the same for both routes.</p>
+<p>A service, such as the purchase of a house, can use scopes of more than
+one source. Who owns such a service is not decided yet. The working
+assumption is that the management organization registers it, and that each
+source allows its scope for it.</p>
+<p>In this proposal, the consent facility reads the active release in the same
+way as the EUDI adapter and the <abbr title="Authentic Source Interface Provider">ASIP</abbr>. The source makes the data for its own policy from
+the same document, so the consent screen and the policy cannot differ. If
+a source adds a field to a scope, it publishes a new version. A running
+consent stays on the version that the citizen saw.</p>
 <p>For more information about the structure, see
 <a href="../../concepts/source-onboarding/">Source onboarding</a>.</p>
 <h3 id="validation-into-a-registry">Validation into a registry<a class="headerlink" href="#validation-into-a-registry" title="Permanent link">&para;</a></h3>
@@ -4755,7 +4859,7 @@ status separately (<code>transport_authenticated</code>,
   findability (<a href="../../traceability/findings/#f-57">F-57</a>,
   <a href="../../traceability/findings/#f-68">F-68</a>,
   <a href="../../requirements/admission/#av-07">AV-07</a>).</li>
-<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a
+<li><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> does not use the description until the proposed <code>dvtp</code> part is accepted. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> offer of a
   source is in the <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> rules. The <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> scope comes from the demand side
   (<a href="../../traceability/findings/#f-74">F-74</a>).</li>
 <li>Who can do the activation action, and how the admission decision is
@@ -4847,8 +4951,6 @@ status separately (<code>transport_authenticated</code>,
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

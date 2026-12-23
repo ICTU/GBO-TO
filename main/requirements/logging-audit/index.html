@@ -2812,6 +2812,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4808,7 +4892,7 @@ source.</p>
 <tr>
 <td>3</td>
 <td>Decision depends on the consent status</td>
-<td>the status answer is in or with the record</td>
+<td>the status that the <abbr title="Policy Decision Point">PDP</abbr> used is in or with the record</td>
 </tr>
 <tr>
 <td>4</td>
@@ -4855,9 +4939,12 @@ source.</p>
   (<a href="../../traceability/open-questions/#q-08">Q-08</a>).</li>
 <li>The <abbr title="Authorization Decision Log">ADL</abbr> is working version 1.0.0. Pin the version in a conformance
   claim.</li>
-<li>The policy fetches the consent status during evaluation. For that
-  reason, a replay from (input, policy, data) needs the status answer
-  in the record.</li>
+<li>The policy takes the consent status from the copy of the status list
+  that the <abbr title="Policy Decision Point">PDP</abbr> holds at that moment
+  (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+  The <abbr title="Policy Decision Point">PDP</abbr> replaces that copy at a set interval. For that reason, a
+  replay from (input, policy, data) needs the used status in the
+  record.</li>
 </ul>
 </li>
 </ul>
@@ -4937,6 +5024,10 @@ party. Only trace metadata crosses an organization boundary.</p>
 <li>Design choice: a processing delivers data only after its log record
   is durable locally (outbox). An outage of the logbook does not stop
   the chain.</li>
+<li>At a refresh of a proof, the consent facility records the
+  transformation at BSNk and the signing. Without a record, the
+  register signs no proof
+  (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>).</li>
 <li>It is open whether <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> components write attributes outside the <abbr title="Logboek Dataverwerkingen">LDV</abbr>
   core: <a href="../../traceability/open-questions/#q-72">Q-72</a>.</li>
 </ul>
@@ -5107,8 +5198,6 @@ transaction ID next to the trace ID.</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

@@ -2812,6 +2812,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4514,17 +4598,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#q-44" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#q-45" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4690,17 +4763,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#q-60" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#q-61" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4782,17 +4844,6 @@
     <span class="md-ellipsis">
       
         Q-68: Can policy read the FSC Peer ID as the OIN of the consumer, or must that link come from the register?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#q-69" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Q-69: Must the consent proof bind the purpose, so that the PDP checks it?
       
     </span>
   </a>
@@ -4921,6 +4972,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#q-91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-91: May the consent facility transform again for a running consent while the citizen is not logged in?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#q-93" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4991,6 +5053,28 @@
     <span class="md-ellipsis">
       
         Q-100: How do calls between organizations that do not use FSC fit ADR-0003?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-102: How does a consumer renew its consent proof without the citizen, and how does it register as an OAuth client?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q-103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change?
       
     </span>
   </a>
@@ -5237,9 +5321,9 @@ consumer without a public task can connect to BSNk as a recipient. It is
 also open whether an encrypted identity that the consumer cannot decrypt
 counts as a processing of the <abbr title="Burgerservicenummer">BSN</abbr>. The answer decides how the consumer
 logs the citizen, gives access, and recognizes one citizen across
-consents. The working assumption is that the consumer gets no pseudonym,
-and the consent proof carries an encrypted value per source that each
-source decrypts itself.</p>
+consents. The working assumption is that the consumer gets no pseudonym.
+Each source has its own consent proof, with an encrypted value that only
+that source decrypts.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/21">issue #21</a>.</p>
 <h3 id="q-08">Q-08: What belongs in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> (processing log), and who holds the retention duty?<a class="headerlink" href="#q-08" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5262,7 +5346,9 @@ assumption.</p>
 <p>The functional requirements give each service a default validity period
 from the service catalog and let the citizen adjust it within bounds. It
 is open whether the citizen really must be able to change the period,
-and within which bounds. The choice is a policy and UX question under
+and within which bounds. The registration of a service holds its maximum
+period (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>),
+but nobody decided who sets it. The choice is a policy and UX question under
 the GDPR, which a prototype can show but cannot decide.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/23">issue #23</a>.</p>
 <h3 id="q-14">Q-14: Query enforcement model: how does the <abbr title="Policy Decision Point">PDP</abbr> model fields, recursion, and arguments?<a class="headerlink" href="#q-14" title="Permanent link">&para;</a></h3>
@@ -5310,14 +5396,16 @@ binds the <abbr title="Burgerservicenummer">BSN</abbr> of the source query to a 
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>If the <abbr title="Policy Decision Point">PDP</abbr> of a source checks a consent status, the consent register
-logs that check in its own <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook. The <abbr title="Policy Decision Point">PDP</abbr> writes only an <abbr title="Authorization Decision Log">ADL</abbr>
-decision record, and the <abbr title="Authorization Decision Log">ADL</abbr> has no field that points to another <abbr title="Logboek Dataverwerkingen">LDV</abbr>
-logbook. A reader who follows the standard links therefore cannot get
-from the decision to the consent log. The question is how the <abbr title="Authorization Decision Log">ADL</abbr> record
-can point there, and the answer needs Logius or a design choice. The
-working assumption accepts the gap: an auditor finds the register record
-by a search on the trace ID.</p>
+<p>The <abbr title="Policy Decision Point">PDP</abbr> of a source checks a consent status in its own copy of the status
+list. So the consent register does not see that check
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). The
+register logs its own processings, such as the grant and the revocation of
+a consent. The <abbr title="Policy Decision Point">PDP</abbr> writes only an <abbr title="Authorization Decision Log">ADL</abbr> decision record, and the <abbr title="Authorization Decision Log">ADL</abbr> has no
+field that points to another <abbr title="Logboek Dataverwerkingen">LDV</abbr> logbook. A reader who follows the standard
+links therefore cannot get from the decision to the consent log.</p>
+<p>The question is how the <abbr title="Authorization Decision Log">ADL</abbr> record can point there, and the answer needs
+Logius or a design choice. The working assumption accepts the gap. A search
+on the trace ID of a data request finds no record at the register.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/27">issue #27</a>.</p>
 <h3 id="q-26">Q-26: Can the consent facility become a recognized BSNk party, and in which role?<a class="headerlink" href="#q-26" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5537,8 +5625,10 @@ and issued tokens stay valid until they expire, at most 10 minutes.</p>
 </ul>
 <p>The functional requirements ask the consent register to record
 whether and when a source first retrieved data under a consent. The
-register cannot see a delivery, so the question is how it learns of one.
-It is also open whether retrieved means a delivery or a use of the
+register sees no delivery. With the status list, it also sees no use of a
+consent (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+So the question is how it learns of one.</p>
+<p>It is also open whether retrieved means a delivery or a use of the
 consent. Each option changes what a source must build, from nothing to
 an extra interface (koppelvlak) to the register. Until a decision, the
 overview shows only Active, Expired, and Revoked
@@ -5557,19 +5647,6 @@ nothing happens then. The return names the outcome refusal
 (<a href="../../requirements/consent/#req-122">REQ-122</a>). Whether and where the
 refusal is recorded has no working assumption.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/45">issue #45</a>.</p>
-<h3 id="q-44">Q-44: What does the return redirect give back to the consumer, and how does the consent proof reach it?<a class="headerlink" href="#q-44" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Status</strong>: partly answered</li>
-</ul>
-<p>After every outcome, the consent portal (toestemmingsportaal) sends the
-citizen back to a registered address of the consumer. On success, the
-signed consent proof tells the consumer what is allowed, and on refusal
-or error a separate outcome is necessary. It is open which outcomes the
-consumer must tell apart, and whether the proof travels through the
-browser or as an exchange code. One point is answered: an abort is no
-outcome, because a citizen who closes the window does not return. There
-is no working assumption.</p>
-<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/46">issue #46</a>.</p>
 <h3 id="q-45">Q-45: Does the consent facility enforce the minimal mandatory set, and who decides which sets are mandatory?<a class="headerlink" href="#q-45" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
@@ -5584,29 +5661,40 @@ working assumption.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/47">issue #47</a>.</p>
 <h3 id="q-46">Q-46: Is the integrator in the consent proof, or only in the register?<a class="headerlink" href="#q-46" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open</li>
+<li><strong>Status</strong>: partly answered</li>
 </ul>
 <p>An integrator acts on behalf of a consumer, with a mandate in the
-admission register. The question is whether the consent proof must also
-name the integrator, or whether that mandate is enough. With the
-integrator in the proof, only that integrator can use it, but a change
-of integrator makes running consents unusable. With only the mandate,
-every registered integrator of that consumer can use the proof. In the
-working assumption, the proof binds the consumer, and the <abbr title="Policy Decision Point">PDP</abbr> denies an
-integrator without a mandate.</p>
+admission register. One part is answered: the consent proof names the
+integrator
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). The
+consent facility takes the consumer and the integrator from the <abbr title="Federated Service Connectivity">FSC</abbr> grant,
+as delegator and delegatee. The <abbr title="Policy Decision Point">PDP</abbr> compares both with the parties of the
+<abbr title="Federated Service Connectivity">FSC</abbr> call, so only that integrator can use the proof.</p>
+<p>Still open is the migration to another integrator. A consent belongs to the
+consumer, so it can move without the citizen. A proof and a refresh token
+belong to the combination of consumer and integrator, so a new integrator
+needs its own. It is open which grant the new integrator uses to get them,
+and who writes the playbook for the migration.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/48">issue #48</a>.</p>
 <h3 id="q-47">Q-47: Which volumes must the chain handle, at start and later?<a class="headerlink" href="#q-47" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>The chain needs volume figures for the consent register, the status
-query, and the BSNk link, at start and after a few years. The figures
-are citizens with a consent, new consents per day, and status queries
-per second at average and peak. They matter because every request does
-an online status query at the register without a cache, and every
-consent costs a BSNk transformation per source. Who supplies the
-estimate is open, and no figures exist. One prototype measurement of the
-status query gave 14.5 ms at the median and 82 ms at most.</p>
+list, and the BSNk link, at start and after a few years. The figures
+are citizens with a consent, new consents per day, refreshes per day, and
+PDPs that fetch the status list. They matter because the status list grows
+with the number of proofs
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
+Every consent and every refresh also costs a BSNk transformation per source
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). Who supplies the
+estimate is open, and no figures exist.</p>
+<p>The propagation time of the status list is open too. It is the longest time
+between a revocation or a suspension and the first deny
+(<a href="../../requirements/consent/#req-75">REQ-75</a>). It follows from the interval
+at which a <abbr title="Policy Decision Point">PDP</abbr> fetches the list, and from the maximum age of its copy. An
+earlier design asked the register at every request. One prototype
+measurement of that query gave 14.5 ms at the median and 82 ms at most.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/49">issue #49</a>.</p>
 <h3 id="q-48">Q-48: Does the register record when a consent was revoked?<a class="headerlink" href="#q-48" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5616,8 +5704,9 @@ status query gave 14.5 ms at the median and 82 ms at most.</p>
 for a revocation that takes effect immediately. The question is whether
 the consent register keeps the moment of revocation with the
 consent, or whether the <abbr title="Logboek Dataverwerkingen">LDV</abbr> log is enough. With the moment in the
-register, the overview and the status query can show it, and otherwise
-the portal must read the log. It is a choice about access and evidence.
+register, the overview can show it, and otherwise the portal must read the
+log. The status list gives no moment. It is a choice about access and
+evidence.
 In the working assumption, the register keeps only active or revoked,
 and the moment is in the <abbr title="Logboek Dataverwerkingen">LDV</abbr> record of the change.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/50">issue #50</a>.</p>
@@ -5640,8 +5729,8 @@ backend stay two systems is open.</p>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
-<p>The citizen logs in at MijnOverheid, and the backend of the
-consent portal runs inside it. The question is which evidence of
+<p>The citizen logs in at MijnOverheid. Whether the backend of the consent
+portal runs inside MijnOverheid is open (<a href="#q-61">Q-61</a>). The question is which evidence of
 that login MijnOverheid can give to the backend, and how the backend
 checks it. This matters because the backend must take the citizen
 identity from a validated login assertion and never from client input.
@@ -5677,14 +5766,17 @@ working assumption for the format.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>When a consumer is suspended or terminated, it must lose its access in
-time. The question is how fast that happens, by which mechanism, and who
-revokes its <abbr title="Federated Service Connectivity">FSC</abbr> contract: the source or the management organization. An
-expired or revoked consumer certificate must block access immediately,
-but <abbr title="Federated Service Connectivity">FSC</abbr> checks revocation through a cache. It is also open whether the
-citizen overview must show a consent at a suspended consumer as
-something other than Active. If a suspension only blocks new <abbr title="Federated Service Connectivity">FSC</abbr>
-contracts, a suspended party can still send requests with an existing
-contract.</p>
+time. For <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr>, the mechanism is the status list. The consent facility sets
+the proofs of a suspended consumer to suspended, and the <abbr title="Policy Decision Point">PDP</abbr> denies with
+<code>PARTY_NOT_ACTIVE</code>
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). A
+suspended client also gets no new <abbr title="Federated Service Connectivity">FSC</abbr> contract and no refresh.</p>
+<p>Still open is how fast this must work, because the propagation time has no
+value (<a href="#q-47">Q-47</a>). It is also open who revokes the <abbr title="Federated Service Connectivity">FSC</abbr> contract: the
+source or the management organization. An expired or revoked consumer
+certificate must block access immediately, but <abbr title="Federated Service Connectivity">FSC</abbr> checks revocation through
+a cache. Another open point is whether the citizen overview must show a
+consent at a suspended consumer as something other than Active.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/55">issue #55</a>.</p>
 <h3 id="q-54">Q-54: Which durability and recovery requirements apply to the register storage?<a class="headerlink" href="#q-54" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5694,9 +5786,10 @@ contract.</p>
 the polymorphic values of a citizen. The question is which storage RINIS
 offers, and which requirements apply for durability, acceptable loss,
 recovery time and consistency after recovery. This matters because the
-source denies when a consent is lost, while the consumer still holds a
-valid consent proof. If RINIS offers Postgres as a platform
-service, Postgres is the obvious choice.</p>
+consumer still holds valid proofs when a consent is lost. The register then
+refuses every refresh, and cannot publish a correct status for those proofs.
+If RINIS offers Postgres as a platform service, Postgres is the obvious
+choice.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/56">issue #56</a>.</p>
 <h3 id="q-55">Q-55: Where is the signing key of the consent proof, and how is it rotated and retired?<a class="headerlink" href="#q-55" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5707,6 +5800,12 @@ sources verify it with a public key. The question is where the signing
 key is stored, how it rotates, and how it is revoked after a leak. It is
 also open how the PDPs get the public keys. This matters because whoever
 has the key can make proofs for every citizen and every consumer.</p>
+<p>A proof is valid for one proof lifetime at most, with a starting value of
+30 days (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). So after
+a key replacement, the register publishes the old public key for that time,
+and does not wait for the longest consent. The register also signs the
+status list
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/57">issue #57</a>.</p>
 <h3 id="q-56">Q-56: How do citizen references follow a rotation of the portal HMAC key?<a class="headerlink" href="#q-56" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5743,8 +5842,8 @@ register must authenticate that backend, for example with mTLS or over
 <abbr title="Federated Service Connectivity">FSC</abbr>, or whether network isolation is enough. This matters because a
 party that reaches the register directly can create or revoke consents
 for every citizen. Network isolation alone requires that the register
-and the backend run at one participant, in one environment. The status
-query of the <abbr title="Policy Decision Point">PDP</abbr> has its own listener over <abbr title="Federated Service Connectivity">FSC</abbr>.</p>
+and the backend run at one participant, in one environment. The PDPs fetch
+the status list from a separate listener, over <abbr title="Federated Service Connectivity">FSC</abbr>.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/60">issue #60</a>.</p>
 <h3 id="q-59">Q-59: Which security requirements apply to the portal UI inside MijnOverheid?<a class="headerlink" href="#q-59" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5757,21 +5856,9 @@ policy, session management and protection against open redirects. The
 return to the consumer is a redirect, so the portal must check the
 return address.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/61">issue #61</a>.</p>
-<h3 id="q-60">Q-60: If name, purpose, return address, and status come from the registration, must the origin of the initiation request be provable?<a class="headerlink" href="#q-60" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Status</strong>: open</li>
-</ul>
-<p>The functional requirements say that the initiation request of a
-consumer must provably come from that service provider. The portal backend
-takes name, purpose and return address from the registration, so a
-forged request only gives a consent for the real consumer. A third party
-can still start a request for a consumer that asked for nothing. The
-question is whether that risk is acceptable, or whether the consumer
-must sign the request or send it in advance over <abbr title="Federated Service Connectivity">FSC</abbr>.</p>
-<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/62">issue #62</a>.</p>
 <h3 id="q-61">Q-61: What must MijnOverheid deliver or allow for the portal UI and the link to the consent facility?<a class="headerlink" href="#q-61" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Status</strong>: open</li>
+<li><strong>Status</strong>: partly answered</li>
 </ul>
 <p><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> builds the UI of the consent portal as a contribution to the
 MijnOverheid code base. Several requirements therefore depend on what
@@ -5780,7 +5867,15 @@ without a question of their own, so that one meeting can discuss them
 all. They include the interface to the portal backend, the redirect
 protocol, the request context across the login, and ownership of the UI.
 Others are accessibility, house style, the switch to the apps, and
-delegation. There is no working assumption.</p>
+delegation. The redirect protocol
+(sub-question 2) is answered by
+<a href="../../decisions/0045-pushed-consent-request/">ADR-0045</a>, and the request
+context across the login is a short reference.</p>
+<p>The proposal for the interface is a route in MijnOverheid. It passes the
+calls of the portal UI to the consent facility, through an <abbr title="Federated Service Connectivity">FSC</abbr> Outway of
+MijnOverheid. MijnOverheid adds the verified identity of the citizen
+(<a href="#q-50">Q-50</a>). The portal backend is then a part of the consent facility,
+outside MijnOverheid (<a href="#q-49">Q-49</a>). MijnOverheid must confirm this.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/63">issue #63</a>.</p>
 <h3 id="q-62">Q-62: What must the management organization record or deliver for the consent process?<a class="headerlink" href="#q-62" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5869,20 +5964,11 @@ policy can treat "Peer ID = <abbr title="Organisatie-identificatienummer">OIN</a
 between peer and organization from the admission register. The register
 is necessary when one peer acts for several organizations, as with
 hosting or an integrator, or when an organization changes certificate.
+For a <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> data request, the <abbr title="Policy Decision Point">PDP</abbr> does not read that register
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).
 The working assumption is the system rule: the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> policy compares the
-Peer ID directly with the consumer <abbr title="Organisatie-identificatienummer">OIN</abbr> in the consent.</p>
+Peer IDs directly with the consumer and the integrator in the proof.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/70">issue #70</a>.</p>
-<h3 id="q-69">Q-69: Must the consent proof bind the purpose, so that the <abbr title="Policy Decision Point">PDP</abbr> checks it?<a class="headerlink" href="#q-69" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Status</strong>: open</li>
-</ul>
-<p>A consent binds one consumer, one service with its purpose, and at least
-one data set. The purpose is in the register record, but the consent
-proof does not carry it, so the <abbr title="Policy Decision Point">PDP</abbr> does not check it. The question is
-whether the proof must bind the purpose or service, and whether the <abbr title="Policy Decision Point">PDP</abbr>
-must check the admission of the consumer for it. The working assumption
-is that the service follows from the data set only.</p>
-<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/71">issue #71</a>.</p>
 <h3 id="q-70">Q-70: Which normalization applies in fuzzy matching per kind of value, and who sets it?<a class="headerlink" href="#q-70" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
@@ -5967,9 +6053,10 @@ is one seal for every channel.</p>
 <p>The functional requirements give each consent rule its own validity
 period per source, while the register and the proof know one valid-until
 per consent. The question is which of the two levels applies. A validity
-per source changes the screen, gives the proof a valid-until per source,
-and lets a consent expire for one source only. The working assumption is
-one validity per consent, equal to the expiry time of the proof.</p>
+per source changes the screen, gives the proof for each source its own
+valid-until, and lets a consent expire for one source only. The working
+assumption is one validity per consent. Every proof expires at that moment at
+the latest.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/78">issue #78</a>.</p>
 <h3 id="q-77">Q-77: What is a change of a consent: a new consent or an amendment of the existing one?<a class="headerlink" href="#q-77" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6024,6 +6111,29 @@ binding for phishing resistance. The question is whether <abbr title="Gemeenscha
 other-device flow, for every route that logs in at the authorization
 server.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/84">issue #84</a>.</p>
+<h3 id="q-91">Q-91: May the consent facility transform again for a running consent while the citizen is not logged in?<a class="headerlink" href="#q-91" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>The consent proof can end before its consent, so it needs a refresh while
+the consent runs, without the citizen. The register keeps the polymorphic
+identity and pseudonym, but no encrypted value for each party (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>).
+So a refresh needs a new transformation at BSNk, or it signs again the
+values of the previous proof.</p>
+<p>The specification says that the requester must authenticate the user
+before it requests a transformation. It does not say how long before, but
+in its use cases a transformation is always a step of a login. In a strict
+reading, <a href="../../requirements/pseudonymization/#bsnk-04">BSNK-04</a> means "only
+while the citizen is logged in". BSNk logs every transformation, so
+refreshes at short intervals give a volume of transformations without a
+login.</p>
+<p>The question is whether BSNk allows a transformation that refreshes a
+consent that the citizen gave while logged in, and at which volume. If
+BSNk allows it only sparingly, a longer proof lifetime lowers the volume.
+The design assumes yes (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>),
+and BSNk did not confirm it. If the answer is no, the register signs the
+values of the previous proof again. The rest of the design stays the same.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/158">issue #158</a>.</p>
 <h3 id="q-93">Q-93: What may the issuance facility keep after an issuance to re-issue without the citizen?<a class="headerlink" href="#q-93" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: partly answered</li>
@@ -6050,26 +6160,34 @@ most 30 days.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>An integrator acts for a service provider with a mandate in the admission
-register (<a href="../../requirements/consent/#req-106">REQ-106</a>). PSA S05 asks for
-the scope of that authority, and REQ-106 and
-<a href="../../requirements/admission/#av-06">AV-06</a> read it as a use. A policy rule
-ID belongs to one source and cannot be that shared unit. The options are a
+register (<a href="../../requirements/consent/#req-106">REQ-106</a>,
+<a href="../../requirements/admission/#av-06">AV-06</a>). PSA S05 asks for the scope
+of that authority. A policy rule ID belongs to one source, so different
+sources cannot use it to identify the same service. The options are a
 mandate for the service provider only, for one or more of its services, or
-for a use case. The working assumption is a mandate for the service provider
-only, with any narrower assignment in the processing agreement.</p>
+for a use case.</p>
+<p>The working assumption is a mandate for one or more services of the
+service provider. A service is a use case, with its purpose and its data
+sets, at one or more sources. The combination of service provider and
+integrator is one OAuth client, with the services in its registration
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). The
+management organization and the PSA did not confirm this scope.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/178">issue #178</a>.</p>
 <h3 id="q-95">Q-95: What happens to a running consent when its data set is no longer registered for the service?<a class="headerlink" href="#q-95" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p>If the registration names the data sets of a service, the consent facility
-checks a request against it once, at the start
+checks a request against it at the start
 (<a href="../../requirements/consent/#req-111">REQ-111</a>). A registration can change
 later, while consents that name the data set are still valid. For a
 suspended consumer, <a href="../../requirements/admission/#req-110">REQ-110</a> stops
-the data and leaves the consent unchanged. Nothing says the same for a data
-set that leaves the registration. The working assumption is that the
-consent facility no longer renews the proof of such a consent.</p>
+the data and leaves the consent unchanged. If a whole service ends for a
+client, its proofs for that service become invalid
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
+<p>Nothing says the same for one data set that leaves the registration of a
+service. The working assumption is that the consent facility no longer
+renews the proof of such a consent.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/179">issue #179</a>.</p>
 <h3 id="q-96">Q-96: Who accepts connection contracts for a source that another organization hosts?<a class="headerlink" href="#q-96" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6112,13 +6230,58 @@ assumption is that no deployment turns it on until the team decides.</p>
 <li><strong>Status</strong>: open</li>
 </ul>
 <p><a href="../../decisions/0003-fsc-connectivity/">ADR-0003</a> says that <abbr title="Federated Service Connectivity">FSC</abbr> carries
-all domestic traffic. The deployment view has three calls between
-organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The <abbr title="Policy Decision Point">PDP</abbr> pulls from the admission register over
-a network zone, and it fetches the JWKS of the consent register directly.
-The portal backend in MijnOverheid calls the portal API of the register.
-The question is whether these calls go over <abbr title="Federated Service Connectivity">FSC</abbr> or get an exception. The working assumption is <abbr title="Federated Service Connectivity">FSC</abbr>,
-unless an ADR records an exception.</p>
+all domestic traffic. The design has three calls between
+organizations outside <abbr title="Federated Service Connectivity">FSC</abbr>. The consent facility pulls from the admission
+register over a network zone, and the <abbr title="Policy Decision Point">PDP</abbr> fetches the JWKS of the consent
+register directly. The portal backend calls the portal API of the register.
+That is a call between organizations only if the backend runs in MijnOverheid
+(<a href="#q-61">Q-61</a>). The working assumption is that all three calls go over <abbr title="Federated Service Connectivity">FSC</abbr>, because
+Digikoppeling makes <abbr title="Federated Service Connectivity">FSC</abbr> mandatory ("pas toe of leg uit").</p>
+<p>The open question is how private consumers join. They can use the <abbr title="Federated Service Connectivity">FSC</abbr>
+Group and Directory of the government, or a separate Group. A third option
+is a Regulated Area, a part of the Group with its own members and
+Directory.</p>
 <p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/196">issue #196</a>.</p>
+<h3 id="q-102">Q-102: How does a consumer renew its consent proof without the citizen, and how does it register as an OAuth client?<a class="headerlink" href="#q-102" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>Two parts are decided. The consumer renews a proof with a refresh token that
+belongs to one consent and is valid until the consent ends
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). Each combination
+of a consumer and an integrator is one client, with its services
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
+<p>Two parts are open. The first is how a client registers at the consent
+facility. The working assumption is a registration with a statement that the
+admission register signs.</p>
+<p>The second part is a set of points for Logius. The design follows FAPI 2.0:
+mutual TLS over <abbr title="Federated Service Connectivity">FSC</abbr> without a <code>client_assertion</code>, and a refresh token that
+lives as long as the consent. The NL GOV OAuth profile asks for a signed
+<code>client_assertion</code> at a refresh, and recommends a lifetime of at most
+24 hours.</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/200">issue #200</a>.</p>
+<h3 id="q-103">Q-103: Which limits does BSNk set on encrypted values that live for months and are replaced after a key change?<a class="headerlink" href="#q-103" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Status</strong>: open</li>
+</ul>
+<p>The consent proof for a source holds an encrypted identity or pseudonym,
+and a consent can run for months. The BSNk specification gives
+these values no end date, but the keys behind them can change. A source
+gets a new key version with a new certificate, and BSNk can change the
+keys of the whole scheme. BSNk has a limited capacity, and guarantees its
+availability only on working days from 8:00 to 17:00.</p>
+<p>The question is which limits BSNk sets on the age of the values, the
+overlap of keys, and the volume after a key change. The register
+keeps no encrypted values (<a href="../../requirements/pseudonymization/#req-69">REQ-69</a>).
+So the design has a new transformation at every refresh
+(<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>). With a
+proof lifetime of 30 days, the source keeps an old key for 30 days
+(<a href="../../requirements/admission/#av-09">AV-09</a>). If BSNk revokes a key version,
+the proofs with that version become invalid, and a refresh gives new values
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>). That
+BSNk allows a transformation without the citizen is an assumption
+(<a href="#q-91">Q-91</a>).</p>
+<p>Forum, options, working assumption and links: <a href="https://github.com/ICTU/GBO-TO/issues/203">issue #203</a>.</p>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
 
@@ -6179,8 +6342,6 @@ unless an ADR records an exception.</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

@@ -2940,6 +2940,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4541,14 +4625,14 @@ PSA within the solution shape of the
 <tbody>
 <tr>
 <td>Consent proof</td>
-<td>A signed consent proof carries an encrypted value per source. The consumer names the subject with a placeholder. For every request, the policy verifies the proof and asks for the status online over <abbr title="Federated Service Connectivity">FSC</abbr>.</td>
-<td><a href="../decisions/0032-consent-proof/">ADR-0032</a></td>
+<td>A signed consent proof is for one source and carries the encrypted value for that source. It ends before the consent, and a refresh token gives a new one. The consumer names the subject with a placeholder. For every request, the policy verifies the proof and checks its status in a local copy of the status list.</td>
+<td><a href="../decisions/0032-consent-proof/">ADR-0032</a>, <a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, <a href="../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a></td>
 <td><a href="../concepts/consent/">Consent</a>, <a href="../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a></td>
 </tr>
 <tr>
 <td>Pseudonymization</td>
-<td>The design uses BSNk <abbr title="Polymorphic pseudonym">PP</abbr> only at consent time. After the allow decision, the source gateway decrypts the value for its own <abbr title="Organisatie-identificatienummer">OIN</abbr>. Only the <abbr title="Federated Service Connectivity">FSC</abbr> Inway reaches the gateway. The consent facility (toestemmingsvoorziening) recognizes the citizen by its own keyed reference (route D, proposed).</td>
-<td><a href="../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../decisions/0040-route-d-citizen-recognition/">ADR-0040</a></td>
+<td>The design uses BSNk <abbr title="Polymorphic pseudonym">PP</abbr> at consent time and at each refresh of a proof, and never at query time. After the allow decision, the source gateway decrypts the value for its own <abbr title="Organisatie-identificatienummer">OIN</abbr>. Only the <abbr title="Federated Service Connectivity">FSC</abbr> Inway reaches the gateway. The consent facility (toestemmingsvoorziening) recognizes the citizen by its own keyed reference (route D, proposed).</td>
+<td><a href="../decisions/0005-bsnk-pp/">ADR-0005</a>, <a href="../decisions/0047-consent-proof-lifetime/">ADR-0047</a>, <a href="../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>, <a href="../decisions/0040-route-d-citizen-recognition/">ADR-0040</a></td>
 <td><a href="../concepts/pseudonymization/">Pseudonymization</a></td>
 </tr>
 </tbody>
@@ -4713,8 +4797,6 @@ question or a choice:</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

@@ -2922,6 +2922,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4549,16 +4633,19 @@ declared flow is not sufficient (<a href="../0031-regime-from-evidence/">ADR-003
 For more information, see <a href="../../risks/">Risks and technical debt</a>.</p>
 <h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A revocation takes effect on the next request. No token needs to be
-  invalidated.</li>
-<li>In the consent regime, each request depends on two network calls:<ul>
-<li>the consent status, asked over <abbr title="Federated Service Connectivity">FSC</abbr> and never cached</li>
+<li>A revocation takes effect within the propagation time of the status list
+  (<a href="../0051-client-proof-per-source-status-list/">ADR-0051</a>). No <abbr title="Federated Service Connectivity">FSC</abbr> access
+  token needs to be invalidated.</li>
+<li>In the consent regime, the <abbr title="Policy Decision Point">PDP</abbr> checks each request against two local
+  copies:<ul>
+<li>the status list, fetched over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval</li>
 <li>the JWKS of the register, cached for five minutes</li>
 </ul>
 </li>
-<li>Concern ② also has a part at request time for integrators. A delegated
-  call needs a mandate in the admission register
-  (<a href="../0034-integrator-delegation/">ADR-0034</a>).</li>
+<li>Concern ② also has a part at request time for integrators. The <abbr title="Policy Decision Point">PDP</abbr>
+  compares the integrator in the proof with the parties of the <abbr title="Federated Service Connectivity">FSC</abbr> call.
+  The consent facility (toestemmingsvoorziening) checks the mandate at the
+  pushed request and at each refresh (<a href="../0034-integrator-delegation/">ADR-0034</a>).</li>
 <li>For the mapping of the concerns to the components, see
   <a href="../../concepts/authorization/">Authorization</a>.</li>
 <li>Rate limiting (part of concern ⑤) has no design.
@@ -4630,8 +4717,6 @@ For more information, see <a href="../../risks/">Risks and technical debt</a>.</
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

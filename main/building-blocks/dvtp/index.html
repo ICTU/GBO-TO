@@ -2944,6 +2944,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4562,13 +4646,14 @@ service provider never gets a <abbr title="Burgerservicenummer">BSN</abbr>. This
   end
 
   burger -- "uses a service" --&gt; dv
-  dv -- "① redirect" --&gt; pf
+  dv -- "① request&lt;br/&gt;over FSC" --&gt; pb
+  dv -- "② redirect with&lt;br/&gt;a reference" --&gt; pf
   pf -. "login" .-&gt; digid
-  pb -. "at consent only" .-&gt; bsnk
-  dv &lt;-- "② consent proof" --- tr
-  dv -- "③ query + proof&lt;br/&gt;over FSC" --&gt; pdp
+  pb -. "at consent&lt;br/&gt;and refresh" .-&gt; bsnk
+  pb -- "③ proof for a code&lt;br/&gt;over FSC" --&gt; dv
+  dv -- "④ query + proof&lt;br/&gt;over FSC" --&gt; pdp
   int -. "on behalf of" .-&gt; pdp
-  pdp -- "④ status&lt;br/&gt;over FSC" --&gt; tr
+  pdp -. "⑤ status list, at a set&lt;br/&gt;interval over FSC" .-&gt; tr
 
   %% GBO diagram palette: the same colors as the Globaal Ontwerp
   classDef basis fill:#DCFCE7,stroke:#16A34A,color:#0F172A
@@ -4611,27 +4696,27 @@ service provider never gets a <abbr title="Burgerservicenummer">BSN</abbr>. This
 <tbody>
 <tr>
 <td>Consent facility</td>
-<td>The citizen sees the request, logs in, and gives or refuses consent. Later the citizen views and revokes consents. The register signs a consent proof and answers the status of a consent.</td>
+<td>The citizen sees the request, logs in, and gives or refuses consent. Later the citizen views and revokes consents. The register signs a consent proof for each source and publishes the status list.</td>
 <td><a href="consent-service/">Consent facility</a></td>
 </tr>
 <tr>
 <td>Pseudonymization facility</td>
-<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr> turns the <abbr title="Burgerservicenummer">BSN</abbr> into values that only one party can read. The channel calls it only when a citizen gives consent.</td>
+<td>BSNk <abbr title="Polymorphic pseudonym">PP</abbr> turns the <abbr title="Burgerservicenummer">BSN</abbr> into values that only one party can read. The channel calls it when a citizen gives consent, and at a refresh of a proof.</td>
 <td><a href="../../concepts/pseudonymization/">Pseudonymization</a></td>
 </tr>
 <tr>
 <td>Service provider</td>
-<td>Starts the request, keeps the proof, and sends it with every query. It never gets a <abbr title="Burgerservicenummer">BSN</abbr> or another number for the citizen.</td>
+<td>Starts the request, keeps the proofs and one refresh token, and sends the proof for a source with every query. It never gets a <abbr title="Burgerservicenummer">BSN</abbr> or another number for the citizen.</td>
 <td><a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a></td>
 </tr>
 <tr>
 <td>Integrator</td>
-<td>A software party that calls the source for a service provider, under an <abbr title="Federated Service Connectivity">FSC</abbr> delegation and a registered mandate.</td>
+<td>A software party that calls the source for a service provider, under an <abbr title="Federated Service Connectivity">FSC</abbr> delegation and a registered mandate. The proof names it.</td>
 <td><a href="../../decisions/0034-integrator-delegation/">ADR-0034</a></td>
 </tr>
 <tr>
 <td><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</td>
-<td>Checks the proof and the consent status for every request, and fills in the citizen only after an allow.</td>
+<td>Checks the proof for every request, and the consent status in its own copy of the status list. It fills in the citizen only after an allow.</td>
 <td><a href="../gbo-basis/"><abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr> Basis</a></td>
 </tr>
 </tbody>
@@ -4664,21 +4749,29 @@ under that consent, as often as the consent allows:</p>
   rect rgb(255,248,246)
   Note over B,BK: Phase 1: consent
   B-&gt;&gt;DV: start a service
-  DV-&gt;&gt;P: redirect with consumer, service, data sets
+  DV-&gt;&gt;P: push the request (over FSC)
+  P--&gt;&gt;DV: reference to the request
+  DV-&gt;&gt;P: redirect with the reference
   B-&gt;&gt;P: log in (DigiD) and give consent
   P-&gt;&gt;BK: make a value per source
   BK--&gt;&gt;P: encrypted values (VI, VP)
   P-&gt;&gt;TR: store the consent
-  TR--&gt;&gt;P: signed consent proof
-  P--&gt;&gt;DV: redirect back with the proof
+  TR--&gt;&gt;P: one signed proof per source
+  P--&gt;&gt;DV: redirect back with a one-time code
+  DV-&gt;&gt;P: exchange the code (over FSC)
+  P--&gt;&gt;DV: proof for one source + refresh token
+  Note over DV,P: The refresh token gives the proofs for the&lt;br/&gt;other sources, and later a new proof.
+  end
+
+  loop At a set interval
+  PDP-&gt;&gt;TR: fetch the status list (over FSC)
+  TR--&gt;&gt;PDP: one signed list for all sources
   end
 
   rect rgb(246,252,248)
   Note over DV,S: Phase 2: query, again for every use
   DV-&gt;&gt;PDP: query with a placeholder + the proof
-  PDP-&gt;&gt;TR: status of this consent (over FSC)
-  TR--&gt;&gt;PDP: active
-  Note over PDP: check proof, fields,&lt;br/&gt;years, caller
+  Note over PDP: check proof, status in the&lt;br/&gt;own copy, fields, years, caller
   PDP-&gt;&gt;GW: allow
   Note over GW: decrypt own value,&lt;br/&gt;replace the placeholder
   GW-&gt;&gt;S: query with the BSN
@@ -4730,8 +4823,8 @@ possible. The service provider holds no identifier for the citizen at all:</p>
   style pseudo fill:#FFF7ED,stroke:#EA580C
   style none fill:#F0FDF4,stroke:#16A34A</div>
 <p class="caption"><em>Figure 3: Where the <abbr title="Burgerservicenummer">BSN</abbr> can appear in the <abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> channel.</em></p>
-<p>The consent proof carries one encrypted value per source. Only that source
-can decrypt its value. The value becomes the own pseudonym of the source,
+<p>Each consent proof carries the encrypted values for one source. Only that
+source can decrypt them. A value becomes the own pseudonym of the source,
 or the <abbr title="Burgerservicenummer">BSN</abbr> if the source has the right to process the <abbr title="Burgerservicenummer">BSN</abbr>
 (<a href="../../decisions/0032-consent-proof/">ADR-0032</a>,
 <a href="../../decisions/0033-gateway-decrypts-after-allow/">ADR-0033</a>). In its
@@ -4754,7 +4847,7 @@ of three steps:</p>
 <tr>
 <td>What the service provider gets</td>
 <td>A consent ID and an encrypted identity</td>
-<td>A signed consent proof that holds the consent ID and an encrypted value per source</td>
+<td>A signed consent proof for each source, with the consent ID and the encrypted values for that source. One refresh token for the consent</td>
 </tr>
 <tr>
 <td>What the register stores</td>
@@ -4764,12 +4857,13 @@ of three steps:</p>
 <tr>
 <td>Who checks the consent</td>
 <td>The bronhouder asks the register</td>
-<td>The <abbr title="Policy Decision Point">PDP</abbr> of the source checks the proof itself, then asks the register for the status over <abbr title="Federated Service Connectivity">FSC</abbr></td>
+<td>The <abbr title="Policy Decision Point">PDP</abbr> of the source checks the proof itself, and the status in its own copy of the status list. It fetches that list over <abbr title="Federated Service Connectivity">FSC</abbr> at a set interval</td>
 </tr>
 </tbody>
 </table>
-<p>The design choice behind these differences is in
-<a href="../../decisions/0032-consent-proof/">ADR-0032</a>. Whether the register and
+<p>The design choices behind these differences are in
+<a href="../../decisions/0032-consent-proof/">ADR-0032</a> and
+<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>. Whether the register and
 the portal backend are one system, and which of them talks to BSNk, is
 open (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
 <a href="../../decisions/0040-route-d-citizen-recognition/">ADR-0040</a>).</p>
@@ -4780,9 +4874,12 @@ open (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
   BSNk <abbr title="Polymorphic pseudonym">PP</abbr> at all (<a href="../../traceability/open-questions/#q-01">Q-01</a>).</li>
 <li>Who sets the validity period of a consent
   (<a href="../../traceability/open-questions/#q-13">Q-13</a>).</li>
-<li>Whether the proof must also name the integrator
-  (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
-<li>The values in the proof are fixed at consent: a source that joins later
+<li>The grant and the playbook for a move of running consents to another
+  integrator (<a href="../../traceability/open-questions/#q-46">Q-46</a>).</li>
+<li>Whether BSNk allows a transformation at a refresh, without the citizen
+  (<a href="../../decisions/0047-consent-proof-lifetime/">ADR-0047</a>,
+  <a href="../../traceability/open-questions/#q-91">Q-91</a>).</li>
+<li>The sources are fixed at consent: a source that joins later
   needs a new consent (<a href="../../traceability/findings/#f-78">F-78</a>).</li>
 </ul>
 <h2 id="traceability">Traceability<a class="headerlink" href="#traceability" title="Permanent link">&para;</a></h2>
@@ -4798,8 +4895,9 @@ open (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
   <a href="../../traceability/findings/#f-78">F-78</a> (open)</li>
 <li>Open questions: <a href="../../traceability/open-questions/#q-01">Q-01</a> (partly answered),
   <a href="../../traceability/open-questions/#q-13">Q-13</a> (open),
-  <a href="../../traceability/open-questions/#q-46">Q-46</a> (open),
-  <a href="../../traceability/open-questions/#q-49">Q-49</a> (open)</li>
+  <a href="../../traceability/open-questions/#q-46">Q-46</a> (partly answered),
+  <a href="../../traceability/open-questions/#q-49">Q-49</a> (open),
+  <a href="../../traceability/open-questions/#q-91">Q-91</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -4861,8 +4959,6 @@ open (<a href="../../traceability/open-questions/#q-49">Q-49</a>,
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

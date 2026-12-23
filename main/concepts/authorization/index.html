@@ -3031,6 +3031,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4605,7 +4689,7 @@
 policy engine decides, and the <abbr title="Federated Service Connectivity">FSC</abbr> Inway of the source enforces the
 decision. The model realizes capability
 <a href="https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie">S05</a>.</p>
-<p>The model follows from seven architecture decisions:</p>
+<p>The model follows from eight architecture decisions:</p>
 <ul>
 <li><a href="../../decisions/0002-opa-rego-authzen/">ADR-0002</a>: OPA/Rego in <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr>,
   the <abbr title="Federated Service Connectivity">FSC</abbr> Inway as <abbr title="Policy Enforcement Point">PEP</abbr>, and <abbr title="The OpenID standard for the evaluation interface from PEP to PDP">AuthZEN</abbr> with the <abbr title="Federatieve Toegangsverlening">FTV</abbr> GraphQL profile.</li>
@@ -4621,6 +4705,9 @@ decision. The model realizes capability
   follows from the evidence.</li>
 <li><a href="../../decisions/0032-consent-proof/">ADR-0032</a>: the policy verifies
   the consent proof.</li>
+<li><a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>: a
+  consent proof for each source, one status list, and a client list for
+  contracts.</li>
 </ul>
 <p>For the consent proof, see <a href="../consent/">Consent</a>. For how the source fills
 in the citizen after the decision, see
@@ -4650,13 +4737,13 @@ point:</p>
 <td>②</td>
 <td>Organization permission</td>
 <td>Can this organization use this service?</td>
-<td><abbr title="Federated Service Connectivity">FSC</abbr> contract and access token, issued by the <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the provider. Contract acceptance is a policy decision on the admission register (<a href="#admission-and-contract-acceptance">Admission and contract acceptance</a>)</td>
+<td><abbr title="Federated Service Connectivity">FSC</abbr> contract and access token, issued by the <abbr title="Federated Service Connectivity">FSC</abbr> Manager of the provider. Contract acceptance is a policy decision on a signed client list or an actor list (<a href="#admission-and-contract-acceptance">Admission and contract acceptance</a>)</td>
 </tr>
 <tr>
 <td>③</td>
 <td>Access basis</td>
 <td>Is there a consent, or a verified <abbr title="Person Identification Data">PID</abbr> of the citizen?</td>
-<td><abbr title="Policy Decision Point">PDP</abbr> policy: the regime follows from the evidence (<a href="#regime-selection">Regime selection</a>). The policy verifies the consent proof and gets the status online (<a href="#consent-verification-in-policy">Consent verification in policy</a>). A <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis is needed and open (<a href="../../risks/#r2">R2</a>)</td>
+<td><abbr title="Policy Decision Point">PDP</abbr> policy: the regime follows from the evidence (<a href="#regime-selection">Regime selection</a>). The policy verifies the consent proof and checks its status in the own copy of the status list (<a href="#consent-verification-in-policy">Consent verification in policy</a>). A <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis is needed and open (<a href="../../risks/#r2">R2</a>)</td>
 </tr>
 <tr>
 <td>④</td>
@@ -4675,8 +4762,9 @@ point:</p>
 <p>No central authorization server exists. Concerns ① and ② are in the <abbr title="Federated Service Connectivity">FSC</abbr>
 layer, federated per organization. The <abbr title="Policy Decision Point">PDP</abbr> of the source evaluates
 concerns ③ to ⑤ for each request. With the integrator path, concern ②
-also has a part at request time: the mandate check
-(<a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</p>
+also has a part at request time. The <abbr title="Policy Decision Point">PDP</abbr> compares the integrator in the
+proof with the integrator that calls
+(<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
 <h2 id="pep-pdp-pip"><abbr title="Policy Enforcement Point">PEP</abbr>, <abbr title="Policy Decision Point">PDP</abbr>, <abbr title="Policy Information Point">PIP</abbr><a class="headerlink" href="#pep-pdp-pip" title="Permanent link">&para;</a></h2>
 <div class="mermaid">flowchart LR
     C[Consumer Outway] --&gt;|mTLS + FSC token| IN
@@ -4691,13 +4779,13 @@ also has a part at request time: the mandate check
         API[Source API]
     end
     REG[(Admission register)]
-    CR[(Consent register)]
+    CR[(Consent facility)]
     IN --&gt;|AuthZEN evaluation, raw body| MAP
     MAP --&gt;|field list| POL
-    POL --&gt;|status over FSC| OUT
-    OUT --&gt; CR
+    POL -.-&gt;|status list and client list,&lt;br/&gt;at a set interval over FSC| OUT
+    OUT -.-&gt; CR
     POL -.-&gt;|JWKS, cached| CR
-    REG -.-&gt;|PIP pull every 5 s| POL
+    REG -.-&gt; CR
     IN --&gt;|only after allow| GW
     GW --&gt; API
 
@@ -4731,16 +4819,15 @@ also has a part at request time: the mandate check
   It does not verify consent, does not call BSNk, and reads no flow. The
   policy establishes every fact that it decides on
   (<a href="../../requirements/authorization/#req-18">REQ-18</a>).</li>
-<li><abbr title="Policy Information Point">PIP</abbr> 1 is the consent register (toestemmingsregister). During evaluation, the policy calls
-  the register for the status of the consent. The call goes over <abbr title="Federated Service Connectivity">FSC</abbr>,
-  through the own Outway of the <abbr title="Policy Decision Point">PDP</abbr>.
-  The policy gets the verification keys (JWKS) directly from the register.</li>
-<li><abbr title="Policy Information Point">PIP</abbr> 2 is the admission register. Every 5 seconds, <abbr title="Federatieve Toegangsverlening">OpenFTV</abbr> pulls the
-  participants as <code>data.entities.dvtp_participant</code>. Each participant has
-  the attributes <code>name</code>, <code>active</code>, <code>allowed_source_peer_ids</code>, and
-  <code>acts_for</code>.
-  The contract policy reads this data. The request policy reads it for
-  integrator mandates (<code>acts_for</code>).</li>
+<li>The <abbr title="Policy Information Point">PIP</abbr> is the consent facility (toestemmingsvoorziening). It publishes
+  one signed status list for all sources, and one signed client list for
+  each source. The <abbr title="Policy Decision Point">PDP</abbr> fetches both lists at a set interval over <abbr title="Federated Service Connectivity">FSC</abbr>,
+  through its own Outway. During an evaluation, it uses its own copies.
+  The policy gets the verification keys (JWKS) directly from the consent
+  register (toestemmingsregister).</li>
+<li>The admission register (toelatingsregister) is behind the consent
+  facility. The <abbr title="Policy Decision Point">PDP</abbr> of a source does not read it. The consent facility
+  derives the status of a proof and the client lists from this register.</li>
 </ul>
 <p>The same <abbr title="Policy Decision Point">PDP</abbr> serves two enforcement points. Each point has its own policy
 tree. <abbr title="Federated Service Connectivity">FSC</abbr> Inways send data requests (package <code>authz</code>). <abbr title="Federated Service Connectivity">FSC</abbr> Managers send
@@ -4801,7 +4888,9 @@ regime because no token is present. This asymmetry has two consequences:</p>
 <li>The actor lists of the <abbr title="Person Identification Data">PID</abbr> rules (<code>designated_issuers</code>, <code>asip</code>) must
   stay disjoint from the consent consumers in every environment. If the
   lists overlap, a consumer can skip consent: it leaves out the token. A
-  test checks this condition for the seeded peers only.</li>
+  test checks this condition for the seeded peers only. The source holds
+  the actor lists and the client list, so its policy can check this
+  condition too.</li>
 </ul>
 <p>A <abbr title="The route in which a government consumer gets data on a legal basis, without consent">Gov-to-Gov</abbr> regime on a legal basis needs its own positive evidence. It
 cannot be a third regime that the absence of evidence defines.</p>
@@ -4883,7 +4972,7 @@ only reads the request and holds no checks.</p>
 </tbody>
 </table>
 <p>The consent codes are the outcomes of the proof verification and the
-status lookup. For more information, see
+status check. For more information, see
 <a href="#consent-verification-in-policy">Consent verification in policy</a>.</p>
 <h3 id="how-the-engine-binds-rules-to-fields">How the engine binds rules to fields<a class="headerlink" href="#how-the-engine-binds-rules-to-fields" title="Permanent link">&para;</a></h3>
 <p>The engine
@@ -4897,9 +4986,11 @@ decides each data field of the field list separately, in these steps:</p>
 <li>A field binds to the rules that name its key <code>ParentType.field</code>. An
    argument-free leaf outside the root types also binds to the rules that
    cover its parent type.</li>
-<li>Every delegated call needs an integrator mandate for the represented
-   party and the granting rule.
-   The engine adds this check to every rule. No rule can leave it out.</li>
+<li>The consumer and the integrator in the proof must be the parties of the
+   <abbr title="Federated Service Connectivity">FSC</abbr> call. The engine adds this check to every rule of the consent
+   regime. No rule can leave it out. The consent facility checks the
+   mandate of the integrator, with its services
+   (<a href="../../traceability/open-questions/#q-94">Q-94</a>).</li>
 <li>For each field, the first bound rule without reasons grants the field.</li>
 <li>The engine allows the request only if it allows every data field.</li>
 </ol>
@@ -4952,12 +5043,11 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 <p>For each evaluation, the policy does three steps in this order:</p>
 <ol>
 <li>It verifies the ES256 signature against the JWKS of the register. It
-   caches the JWKS for 300 seconds and fetches the JWKS again on an
-   unknown <code>kid</code>.</li>
+   keeps the JWKS as long as its copy of the status list, and fetches the
+   JWKS again on an unknown <code>kid</code>.</li>
 <li>It verifies the claims, with 30 seconds of clock skew.</li>
-<li>Only then does it call the register for the status of the
-   <code>consent_id</code>. This call goes over <abbr title="Federated Service Connectivity">FSC</abbr>, with no cache and a 2-second
-   timeout.</li>
+<li>It reads the status of the proof in its own copy of the status list. If
+   the copy is missing or too old, it denies.</li>
 </ol>
 <p>Each failure maps to its own reason code:</p>
 <table>
@@ -4970,7 +5060,7 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 <tbody>
 <tr>
 <td><code>CONSENT_CONTEXT_INVALID</code></td>
-<td>Two tokens. A wrong type, issuer, or audience. A missing claim or no <code>encrypted_subject</code>. A <code>valid_until</code> that is not equal to <code>exp</code></td>
+<td>Two tokens. A wrong type or issuer. A proof for another source. A missing claim or no <code>encrypted_subject</code>. A <code>valid_until</code> before <code>exp</code></td>
 </tr>
 <tr>
 <td><code>CONSENT_SIGNATURE_INVALID</code></td>
@@ -4986,15 +5076,15 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 </tr>
 <tr>
 <td><code>CONSENT_STATUS_UNAVAILABLE</code></td>
-<td>The status lookup failed or timed out</td>
-</tr>
-<tr>
-<td><code>CONSENT_NOT_FOUND</code></td>
-<td>The register does not know the consent</td>
+<td>There is no status list, or the copy is too old</td>
 </tr>
 <tr>
 <td><code>CONSENT_WITHDRAWN</code></td>
-<td>The status is <code>REVOKED</code></td>
+<td>The position is invalid: the citizen revoked the consent, the mandate or the service ended, or BSNk revoked the key version of the source</td>
+</tr>
+<tr>
+<td><code>PARTY_NOT_ACTIVE</code></td>
+<td>The position is suspended: the consumer or the integrator is suspended</td>
 </tr>
 <tr>
 <td><code>CONSENT_EXPIRED</code></td>
@@ -5002,17 +5092,22 @@ itself (<a href="../../requirements/consent/#req-68">REQ-68</a>).</p>
 </tr>
 <tr>
 <td><code>CONSENT_ACTOR_MISMATCH</code></td>
-<td>The consent names a party other than the represented party of the call</td>
+<td>The proof names another consumer or another integrator than the parties of the call</td>
 </tr>
 </tbody>
 </table>
 <p>The consent binds the represented party. On a delegated call, this party
-is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. On other calls, it is the calling peer.
+is the <abbr title="Federated Service Connectivity">FSC</abbr> delegator. On other calls, it is the calling peer. The proof
+also names the integrator, if there is one.
 The integrator gets no mandate from the consent
 (<a href="../../requirements/consent/#req-106">REQ-106</a>,
 <a href="../../decisions/0034-integrator-delegation/">ADR-0034</a>).</p>
-<p>The policy fetches the status during evaluation. As a result, the input,
-the policy, and the data do not reproduce the decision. The engine copies
+<p>The proof names the service of the consent. As a result, the <abbr title="Policy Decision Point">PDP</abbr> can check
+the service, and with it the purpose
+(<a href="../../traceability/answered-questions/#q-69">Q-69</a>, answered).</p>
+<p>The status comes from the copy of the status list and is not in the <abbr title="Policy Decision Point">PDP</abbr>
+input. As a result, the input and the policy do not reproduce the
+decision. The engine copies
 the resolved consent into its response for the console decision log.
 The <abbr title="Authorization Decision Log">ADL</abbr> does not contain this copy
 (<a href="../../traceability/findings/#f-72">F-72</a>). For the proof, the status
@@ -5136,7 +5231,7 @@ by trying names. The two layers differ in audience, route, and codes:</p>
 <td>the same code</td>
 </tr>
 <tr>
-<td><code>PIP_UNAVAILABLE</code> (the consent register, its keys, or the admission register did not answer)</td>
+<td><code>PIP_UNAVAILABLE</code> (there is no usable status list, or the policy cannot fetch the keys)</td>
 <td><code>ACCESS_DENIED</code></td>
 </tr>
 <tr>
@@ -5163,10 +5258,14 @@ paths per scenario, see the runtime view, for example
 <a href="../../runtime/dvtp-query/"><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> query</a>.</p>
 <h2 id="admission-and-contract-acceptance">Admission and contract acceptance<a class="headerlink" href="#admission-and-contract-acceptance" title="Permanent link">&para;</a></h2>
 <p>Admission to the system is data in a register. The decision policy holds
-no admissions (<a href="../../requirements/admission/#req-61">REQ-61</a>). The <abbr title="Federated Service Connectivity">FSC</abbr>
-Manager of the provider sends every contract proposal to the <abbr title="Policy Decision Point">PDP</abbr>. The
-contract policy
-reads the admission register and runs eight checks. The first check that
+no admissions (<a href="../../requirements/admission/#req-61">REQ-61</a>). Only the
+consent facility reads the admission register. It signs a client list for
+each source, with the consumers, the integrators, and the scopes at that
+source (<a href="../../decisions/0051-client-proof-per-source-status-list/">ADR-0051</a>).</p>
+<p>The <abbr title="Federated Service Connectivity">FSC</abbr>
+Manager of the provider sends every contract proposal to the <abbr title="Policy Decision Point">PDP</abbr>. For a
+<abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr> contract, the contract policy of a source
+reads the client list and runs eight checks. The first check that
 fails names the refusal
 (<a href="../../decisions/0015-contract-acceptance-by-policy/">ADR-0015</a>).
 The policy runs the checks in this order:</p>
@@ -5197,32 +5296,34 @@ The policy runs the checks in this order:</p>
 <tr>
 <td>4</td>
 <td><code>ADMISSION_REGISTER_UNAVAILABLE</code></td>
-<td>The <abbr title="Policy Information Point">PIP</abbr> pull supplied no register</td>
+<td>There is no client list, or the copy is too old</td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>PARTY_NOT_IN_REGISTRY</code></td>
-<td>A party is not in the register</td>
+<td>No client names this party</td>
 </tr>
 <tr>
 <td>6</td>
 <td><code>PARTY_NOT_ACTIVE</code></td>
-<td>A party is suspended</td>
+<td>The client is suspended</td>
 </tr>
 <tr>
 <td>7</td>
 <td><code>SOURCE_NOT_ALLOWED</code></td>
-<td>The party is not admitted for this source peer</td>
+<td>The client has no scope at this source any more</td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>DELEGATION_NOT_REGISTERED</code></td>
-<td>A delegated grant has no registered integration</td>
+<td>No client combines this consumer and this integrator</td>
 </tr>
 </tbody>
 </table>
-<p>A missing register and an empty register are different.
-An empty register is available data that admits nobody. After a refusal,
+<p>For an EUDI or <abbr title="Authentic Source Interface: the interface of ETSI TS 119 478 through which a QTSP verifies or retrieves attributes at an authentic source (eIDAS article 45e)">ASI</abbr> contract, the policy checks the party against the actor
+lists of the <abbr title="Person Identification Data">PID</abbr> rules (<code>designated_issuers</code> and <code>asip</code>).</p>
+<p>A missing list and an empty list are different.
+An empty list is available data that admits nobody. After a refusal,
 the contract stays proposed, so the party can submit it again
 (<a href="../../requirements/admission/#req-63">REQ-63</a>).</p>
 <p>The contract question and the request question are separate rule sets
@@ -5233,10 +5334,10 @@ do share one availability object: one broken module stops both
 (<a href="../../traceability/findings/#f-52">F-52</a>).</p>
 <p>Four points are open:</p>
 <ul>
-<li>A suspended consumer keeps its existing contract. It can still send
-  queries, also with a valid consent
-  (<a href="../../requirements/admission/#req-110">REQ-110</a>,
-  <a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
+<li>A suspended consumer keeps its existing contract. Its proofs are
+  suspended in the status list, so the <abbr title="Policy Decision Point">PDP</abbr> denies its queries
+  (<a href="../../requirements/admission/#req-110">REQ-110</a>). The time within which
+  this works is open (<a href="../../traceability/open-questions/#q-53">Q-53</a>).</li>
 <li>No component logs changes to admissions, mandates, and activations
   (<a href="../../requirements/admission/#req-123">REQ-123</a>).</li>
 <li>The autosign input of the Manager carries only peer IDs and grant
@@ -5271,7 +5372,7 @@ check at activation
 <ul>
 <li>Requirements: <a href="../../requirements/authorization/#req-04">REQ-04</a>, <a href="../../requirements/authorization/#req-06">REQ-06</a>, <a href="../../requirements/authorization/#req-08">REQ-08</a>, <a href="../../requirements/authorization/#req-17">REQ-17</a>, <a href="../../requirements/authorization/#req-18">REQ-18</a>, <a href="../../requirements/authorization/#req-42">REQ-42</a>, <a href="../../requirements/authorization/#req-44">REQ-44</a>, <a href="../../requirements/eudi-issuance/#req-45">REQ-45</a>, <a href="../../requirements/authorization/#req-48">REQ-48</a>, <a href="../../requirements/admission/#req-61">REQ-61</a>, <a href="../../requirements/admission/#req-62">REQ-62</a>, <a href="../../requirements/admission/#req-63">REQ-63</a>, <a href="../../requirements/sources-identity/#req-64">REQ-64</a>, <a href="../../requirements/consent/#req-68">REQ-68</a>, <a href="../../requirements/authorization/#req-74">REQ-74</a>, <a href="../../requirements/pseudonymization/#req-79">REQ-79</a>, <a href="../../requirements/asi/#req-90">REQ-90</a>, <a href="../../requirements/authorization/#req-97">REQ-97</a>, <a href="../../requirements/consent/#req-106">REQ-106</a>, <a href="../../requirements/admission/#req-110">REQ-110</a>, <a href="../../requirements/consent/#req-121">REQ-121</a>, <a href="../../requirements/admission/#req-123">REQ-123</a></li>
 <li>Findings: <a href="../../traceability/findings-closed/#f-35">F-35</a> (closed), <a href="../../traceability/findings/#f-52">F-52</a> (open), <a href="../../traceability/findings-closed/#f-56">F-56</a> (closed), <a href="../../traceability/findings/#f-70">F-70</a> (open), <a href="../../traceability/findings/#f-72">F-72</a> (open), <a href="../../traceability/findings/#f-74">F-74</a> (open), <a href="../../traceability/findings/#f-77">F-77</a> (open), <a href="../../traceability/findings/#f-83">F-83</a> (open), <a href="../../traceability/findings-closed/#f-90">F-90</a> (closed)</li>
-<li>Open questions: <a href="../../traceability/open-questions/#q-14">Q-14</a> (open), <a href="../../traceability/answered-questions/#q-15">Q-15</a> (answered), <a href="../../traceability/answered-questions/#q-16">Q-16</a> (answered), <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open)</li>
+<li>Open questions: <a href="../../traceability/open-questions/#q-14">Q-14</a> (open), <a href="../../traceability/answered-questions/#q-15">Q-15</a> (answered), <a href="../../traceability/answered-questions/#q-16">Q-16</a> (answered), <a href="../../traceability/answered-questions/#q-22">Q-22</a> (answered), <a href="../../traceability/open-questions/#q-53">Q-53</a> (open), <a href="../../traceability/answered-questions/#q-69">Q-69</a> (answered), <a href="../../traceability/open-questions/#q-94">Q-94</a> (open)</li>
 </ul>
 <!-- Generated by scripts/gen_abbreviations.py from docs/glossary.md. Do not edit. -->
 
@@ -5333,8 +5434,6 @@ check at activation
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       

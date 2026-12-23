@@ -2812,6 +2812,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0045-pushed-consent-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0045 Pushed consent request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0047-consent-proof-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0047 Lifetime of the consent proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0051-client-proof-per-source-status-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0051 Client, proof per source, status list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4656,7 +4740,7 @@ own place:</p>
 </tr>
 <tr>
 <td>Design decision</td>
-<td>never cache the status, or keep keys for at most five minutes</td>
+<td>fetch one status list at a set interval, or keep keys for at most five minutes</td>
 <td>an ADR, or a note on the requirement that it serves</td>
 </tr>
 </tbody>
@@ -4978,7 +5062,7 @@ another page, its number does not change.</p>
 </tr>
 <tr>
 <td><a href="consent/#req-37">REQ-37</a></td>
-<td>A consent request names the consumer, the service, the requested data sets, and the return address</td>
+<td>A consent request names the consumer, the service, and the return address, and can name data sets</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td><a href="consent/#consent-initiation">Consent initiation</a></td>
 <td>design</td>
@@ -5545,6 +5629,22 @@ another page, its number does not change.</p>
 <td>draft</td>
 </tr>
 <tr>
+<td><a href="consent/#req-126">REQ-126</a></td>
+<td>A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td><a href="consent/#consent-initiation">Consent initiation</a></td>
+<td>design</td>
+<td>draft</td>
+</tr>
+<tr>
+<td><a href="consent/#req-127">REQ-127</a></td>
+<td>Only the consumer that pushed the request gets the consent proof, for a one-time code</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td><a href="consent/#consent-initiation">Consent initiation</a></td>
+<td>design</td>
+<td>draft</td>
+</tr>
+<tr>
 <td><a href="eudi-issuance/#req-124">REQ-124</a></td>
 <td>For every attestation, the versions of the mapping, the source schema, and the attestation schema are traceable</td>
 <td>EUDI</td>
@@ -5744,6 +5844,22 @@ another page, its number does not change.</p>
 <td>—</td>
 <td>candidate</td>
 </tr>
+<tr>
+<td><a href="admission/#av-16">AV-16</a></td>
+<td>Consumer requests consent with a pushed request and keeps the proof on its server</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td><a href="admission/#connection-conditions">Connection conditions</a></td>
+<td>—</td>
+<td>candidate</td>
+</tr>
+<tr>
+<td><a href="admission/#av-18">AV-18</a></td>
+<td>Consumer keeps the refresh token secret and refreshes with its own <abbr title="Federated Service Connectivity">FSC</abbr> identity</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td><a href="admission/#connection-conditions">Connection conditions</a></td>
+<td>—</td>
+<td>candidate</td>
+</tr>
 </tbody>
 </table>
 <h3 id="bsnk-pp-preconditions-bsnk">BSNk <abbr title="Polymorphic pseudonym">PP</abbr> preconditions (BSNK)<a class="headerlink" href="#bsnk-pp-preconditions-bsnk" title="Permanent link">&para;</a></h3>
@@ -5786,7 +5902,7 @@ another page, its number does not change.</p>
 </tr>
 <tr>
 <td><a href="pseudonymization/#bsnk-04">BSNK-04</a></td>
-<td>Transformation is possible only while the citizen is logged in</td>
+<td>The requester authenticates the citizen before a transformation</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td><a href="pseudonymization/#bsnk-preconditions">BSNk preconditions</a></td>
 <td>—</td>
@@ -5843,6 +5959,14 @@ another page, its number does not change.</p>
 <tr>
 <td><a href="pseudonymization/#bsnk-11">BSNK-11</a></td>
 <td>The interfaces are SOAP with PKIoverheid</td>
+<td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
+<td><a href="pseudonymization/#bsnk-preconditions">BSNk preconditions</a></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="pseudonymization/#bsnk-12">BSNK-12</a></td>
+<td>The requester randomizes the <abbr title="Polymorphic identity">PI</abbr> or <abbr title="Polymorphic pseudonym">PP</abbr> before a transformation</td>
 <td><abbr title="Delen van gegevens via Toestemming met Private dienstverleners">DvTP</abbr></td>
 <td><a href="pseudonymization/#bsnk-preconditions">BSNk preconditions</a></td>
 <td>—</td>
@@ -6108,8 +6232,6 @@ another page, its number does not change.</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
