@@ -115,7 +115,7 @@ one-time code, and the consumer exchanges it over FSC for the proof
 proof for one source and a refresh token. The refresh token gives the
 proofs for the other sources ([Refresh](../runtime/dvtp-consent.md#refresh)).
 
-The consumer sends the proof unchanged in `X-GBO-Consent-Token`
+The consumer sends the proof unchanged as `Authorization: Bearer`
 ([AV-05](../requirements/admission.md#av-05)). In its query,
 the consumer names the citizen only with a placeholder: `consent:identity`
 for a BSN API, `consent:pseudonym` for a source-pseudonym API
@@ -186,7 +186,7 @@ sequenceDiagram
         CR-->>PDP: One signed status list for all sources
         Note over PDP: verify the signature,<br/>replace the own copy
     end
-    IN->>PDP: AuthZEN evaluation with X-GBO-Consent-Token
+    IN->>PDP: AuthZEN evaluation with the consent token
     opt JWKS not cached, older than 300 s, or unknown kid
         PDP->>CR: GET /.well-known/jwks.json
     end
@@ -391,7 +391,7 @@ the same tags. The tags are in order of sensitivity:
 | `consent_id` | Handle to the consent record | medium (linkable to the citizen through the register) | Inside the proof. Alone, only in the token response and the citizen UI |
 | status list | Signed list with one status for each position. It names no citizen, no consumer, and no consent | low (a position has a meaning only with the proof) | Register → FSC → PDP, at a set interval |
 | refresh token | Long-lived secret of one client for one consent | medium-high (gives new proofs until the consent ends) | Consent facility → consumer or its integrator, and back at a refresh. The register keeps only a hash |
-| consent proof | Signed (ES256) JWT for one source, with `consent_id`, `encrypted_subject`, `authorization_details`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values for the source and the legal basis) | Consumer → FSC → PDP → source gateway, in `X-GBO-Consent-Token`. Never in observer or history payloads |
+| consent proof | Signed (ES256) JWT for one source, with `consent_id`, `encrypted_subject`, `authorization_details`, `dienstverlener_oin`, and `valid_until` | medium-high (carries the values for the source and the legal basis) | Consumer → FSC → PDP → source gateway, as `Authorization: Bearer`. Never in observer or history payloads |
 | VI (encrypted identity) | Value that BSNk makes for one party and key version. That party decrypts it to the BSN. Only for a party on the BSN authorization list | high at the recipient, unreadable for others | Only inside the proof. The source gateway takes its own value after the allow |
 | VP (encrypted pseudonym) | Value that BSNk makes for one party and key version. That party decrypts it to its own pseudonym of the citizen. Every party gets one | medium at the recipient, unreadable for others | Only inside the proof. A VP for the consumer is open ([Q-01](../traceability/open-questions.md#q-01)). Until a decision, the consumer gets none |
 | placeholder | `consent:identity` or `consent:pseudonym` in the place of the subject | none (identifies nobody) | Consumer → FSC → PDP → source gateway, which replaces it |

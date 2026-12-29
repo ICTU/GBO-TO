@@ -197,7 +197,7 @@ contract property plays no part
 
 ```mermaid
 flowchart LR
-  q{"X-GBO-Consent-Token<br/>in the request?"}
+  q{"Consent token<br/>(Authorization: Bearer)<br/>in the request?"}
   c["Consent regime<br/>DVT0001 · LVG0001"]
   p["PID regime<br/>EUD0001 · EUD0002 · ASI0001"]
   x(["Deny"])

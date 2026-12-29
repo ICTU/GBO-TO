@@ -58,7 +58,7 @@ sequenceDiagram
     end
 
     Note over DV: Holds the consent proof for BD.<br/>Holds no identifier of the citizen.
-    DV->>HVO: POST /bri/graphql with variables.bsn = consent:identity<br/>X-GBO-Consent-Token, Fsc-Transaction-Id, traceparent
+    DV->>HVO: POST /bri/graphql with variables.bsn = consent:identity<br/>Authorization: Bearer (consent proof), Fsc-Transaction-Id, traceparent
     HVO->>BDM: Request an access token for the bri grant (mTLS)
     BDM-->>HVO: Access token without grant properties
     HVO->>BDI: Body and headers unchanged, Fsc-Authorization (mTLS)
@@ -75,7 +75,7 @@ sequenceDiagram
     PDP->>PDP: Compare the consumer and the integrator in the proof<br/>with the parties of the FSC call
     PDP->>PDP: Rules: placeholder, scope, years, fields
     PDP-->>BDI: Allow with the granted fields
-    BDI->>SC: POST /graphql, body and X-GBO-Consent-Token unchanged
+    BDI->>SC: POST /graphql, body and Authorization unchanged
     SC->>SC: Take the VI for its own OIN from the proof
     SC->>DEC: POST /signed-encrypted-identity (VI, own keys)
     DEC-->>SC: BSN and recipient OIN
@@ -95,22 +95,22 @@ numbers refer to the steps of the sequence:
 
 | # | From → to | Endpoint | In | Out | Data and notes |
 |---|---|---|---|---|---|
-| 1 | Consumer backend → HV Outway | `POST /bri/graphql` | Body `{query, variables}` with `variables.bsn = "consent:identity"`. Headers `X-GBO-Consent-Token`, `Fsc-Transaction-Id`, and `traceparent` | — | Plain GraphQL, no envelope. The placeholder names the citizen ([REQ-79](../requirements/pseudonymization.md#req-79)). The consumer reads only `consent_id` and the scopes from the proof. It sends the proof unchanged ([AV-05](../requirements/admission.md#av-05)). The year filter travels inside the query |
+| 1 | Consumer backend → HV Outway | `POST /bri/graphql` | Body `{query, variables}` with `variables.bsn = "consent:identity"`. Headers `Authorization: Bearer` (the consent proof), `Fsc-Transaction-Id`, and `traceparent` | — | Plain GraphQL, no envelope. The placeholder names the citizen ([REQ-79](../requirements/pseudonymization.md#req-79)). The consumer reads only `consent_id` and the scopes from the proof. It sends the proof unchanged ([AV-05](../requirements/admission.md#av-05)). The year filter travels inside the query |
 | 2 | HV Outway → BD Manager | Token request | Grant hash of the `bri` contract | — | The Manager of the providing peer issues the access token |
 | 3 | BD Manager → HV Outway | — | — | Access token (certificate-bound JWT) | Medium. The token carries `sub`, `service_name`, `grant_hash`, and `service_peer_id`. It has no grant properties, so `flow` and `subject_id_type` are not in it ([REQ-74](../requirements/authorization.md#req-74)) |
-| 4 | HV Outway → BD Inway | FSC transport | Body 1:1, `Fsc-Authorization`, `X-GBO-Consent-Token`, and `Fsc-Transaction-Id` | — | FSC native transport over mTLS ([ADR-0003](../decisions/0003-fsc-connectivity.md)) |
+| 4 | HV Outway → BD Inway | FSC transport | Body 1:1, `Fsc-Authorization`, `Authorization`, and `Fsc-Transaction-Id` | — | FSC native transport over mTLS ([ADR-0003](../decisions/0003-fsc-connectivity.md)) |
 | 5 | BD Inway → PDP | `POST /authzen/v1/evaluation` | `subject` (HV peer, token attributes), `action.properties.body`, `resource`, and `context.headers` | — | The AuthZEN plugin of the Inway is the PEP. It passes the request unchanged ([REQ-42](../requirements/authorization.md#req-42)). The Inway sends no `traceparent`. It correlates with `X-Request-ID` = `Fsc-Transaction-Id` |
 | 6 | PDP (internal) | Mapper, then policy | AuthZEN request | FTV field list | The mapper only maps ([Query mapping](../concepts/authorization.md#query-mapping-ftv-graphql-profile)). The policy reads the token from the headers and selects the regime ([Regime selection](../concepts/authorization.md#regime-selection)) |
 | 7 | PDP → register | `GET /.well-known/jwks.json` | — | — | Direct, without FSC. The PDP normally gets the keys together with the status list. This call is only for an unknown `kid`, or if the PDP has no usable keys |
 | 8 | Register → PDP | — | — | ES256 public keys | Low. The PDP keeps the keys as long as its copy of the status list |
-| 9 | PDP (internal) | Proof verification | `X-GBO-Consent-Token` | `consent_id`, `client_id`, `dienstverlener_oin`, `act.sub`, `authorization_details`, `valid_until`, and the position in the status list | The policy verifies the proof. The mapper does not ([REQ-68](../requirements/consent.md#req-68), [REQ-18](../requirements/authorization.md#req-18)). The audience must be this source. The policy does not read `encrypted_subject`. It only requires a pseudonym for its own source |
+| 9 | PDP (internal) | Proof verification | The Bearer token in `Authorization` | `consent_id`, `client_id`, `dienstverlener_oin`, `act.sub`, `authorization_details`, `valid_until`, and the position in the status list | The policy verifies the proof. The mapper does not ([REQ-68](../requirements/consent.md#req-68), [REQ-18](../requirements/authorization.md#req-18)). The audience must be this source. The policy does not read `encrypted_subject`. It only requires a pseudonym for its own source |
 | 10 | PDP (internal) | Status check | The verified proof | Position in the status list | The PDP does not ask the register for the status during a request ([ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)) |
 | 11 | PDP (internal) | Status check | Own copy of the status list | Usable or not | If there is no copy, or the copy is too old, the PDP denies. For how the copy gets there, see [Status list](#status-list) |
 | 12 | PDP (internal) | Status check | Own copy, position | Valid, invalid, or suspended | The list gives no reason for a status ([REQ-14](../requirements/consent.md#req-14)) |
 | 13 | PDP (internal) | Actor binding | `dienstverlener_oin` and `act.sub` of the proof, parties of the FSC call | Match or not | On a direct call, the calling peer must be the consumer, and the proof names no integrator |
 | 14 | PDP (internal) | Rules | Resolved consent, field list, and `subject` | Decision per field | DVT0001 binds the fields of service `bri`. It checks placeholder, scope, years, and fields ([REQ-48](../requirements/authorization.md#req-48), [REQ-97](../requirements/authorization.md#req-97)). The PDP input holds no BSN and no pseudonym |
 | 15 | PDP → BD Inway | AuthZEN decision | — | `decision: true`, granted fields | The engine adds the resolved consent to its response for the console log. The ADL records the request and the decision ([ADR-0036](../decisions/0036-adl-decision-record.md)) |
-| 16 | BD Inway → source gateway | `POST /graphql` | Body 1:1, `X-GBO-Consent-Token`, and `Fsc-Authorization` | — | The Inway forwards only after the allow. Only the source Inways reach the source gateway ([REQ-81](../requirements/pseudonymization.md#req-81), [Network isolation](../concepts/pseudonymization.md#network-isolation-is-the-control)) |
+| 16 | BD Inway → source gateway | `POST /graphql` | Body 1:1, `Authorization`, and `Fsc-Authorization` | — | The Inway forwards only after the allow. Only the source Inways reach the source gateway ([REQ-81](../requirements/pseudonymization.md#req-81), [Network isolation](../concepts/pseudonymization.md#network-isolation-is-the-control)) |
 | 17 | Source gateway (internal) | Substitution | Proof, body | VI for the own OIN | If the request carries a consent token, the source gateway takes the subject from that token. The source gateway does not verify the token again |
 | 18 | Source gateway → decryption component | `POST /signed-encrypted-identity` | VI, own decryption keys, and scheme keys | — | For `consent:pseudonym`, the source gateway sends the VP to `/signed-encrypted-pseudonym`. No BSNk call in the query path ([REQ-21](../requirements/pseudonymization.md#req-21), [BSNK-09](../requirements/pseudonymization.md#bsnk-09)) |
 | 19 | Decryption component → source gateway | — | — | BSN, recipient OIN | **BSN**, inside the source boundary. Each source has its own decryption component and its own OIN |
