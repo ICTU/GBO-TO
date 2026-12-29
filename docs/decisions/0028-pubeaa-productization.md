@@ -109,6 +109,8 @@ These points are open:
 - Requirements: [REQ-45](../requirements/eudi-issuance.md#req-45),
   [REQ-58](../requirements/eudi-issuance.md#req-58),
   [REQ-77](../requirements/eudi-issuance.md#req-77),
+  [REQ-130](../requirements/eudi-issuance.md#req-130),
+  [REQ-131](../requirements/eudi-issuance.md#req-131),
   [AV-12](../requirements/admission.md#av-12),
   [AV-13](../requirements/admission.md#av-13)
 - Findings: [F-66](../traceability/findings-closed.md#f-66) (closed),
