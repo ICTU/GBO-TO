@@ -417,7 +417,9 @@ on one of these groups:
     - **Notes**: each source has its own proof, with the encrypted values for
       that source only ([REQ-80](pseudonymization.md#req-80),
       [ADR-0051](../decisions/0051-client-proof-per-source-status-list.md)).
-      The consumer sends the proof that is meant for the source. The query
+      The consumer sends the proof that is meant for the source, as
+      `Authorization: Bearer`
+      ([ADR-0032](../decisions/0032-consent-proof.md)). The query
       names the subject only with a placeholder.
 
 ### AV-06: Integrator is admitted separately and acts as processor {#av-06}

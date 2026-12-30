@@ -1,7 +1,7 @@
 # ADR-0031: The authorization regime follows from the evidence a request carries
 
 - Status: accepted
-- Date: 2026-11-02
+- Date: 2026-11-02 (updated 2026-12-29: the consent token is the Bearer token in the `Authorization` header)
 - Satisfies: [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [D-11](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
 - Supersedes: [ADR-0030](0030-grant-properties.md)
 - Deliberation: [REQ-74](../requirements/authorization.md#req-74), [F-70](../traceability/findings.md#f-70), [Q-15](../traceability/answered-questions.md#q-15)
@@ -33,8 +33,8 @@ in the request.
 
 The regime follows from the evidence that the request carries:
 
-- If a consent token is present (`X-GBO-Consent-Token`, verified or
-  not), the request is in the consent regime. Only the rules with
+- If a consent token is present (a Bearer token in the `Authorization`
+  header, verified or not), the request is in the consent regime. Only the rules with
   `regime := "consent"` bind: DVT0001 and LVG0001.
 - If no consent token is present, the request is in the PID regime. Only
   the rules with `regime := "pid"` bind: EUD0001, EUD0002, and ASI0001.
@@ -77,6 +77,15 @@ no properties. No component reads a `flow`.
   pins this for the seeded peers only.
 - A Gov-to-Gov regime on a legal basis needs its own positive evidence.
   It cannot be a third regime that rests on an absence.
+- Every Bearer token puts a request in the consent regime. If it is not a
+  valid consent proof, the PDP denies. The callers in the PID regime send
+  no Bearer token to a source.
+- If a second kind of Bearer token must reach a source later, this decision
+  needs an extension. The `typ` in the header of the token can then tell the
+  kinds apart. The PDP uses `typ` to choose the issuer and the keys,
+  verifies the signature, and then checks `typ` and `iss` again. It denies
+  an unknown `typ`. The regime then still follows from verified evidence,
+  and not from a declaration.
 - The source gateway uses the same evidence. If a consent token is present, the
   source gateway takes the subject from it. If not, the source gateway passes the
   request through ([ADR-0033](0033-gateway-decrypts-after-allow.md)).

@@ -1,7 +1,7 @@
 # ADR-0032: The consent proof: signed, a value per source, a placeholder in the query, status online over FSC, verified in policy
 
 - Status: accepted
-- Date: 2026-11-02 (updated 2026-12-08: `exp` at most `valid_until`, and updated 2026-12-22: a proof for each source with a set lifetime, the service and the integrator in the proof, and the status from a status list)
+- Date: 2026-11-02 (updated 2026-12-08: `exp` at most `valid_until`, and updated 2026-12-22: a proof for each source with a set lifetime, the service and the integrator in the proof, and the status from a status list, and updated 2026-12-29: the proof travels in the `Authorization` header)
 - Satisfies: [S01](https://ictu.github.io/GBO-PSA/main/capabilities/#s01-toestemmingsregistratie), [S03](https://ictu.github.io/GBO-PSA/main/capabilities/#s03-burgeridentificatie-pseudonimisering), [S05](https://ictu.github.io/GBO-PSA/main/capabilities/#s05-autorisatie), [P-01](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/), [P-04](https://ictu.github.io/GBO-PSA/main/architectuurprincipes/)
 - Supersedes: [ADR-0007](0007-consent-signed-token.md)
 - Amended by: [ADR-0047](0047-consent-proof-lifetime.md) (the expiry of the proof) and [ADR-0051](0051-client-proof-per-source-status-list.md) (the claims, the audience, and the status check)
@@ -72,10 +72,19 @@ source, the register refuses it.
 
 ### The consumer
 
-The consumer sends the proof for that source unchanged in
-`X-GBO-Consent-Token`
-([AV-05](../requirements/admission.md#av-05)). In its query,
-the consumer names the citizen only with a placeholder:
+The consumer sends the proof for that source unchanged as
+`Authorization: Bearer`
+([AV-05](../requirements/admission.md#av-05)). It is the only place where
+the PDP and the source gateway read the proof. The FSC access token has its
+own header, `Fsc-Authorization`, so the two do not collide.
+
+The consent facility gives the proof as `access_token`
+([ADR-0045](0045-pushed-consent-request.md)). For an access token, the NL
+GOV OAuth profile v1.1.0 (section 4.2) says that a protected resource MUST
+accept this header (RFC 6750, section 2.1). A standard OAuth client can
+thus call a source.
+
+In its query, the consumer names the citizen only with a placeholder:
 
 - `consent:identity` for a BSN API.
 - `consent:pseudonym` for a source-pseudonym API.
@@ -158,8 +167,21 @@ placeholder ([ADR-0033](0033-gateway-decrypts-after-allow.md)).
    mapper, the decision rests on facts that the policy did not establish
    ([REQ-18](../requirements/authorization.md#req-18)).
 
+For the header, there were two alternatives:
+
+- A header of GBO's own, `X-GBO-Consent-Token`. This was the first form of
+  this decision. It deviates from the NL GOV OAuth profile, and every
+  consumer must build it separately.
+- Both headers. RFC 6750 (section 2) does not allow a client to send a
+  token in two ways. The PDP and the source gateway then also need the same
+  rule for which header goes first. If they differ, the gateway uses a proof
+  that the PDP did not verify.
+
 ## Consequences
 
+- The `Authorization` header of a request to a source is reserved for the
+  consent proof. The PDP treats every Bearer token as a consent token
+  ([ADR-0031](0031-regime-from-evidence.md)).
 - Freshness is asymmetric on purpose
   ([F-61](../traceability/findings-closed.md#f-61)). The basis travels as a
   proof. The status comes from a list that the PDP fetches at a set
@@ -222,12 +244,13 @@ Two earlier open points have an answer in
   ([Q-69](../traceability/answered-questions.md#q-69)).
 - The proof names the integrator.
 
-The design came in four steps:
+The design came in five steps:
 
 1. A consent PIP through a PEP pre-fetch.
 2. A signed, actor-bound proof.
 3. An encrypted value per source and a placeholder.
 4. A proof for each source with a set lifetime, and a status list.
+5. The proof as a Bearer token in the `Authorization` header.
 
 ## Traceability
 

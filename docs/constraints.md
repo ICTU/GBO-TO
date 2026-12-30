@@ -150,8 +150,8 @@ The design builds directly on the following standards:
 - Pseudonymization: BSNk PP.
 - DvTP consent: OAuth 2.0 with pushed authorization requests (RFC 9126),
   PKCE, rich authorization requests (RFC 9396), resource indicators
-  (RFC 8707), and mutual TLS (RFC 8705). The status list follows Token
-  Status List (`draft-ietf-oauth-status-list`).
+  (RFC 8707), Bearer tokens (RFC 6750), and mutual TLS (RFC 8705). The
+  status list follows Token Status List (`draft-ietf-oauth-status-list`).
 - EUDI issuance: OpenID4VCI, OpenID4VP, and SD-JWT VC.
 - ASI verification: ETSI TS 119 478, OAuth 2.0 with PKCE, DPoP
   (RFC 9449), and JWT access tokens (RFC 9068). ASI verification also

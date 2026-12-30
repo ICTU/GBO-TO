@@ -133,7 +133,7 @@ plays no part. Each kind of evidence has its own outcome:
 
 | Evidence in the request | Regime | Rules that bind |
 |---|---|---|
-| One `X-GBO-Consent-Token`, verified or not | consent | DVT0001, LVG0001 |
+| One consent token (`Authorization: Bearer`), verified or not | consent | DVT0001, LVG0001 |
 | No consent token | PID | EUD0001, EUD0002, ASI0001 |
 | Two consent tokens | — | denied: `CONSENT_CONTEXT_INVALID` |
 
