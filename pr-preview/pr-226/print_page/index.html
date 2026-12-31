@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/pdf.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -30158,12 +30158,20 @@ period for each attestation type in its configuration.</p>
 <ul>
 <li><strong>Obliged party</strong>: bronhouder</li>
 <li><strong>Channel</strong>: EUDI</li>
-<li><strong>Source</strong>: Implementing Regulation (EU)
-  <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a>,
-  article 4(1), <a href="#requirements-eudi-issuance-req-77">REQ-77</a>, and
+<li><strong>Source</strong>: ARF v3.0.0 Annex 2,
+  <a href="https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_05">VCR_05</a>
+  (the provider "SHALL have a policy specifying under which conditions a
+  <abbr title="Person Identification Data">PID</abbr>, attestation, WIA, or KA it issued will be revoked"),
+  <a href="#requirements-eudi-issuance-req-77">REQ-77</a>, and
   <a href="#requirements-sources-identity-req-64">REQ-64</a>.</li>
 <li><strong>Related</strong>: <a href="#requirements-eudi-issuance-req-77">REQ-77</a>,
   <a href="#requirements-sources-identity-req-64">REQ-64</a></li>
+<li><strong>Notes</strong>: the word "public" comes from Implementing Regulation (EU)
+  <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a>,
+  article 4(1): "written and publicly accessible policies".
+  Implementing Regulation (EU)
+  <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj">2026/1735</a>
+  deleted that paragraph, so "public" is now a choice of this design.</li>
 </ul>
 </details>
 <h3 aria-level="5" id="requirements-admission-av-13">AV-13: Bronhouder gives the instruction to revoke an attestation<a class="headerlink" href="#requirements-admission-av-13" title="Permanent link">&para;</a></h3>
@@ -35693,9 +35701,9 @@ The runtime view is in <a href="#runtime-eudi-issuance">EUDI issuance</a>.</p>
 <li><strong>Source</strong>: design:<ul>
 <li>Implementing Regulation (EU)
     <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj">2025/1569</a>,
-    article 4, with these paragraphs:<ul>
-<li>paragraph 1: a written and public policy for validity and
-    revocation</li>
+    article 4, as amended by
+    <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj">2026/1735</a>,
+    with these paragraphs:<ul>
 <li>paragraph 2: only the provider can revoke</li>
 <li>paragraph 3: for a validity of more than 24 hours, revoke in at
     least the listed cases</li>
@@ -35703,7 +35711,15 @@ The runtime view is in <a href="#runtime-eudi-issuance">EUDI issuance</a>.</p>
     authenticity</li>
 </ul>
 </li>
+<li>ETSI TS 119 471 V1.1.1,
+    <a href="https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=17">REQ-EAASP-6.1-02</a>,
+    as changed by Implementing Regulation (EU) 2026/1735 ("EAASP shall
+    document the revocation mechanism in the EAAS practice statement")</li>
 <li>ARF v3.0.0 Annex 2
+    <a href="https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_05">VCR_05</a>
+    (the provider "SHALL have a policy specifying under which
+    conditions a <abbr title="Person Identification Data">PID</abbr>, attestation, WIA, or KA it issued will be
+    revoked"),
     <a href="https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_01b">VCR_01b</a>
     (SD-JWT VC: valid for at most 24 hours, or a status list),
     <a href="https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_11a">VCR_11a</a>
@@ -35732,7 +35748,7 @@ The runtime view is in <a href="#runtime-eudi-issuance">EUDI issuance</a>.</p>
     <a href="#traceability-open-questions-q-18">Q-18</a>,
     <a href="#decisions-0028-pubeaa-productization">ADR 0028</a>.</li>
 <li><strong>Notes</strong>:<ul>
-<li>The policy itself (paragraph 1) belongs to the bronhouder as
+<li>The policy itself (VCR_05) belongs to the bronhouder as
     provider. That policy is a candidate connection condition
     (<a href="#requirements-admission-av-12">AV-12</a>) and no requirement on <abbr title="Gemeenschappelijke Bronontsluiting">GBO</abbr>.
     The facility revokes technically, on instruction of the bronhouder
