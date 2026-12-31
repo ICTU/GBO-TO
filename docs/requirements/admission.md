@@ -570,12 +570,20 @@ on one of these groups:
 
     - **Obliged party**: bronhouder
     - **Channel**: EUDI
-    - **Source**: Implementing Regulation (EU)
-      [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj),
-      article 4(1), [REQ-77](eudi-issuance.md#req-77), and
+    - **Source**: ARF v3.0.0 Annex 2,
+      [VCR_05](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_05)
+      (the provider "SHALL have a policy specifying under which conditions a
+      PID, attestation, WIA, or KA it issued will be revoked"),
+      [REQ-77](eudi-issuance.md#req-77), and
       [REQ-64](sources-identity.md#req-64).
     - **Related**: [REQ-77](eudi-issuance.md#req-77),
       [REQ-64](sources-identity.md#req-64)
+    - **Notes**: the word "public" comes from Implementing Regulation (EU)
+      [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj),
+      article 4(1): "written and publicly accessible policies".
+      Implementing Regulation (EU)
+      [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj)
+      deleted that paragraph, so "public" is now a choice of this design.
 
 ### AV-13: Bronhouder gives the instruction to revoke an attestation {#av-13}
 
