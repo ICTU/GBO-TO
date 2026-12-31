@@ -1082,7 +1082,7 @@ ASIP. The profile needs these external facilities to apply in full:
 |---|---|---|
 | 1 | Fragment with an expression from the supported subset | `Match`, `MatchWithVariation`, or `NoMatch` |
 | 2 | Expression that selects nothing in the source value | `Unknown` |
-| 3 | Expression outside the subset | 400. There is no decision whether this must be 400 or 501. |
+| 3 | Expression outside the subset | 400 |
 
 - **Verification**: test
 - **Status**: draft
@@ -1099,8 +1099,10 @@ ASIP. The profile needs these external facilities to apply in full:
     - **Notes**:
         - The choice of subset is a choice for the contract and is no
           requirement.
-        - There is no decision whether an expression that the ASIP does not
-          support gives 400 or 501.
+        - An expression outside the subset gives 400 and not 501. ETSI
+          requires 501 only from an ASIP that does not support fragments
+          (REQ-ASIP-6.1.1.1-09). The contract describes the subset, so a
+          request outside it does not conform to the contract.
 
 ## Removed numbers
 
