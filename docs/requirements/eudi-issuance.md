@@ -202,7 +202,7 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
 
 ## REQ-77: An attestation gets the validity and revocation policy of the bronhouder {#req-77}
 
-> For each attestation type, the GBO issuance facility MUST apply the validity period that the bronhouder records. The facility MUST NOT apply a value from its own code. An attestation that is valid for more than 24 hours MUST carry a status reference with which it can be revoked. On instruction of the bronhouder, the facility MUST be able to revoke an issued attestation, without an action of the holder.
+> For each attestation type, the GBO issuance facility MUST apply the validity period that the bronhouder records. The facility MUST NOT apply a value from its own code. An attestation that is valid for more than 24 hours MUST carry a status reference with which it can be revoked. On instruction of the bronhouder, the facility MUST be able to revoke an issued attestation, without an action of the holder. The status list MUST NOT show which attestation a relying party checks.
 
 | # | Case | Outcome |
 |---|---|---|
@@ -210,6 +210,8 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
 | 2 | Validity longer than 24 hours | status reference in the attestation |
 | 3 | Source data changed while the attestation is still valid for at least 24 hours | revoked (*proposal, who signals the change is open*) |
 | 4 | Bronhouder revokes | status set to revoked (*proposal*) |
+| 5 | Several attestations issued, also in one batch | each attestation gets its own random position in the status list |
+| 6 | Few attestations on a status list | the list also holds unused positions, so its size does not show the number (*proposal*) |
 
 - **Verification**: test
 - **Status**: draft
@@ -219,19 +221,34 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
     - **Source**: design:
         - Implementing Regulation (EU)
             [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj),
-            article 4, with these paragraphs:
-            - paragraph 1: a written and public policy for validity and
-                revocation
+            article 4, as amended by
+            [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj),
+            with these paragraphs:
             - paragraph 2: only the provider can revoke
             - paragraph 3: for a validity of more than 24 hours, revoke in at
                 least the listed cases
             - paragraph 5: status information available with integrity and
                 authenticity
+        - ETSI TS 119 471 V1.1.1,
+            [REQ-EAASP-6.1-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=17),
+            as changed by Implementing Regulation (EU) 2026/1735 ("EAASP shall
+            document the revocation mechanism in the EAAS practice statement")
         - ARF v3.0.0 Annex 2
+            [VCR_05](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_05)
+            (the provider "SHALL have a policy specifying under which
+            conditions a PID, attestation, WIA, or KA it issued will be
+            revoked"),
             [VCR_01b](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_01b)
             (SD-JWT VC: valid for at most 24 hours, or a status list),
             [VCR_11a](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_11a)
-            (Token Status List), and
+            (Token Status List),
+            [VCR_17](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_17)
+            (the provider "SHALL randomly assign the index for each PID or
+            attestation, to prevent this index from becoming a correlator"),
+            [VCR_18](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_18)
+            (the provider "SHALL represent a sufficiently large number of PIDs,
+            attestations, WIAs, or KAs on each Attestation Status List to ensure
+            herd privacy", and "decoy entries can be added to the list"), and
             [VCR_09](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_09)
             (revoke when an attribute changes)
         - [PSA S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
@@ -247,7 +264,7 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
         [Q-18](../traceability/open-questions.md#q-18),
         [ADR 0028](../decisions/0028-pubeaa-productization.md).
     - **Notes**:
-        - The policy itself (paragraph 1) belongs to the bronhouder as
+        - The policy itself (VCR_05) belongs to the bronhouder as
             provider. That policy is a candidate connection condition
             ([AV-12](admission.md#av-12)) and no requirement on GBO.
             The facility revokes technically, on instruction of the bronhouder
@@ -258,9 +275,8 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
             ([F-82](../traceability/findings.md#f-82)). For each type, the choice
             is short-lived (less than 24 hours) or long-lived with a change feed
             and revocation.
-        - The issuance server of nl-wallet sets the structure of the status
-            list (random index, herd privacy). That structure is a product
-            property.
+        - The size of a status list is a design choice. A bronhouder with few
+            attestations needs relatively many unused positions.
         - The other points of the former security baseline are in
             [REQ-58](#req-58), [REQ-45](#req-45),
             [REQ-44](authorization.md#req-44),
@@ -399,6 +415,107 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
             decision record).
         - S10 asks the same for the mapping to OOTS-EDM. That requirement
             follows after [Q-79](../traceability/open-questions.md#q-79).
+
+## REQ-130: The issuance facility issues only to a verified wallet with a key storage that is not revoked {#req-130}
+
+> Before the GBO issuance facility issues an attestation, it MUST verify the wallet instance attestation against the published list of wallet providers. If the attestation is bound to a key of the wallet, the facility MUST also verify the key attestation. It MUST then check that the key storage is not revoked. If one of these checks fails or is not possible, the facility MUST NOT issue the attestation.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Wallet provider on the list, and key storage not revoked | issued |
+| 2 | Wallet instance attestation missing, expired, or from a provider that is not on the list | refused |
+| 3 | Key attestation missing, or its signature does not verify | refused |
+| 4 | Key storage revoked | refused |
+| 5 | Status of the key storage not available | no attestation, and the wallet can try again (*proposal*) |
+| 6 | Key attestation without a status reference | refused (*proposal*) |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: design:
+        - ARF v3.0.0 Annex 2, [ISSU_30](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_30)
+            ("Before issuing a device-bound attestation, an Attestation
+            Provider SHALL verify the Wallet Unit's key attestation using a
+            trust anchor registered in the Wallet Provider LoTE. Moreover, it
+            SHALL verify that the WSCD or keystore referenced in the KA has not
+            been revoked.")
+        - ARF v3.0.0 Annex 2, [ISSU_30a](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_30a)
+            ("Before issuing an attestation, an Attestation Provider SHALL: …
+            authenticate and validate the WIA using the trust anchor(s)
+            registered for the Wallet Provider in that LoTE.")
+        - Implementing Regulation (EU)
+            [2024/2979](https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj),
+            Annex Ib, as added by
+            [2026/1731](https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj),
+            TR-WIA-4.1 ("The authorisation server shall also verify that this
+            signing certificate can be verified with a trust anchor on the list
+            of wallet providers"). TR_KA-5 asks the same of the credential
+            issuer for the key attestation.
+        - [PSA S11](https://ictu.github.io/GBO-PSA/main/capabilities/#s11-attesteringsuitgifte)
+            ("agreements arrange binding to citizen and wallet")
+    - **Addressee**: GBO-delivered component: the issuance facility.
+    - **Related**: [REQ-45](#req-45), [REQ-77](#req-77),
+        [ADR 0028](../decisions/0028-pubeaa-productization.md).
+    - **Notes**:
+        - The regulation has a wallet provider put the status of the key
+            storage in every key attestation. Case 6 is therefore a wallet
+            that does not follow the regulation.
+        - The rules for a PID provider go further (LC_GEN-4: it checks the
+            status "at least once every 24 hours", and "Where either is revoked,
+            the provider shall revoke the person identification data"). GBO
+            issues no PID, so these rules do not apply to the facility.
+
+## REQ-131: An attestation refers to its seal certificate, and that certificate stays available {#req-131}
+
+> Every attestation that the GBO issuance facility issues MUST refer to the certificate that supports its seal. The protected header MUST hold the location and the digest of that certificate. The facility MUST keep that certificate available at that location, without authentication, while an attestation under it is valid.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | Attestation issued | location and digest in the protected header. The certificate at the location matches the digest. |
+| 2 | Anyone requests the location | the certificate, without authentication (*proposal*) |
+| 3 | The bronhouder gets a different seal certificate | later attestations refer to the different certificate. The location in earlier attestations still gives the earlier certificate. (*proposal*) |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: design:
+        - [eIDAS](https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18),
+            Annex VII (h) ("the location where the certificate supporting the
+            qualified electronic signature or qualified electronic seal referred
+            to in point (g) is available free of charge")
+        - ETSI TS 119 472-1 V1.2.1,
+            [PuB-EAA-5.6.3-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf#page=35)
+            ("The Protected Header of the digital signature signing a SD-JWT VC
+            PuB-EAA shall contain the x5u and the x5t#S256 header parameters")
+        - ETSI TS 119 472-1 V1.2.1,
+            [PuB-EAA-6.6.3-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf#page=43)
+            ("The Protected Header of the CB-AdES digital signature signing an
+            ISO/IEC-mdoc PuB-EAA shall contain the x5u and the x5t header
+            parameters")
+        - Implementing Regulation (EU)
+            [2024/2979](https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj),
+            Annex II, as replaced by
+            [2026/1731](https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj)
+            ("The technical specifications set out in clauses 2 to 6 of ETSI TS
+            119 472-1 V1.2.1 (2026-02) apply.")
+    - **Addressee**: GBO-delivered component: the issuance facility.
+    - **Related**: [REQ-58](#req-58), [REQ-77](#req-77),
+        [F-81](../traceability/findings.md#f-81),
+        [Q-17](../traceability/open-questions.md#q-17),
+        [ADR 0028](../decisions/0028-pubeaa-productization.md).
+    - **Notes**:
+        - No source says how long the certificate stays available. Without
+            the certificate, a relying party cannot use the reference in a
+            valid attestation. Case 3 follows from that reason.
+        - Design choice: all attestations under one certificate have the same
+            location. A location for each attestation makes a citizen
+            traceable.
+        - [Q-17](../traceability/open-questions.md#q-17) covers who holds the
+            seal certificate.
 
 ## Removed numbers
 

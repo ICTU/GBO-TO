@@ -291,6 +291,8 @@ These requirements apply to GBO-delivered components and interface agreements:
 | [REQ-126](consent.md#req-126) | A pushed request lives briefly, binds to the first citizen who opens it, and one decision spends it | DvTP | [Consent initiation](consent.md#consent-initiation) | design | draft |
 | [REQ-127](consent.md#req-127) | Only the consumer that pushed the request gets the consent proof, for a one-time code | DvTP | [Consent initiation](consent.md#consent-initiation) | design | draft |
 | [REQ-124](eudi-issuance.md#req-124) | For every attestation, the versions of the mapping, the source schema, and the attestation schema are traceable | EUDI | [EUDI issuance](eudi-issuance.md) | design | draft |
+| [REQ-130](eudi-issuance.md#req-130) | The issuance facility issues only to a verified wallet with a key storage that is not revoked | EUDI | [EUDI issuance](eudi-issuance.md) | design | draft |
+| [REQ-131](eudi-issuance.md#req-131) | An attestation refers to its seal certificate, and that certificate stays available | EUDI | [EUDI issuance](eudi-issuance.md) | design | draft |
 
 ### Guidelines for bronhouders (RL) {#guidelines-for-bronhouders-rl}
 
