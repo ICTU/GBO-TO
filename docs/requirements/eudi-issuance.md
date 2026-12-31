@@ -517,6 +517,103 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
         - [Q-17](../traceability/open-questions.md#q-17) covers who holds the
             seal certificate.
 
+## REQ-132: A re-issuance queries the source again, keeps no attribute values, and revokes the previous batch {#req-132}
+
+> For a re-issuance with a refresh token, the GBO issuance facility MUST send the original source request to the source again. The facility MUST take every claim of the new batch from that answer ([REQ-116](#req-116)).
+
+> After an issuance, the facility MUST NOT keep attribute values. It MUST keep the source request only sealed, and only while the refresh token is valid. The refresh token MUST be bound to the wallet unit.
+
+> When the facility issues the new batch, it MUST revoke the previous batch of the same attestation type and format, if that batch is revocable. If the source answers that it has no data any more, the facility MUST revoke the previous batch and MUST NOT issue a new batch. In all other cases without a new batch, the re-issuance MUST NOT revoke the previous batch.
+
+| # | Case | Outcome |
+|---|---|---|
+| 1 | The source answers with data | new batch with the claims from the new answer. The previous batch is revoked. |
+| 2 | A source value changed since the last issuance | the new batch holds the new value. The previous batch is revoked. |
+| 3 | Attestation about another person, chosen in a portal before the offer | the facility queries the source about the same person |
+| 4 | Issuance based on a PID disclosure | the facility sends the same disclosed PID data. The citizen does not disclose again. |
+| 5 | Source not available | deferred response. The previous batch stays valid. |
+| 6 | Source answers that it has no data any more | the previous batch is revoked, and there is no new batch |
+| 7 | Source or policy refuses | no new batch. The previous batch stays valid. |
+| 8 | Refresh token without proof of the bound wallet unit | refused, and no source query |
+| 9 | Refresh token expired | refused, and no source query. The facility no longer keeps the sealed request. |
+| 10 | Storage after an issuance | the sealed request, and no attribute values |
+| 11 | Previous batch valid for less than 24 hours, without a status reference | new batch. The previous batch expires. |
+| 12 | Answer not usable: not complete, or the source does not know the person | deferred response. The previous batch stays valid. |
+| 13 | The wallet also holds an attestation of another type, or the same type in another format | that attestation stays valid |
+| 14 | The bronhouder revoked the attestation before the re-issuance | refused, and no source query (*proposal*) |
+
+- **Verification**: test
+- **Status**: draft
+
+??? note "Source and notes"
+
+    - **Source**: design:
+        - [Q-93](https://github.com/ICTU/GBO-TO/issues/175), the answered
+            part: keep the sealed source request, query the source again, and
+            revoke the previous batch.
+        - ETSI TS 119 471 V1.1.1,
+            [REQ-EAASP-4.2.4.1-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=14)
+            ("The EAASP shall check the validity of the EAA to be renewed and
+            that the information used to verify the identity and attributes of
+            the EAA Subject is still valid"). Implementing Regulation (EU)
+            [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj)
+            applies this standard to PuB-EAA providers.
+        - ETSI TS 119 471 V1.1.1,
+            [REQ-EAASP-4.2.5.1-05](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=15)
+            (revoke when "the EAASP is aware of changes which impact the
+            validity of the EAA").
+        - ARF v3.0.0 Annex 2,
+            [ISSU_65](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_65)
+            (the provider "SHALL verify that a re-issued technical PID or
+            device-bound attestation is issued to the same Wallet Unit as the
+            existing PID or attestation").
+        - ARF v3.0.0 Annex 2,
+            [ISSU_35b](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_35b)
+            (discard unique values "as soon as they are no longer needed").
+        - [OpenID4VCI 1.0, section 9](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-9)
+            (deferred response).
+        - [D-05](https://ictu.github.io/GBO-PSA/main/ontwerpprincipes/)
+            (temporary storage only when necessary and lawful, with a recorded
+            retention period).
+    - **Addressee**: GBO-delivered component: the issuance facility.
+    - **Related**: [REQ-11](authorization.md#req-11),
+        [REQ-72](logging-audit.md#req-72), [REQ-77](#req-77),
+        [REQ-116](#req-116), [REQ-130](#req-130),
+        [AV-13](admission.md#av-13),
+        [F-82](../traceability/findings.md#f-82),
+        [Q-93](https://github.com/ICTU/GBO-TO/issues/175),
+        [ADR 0028](../decisions/0028-pubeaa-productization.md).
+    - **Notes**:
+        - The refresh token is optional. Without it, a new batch is a new
+            issuance with the citizen, and this requirement does not apply.
+        - Design choice: the facility seals the source request as a whole, so
+            it does not decide which parameter is personal data. The request
+            holds the attestation type, the source, the subject identifier, and
+            the offer parameters.
+        - Design choice: the facility always revokes the previous batch, also
+            if no value changed. A comparison needs the earlier values, or a
+            value derived from them. The wallet unit compares the
+            values
+            ([ISSU_59](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#ISSU_59)).
+            This choice deviates from OpenID4VCI 1.0, section 14.3.
+            [Q-93](https://github.com/ICTU/GBO-TO/issues/175) gives the reason and the privacy disadvantage.
+        - Design choice: a refusal does not revoke. A refusal can come from an
+            error in the configuration, and a revoked attestation cannot become
+            valid again
+            ([eIDAS](https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18),
+            article 45f(4)).
+        - The longest lifetime of the refresh token waits for the legal
+            assessment in [Q-93](https://github.com/ICTU/GBO-TO/issues/175). The working value is 30 days. The
+            provider sets a shorter lifetime per attestation type.
+        - [Q-93](https://github.com/ICTU/GBO-TO/issues/175) also covers the mandate of the facility to revoke at a
+            re-issuance.
+        - The wallet check of [REQ-130](#req-130) also applies to a
+            re-issuance.
+        - It is open who tells the citizen about a revocation
+            ([issue #227](https://github.com/ICTU/GBO-TO/issues/227)).
+        - A change between two re-issuances needs a signal from the source
+            ([F-82](../traceability/findings.md#f-82)).
+
 ## Removed numbers
 
 - REQ-51: removed. [REQ-44](authorization.md#req-44) (thin channel

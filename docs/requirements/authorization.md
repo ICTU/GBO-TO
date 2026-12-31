@@ -473,6 +473,7 @@ That rule is [REQ-10](consent.md#req-10) on the consent page.
     - **Addressee**: GBO-delivered component: channel adapters, ASIP, and
       translation layer.
     - **Related**: [REQ-46](sources-identity.md#req-46), [REQ-92](asi.md#req-92),
+      [REQ-132](eudi-issuance.md#req-132),
       [Q-93](../traceability/open-questions.md#q-93) (what the issuance
       facility keeps for a re-issuance).
     - **Notes**:
@@ -481,6 +482,11 @@ That rule is [REQ-10](consent.md#req-10) on the consent page.
         - D-05 allows temporary storage if it is necessary and lawful, with a
           recorded retention period. Such an exception then goes here as a
           note.
+        - Exception under D-05: for a re-issuance, the issuance facility keeps
+          the original source request, sealed, while the refresh token is valid
+          ([REQ-132](eudi-issuance.md#req-132)). It keeps no attribute values.
+          The retention period waits for
+          [Q-93](https://github.com/ICTU/GBO-TO/issues/175).
         - Nobody checked whether the issuance server (nl-wallet, no GBO
           component) keeps attributes between the fetch and the issuance.
 
