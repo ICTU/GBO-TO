@@ -221,15 +221,23 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
     - **Source**: design:
         - Implementing Regulation (EU)
             [2025/1569](https://eur-lex.europa.eu/eli/reg_impl/2025/1569/oj),
-            article 4, with these paragraphs:
-            - paragraph 1: a written and public policy for validity and
-                revocation
+            article 4, as amended by
+            [2026/1735](https://eur-lex.europa.eu/eli/reg_impl/2026/1735/oj),
+            with these paragraphs:
             - paragraph 2: only the provider can revoke
             - paragraph 3: for a validity of more than 24 hours, revoke in at
                 least the listed cases
             - paragraph 5: status information available with integrity and
                 authenticity
+        - ETSI TS 119 471 V1.1.1,
+            [REQ-EAASP-6.1-02](https://www.etsi.org/deliver/etsi_ts/119400_119499/119471/01.01.01_60/ts_119471v010101p.pdf#page=17),
+            as changed by Implementing Regulation (EU) 2026/1735 ("EAASP shall
+            document the revocation mechanism in the EAAS practice statement")
         - ARF v3.0.0 Annex 2
+            [VCR_05](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_05)
+            (the provider "SHALL have a policy specifying under which
+            conditions a PID, attestation, WIA, or KA it issued will be
+            revoked"),
             [VCR_01b](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_01b)
             (SD-JWT VC: valid for at most 24 hours, or a status list),
             [VCR_11a](https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/#VCR_11a)
@@ -256,7 +264,7 @@ The runtime view is in [EUDI issuance](../runtime/eudi-issuance.md).
         [Q-18](../traceability/open-questions.md#q-18),
         [ADR 0028](../decisions/0028-pubeaa-productization.md).
     - **Notes**:
-        - The policy itself (paragraph 1) belongs to the bronhouder as
+        - The policy itself (VCR_05) belongs to the bronhouder as
             provider. That policy is a candidate connection condition
             ([AV-12](admission.md#av-12)) and no requirement on GBO.
             The facility revokes technically, on instruction of the bronhouder
